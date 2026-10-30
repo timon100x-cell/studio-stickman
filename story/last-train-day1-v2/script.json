@@ -1,0 +1,281 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 1,
+ "version": "v2: hook on the figure outside, unnumbered warnings (2026-10-30)",
+ "voice": "am_onyx",
+ "speed": 1.0,
+ "choice": [
+  "GET OFF",
+  "STAY ON"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "window_pace",
+   "clock": "11:47",
+   "say": "Imagine you wake up on the last train home, and something outside is running alongside it.",
+   "keys": [
+    "running",
+    "alongside"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L02",
+   "shot": "intercom",
+   "clock": "11:47",
+   "say": "Then the intercom crackles.",
+   "keys": [
+    "crackles"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L03",
+   "shot": "intercom_text",
+   "clock": "11:47",
+   "say": "Don't look out the windows.",
+   "keys": [
+    "windows"
+   ],
+   "gap": 0.3,
+   "ticker": "DON'T LOOK OUT THE WINDOWS.",
+   "who_note": "driver (intercom effect in sound.json)"
+  },
+  {
+   "id": "L04",
+   "shot": "stare_floor",
+   "clock": "11:47",
+   "say": "You stare at the floor.",
+   "keys": [
+    "floor"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L05",
+   "shot": "empty_car",
+   "clock": "11:47",
+   "say": "Eleven forty-seven P M. The car is completely empty.",
+   "keys": [
+    "empty"
+   ],
+   "gap": 0.4,
+   "caption": "11:47 PM. The car is completely empty."
+  },
+  {
+   "id": "L06",
+   "shot": "intercom",
+   "clock": "11:49",
+   "say": "The driver again.",
+   "keys": [
+    "driver"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L07",
+   "shot": "intercom_text",
+   "clock": "11:49",
+   "say": "Don't let anyone sit next to you.",
+   "keys": [
+    "sit"
+   ],
+   "gap": 0.28,
+   "ticker": "DON'T LET ANYONE SIT NEXT TO YOU.",
+   "who_note": "driver (intercom effect in sound.json)"
+  },
+  {
+   "id": "L08",
+   "shot": "doors_open",
+   "clock": "11:50",
+   "say": "Next stop. The doors open.",
+   "keys": [
+    "doors"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L09",
+   "shot": "woman_enter",
+   "clock": "11:50",
+   "say": "A woman gets on.",
+   "keys": [
+    "woman"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L10",
+   "shot": "woman_walk",
+   "clock": "11:50",
+   "say": "She walks past every empty seat.",
+   "keys": [
+    "every"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L11",
+   "shot": "woman_stop",
+   "clock": "11:51",
+   "say": "And stops right in front of you.",
+   "keys": [
+    "stops"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L12",
+   "shot": "bag_seat",
+   "clock": "11:51",
+   "say": "You drop your bag on the seat beside you.",
+   "keys": [
+    "bag"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L13",
+   "shot": "face_close",
+   "clock": "11:51",
+   "say": "She doesn't blink. She just waits.",
+   "keys": [
+    "blink",
+    "waits"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L14",
+   "shot": "intercom",
+   "clock": "11:52",
+   "say": "The intercom again.",
+   "keys": [
+    "intercom"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L15",
+   "shot": "intercom_text",
+   "clock": "11:52",
+   "say": "When the lights go out, don't move.",
+   "keys": [
+    "lights",
+    "move"
+   ],
+   "gap": 0.28,
+   "ticker": "WHEN THE LIGHTS GO OUT, DON'T MOVE.",
+   "who_note": "driver (intercom effect in sound.json)"
+  },
+  {
+   "id": "L16",
+   "shot": "lights_out",
+   "clock": "11:53",
+   "say": "Eleven fifty-three. The lights go out.",
+   "keys": [
+    "out"
+   ],
+   "gap": 0.5,
+   "caption": "11:53. The lights go out."
+  },
+  {
+   "id": "L17",
+   "shot": "dark_creak",
+   "clock": "11:53",
+   "say": "The seat beside you creaks.",
+   "keys": [
+    "creaks"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L18",
+   "shot": "bag_fall",
+   "clock": "11:53",
+   "say": "Something pushes your bag onto the floor.",
+   "keys": [
+    "pushes",
+    "floor"
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "L19",
+   "shot": "dark_hold",
+   "clock": "11:53",
+   "say": "You don't move.",
+   "keys": [
+    "move"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L20",
+   "shot": "lights_back",
+   "clock": "11:54",
+   "say": "The lights come back.",
+   "keys": [
+    "back"
+   ],
+   "gap": 0.9
+  },
+  {
+   "id": "L21",
+   "shot": "twist",
+   "clock": "11:54",
+   "say": "She is sitting right next to you.",
+   "keys": [
+    "sitting",
+    "next"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L22",
+   "shot": "phone_map",
+   "clock": "11:57",
+   "say": "Your phone buzzes. The next station is not on the map.",
+   "keys": [
+    "station",
+    "map"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L23",
+   "shot": "doors_final",
+   "clock": "11:59",
+   "say": "Eleven fifty-nine. The doors open.",
+   "keys": [
+    "doors"
+   ],
+   "gap": 0.28,
+   "caption": "11:59. The doors open."
+  },
+  {
+   "id": "L24",
+   "shot": "choice",
+   "clock": "11:59",
+   "say": "Do you get off at a station that doesn't exist? Or stay on, next to her?",
+   "keys": [
+    "off",
+    "stay"
+   ],
+   "gap": 0.6
+  },
+  {
+   "id": "L25",
+   "shot": "endcard",
+   "clock": "11:59",
+   "say": "Comment below. Follow for day two.",
+   "keys": [
+    "comment",
+    "2"
+   ],
+   "gap": 0.9,
+   "caption": "Comment below. Follow for day 2."
+  }
+ ]
+}

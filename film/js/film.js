@@ -77,7 +77,7 @@ const ctx = out.getContext('2d');
 // ---------- world ----------
 await Promise.all(['900 40px Montserrat', '800 40px Montserrat', '700 40px Montserrat', '600 40px Montserrat', '40px Anton', '800 40px "JetBrains Mono"', '700 40px "JetBrains Mono"', '500 40px "JetBrains Mono"'].map(f => document.fonts.load(f)));
 const W = buildWorld(scene);
-const you = new Figure(STYLE.you), woman = new Figure(STYLE.woman), runner = new Figure(STYLE.shadow), double = new Figure(STYLE.you);
+const you = new Figure(STYLE.you), woman = new Figure(STYLE.woman), runner = new Figure(STYLE.silhouette), double = new Figure(STYLE.you);
 for (const f of [you, woman, runner, double]) scene.add(f.mesh);
 
 const YOU = [-5.5, 0, 0.86], NEXT = [-4.75, 0, 0.86];
@@ -85,7 +85,7 @@ const BAG_LAP = [-5.5, 0.62, 0.7], BAG_SEAT = [-4.8, 0.61, 1.1];
 
 // ---------- train motion: distance travelled, integrated once at load ----------
 const T_END = TL.duration;
-const stop1 = [cutOf(byId.L08), cutOf(byId.L10)], stop2 = [cutOf(byId.L23), T_END + 1];
+const stop1 = [cutOf(byId.L10), cutOf(byId.L12)], stop2 = [cutOf(byId.L23), T_END + 1];
 const speedAt = t => {
   if (t >= stop1[0] && t < stop1[1]) return 0;
   if (t >= stop2[0]) return 0;
@@ -98,7 +98,7 @@ const distAt = t => DIST[clamp(Math.floor(t * 240), 0, DIST.length - 1)];
 const stationAt = t => (t >= stop1[0] && t < stop1[1] ? 1 : t >= stop2[0] ? 2 : 0);
 
 // ---------- physics: the bag is shoved off the seat; simulated once, sampled by time ----------
-const T_PUSH = wordT('L18', 'pushes') + 0.15;
+const T_PUSH = wordT('L19', 'pushes') + 0.15;
 const BAG_SIM = (() => {
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0) });
   world.defaultContactMaterial.friction = 0.45; world.defaultContactMaterial.restitution = 0.25;
@@ -123,7 +123,7 @@ const BAG_SIM = (() => {
 function placeBag(t) {
   const b = W.bag;
   b.rotation.set(0, 0, 0); b.quaternion.identity();
-  const t0 = byId.L12.start, t1 = byId.L12.start + 1.6;
+  const t0 = byId.L14.start, t1 = byId.L14.start + 1.6;
   if (t < t0) b.position.set(...BAG_LAP);
   else if (t < t1) {
     const k = eio((t - t0) / (t1 - t0));
@@ -139,12 +139,12 @@ function placeBag(t) {
 }
 
 // ---------- lights by time ----------
-const T_OUT = wordT('L16', 'out');
+const T_OUT = wordT('L17', 'out');
 const T_BACK = byId.L20.start - 0.1;
 function lightLevel(t) {
   if (t >= T_OUT && t < T_BACK) return 0;
   if (t >= T_BACK && t < T_BACK + 0.7) return hash(Math.floor(t * 18)) > 0.45 ? 1 : 0.05;
-  const f0 = byId.L13.start + 1.4;
+  const f0 = byId.L15.start + 1.4;
   if (t >= f0 && t < T_OUT) return hash(Math.floor(t * 14) + 3) > 0.8 ? 0.25 : 1;
   return 1;
 }
@@ -235,7 +235,7 @@ const SHOTS = {
   },
   intercom_text(s) {
     setCam(lv([-4.0, 1.9, -0.5], [-4.0, 1.95, -0.7], s.u), [-4.0, 2.0, -1.4], 46, s.t, 0.005);
-    return { led: s.line.ticker || '', ledScroll: s.u, blink: true };
+    return { led: byId.L05.ticker, ledScroll: s.u, blink: true };
   },
   rule1(s) {
     setCam(lv([-4.4, 1.25, -0.75], [-4.6, 1.2, -0.55], s.u), [-5.5, 1.05, 0.86], 56, s.t, 0.01);
@@ -245,8 +245,9 @@ const SHOTS = {
   },
   window_pace(s) {
     setCam([-5.45, 1.3, 0.72], [-4.1, 1.25, -1.4], 52, s.t, 0.03);
-    W.runLight.position.set(-4.0, 1.6, -1.75);
-    W.runLight.intensity = 2.5 + 3 * Math.max(0, Math.sin(distAt(s.t) / 6 * Math.PI * 2));
+    // backlight the tunnel wall behind the runner so he reads as a pure black silhouette
+    W.runLight.position.set(-4.0, 1.3, -2.25);
+    W.runLight.intensity = 4 + 3 * Math.max(0, Math.sin(distAt(s.t) / 6 * Math.PI * 2));
     runner.set(run(s.t * 13, sgn(screenSide([-4.0, 0, -2.05], [1, 0]))), [-4.0 + noise(s.t, 0.6) * 0.15, -0.38, -2.05], camera);
     return { fisheye: 0.12 };
   },
@@ -320,10 +321,6 @@ const SHOTS = {
     W.runLight.position.set(-4.2, 1.2, -0.6); W.runLight.intensity = 1.2;
     placeBag(s.t);
     you.set(sit({ eyes: 'wide', look: [0, -0.5] }), YOU, camera);
-  },
-  dark_hold(s) {
-    setCam(lv([-5.5, 1.42, -1.0], [-5.5, 1.42, -0.88], s.u), [-5.5, 1.3, 0.86], 44, s.t, 0.003);
-    you.set(sit({ eyes: 'wide', look: [0, 0] }), YOU, camera, true);
   },
   lights_back(s) {
     setCam([-5.5, 1.4, -0.8], [-5.5, 1.34, 0.86], 38, s.t, 0.004);

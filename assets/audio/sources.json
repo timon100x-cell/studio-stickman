@@ -1,4 +1,12 @@
 {
+ "music/fright_night": {
+  "file": "fright_night.mp3",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 871,
+  "title": "Fright Night",
+  "type": "music",
+  "url": "https://assets.mixkit.co/music/871/871.mp3"
+ },
  "music/tension_drone": {
   "file": "tension_drone.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",

@@ -1,5 +1,6 @@
 {
   "_doc": "Mixkit picks for story/sound.json (name -> Mixkit id). Download all: .venv/bin/python -I tools/mixkit.py sync. Swap an id to try another take; 'alt' lists runners-up.",
+  "music/fright_night":      { "id": 871, "type": "music", "title": "Fright Night" },
   "music/tension_drone":     { "id": 3081, "type": "sfx", "title": "Dark cinematic room tone", "alt": [2510, 685, 1177] },
   "sfx/train_rumble_loop":   { "id": 1636, "type": "sfx", "title": "Train passenger passing by rattle", "alt": [1635] },
   "sfx/station_ambience":    { "id": 1639, "type": "sfx", "title": "Train station depart ambience" },
