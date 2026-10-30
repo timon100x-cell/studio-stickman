@@ -1,0 +1,207 @@
+// Flat 2D stickmen drawn with canvas strokes onto a camera-facing plane in the 3D world.
+// Figure space is metres: x right, y up, origin on the ground between the feet.
+import * as THREE from 'three';
+
+export const B = { thigh: 0.47, shin: 0.47, upper: 0.34, fore: 0.32, torso: 0.58, neck: 0.1, head: 0.21 };
+const W_M = 2.2, H_M = 2.45, PAD = 0.06; // plane size in metres; feet sit PAD above the bottom edge
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+// 2-bone IK: returns [joint, end] (end clamped to reach). bend=+1 bends counter-clockwise.
+export function ik(root, target, l1, l2, bend) {
+  let dx = target[0] - root[0], dy = target[1] - root[1];
+  let d = Math.hypot(dx, dy) || 1e-6;
+  const reach = l1 + l2 - 1e-4;
+  if (d > reach) { dx *= reach / d; dy *= reach / d; d = reach; }
+  const a = Math.atan2(dy, dx);
+  const A = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+  const ang = a + bend * A;
+  return [[root[0] + Math.cos(ang) * l1, root[1] + Math.sin(ang) * l1], [root[0] + dx, root[1] + dy]];
+}
+
+/* pose = {
+     hip:[x,y], lean (rad, + leans toward +x), headTilt (rad), facing (-1 left, 0 front, 1 right),
+     footL, footR:[x,y]   kneeL/kneeR optional explicit, legBend (+1 knees toward +x)
+     handL, handR:[x,y]   armBendL/R (+1/-1)
+     eyes: 'open'|'closed'|'wide', look:[dx,dy]
+   } */
+export function solve(p) {
+  const hip = p.hip;
+  const lean = p.lean || 0;
+  const neck = [hip[0] + Math.sin(lean) * B.torso, hip[1] + Math.cos(lean) * B.torso];
+  const ht = lean + (p.headTilt || 0);
+  const head = [neck[0] + Math.sin(ht) * (B.neck + B.head), neck[1] + Math.cos(ht) * (B.neck + B.head)];
+  const sh = [neck[0] - Math.sin(lean) * 0.05, neck[1] - Math.cos(lean) * 0.05];
+  const lb = p.legBend ?? (p.facing || 1);
+  const leg = (foot, knee) => {
+    if (knee) return [knee, foot];
+    return ik(hip, foot, B.thigh, B.shin, lb);
+  };
+  const arm = (hand, bend) => ik(sh, hand, B.upper, B.fore, bend);
+  const [kL, fL] = leg(p.footL, p.kneeL);
+  const [kR, fR] = leg(p.footR, p.kneeR);
+  const [eL, hL] = arm(p.handL, p.armBendL ?? -1);
+  const [eR, hR] = arm(p.handR, p.armBendR ?? 1);
+  return { hip, neck, head, sh, kL, fL, kR, fR, eL, hL, eR, hR };
+}
+
+export const STYLE = {
+  you: { body: '#efe7d4', line: '#141418', mark: 'beanie' },
+  woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
+  shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8' },
+};
+
+const LIMB = 0.062, OUT = 0.03;
+
+function drawFigure(ctx, s, p, st) {
+  const limbs = [[s.hip, s.kL, s.fL], [s.hip, s.kR, s.fR], [s.sh, s.eL, s.hL], [s.sh, s.eR, s.hR], [s.hip, s.neck]];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const path = pts => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  // long hair falls behind everything
+  if (st.mark === 'hair') {
+    ctx.strokeStyle = '#26262b'; ctx.lineWidth = 0.05;
+    for (let i = -3; i <= 3; i++) {
+      const x0 = s.head[0] + i * 0.055, y0 = s.head[1] + 0.05;
+      path([[x0, y0], [x0 + i * 0.02, s.head[1] - 0.2], [x0 + i * 0.028, s.neck[1] - 0.24]]);
+    }
+  }
+  ctx.strokeStyle = st.line; ctx.lineWidth = LIMB + 2 * OUT; limbs.forEach(path);
+  ctx.strokeStyle = st.body; ctx.lineWidth = LIMB; limbs.forEach(path);
+  // head
+  const [hx, hy] = s.head, r = B.head;
+  ctx.beginPath(); ctx.arc(hx, hy, r, 0, Math.PI * 2);
+  ctx.fillStyle = st.body; ctx.fill(); ctx.lineWidth = OUT * 1.6; ctx.strokeStyle = st.line; ctx.stroke();
+  // eyes (no mouth, ever)
+  const f = p.facing || 0, lk = p.look || [0, 0];
+  const ex = hx + f * 0.075 + lk[0] * 0.04, ey = hy - 0.035 + lk[1] * 0.03;
+  const sep = f ? 0.06 : 0.075;
+  ctx.fillStyle = st.eyeColor || st.line;
+  ctx.strokeStyle = st.eyeColor || st.line;
+  for (const dx of [-sep, sep]) {
+    if (p.eyes === 'closed') { ctx.lineWidth = 0.016; path([[ex + dx - 0.03, ey - 0.005], [ex + dx + 0.03, ey - 0.005]]); }
+    else { ctx.beginPath(); ctx.arc(ex + dx, ey, p.eyes === 'wide' ? 0.034 : 0.027, 0, Math.PI * 2); ctx.fill(); }
+  }
+  if (p.eyes === 'wide') { // tiny pupils' glint
+    ctx.fillStyle = st.body;
+    for (const dx of [-sep, sep]) { ctx.beginPath(); ctx.arc(ex + dx + 0.01, ey + 0.012, 0.008, 0, 7); ctx.fill(); }
+  }
+  // the mark
+  if (st.mark === 'beanie') {
+    const tilt = (p.headTilt || 0) + (p.lean || 0);
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
+    ctx.beginPath(); ctx.arc(0, 0.05, r * 1.02, 0.1, Math.PI - 0.1); ctx.closePath();
+    ctx.fillStyle = st === STYLE.shadow ? '#6b5a1c' : '#f2bd1d'; ctx.fill();
+    ctx.lineWidth = OUT * 1.5; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.fillStyle = st === STYLE.shadow ? '#5a4b16' : '#d49b10';
+    ctx.beginPath(); ctx.rect(-r * 0.98, 0.06, r * 1.96, 0.065); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r + 0.05, 0.045, 0, 7); ctx.fillStyle = st === STYLE.shadow ? '#6b5a1c' : '#f2bd1d'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (st.mark === 'hair') {
+    ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();
+    ctx.fillStyle = '#26262b'; ctx.fill();
+  }
+}
+
+// A figure = canvas + texture + camera-facing plane that casts a real (alpha-tested) shadow.
+export class Figure {
+  constructor(style) {
+    this.style = style;
+    this.lo = this._tex(512);
+    this.hi = this._tex(1600);
+    const geo = new THREE.PlaneGeometry(W_M, H_M);
+    geo.translate(0, H_M / 2 - PAD, 0);
+    this.mat = new THREE.MeshStandardMaterial({
+      map: this.lo.tex, alphaTest: 0.5, side: THREE.DoubleSide, transparent: false,
+      emissive: new THREE.Color('#ffffff'), emissiveMap: this.lo.tex, emissiveIntensity: 0.07, roughness: 0.9,
+    });
+    this.mesh = new THREE.Mesh(geo, this.mat);
+    this.mesh.castShadow = true;
+    this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.lo.tex, alphaTest: 0.5 });
+    this.mesh.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: this.lo.tex, alphaTest: 0.5 });
+  }
+  _tex(w) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = Math.round(w * H_M / W_M);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    return { c, ctx: c.getContext('2d'), tex };
+  }
+  // pose in figure space; at = world [x,y,z]; cam = THREE.Camera (plane yaws to face it)
+  set(pose, at, cam, hires = false) {
+    const t = hires ? this.hi : this.lo;
+    if (this.mat.map !== t.tex) {
+      this.mat.map = this.mat.emissiveMap = t.tex;
+      this.mesh.customDepthMaterial.map = t.tex; this.mesh.customDistanceMaterial.map = t.tex;
+      this.mat.needsUpdate = true; this.mesh.customDepthMaterial.needsUpdate = true; this.mesh.customDistanceMaterial.needsUpdate = true;
+    }
+    const { c, ctx } = t;
+    const k = c.width / W_M;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.setTransform(k, 0, 0, -k, c.width / 2, c.height - PAD * k);
+    drawFigure(ctx, solve(pose), pose, this.style);
+    t.tex.needsUpdate = true;
+    this.mesh.position.set(at[0], at[1], at[2]);
+    const dx = cam.position.x - at[0], dz = cam.position.z - at[2];
+    this.mesh.rotation.set(0, Math.atan2(dx, dz), 0);
+    this.mesh.visible = true;
+  }
+  hide() { this.mesh.visible = false; }
+}
+
+// ---- pose library ---------------------------------------------------------------
+export function stand(o = {}) {
+  const f = o.facing ?? 0;
+  return {
+    hip: [0, 0.93], lean: o.lean || 0, headTilt: o.headTilt || 0, facing: f,
+    footL: [-0.16, 0.02], footR: [0.16, 0.02], legBend: f || 1,
+    handL: o.handL || [-0.22, 0.42], handR: o.handR || [0.22, 0.42],
+    armBendL: 1, armBendR: -1, eyes: o.eyes || 'open', look: o.look,
+  };
+}
+
+// seated, seen from the front: thighs come at the camera so knees sit just below the hips
+export function sit(o = {}) {
+  const f = o.facing ?? 0;
+  const hy = 0.5 + (o.slump || 0) * -0.04;
+  return {
+    hip: [0, hy], lean: o.lean || 0, headTilt: o.headTilt || 0, facing: f,
+    kneeL: [-0.15, hy - 0.04], kneeR: [0.15, hy - 0.04], footL: [-0.17, 0.02], footR: [0.17, 0.02],
+    handL: o.handL || [-0.16, hy + 0.04], handR: o.handR || [0.16, hy + 0.04],
+    armBendL: 1, armBendR: -1, eyes: o.eyes || 'open', look: o.look,
+  };
+}
+
+// profile walk with planted feet. d = metres travelled, dir = +1/-1 (walking toward +x/-x in canvas)
+// returns {pose, x}: x is the figure origin offset to add to the world position (= d * dir)
+export function walk(d, dir, o = {}) {
+  const S = 0.72, h = S / 2;
+  const i = Math.floor(d / h), f = d / h - i;
+  const planted = (i + 0.5) * h, from = (i - 0.5) * h, to = (i + 1.5) * h;
+  const e = f * f * (3 - 2 * f);
+  const swing = from + (to - from) * e, lift = Math.sin(Math.PI * f) * 0.13;
+  const even = i % 2 === 0;
+  const footA = [(planted - d) * dir, 0.02], footB = [(swing - d) * dir, 0.02 + lift];
+  const bob = 0.9 + 0.03 * Math.cos(2 * Math.PI * f);
+  const arm = 0.32 * Math.sin(Math.PI * (even ? f : f + 1));
+  const lean = (o.lean ?? 0.08) * dir;
+  const shx = Math.sin(lean) * 0.53, shy = bob + Math.cos(lean) * 0.53;
+  return {
+    hip: [0, bob], lean, headTilt: (o.headTilt || 0) * dir, facing: dir,
+    footL: even ? footA : footB, footR: even ? footB : footA, legBend: dir,
+    handL: [shx + Math.sin(arm) * 0.6 * dir, shy - Math.cos(arm) * 0.6],
+    handR: [shx - Math.sin(arm) * 0.6 * dir, shy - Math.cos(arm) * 0.6],
+    armBendL: -dir, armBendR: -dir, eyes: o.eyes || 'open', look: o.look,
+  };
+}
+
+// fast run cycle (no planting: used through a window at speed)
+export function run(phase, dir) {
+  const s = Math.sin(phase), c = Math.cos(phase);
+  return {
+    hip: [0, 0.92 + 0.05 * Math.abs(c)], lean: 0.32 * dir, headTilt: 0.1 * dir, facing: dir,
+    footL: [0.38 * s * dir, 0.05 + Math.max(0, c) * 0.28], footR: [-0.38 * s * dir, 0.05 + Math.max(0, -c) * 0.28], legBend: dir,
+    handL: [(-0.3 * s + 0.15) * dir, 1.18 - 0.12 * Math.abs(s)], handR: [(0.3 * s + 0.15) * dir, 1.18 - 0.12 * Math.abs(s)],
+    armBendL: -dir, armBendR: -dir, eyes: 'wide',
+  };
+}

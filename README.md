@@ -1,0 +1,34 @@
+# studio-stickman
+
+Code-only stickman thrillers: a second-person "rules" format, built with no AI images or video.
+Episode 1 is **THE LAST TRAIN** (`story/`).
+
+## Pipeline
+| Step | Tool | File |
+|---|---|---|
+| Beat sheet + script (caption and spoken forms) | — | `story/beats.md`, `story/script.json` |
+| Narrator (free, local) | Kokoro (`kokoro-onnx`, voice `am_onyx`) | `tools/voice.py` |
+| Word timestamps, cut only in silence, caption alignment | faster-whisper `small.en` | `tools/voice.py` → `build/timeline.json` |
+| 3D sets, lights, shadows, bloom + lens shader | three.js | `film/js/world.js`, `film/js/film.js` |
+| Flat 2D stickmen on camera-facing planes (alpha-tested shadows, IK legs, planted-foot walk) | canvas 2D | `film/js/stick.js` |
+| Physics (simulated once at load, sampled by time) | cannon-es | `film/js/film.js` |
+| HUD, captions, rule stickers, phone UI, choice + end card | canvas 2D | `film/js/overlay.js` |
+| Frame capture (`window.seek(t)` is a pure function of time) | Playwright + Chromium | `tools/render.mjs` |
+| Loudness (-14 LUFS), mux, phone copy | ffmpeg | `tools/mix.sh` |
+
+## Run
+```bash
+python3 -m venv .venv && .venv/bin/pip install kokoro-onnx soundfile faster-whisper numpy pillow
+mkdir -p models && cd models && \
+  curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx && \
+  curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin && cd ..
+npm install
+.venv/bin/python -I tools/voice.py              # build/voice.wav + build/timeline.json
+node tools/render.mjs stills 2 20 40 60         # build/stills + build/sheet.jpg
+node tools/render.mjs video --workers 3         # build/picture.mp4
+tools/mix.sh                                    # build/master.mp4 + build/phone.mp4
+```
+Preview in a browser: serve the repo root and open `film/film.html?t=12.5`.
+
+## Not done yet
+- Music bed and sound effects (Mixkit is not reachable from the build container). `tools/mix.sh` is where they go.
