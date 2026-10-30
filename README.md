@@ -14,7 +14,8 @@ Episode 1 is **THE LAST TRAIN** (`story/`).
 | Physics (simulated once at load, sampled by time) | cannon-es | `film/js/film.js` |
 | HUD, captions, rule stickers, phone UI, choice + end card | canvas 2D | `film/js/overlay.js` |
 | Frame capture (`window.seek(t)` is a pure function of time) | Playwright + Chromium | `tools/render.mjs` |
-| Loudness (-14 LUFS), mux, phone copy | ffmpeg | `tools/mix.sh` |
+| Sound library (Mixkit search + download, licence trail) | Mixkit | `tools/mixkit.py`, `story/sound_sources.json` |
+| Music + SFX + voice mix (cue sheet keyed to words, ducking, dips, -14 LUFS, dropout scan), mux, phone copy | numpy + ffmpeg | `tools/mix.py`, `story/sound.json` |
 
 ## Run
 ```bash
@@ -26,9 +27,10 @@ npm install
 .venv/bin/python -I tools/voice.py              # build/voice.wav + build/timeline.json
 node tools/render.mjs stills 2 20 40 60         # build/stills + build/sheet.jpg
 node tools/render.mjs video --workers 3         # build/picture.mp4
-tools/mix.sh                                    # build/master.mp4 + build/phone.mp4
+.venv/bin/python -I tools/mixkit.py sync        # sound library -> assets/audio/
+.venv/bin/python -I tools/mix.py                # build/master.mp4 + build/phone.mp4
 ```
 Preview in a browser: serve the repo root and open `film/film.html?t=12.5`.
 
-## Not done yet
-- Music bed and sound effects (Mixkit is not reachable from the build container). `tools/mix.sh` is where they go.
+## Workflow
+Script → stills → render, each step approved first. See `CLAUDE.md`.

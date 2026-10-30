@@ -1,0 +1,178 @@
+{
+ "music/tension_drone": {
+  "file": "tension_drone.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3081,
+  "title": "Dark cinematic room tone",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3081/3081.wav"
+ },
+ "sfx/bag_drop_soft": {
+  "file": "bag_drop_soft.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1989,
+  "title": "Money bag drop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1989/1989.wav"
+ },
+ "sfx/bag_fall_thud": {
+  "file": "bag_fall_thud.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 757,
+  "title": "Falling hit",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/757/757.wav"
+ },
+ "sfx/door_close": {
+  "file": "door_close.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1638,
+  "title": "Train door close",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1638/1638.wav"
+ },
+ "sfx/door_open_hiss": {
+  "file": "door_open_hiss.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1637,
+  "title": "Train door open",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1637/1637.wav"
+ },
+ "sfx/empty_station_wind": {
+  "file": "empty_station_wind.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1177,
+  "title": "Deep cinematic wind hum",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1177/1177.wav"
+ },
+ "sfx/end_hit": {
+  "file": "end_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 677,
+  "title": "Cinematic glass hit suspense",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/677/677.wav"
+ },
+ "sfx/fluorescent_flicker": {
+  "file": "fluorescent_flicker.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2594,
+  "title": "Electric buzz glitch",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav"
+ },
+ "sfx/heartbeat": {
+  "file": "heartbeat.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 494,
+  "title": "Slow heartbeat",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/494/494.wav"
+ },
+ "sfx/heels_footsteps": {
+  "file": "heels_footsteps.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 542,
+  "title": "Footsteps on heels on the pavement",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/542/542.wav"
+ },
+ "sfx/intercom_chime": {
+  "file": "intercom_chime.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1570,
+  "title": "Melodic airport announcement ding",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1570/1570.wav"
+ },
+ "sfx/intercom_crackle": {
+  "file": "intercom_crackle.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1446,
+  "title": "Radio noise static and crackles",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
+ },
+ "sfx/phone_buzz": {
+  "file": "phone_buzz.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1152,
+  "title": "Vibration hit transition",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1152/1152.wav"
+ },
+ "sfx/power_down": {
+  "file": "power_down.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2599,
+  "title": "Heavy electric shockwave impact",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2599/2599.wav"
+ },
+ "sfx/reveal_hit": {
+  "file": "reveal_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2908,
+  "title": "",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2908/2908.wav"
+ },
+ "sfx/rule_hit": {
+  "file": "rule_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 565,
+  "title": "Hard horror hit drum",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav"
+ },
+ "sfx/running_footsteps": {
+  "file": "running_footsteps.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 543,
+  "title": "Footsteps in a tunnel loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "sfx/seat_creak": {
+  "file": "seat_creak.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 337,
+  "title": "Wooden floorboard creak",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/337/337.wav"
+ },
+ "sfx/station_ambience": {
+  "file": "station_ambience.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1639,
+  "title": "Train station depart ambience",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1639/1639.wav"
+ },
+ "sfx/tension_riser": {
+  "file": "tension_riser.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 786,
+  "title": "Cinematic suspense swell",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/786/786.wav"
+ },
+ "sfx/train_brakes": {
+  "file": "train_brakes.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1629,
+  "title": "Train arrival at station",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1629/1629.wav"
+ },
+ "sfx/train_rumble_loop": {
+  "file": "train_rumble_loop.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1636,
+  "title": "Train passenger passing by rattle",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ }
+}
