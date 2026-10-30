@@ -12,7 +12,8 @@ library still gives a usable mix.
 - master: -14 LUFS integrated, -1.5 dBTP; then a dropout/clipping scan and a level report
 - mux: build/master.mp4 (+ build/phone.mp4 under 30 MB)
 
-Usage: .venv/bin/python -I tools/mix.py [--lib assets/audio] [--out build] [--no-video]
+Usage: .venv/bin/python -I tools/mix.py [--sound story/<episode>/sound.json] [--lib assets/audio] [--out build]
+                                        [--picture build/picture.mp4] [--no-video]
 """
 import argparse
 import json
@@ -127,13 +128,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lib", default=str(ROOT / "assets/audio"))
     ap.add_argument("--out", default=str(ROOT / "build"))
-    ap.add_argument("--sound", default=str(ROOT / "story/sound.json"))
+    ap.add_argument("--sound", default=None, help="cue sheet; default: the sound.json next to the script build/timeline.json came from")
+    ap.add_argument("--picture", default=str(ROOT / "build/picture.mp4"))
     ap.add_argument("--no-video", action="store_true")
     a = ap.parse_args()
     lib, out = Path(a.lib), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     build = ROOT / "build"
     tl = json.loads((build / "timeline.json").read_text())
+    if a.sound is None:
+        # the cue sheet beside the script with the same title + episode as the timeline (not always story/sound.json)
+        for sp in sorted((ROOT / "story").rglob("script.json")):
+            sc = json.loads(sp.read_text())
+            if (sc.get("title"), sc.get("episode")) == (tl.get("title"), tl.get("episode")) and (sp.parent / "sound.json").exists():
+                a.sound = str(sp.parent / "sound.json")
+                break
+        else:
+            sys.exit(f"no sound.json found for '{tl.get('title')}' episode {tl.get('episode')}; pass --sound story/<episode>/sound.json")
+        print(f"cue sheet: {Path(a.sound).relative_to(ROOT)}")
     snd = json.loads(Path(a.sound).read_text())
     at = Resolver(tl)
     N = int(tl["duration"] * SR)
@@ -234,7 +246,7 @@ def main():
 
     if a.no_video:
         return
-    pic = build / "picture.mp4"
+    pic = Path(a.picture)
     if not pic.exists():
         print("no build/picture.mp4 yet: render first (node tools/render.mjs video)")
         return

@@ -1,0 +1,15 @@
+{
+  "_doc": "Mixkit picks for story/elk-hunt-day1/sound.json (name -> Mixkit id). Download: .venv/bin/python -I tools/mixkit.py sync story/elk-hunt-day1/sound_sources.json",
+  "music/tension_drone":     { "id": 3081, "type": "sfx", "title": "Dark cinematic room tone", "alt": [2510, 685, 1177] },
+  "sfx/winter_wind_loop":    { "id": 1175, "type": "sfx", "title": "Winter wind loop", "alt": [2658] },
+  "sfx/mountain_wind":       { "id": 1267, "type": "sfx", "title": "Wind in the top of the mountain" },
+  "sfx/snow_footsteps":      { "id": 539,  "type": "sfx", "title": "Footsteps on the snow" },
+  "sfx/campfire_crackle":    { "id": 1330, "type": "sfx", "title": "Campfire crackles", "alt": [1329, 1736] },
+  "sfx/fire_whoosh":         { "id": 1345, "type": "sfx", "title": "Short fire whoosh", "alt": [1346, 1328] },
+  "sfx/branch_snap":         { "id": 2943, "type": "sfx", "title": "Tree branch brake" },
+  "sfx/owl_far":             { "id": 2466, "type": "sfx", "title": "Owl in a forest" },
+  "sfx/rule_hit":            { "id": 565,  "type": "sfx", "title": "Hard horror hit drum", "alt": [559, 546] },
+  "sfx/tension_riser":       { "id": 786,  "type": "sfx", "title": "Cinematic suspense swell", "alt": [648, 632] },
+  "sfx/heartbeat":           { "id": 494,  "type": "sfx", "title": "Slow heartbeat" },
+  "sfx/end_hit":             { "id": 677,  "type": "sfx", "title": "Cinematic glass hit suspense" }
+}

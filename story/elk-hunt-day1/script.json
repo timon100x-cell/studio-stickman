@@ -1,0 +1,220 @@
+{
+  "title": "THE ELK HUNT",
+  "series": "Gallow Creek",
+  "episode": 1,
+  "voice": "am_onyx",
+  "speed": 0.96,
+  "hud": "GALLOW CREEK · BACKCOUNTRY",
+  "choice": [
+    "STAY",
+    "MOVE CAMP"
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "shot": "opener",
+      "clock": "6:10 AM",
+      "say": "Imagine you go elk hunting with your cousin, three days from any road.",
+      "keys": [
+        "elk",
+        "three"
+      ]
+    },
+    {
+      "id": "L02",
+      "shot": "place_card",
+      "clock": "6:10 AM",
+      "say": "Gallow Creek, Montana. Elk season.",
+      "keys": [
+        "gallow",
+        "montana"
+      ],
+      "card": [
+        "GALLOW CREEK, MONTANA",
+        "ELK SEASON"
+      ]
+    },
+    {
+      "id": "L03",
+      "shot": "hike",
+      "clock": "2:40 PM",
+      "say": "No signal. No trails. Just snow and pine.",
+      "keys": [
+        "no",
+        "snow"
+      ]
+    },
+    {
+      "id": "L04",
+      "shot": "wade_intro",
+      "clock": "2:40 PM",
+      "say": "Your cousin Wade knows these woods better than anyone.",
+      "keys": [
+        "wade"
+      ]
+    },
+    {
+      "id": "L05",
+      "shot": "clearing",
+      "clock": "4:55 PM",
+      "say": "At dusk, you find a clearing.",
+      "keys": [
+        "clearing"
+      ]
+    },
+    {
+      "id": "L06",
+      "shot": "fire_reveal",
+      "clock": "4:55 PM",
+      "say": "And in the middle of it, a campfire.",
+      "keys": [
+        "campfire"
+      ]
+    },
+    {
+      "id": "L07",
+      "shot": "coals",
+      "clock": "4:56 PM",
+      "say": "The coals are still warm.",
+      "keys": [
+        "warm"
+      ]
+    },
+    {
+      "id": "L08",
+      "shot": "no_tracks",
+      "clock": "4:56 PM",
+      "say": "The snow around it is perfect. Not one footprint.",
+      "keys": [
+        "not",
+        "footprint"
+      ]
+    },
+    {
+      "id": "L09",
+      "shot": "wade_laugh",
+      "clock": "4:57 PM",
+      "say": "Wade laughs. Some hunter left it.",
+      "keys": [
+        "laughs",
+        "hunter"
+      ]
+    },
+    {
+      "id": "L10",
+      "shot": "you_ask",
+      "clock": "4:57 PM",
+      "say": "Then how did they leave without touching the snow?",
+      "keys": [
+        "touching",
+        "snow"
+      ]
+    },
+    {
+      "id": "L11",
+      "shot": "wade_quiet",
+      "clock": "4:57 PM",
+      "say": "He doesn't answer.",
+      "keys": [
+        "answer"
+      ]
+    },
+    {
+      "id": "L12",
+      "shot": "almanac",
+      "clock": "6:58 PM",
+      "say": "Grandpa's almanac has a page about these woods.",
+      "keys": [
+        "almanac",
+        "woods"
+      ]
+    },
+    {
+      "id": "L13",
+      "shot": "almanac_page",
+      "clock": "6:58 PM",
+      "say": "A fire still warm is not for you. Don't sit by it.",
+      "caption": "\"A fire still warm is not for you. Don't sit by it.\"",
+      "keys": [
+        "warm",
+        "sit"
+      ],
+      "note": [
+        "A fire still warm",
+        "is not for you.",
+        "Don't sit by it."
+      ]
+    },
+    {
+      "id": "L14",
+      "shot": "wade_sits",
+      "clock": "7:02 PM",
+      "say": "Wade is already sitting by it, building it back up.",
+      "keys": [
+        "sitting",
+        "building"
+      ]
+    },
+    {
+      "id": "L15",
+      "shot": "cold_dark",
+      "clock": "7:20 PM",
+      "say": "It's dark. It's ten below. It's the only fire for miles.",
+      "caption": "It's dark. It's 10 below. It's the only fire for miles.",
+      "keys": [
+        "10",
+        "only"
+      ]
+    },
+    {
+      "id": "L16",
+      "shot": "treeline",
+      "clock": "7:21 PM",
+      "say": "Then, in the tree line, a branch snaps.",
+      "keys": [
+        "branch",
+        "snaps"
+      ]
+    },
+    {
+      "id": "L17",
+      "shot": "fire_flare",
+      "clock": "7:21 PM",
+      "say": "And the fire flares up. Like someone just fed it.",
+      "keys": [
+        "flares",
+        "fed"
+      ]
+    },
+    {
+      "id": "L18",
+      "shot": "wade_stay",
+      "clock": "7:22 PM",
+      "say": "Wade won't look away from it. We stay, he says.",
+      "keys": [
+        "stay"
+      ]
+    },
+    {
+      "id": "L19",
+      "shot": "choice",
+      "clock": "7:22 PM",
+      "say": "Do you stay by the fire, or move camp?",
+      "keys": [
+        "stay",
+        "move"
+      ]
+    },
+    {
+      "id": "L20",
+      "shot": "endcard",
+      "clock": "7:22 PM",
+      "say": "Comment below. Follow for day two.",
+      "caption": "Comment below. Follow for day 2.",
+      "keys": [
+        "comment",
+        "2"
+      ]
+    }
+  ]
+}

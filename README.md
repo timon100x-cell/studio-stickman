@@ -30,6 +30,12 @@ node tools/render.mjs video                     # build/picture.mp4
 .venv/bin/python -I tools/mixkit.py sync        # sound library -> assets/audio/
 .venv/bin/python -I tools/mix.py                # build/master.mp4 + build/phone.mp4
 ```
+Weekly health check (script, sound, licences, repo, voice, a 2 s test render, mix, plus deliberately broken inputs):
+```bash
+.venv/bin/python -I tools/harness.py --full --redteam --episode story/elk-hunt-day1 --film film/elk.html
+```
+See `docs/weekly-check.md` for the by-hand red team checklist.
+
 Preview in a browser: serve the repo root and open `film/film.html?t=12.5`.
 
 ## Workflow

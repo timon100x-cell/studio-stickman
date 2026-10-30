@@ -4,6 +4,7 @@
   .venv/bin/python -I tools/mixkit.py search "door open" --music
   .venv/bin/python -I tools/mixkit.py get 1630 sfx/train_rumble_loop
   .venv/bin/python -I tools/mixkit.py sync                    # download everything in story/sound_sources.json
+  .venv/bin/python -I tools/mixkit.py sync story/elk-hunt-day1/sound_sources.json   # another episode's list
 
 Every download is recorded in assets/audio/sources.json (id, title, page url, licence) so the
 credits/licence trail stays with the files. Needs mixkit.co and assets.mixkit.co reachable.
@@ -66,7 +67,7 @@ def main(argv):
     elif argv[0] == "get":
         get(int(argv[1]), argv[2], music="--music" in argv)
     else:
-        wanted = json.loads((ROOT / "story/sound_sources.json").read_text())
+        wanted = json.loads(Path(argv[1] if len(argv) > 1 else ROOT / "story/sound_sources.json").read_text())
         failed = []
         for name, s in wanted.items():
             if name.startswith("_"):

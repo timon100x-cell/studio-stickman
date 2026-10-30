@@ -23,6 +23,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/757/757.wav"
  },
+ "sfx/branch_snap": {
+  "file": "branch_snap.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2943,
+  "title": "Tree branch brake",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2943/2943.wav"
+ },
+ "sfx/campfire_crackle": {
+  "file": "campfire_crackle.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1330,
+  "title": "Campfire crackles",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1330/1330.wav"
+ },
  "sfx/door_close": {
   "file": "door_close.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -54,6 +70,14 @@
   "title": "Cinematic glass hit suspense",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/677/677.wav"
+ },
+ "sfx/fire_whoosh": {
+  "file": "fire_whoosh.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1345,
+  "title": "Short fire whoosh",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1345/1345.wav"
  },
  "sfx/fluorescent_flicker": {
   "file": "fluorescent_flicker.wav",
@@ -94,6 +118,22 @@
   "title": "Radio noise static and crackles",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
+ },
+ "sfx/mountain_wind": {
+  "file": "mountain_wind.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1267,
+  "title": "Wind in the top of the mountain",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1267/1267.wav"
+ },
+ "sfx/owl_far": {
+  "file": "owl_far.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2466,
+  "title": "Owl in a forest",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2466/2466.wav"
  },
  "sfx/phone_buzz": {
   "file": "phone_buzz.wav",
@@ -143,6 +183,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/337/337.wav"
  },
+ "sfx/snow_footsteps": {
+  "file": "snow_footsteps.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 539,
+  "title": "Footsteps on the snow",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/539/539.wav"
+ },
  "sfx/station_ambience": {
   "file": "station_ambience.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -174,5 +222,13 @@
   "title": "Train passenger passing by rattle",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ },
+ "sfx/winter_wind_loop": {
+  "file": "winter_wind_loop.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1175,
+  "title": "Winter wind loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1175/1175.wav"
  }
 }

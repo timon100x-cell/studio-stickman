@@ -4,6 +4,7 @@
 //   add --film film/elk.html to render another film page (default film/film.html)
 //   add --from 10 --to 14 to render only that stretch of the film (seconds), e.g. to benchmark
 //   add --gl swiftshader|llvmpipe to pick the software WebGL renderer (default: llvmpipe when available)
+//   add --out build/harness to write the picture/stills somewhere else (default build/), e.g. for a test clip
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
@@ -12,9 +13,10 @@ import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const BUILD = path.join(ROOT, 'build');
 const [mode = 'stills', ...rest] = process.argv.slice(2);
 const opt = k => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : undefined; };
+const BUILD = path.resolve(ROOT, opt('out') || 'build');
+fs.mkdirSync(BUILD, { recursive: true });
 const SCALE = opt('scale') || '0.6667';
 const FILM = opt('film') || 'film/film.html'; // another film page, e.g. --film film/elk.html
 
@@ -23,10 +25,13 @@ function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, r) => {
       const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-      if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
+      if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) {
+        if (!req.url.startsWith('/favicon')) console.log(`[server] 404 ${req.url}`);
+        r.writeHead(404); return r.end();
+      }
       r.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
       fs.createReadStream(p).pipe(r);
-    }).listen(0, () => res(srv));
+    }).listen(0, '127.0.0.1', () => res(srv));
   });
 }
 
@@ -34,7 +39,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/${FILM}?scale=${SCALE}`);
+  await page.goto(`http://127.0.0.1:${port}/${FILM}${FILM.includes('?') ? '&' : '?'}scale=${SCALE}`);
   await page.waitForFunction(() => window.filmReady === true, null, { timeout: 120000 });
   return page;
 }

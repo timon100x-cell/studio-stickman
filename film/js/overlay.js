@@ -7,7 +7,8 @@ const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
 export function hud(ctx, day, clock, line) {
-  const [hh, mm] = clock.split(':');
+  const [hm, ap = 'PM'] = clock.split(' ');
+  const [hh, mm] = hm.split(':');
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10;
   ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(66, 84, 8, 0, 7); ctx.fill();
@@ -17,7 +18,7 @@ export function hud(ctx, day, clock, line) {
   const txt = `${+hh}:${mm}`;
   ctx.fillText(txt, 56, 172);
   const w = ctx.measureText(txt).width;
-  ctx.font = '700 28px "JetBrains Mono"'; ctx.fillText('PM', 64 + w, 170);
+  ctx.font = '700 28px "JetBrains Mono"'; ctx.fillText(ap, 64 + w, 170);
   ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.font = '500 22px "JetBrains Mono"';
   ctx.fillText(line, 58, 210);
   ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(58, 224, 300, 2);
@@ -45,7 +46,7 @@ export function caption(ctx, line, t, y = 1330) {
   if (idx === cs.length - 1 && t > last.end + 0.35) return;
   ctx.save();
   ctx.font = '900 84px Montserrat'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const words = c.map(w => w.text.toUpperCase().replace(/[.,!]$/, ''));
+  const words = c.map(w => w.text.toUpperCase().replace(/^["“]|[.,!"”]+$/g, ''));
   const widths = words.map(s => ctx.measureText(s).width);
   const gap = 24, total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   let scale = Math.min(1, 960 / total);
@@ -176,25 +177,32 @@ export function phoneMap(ctx, u, t, shake) {
   });
 }
 
-export function choice(ctx, u, t) {
+export function choice(ctx, u, t, q = ['DO YOU', 'GET OFF?'], opts = ['GET OFF', 'STAY ON']) {
   ctx.save();
   ctx.textAlign = 'center';
   const k = back(u / 0.2);
   ctx.translate(W / 2, 470); ctx.scale(k, k);
   ctx.font = '150px Anton'; ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
-  ctx.strokeText('DO YOU', 0, -110); ctx.fillStyle = '#fff'; ctx.fillText('DO YOU', 0, -110);
-  ctx.strokeText('GET OFF?', 0, 50); ctx.fillStyle = YELLOW; ctx.fillText('GET OFF?', 0, 50);
+  for (const [i, txt] of q.entries()) {
+    ctx.font = '150px Anton';
+    const sc = Math.min(1, 960 / ctx.measureText(txt).width);
+    ctx.save(); ctx.scale(sc, sc);
+    ctx.strokeText(txt, 0, i ? 50 / sc : -110 / sc); ctx.fillStyle = i ? YELLOW : '#fff'; ctx.fillText(txt, 0, i ? 50 / sc : -110 / sc);
+    ctx.restore();
+  }
   ctx.restore();
   const pill = (x, y, label, col, d) => {
     const s = back((u - d) / 0.2); if (s <= 0) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.fillStyle = col; rr(ctx, -200, -62, 400, 124, 62); ctx.fill();
+    ctx.font = '900 54px Montserrat';
+    const pw = Math.max(400, ctx.measureText(label).width + 110);
+    ctx.fillStyle = col; rr(ctx, -pw / 2, -62, pw, 124, 62); ctx.fill();
     ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '900 54px Montserrat'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, 0, 4); ctx.restore();
   };
-  pill(W / 2, 1420, 'GET OFF', '#22b04b', 0.15);
-  pill(W / 2, 1580, 'STAY ON', '#e0302a', 0.25);
+  pill(W / 2, 1420, opts[0], '#22b04b', 0.15);
+  pill(W / 2, 1580, opts[1], '#e0302a', 0.25);
   if (u > 0.35) {
     ctx.fillStyle = `rgba(255,255,255,${0.75 + 0.25 * Math.sin(t * 6)})`;
     ctx.font = '700 36px "JetBrains Mono"'; ctx.textAlign = 'center';
@@ -202,15 +210,99 @@ export function choice(ctx, u, t) {
   }
 }
 
-export function endCard(ctx, u, title) {
+export function endCard(ctx, u, title, day = 1, stamp = '11:59 PM') {
   ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.textAlign = 'center';
   ctx.globalAlpha = ease(u / 0.15);
   ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 34px "JetBrains Mono"';
   ctx.fillText(title.split('').join(' '), W / 2, 780);
-  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText('DAY 1', W / 2, 1050);
-  ctx.fillStyle = RED; ctx.font = '700 40px "JetBrains Mono"'; ctx.fillText('11:59 PM', W / 2, 1130);
+  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText(`DAY ${day}`, W / 2, 1050);
+  ctx.fillStyle = RED; ctx.font = '700 40px "JetBrains Mono"'; ctx.fillText(stamp, W / 2, 1130);
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; rr(ctx, W / 2 - 230, 1200, 460, 84, 42); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText('FOLLOW FOR DAY 2', W / 2, 1254);
+  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText(`FOLLOW FOR DAY ${day + 1}`, W / 2, 1254);
+  ctx.restore();
+}
+
+// place + date card: typed out letter by letter, MrBallen-style plain lower-third title
+export function placeCard(ctx, u, lines) {
+  ctx.save();
+  ctx.fillStyle = `rgba(0,0,0,${0.35 * ease(u / 0.1)})`; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const total = lines.join('').length, shown = Math.floor(total * Math.min(1, u / 0.45));
+  let n = shown;
+  const x = 90;
+  ctx.fillStyle = YELLOW; ctx.fillRect(x, 820, 120 * ease(u / 0.2), 8);
+  lines.forEach((l, i) => {
+    const part = l.slice(0, Math.max(0, n)); n -= l.length;
+    ctx.font = i ? '700 40px "JetBrains Mono"' : '86px Anton';
+    ctx.fillStyle = i ? 'rgba(255,255,255,0.8)' : '#fff';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 12;
+    ctx.fillText(part, x, i ? 1000 : 930);
+  });
+  if (shown < total && Math.floor(u * 40) % 2 === 0) { ctx.fillStyle = '#fff'; ctx.fillRect(x + 6, 950, 24, 6); }
+  ctx.restore();
+}
+
+// handwritten almanac page held up to camera
+export function note(ctx, u, lines) {
+  const s = ease(u / 0.18);
+  if (s <= 0) return;
+  ctx.save();
+  ctx.translate(W / 2, 760 + (1 - s) * 120); ctx.rotate(-0.035);
+  ctx.globalAlpha = s;
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 50;
+  ctx.fillStyle = '#e8dcbc'; rr(ctx, -400, -330, 800, 660, 10); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(120,90,50,0.25)'; ctx.lineWidth = 3;
+  for (let y = -230; y < 300; y += 74) { ctx.beginPath(); ctx.moveTo(-360, y + 30); ctx.lineTo(360, y + 30); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(170,60,40,0.35)'; ctx.beginPath(); ctx.moveTo(-300, -320); ctx.lineTo(-300, 320); ctx.stroke();
+  ctx.fillStyle = 'rgba(60,40,20,0.7)'; ctx.font = '700 44px Caveat'; ctx.textAlign = 'left';
+  ctx.fillText('Woods, north of the creek.', -270, -250);
+  ctx.fillStyle = '#2a1c10'; ctx.font = '700 84px Caveat';
+  const total = lines.join('').length; let n = Math.floor(total * Math.min(1, (u - 0.12) / 0.5));
+  lines.forEach((l, i) => { ctx.fillText(l.slice(0, Math.max(0, n)), -270, -120 + i * 120); n -= l.length; });
+  ctx.restore();
+}
+
+// thought cloud above a character's head (head = [x, y] on screen), handwritten lines inside
+export function thought(ctx, u, lines, head = [W / 2, 900]) {
+  const s = back(u / 0.2);
+  if (s <= 0) return;
+  const cx = W / 2, cy = 470;
+  ctx.save();
+  // cloud: ink silhouette slightly bigger, cream fill on top = one clean outline around the union
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(s, s);
+  const puffs = [[-330, 10, 130], [-200, -110, 140], [0, -150, 160], [200, -110, 140], [330, 10, 130], [210, 130, 140], [0, 160, 150], [-210, 130, 140], [0, 0, 260]];
+  const blob = grow => { ctx.beginPath(); for (const [x, y, r] of puffs) { ctx.moveTo(x + r + grow, y); ctx.arc(x, y, r + grow, 0, 7); } ctx.fill(); };
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 40; ctx.fillStyle = INK; blob(9);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#f6f1e4'; blob(0);
+  ctx.fillStyle = '#2a1c10'; ctx.font = '700 86px Caveat'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const total = lines.join('').length; let n = Math.floor(total * clampU((u - 0.15) / 0.45));
+  lines.forEach((l, i) => { ctx.fillText(l.slice(0, Math.max(0, n)), 0, -95 + i * 95); n -= l.length; });
+  ctx.restore();
+  // trail of small bubbles from beside the head up to the cloud
+  const a = [head[0] + 170, head[1] - 20], z = [cx + 150, cy + 330];
+  for (let i = 0; i < 3; i++) {
+    const k = i / 2.4, d = clampU((u - i * 0.05) / 0.12);
+    if (d <= 0) continue;
+    const r = (14 + i * 10) * d;
+    ctx.beginPath(); ctx.arc(a[0] + (z[0] - a[0]) * k, a[1] + (z[1] - a[1]) * k, r, 0, 7);
+    ctx.fillStyle = '#f6f1e4'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  ctx.restore();
+}
+function clampU(x) { return Math.min(1, Math.max(0, x)); }
+
+// thumbnail title: huge DAY N, series name under it, both with thick ink outline
+export function thumbTitle(ctx, day, title) {
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const g = ctx.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 760);
+  ctx.font = '330px Anton'; ctx.lineWidth = 26; ctx.strokeStyle = INK;
+  ctx.strokeText(`DAY ${day}`, W / 2, 470); ctx.fillStyle = YELLOW; ctx.fillText(`DAY ${day}`, W / 2, 470);
+  let size = 150; ctx.font = `${size}px Anton`;
+  while (ctx.measureText(title).width > 980 && size > 80) { size -= 4; ctx.font = `${size}px Anton`; }
+  ctx.lineWidth = 18; ctx.strokeText(title, W / 2, 640); ctx.fillStyle = '#fff'; ctx.fillText(title, W / 2, 640);
   ctx.restore();
 }

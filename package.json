@@ -19,6 +19,7 @@
   "homepage": "https://github.com/timon100x-cell/studio-stickman#readme",
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
     "cannon-es": "^0.20.0",
