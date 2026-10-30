@@ -44,7 +44,7 @@ it from the start.
    it a beat of silence before it. "Grandpa's almanac has a page about these woods" is the line where the
    story should slow down (hourglass), not the line that rushes past.
 
-## Day 1 as the guide would write it (example only, 170 words)
+## Day 1 as the guide would write it (example only, about 170 words)
 Same shots and same plot; only the order and some words change.
 
 | # | Line | Note |
