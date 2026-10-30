@@ -25,6 +25,9 @@ export const OPTIONS = [
     pose: stand({ eyes: 'wide', look: [-0.2, 0.1], headTilt: 0.05, handL: [-0.2, 0.5], handR: [0.2, 0.5] }), extra: 'sweat' },
   { id: 'unimpressed', bg: ['#e9c98a', '#a87a3c'],
     pose: stand({ eyes: 'half', look: [0.9, 0], headTilt: 0.06, handL: [-0.24, 0.5], handR: [0.24, 0.5] }) },
+  // farm series: straw hat + bandana, same bright background as the picked option
+  { id: 'farmer', bg: ['#e9c98a', '#a87a3c'], style: STYLE.farmer,
+    pose: stand({ eyes: 'half', look: [0.9, 0], headTilt: 0.06, handL: [-0.24, 0.5], handR: [0.24, 0.5] }) },
 ];
 
 // small graphic accents in pixel space (never over the beanie)
@@ -71,7 +74,7 @@ window.draw = (i) => {
   ctx.save();
   // put the head centre at (N/2, 0.45N)
   ctx.setTransform(K, 0, 0, -K, N / 2, N * 0.45 + HEAD_Y * K);
-  drawFigure(ctx, solve(o.pose), o.pose, STYLE.you);
+  drawFigure(ctx, solve(o.pose), o.pose, o.style || STYLE.you);
   ctx.restore();
   EXTRAS[o.extra]?.(ctx);
   return c;
