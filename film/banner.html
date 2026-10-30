@@ -15,7 +15,7 @@
 <script type="module">
 // YouTube channel banners (2048x1152), drawn with the film's own stick.js.
 // Everything that matters sits inside the 1235x338 safe area every device shows (SAFE below).
-import { solve, drawFigure, STYLE, stand, walk } from './js/stick.js';
+import { solve, drawFigure, STYLE, stand } from './js/stick.js';
 
 await Promise.all(['40px Anton', '900 40px Montserrat', '40px "JetBrains Mono"'].map(f => document.fonts.load(f)));
 const W = 2048, H = 1152;
@@ -206,6 +206,68 @@ const BANNERS = [
     ctx.fillStyle = '#d8e6ff'; rr(ctx, cx - 34, phy - 30, 68, 104, 12); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
     inkText(ctx, 'LIGHTS OUT?', 1000, 560, '130px Anton', '#fff', 14);
     inkText(ctx, "DON'T MOVE.", 1000, 690, '130px Anton', RED, 14);
+  } },
+
+  // ---- story-neutral concepts (work for any series) ----
+  // 7. the vote every episode ends on: green or red, Steff stuck in the middle
+  { id: 'decide', draw(ctx) {
+    const L = ctx.createLinearGradient(0, 0, W / 2, 0); L.addColorStop(0, '#0d2a08'); L.addColorStop(1, '#2f6b1c');
+    const R = ctx.createLinearGradient(W / 2, 0, W, 0); R.addColorStop(0, '#7a1712'); R.addColorStop(1, '#2a0606');
+    ctx.fillStyle = L; ctx.fillRect(0, 0, W / 2, H); ctx.fillStyle = R; ctx.fillRect(W / 2, 0, W / 2, H);
+    ctx.fillStyle = INK; ctx.fillRect(W / 2 - 5, 0, 10, H);
+    ctx.globalCompositeOperation = 'lighter'; glow(ctx, W / 2, 600, 300, 'rgba(255,255,255,0.10)'); ctx.globalCompositeOperation = 'source-over';
+    fig(ctx, stand({ eyes: 'open', look: [-0.9, 0.2], headTilt: 0.08 }), W / 2, 800, 165);
+    ctx.textAlign = 'right'; inkText(ctx, 'YOU', W / 2 - 130, 640, '170px Anton', '#9cf04a', 18);
+    ctx.textAlign = 'left'; inkText(ctx, 'DECIDE.', W / 2 + 130, 640, '170px Anton', RED, 18);
+    ctx.font = '30px "JetBrains Mono"'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    ctx.textAlign = 'right'; ctx.fillText('GREEN?', W / 2 - 146, 700);
+    ctx.textAlign = 'left'; ctx.fillText('RED?', W / 2 + 146, 700);
+  } },
+
+  // 8. the hook every episode opens with, Steff sitting on it
+  { id: 'imagine', draw(ctx) {
+    ctx.fillStyle = BEANIE; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.rotate(-0.5); ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    for (let x = -1400; x < 2600; x += 90) ctx.fillRect(x, -400, 40, 2400);
+    ctx.restore();
+    ctx.font = '180px Anton'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const t = 'IMAGINE YOU', tw = ctx.measureText(t).width, dots = 3 * 52, gap = 150;
+    const x0 = (W - tw - dots - gap) / 2, base = 690;
+    ctx.fillStyle = INK; ctx.fillText(t, x0, base);
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x0 + tw + 32 + i * 52, base - 16, 16, 0, 7); ctx.fill(); }
+    // Steff at the end of the line, glancing back at it: the "you"
+    fig(ctx, stand({ eyes: 'half', look: [-0.9, 0], headTilt: 0.08 }), x0 + tw + dots + gap / 2 + 10, base, 92);
+    ctx.fillStyle = 'rgba(20,20,24,0.8)'; ctx.font = '28px "JetBrains Mono"'; ctx.textAlign = 'center';
+    ctx.fillText('A NEW STORY EVERY DAY. YOU ARE THE STICKMAN.', W / 2, 742);
+  } },
+
+  // 9. a corridor of doors, each one a different story; one is open
+  { id: 'doors', draw(ctx) {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#15161c'); g.addColorStop(1, '#0a0a0d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#1f2028'; ctx.fillRect(0, 820, W, H - 820);
+    ctx.fillStyle = '#2b2d36'; ctx.fillRect(0, 812, W, 10);
+    const cols = ['#3b4a6b', '#6b3b3b', '#3f5f45', '#5b4a72', null, '#6b5a35', '#35606b', '#6b3b5c', '#4a4a4a'];
+    const marks = ['13', '?', '!', 'B2', '', '7', 'X', '0', '...'];
+    cols.forEach((c, i) => {
+      const cx = W / 2 + (i - 4) * 230, x = cx - 78, y = 515, w = 156, h = 300;
+      if (!c) { // the open one: warm light spilling out
+        ctx.fillStyle = '#fff3c4'; ctx.fillRect(x, y, w, h);
+        ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, y + h * 0.6, 340, 'rgba(255,214,120,0.28)'); ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(255,230,160,0.16)'; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w + 160, H); ctx.lineTo(x - 160, H); ctx.fill();
+        ctx.fillStyle = '#4b3a22'; ctx.beginPath(); ctx.moveTo(x + w, y); ctx.lineTo(x + w + 60, y - 18); ctx.lineTo(x + w + 60, y + h + 18); ctx.lineTo(x + w, y + h); ctx.fill();
+        ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); ctx.strokeRect(x, y, w, h);
+        return;
+      }
+      ctx.fillStyle = c; ctx.fillRect(x, y, w, h); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h);
+      ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 4; ctx.strokeRect(x + 20, y + 24, w - 40, 110); ctx.strokeRect(x + 20, y + 156, w - 40, 120);
+      ctx.fillStyle = YELLOW; ctx.beginPath(); ctx.arc(x + w - 24, y + 160, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '40px Anton'; ctx.textAlign = 'center'; ctx.fillText(marks[i], cx, y + 92);
+    });
+    // Steff in front of the open door, about to step in
+    fig(ctx, stand({ facing: 1, look: [0.8, 0], eyes: 'open' }), W / 2 - 112, 815, 125);
+    ctx.textAlign = 'center';
+    inkText(ctx, 'PICK A DOOR.', W / 2, 482, '84px Anton', '#fff', 12);
   } },
 ];
 
