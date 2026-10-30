@@ -215,7 +215,7 @@ const SHOTS = {
     book.lookAt(camera.position.x, 1.3, camera.position.z); book.rotateX(-0.25);
   },
   almanac_page(s) {
-    setCam([-1.2, 1.2, 2.6], [0, 0.4, 0], 50, s.t, 0.004);
+    setCam([0.9, 1.25, 2.7], [0, 0.4, 0], 50, s.t, 0.004);
     standAt(wade, WADE_STAND, { facing: faceTo(WADE_STAND, [0, 0, 0]) });
     return { note: s.line.note, tint: 0.55 };
   },
@@ -245,7 +245,7 @@ const SHOTS = {
   },
   wade_stay(s) { // close on Wade, fire lighting his face, eyes fixed on it
     const k = eio(s.u);
-    setCam(lv([0.05, 1.15, 2.6], [0.2, 1.12, 2.25], k), [WADE_SIT[0], 1.0, WADE_SIT[2]], lerp(40, 34, k), s.t, 0.004);
+    setCam(lv([0.0, 1.2, 3.2], [0.15, 1.15, 2.8], k), [WADE_SIT[0], 1.05, WADE_SIT[2]], lerp(50, 42, k), s.t, 0.004);
     const dir = faceTo(WADE_SIT, [0, 0, 0]);
     wade.set({ ...sitSide(dir, { hand: [0.55 * dir, 0.85], lean: 0.12, eyes: 'wide', look: [0.6, -0.4] }), rifle: false }, WADE_SIT, camera, true);
   },

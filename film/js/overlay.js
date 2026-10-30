@@ -46,7 +46,7 @@ export function caption(ctx, line, t, y = 1330) {
   if (idx === cs.length - 1 && t > last.end + 0.35) return;
   ctx.save();
   ctx.font = '900 84px Montserrat'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const words = c.map(w => w.text.toUpperCase().replace(/[.,!]$/, ''));
+  const words = c.map(w => w.text.toUpperCase().replace(/^["“]|[.,!"”]+$/g, ''));
   const widths = words.map(s => ctx.measureText(s).width);
   const gap = 24, total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   let scale = Math.min(1, 960 / total);
