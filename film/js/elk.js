@@ -269,9 +269,10 @@ const SHOTS = {
     wade.set({ ...sitSide(dir, { hand: [0.55 * dir, 0.85], lean: 0.12, eyes: 'wide', look: [0.6, -0.4] }), rifle: false }, WADE_SIT, camera, true);
   },
   thumb(s) { // ?thumb=1: Day 1 thumbnail, both of you by the burning fire, eyes in the trees behind
-    setCam([0.0, 1.05, 6.4], [0.0, 1.45, 0.6], 46, 0, 0);
-    standAt(you, [-0.8, 0, 1.6], { facing: 0, eyes: 'wide', look: [0.7, 0.2] }, true);
-    standAt(wade, [0.8, 0, 1.4], { facing: 0, eyes: 'wide', look: [-0.7, 0.2] }, true);
+    setCam([0.0, 1.1, 6.8], [0.0, 1.85, 1.0], 52, 0, 0);
+    standAt(you, [-0.68, 0, 3.4], { facing: 0, eyes: 'wide', look: [0.7, 0.2] }, true);
+    standAt(wade, [0.68, 0, 3.25], { facing: 0, eyes: 'wide', look: [-0.7, 0.2] }, true);
+    thumbFill.intensity = 5;
     eyes.visible = true; eyes.position.set(0.05, 1.15, -5.4); eyes.lookAt(camera.position);
     return { tint: 1 };
   },
@@ -294,6 +295,8 @@ SHOTLIST.forEach((s, i) => (s.end = i + 1 < SHOTLIST.length ? SHOTLIST[i + 1].st
 const choiceStart = SHOTLIST.find(s => s.name === 'choice').start;
 
 const THUMB = q.get('thumb');
+// warm fill from just behind the camera so faces read at thumbnail size (thumbnail only)
+const thumbFill = new THREE.PointLight('#ffd9b0', 0, 8, 1.2); thumbFill.position.set(0, 1.9, 6.9); scene.add(thumbFill);
 function drawThumb(t) {
   renderer.toneMappingExposure = 1.15; // brighter faces: a thumbnail has to read small
   setSky(W, scene, 1);
