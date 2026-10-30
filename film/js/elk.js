@@ -6,7 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Figure, STYLE, stand, walk } from './stick.js';
-import { buildForest, setSky, setDay, setFire, setSnow, SPOT } from './forest.js';
+import { buildForest, setSky, setDay, setFire, setSnow, setPrintFront, SPOT } from './forest.js';
 import * as O from './overlay.js';
 
 const OUT_W = 1080, OUT_H = 1920, FPS = 30;
@@ -97,6 +97,10 @@ const cover = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.3, 0.02), new THREE.M
 const pages = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.27), new THREE.MeshStandardMaterial({ map: pageTex, roughness: 0.9, emissive: '#ffffff', emissiveMap: pageTex, emissiveIntensity: 0.15 }));
 pages.position.z = 0.012; book.add(cover, pages);
 
+// the stick Wade feeds into the embers
+const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.9, 6), new THREE.MeshStandardMaterial({ color: '#8a5e3a', roughness: 1, emissive: '#3a1a08', emissiveIntensity: 0.3 }));
+stick.castShadow = true; scene.add(stick);
+
 // two pale eyes between the trees, seen once, low and too far apart
 const eyes = new THREE.Group(); scene.add(eyes);
 for (const dx of [-0.11, 0.11]) {
@@ -132,8 +136,10 @@ const sitSide = (dir, o = {}) => ({
   eyes: o.eyes || 'open', look: o.look,
 });
 // a figure walking the trail: d metres from HIKE0, returns world position + pose seen from the camera
+let printFront = Infinity; // furthest point either hiker has stepped this frame
 function hiker(fig, d, o = {}) {
   const x = HIKE0 + d, at = [x, 0, trailZ(x)];
+  printFront = Number.isFinite(printFront) ? Math.max(printFront, x - 0.1) : x - 0.1;
   fig.set({ ...walk(d, sgn(screenSide(at, [1, 0.08])), { lean: 0.14 }), rifle: true, ...o }, at, camera, o.hires);
   return at;
 }
@@ -144,7 +150,7 @@ const WADE_STAND = [-0.7, 0, 1.05], YOU_AT = SPOT.youStand;
 const WADE_SIT = [SPOT.wadeLog[0], 0, SPOT.wadeLog[2]];
 
 // ---------- the look of each part of the night ----------
-// night: 0 = dusk, 1 = full dark; fire: 0 = unlit; flare: the flare-up after the branch snaps
+// night: 0 = dusk, 1 = full dark; flare: the burning fire flaring up after the branch snaps
 const T_FLARE = wordT('L17', 'flares');
 function mood(t) {
   const n = t < cutOf(byId.L05) ? 0 : t < cutOf(byId.L15) ? 0.35 + 0.25 * clamp((t - cutOf(byId.L05)) / 25) : 1;
@@ -222,10 +228,20 @@ const SHOTS = {
     const h = new THREE.Vector3(YOU_AT[0], 2.05, YOU_AT[2]).project(camera);
     return { thought: s.line.note, head: [(h.x + 1) / 2 * OUT_W, (1 - h.y) / 2 * OUT_H], tint: 0.8 };
   },
-  wade_sits(s) { // Wade already sitting by the fire, warming his hands; you standing back
+  wade_sits(s) { // Wade already sitting by the embers, building the fire back up; you standing back
     setCam(lv([-3.4, 1.5, 4.4], [-3.2, 1.45, 4.1], s.u), [0, 0.6, 0.6], 50, s.t, 0.008);
     const dir = faceTo(WADE_SIT, [0, 0, 0]);
-    wade.set({ ...sitSide(dir, { hand: [0.55 * dir, 0.85], lean: 0.12, look: [0.5, -0.3] }), rifle: false }, WADE_SIT, camera);
+    const feed = 0.5 - 0.5 * Math.cos(s.tl * 4.2); // leaning in to push the stick, then back
+    const hand = [(0.62 + 0.2 * feed) * dir, 0.55 - 0.12 * feed];
+    wade.set({ ...sitSide(dir, { hand, lean: 0.3 + 0.2 * feed, look: [0.6, -0.7] }), rifle: false }, WADE_SIT, camera);
+    // the stick runs from his hand into the embers (figure-plane x -> world, as the plane faces the camera)
+    const th = Math.atan2(camera.position.x - WADE_SIT[0], camera.position.z - WADE_SIT[2]);
+    const hw = new THREE.Vector3(WADE_SIT[0] + Math.cos(th) * hand[0], hand[1], WADE_SIT[2] - Math.sin(th) * hand[0]);
+    const tip = new THREE.Vector3(0.12, 0.12, 0.05), axis = tip.clone().sub(hw);
+    stick.visible = true;
+    stick.position.copy(hw).addScaledVector(axis, 0.5);
+    stick.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.clone().normalize());
+    stick.scale.set(1, axis.length() / 0.9 + 0.15, 1);
     standAt(you, YOU_AT, { facing: faceTo(YOU_AT, [0, 0, 0]) });
   },
   cold_dark(s) { // wide of the clearing at night: the fire is the only light for miles
@@ -277,7 +293,7 @@ function seek(t) {
   const shot = SHOTLIST.findLast(s => t >= s.start);
   const line = lineAt(t);
   for (const f of [you, wade]) f.hide();
-  book.visible = false; eyes.visible = false;
+  book.visible = false; eyes.visible = false; stick.visible = false; printFront = Infinity;
   let opt = {};
   if (shot.name !== 'endcard') {
     const s = shot.name === 'choice'
@@ -289,8 +305,12 @@ function seek(t) {
     // the fire only exists once you reach the clearing
     const lit = t >= cutOf(byId.L05) ? 1 : 0;
     W.fire.visible = W.sparks.visible = !!lit; W.fireLight.visible = !!lit;
-    setFire(W, t, m.flare, lit);
+    // found as smoldering embers; Wade builds it up while you read the almanac shot after; burning from the next cut
+    const f0 = cutOf(byId.L14), f1 = cutOf(byId.L15);
+    const flame = t < f0 ? 0 : t < f1 ? 0.12 + 0.45 * smooth((t - f0) / (f1 - f0)) : 1;
+    setFire(W, t, m.flare, lit, flame);
     opt = SHOTS[shot.name](s) || {};
+    setPrintFront(W, printFront);
     W.snow.position.set(camera.position.x, 0, camera.position.z);
     setSnow(W, t);
     W.moon.position.set(camera.position.x - 14, 22, camera.position.z + 10);

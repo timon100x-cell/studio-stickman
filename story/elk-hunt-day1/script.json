@@ -149,10 +149,10 @@
       "id": "L14",
       "shot": "wade_sits",
       "clock": "7:02 PM",
-      "say": "Wade is already sitting by it, warming his hands.",
+      "say": "Wade is already sitting by it, building it back up.",
       "keys": [
         "sitting",
-        "hands"
+        "building"
       ]
     },
     {
