@@ -1,6 +1,6 @@
-# Main character (every episode)
+# Steff, the main character (every episode)
 
-The viewer *is* him: every episode is second person ("Imagine you..."), and he is the "you" on screen.
+**Name: Steff.** The viewer *is* Steff: every episode is second person ("Imagine you..."), and he is the "you" on screen.
 
 ## Look
 - Flat 2D stickman: cream body `#efe7d4`, thick ink outline `#141418`, round strokes.
@@ -12,7 +12,7 @@ The viewer *is* him: every episode is second person ("Imagine you..."), and he i
 ## In code
 - `STYLE.you` in `film/js/stick.js`. Every figure using it gets both traits automatically.
 - Poses: `stand`, `sit`, `walk` (planted-foot), `run`, plus the `sitSide` helper in `film/js/film.js`.
-- Reference sheet: `film/character.html` → `assets/character/main_character_sheet.png`.
+- Reference sheet: `film/character.html` → `assets/character/steff_sheet.png`.
 
 ## Don'ts
 - No mouth, no extra accessories that hide the beanie, no colour changes to beanie or moustache.

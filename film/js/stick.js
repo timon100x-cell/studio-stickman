@@ -46,7 +46,7 @@ export function solve(p) {
 }
 
 export const STYLE = {
-  // the series' main character: yellow beanie + moustache (see story/character.md)
+  // Steff, the series' main character: yellow beanie + moustache (see story/character.md)
   you: { body: '#efe7d4', line: '#141418', mark: 'beanie', moustache: '#3b2a20' },
   woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
   shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8', moustache: '#15161a' },
