@@ -13,7 +13,7 @@ Episode 1 is **THE LAST TRAIN** (`story/`).
 | Flat 2D stickmen on camera-facing planes (alpha-tested shadows, IK legs, planted-foot walk) | canvas 2D | `film/js/stick.js` |
 | Physics (simulated once at load, sampled by time) | cannon-es | `film/js/film.js` |
 | HUD, captions, rule stickers, phone UI, choice + end card | canvas 2D | `film/js/overlay.js` |
-| Frame capture (`window.seek(t)` is a pure function of time) | Playwright + Chromium | `tools/render.mjs` |
+| Frame capture (`window.seek(t)` is a pure function of time) | Playwright + Chromium, WebGL on Mesa llvmpipe (in Xvfb) or SwiftShader | `tools/render.mjs` |
 | Sound library (Mixkit search + download, licence trail) | Mixkit | `tools/mixkit.py`, `story/sound_sources.json` |
 | Music + SFX + voice mix (cue sheet keyed to words, ducking, dips, -14 LUFS, dropout scan), mux, phone copy | numpy + ffmpeg | `tools/mix.py`, `story/sound.json` |
 
@@ -26,7 +26,7 @@ mkdir -p models && cd models && \
 npm install
 .venv/bin/python -I tools/voice.py              # build/voice.wav + build/timeline.json
 node tools/render.mjs stills 2 20 40 60         # build/stills + build/sheet.jpg
-node tools/render.mjs video --workers 3         # build/picture.mp4
+node tools/render.mjs video                     # build/picture.mp4
 .venv/bin/python -I tools/mixkit.py sync        # sound library -> assets/audio/
 .venv/bin/python -I tools/mix.py                # build/master.mp4 + build/phone.mp4
 ```
