@@ -46,10 +46,10 @@ export function solve(p) {
 }
 
 export const STYLE = {
-  // Steff, the series' main character: yellow beanie + moustache (see story/character.md)
-  you: { body: '#efe7d4', line: '#141418', mark: 'beanie', moustache: '#3b2a20' },
+  // Steff, the series' main character: yellow beanie (see story/character.md)
+  you: { body: '#efe7d4', line: '#141418', mark: 'beanie' },
   woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
-  shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8', moustache: '#15161a' },
+  shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -85,21 +85,6 @@ export function drawFigure(ctx, s, p, st) {
   if (p.eyes === 'wide') { // tiny pupils' glint
     ctx.fillStyle = st.body;
     for (const dx of [-sep, sep]) { ctx.beginPath(); ctx.arc(ex + dx + 0.01, ey + 0.012, 0.008, 0, 7); ctx.fill(); }
-  }
-  // moustache: a chunky two-lobed brush under the eyes, curled tips; one lobe in profile
-  if (st.moustache) {
-    const my = ey - 0.062, mx = hx + f * 0.1 + lk[0] * 0.02;
-    ctx.fillStyle = st.moustache; ctx.strokeStyle = st.line; ctx.lineWidth = OUT * 0.9;
-    const lobe = side => {
-      const w = f ? 0.085 : 0.095;
-      ctx.beginPath();
-      ctx.moveTo(mx, my + 0.012);
-      ctx.bezierCurveTo(mx + side * w * 0.5, my + 0.04, mx + side * w * 1.05, my + 0.03, mx + side * w * 1.2, my - 0.012);
-      ctx.quadraticCurveTo(mx + side * w * 1.32, my - 0.035, mx + side * w * 1.18, my - 0.045);
-      ctx.bezierCurveTo(mx + side * w * 0.95, my - 0.02, mx + side * w * 0.5, my - 0.03, mx, my - 0.012);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    };
-    if (f) lobe(f); else { lobe(-1); lobe(1); }
   }
   // the mark
   if (st.mark === 'beanie') {

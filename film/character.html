@@ -39,9 +39,9 @@ function panel(x, y, w, h, label, bg = ['#1b2234', '#07080c']) {
 ctx.fillStyle = '#0b0c10'; ctx.fillRect(0, 0, c.width, c.height);
 // title block
 ctx.fillStyle = '#fff'; ctx.font = '96px Anton'; ctx.fillText('STEFF', 40, 120);
-ctx.fillStyle = '#ffd23a'; ctx.font = '900 40px Montserrat'; ctx.fillText('YELLOW BEANIE + MOUSTACHE', 44, 180);
+ctx.fillStyle = '#ffd23a'; ctx.font = '900 40px Montserrat'; ctx.fillText('YELLOW BEANIE', 44, 180);
 ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '26px "JetBrains Mono"';
-['cream body #efe7d4 · ink outline #141418', 'beanie #f2bd1d / band #d49b10 · moustache #3b2a20', 'dot eyes, no mouth, ever'].forEach((s, i) => ctx.fillText(s, 46, 232 + i * 36));
+['cream body #efe7d4 · ink outline #141418', 'beanie #f2bd1d / band #d49b10 / pom-pom', 'dot eyes, no mouth, ever'].forEach((s, i) => ctx.fillText(s, 46, 232 + i * 36));
 
 // row 1: turnaround
 panel(40, 360, 520, 1100, 'FRONT');
