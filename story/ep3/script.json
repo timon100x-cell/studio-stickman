@@ -1,0 +1,27 @@
+{
+  "title": "THE LAST TRAIN",
+  "episode": 3,
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "lines": [
+    { "id": "L01", "shot": "window_push",  "clock": "12:06", "say": "Imagine the only ticket home costs something you can't get back.", "keys": ["ticket", "home"] },
+    { "id": "L02", "shot": "say_here",     "clock": "12:06", "say": "Most of you said answer. So you say: here. Not your name. Just here.", "keys": ["here"] },
+    { "id": "L03", "shot": "speaker_quiet","clock": "12:07", "say": "The speaker goes quiet.", "keys": ["quiet"] },
+    { "id": "L04", "shot": "shutter_up",   "clock": "12:07", "say": "The ticket window slides open.", "keys": ["window"] },
+    { "id": "L05", "shot": "clerk_reveal", "clock": "12:07", "say": "The clerk behind the glass has no face.", "keys": ["no", "face"] },
+    { "id": "L06", "shot": "board_flip",   "clock": "12:08", "say": "The board above him flips. Twelve thirteen. Home.", "caption": "The board above him flips. 12:13. HOME.", "keys": ["12:13", "home"] },
+    { "id": "L07", "shot": "rule6",        "clock": "12:08", "say": "Rule number six. Never refuse a trade.", "keys": ["six", "trade"], "rule": [6, "NEVER REFUSE A TRADE"] },
+    { "id": "L08", "shot": "ticket_slide", "clock": "12:09", "say": "He slides one ticket under the glass.", "keys": ["ticket"] },
+    { "id": "L09", "shot": "ticket_price", "clock": "12:09", "say": "The price is printed on it. One memory.", "keys": ["one", "memory"] },
+    { "id": "L10", "shot": "photo_slide",  "clock": "12:10", "say": "Then he slides a photo next to it.", "keys": ["photo"] },
+    { "id": "L11", "shot": "photo_close",  "clock": "12:10", "say": "A woman holding a baby in a tiny yellow beanie.", "keys": ["yellow", "beanie"] },
+    { "id": "L12", "shot": "match_cut",    "clock": "12:10", "say": "You know her. She's the woman from the train.", "keys": ["woman", "train"] },
+    { "id": "L13", "shot": "baby_close",   "clock": "12:11", "say": "And the baby is you.", "keys": ["you"] },
+    { "id": "L14", "shot": "two_shot",     "clock": "12:11", "say": "That's the memory he wants.", "keys": ["memory"] },
+    { "id": "L15", "shot": "ticket_photo", "clock": "12:11", "say": "Pay, and you forget her. Refuse, and you break rule six.", "keys": ["forget", "six"] },
+    { "id": "L16", "shot": "tunnel_horn",  "clock": "12:12", "say": "A horn echoes in the tunnel.", "keys": ["horn"] },
+    { "id": "L17", "shot": "clock_1212",   "clock": "12:12", "say": "Twelve twelve. One minute.", "caption": "12:12. One minute.", "keys": ["12:12", "minute"] },
+    { "id": "L18", "shot": "choice",       "clock": "12:12", "say": "Do you pay?", "keys": ["pay"], "choice": ["PAY", "REFUSE"] },
+    { "id": "L19", "shot": "endcard",      "clock": "12:12", "say": "Comment below. Follow for day four.", "caption": "Comment below. Follow for day 4.", "keys": ["comment", "4"] }
+  ]
+}

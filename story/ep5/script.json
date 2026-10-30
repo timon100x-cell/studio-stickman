@@ -1,0 +1,27 @@
+{
+  "title": "THE LAST TRAIN",
+  "episode": 5,
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "lines": [
+    { "id": "L01", "shot": "woman_close",  "clock": "12:17", "say": "Imagine the stranger on your train has been looking for you for forty years.", "keys": ["forty", "years"] },
+    { "id": "L02", "shot": "wake_callback","clock": "12:17", "say": "Most of you said wake him. So you step inside.", "keys": ["wake"] },
+    { "id": "L03", "shot": "reach",        "clock": "12:17", "say": "You reach for his shoulder.", "keys": ["shoulder"] },
+    { "id": "L04", "shot": "blackout",     "clock": "12:18", "say": "The lights go out.", "keys": ["out"] },
+    { "id": "L05", "shot": "rule3_freeze", "clock": "12:18", "say": "Rule three. Don't move. You freeze.", "keys": ["three", "freeze"], "rule": [3, "LIGHTS OUT? DON'T MOVE"] },
+    { "id": "L06", "shot": "lights_back",  "clock": "12:20", "say": "The lights come back. The seat is empty.", "keys": ["empty"] },
+    { "id": "L07", "shot": "gone",         "clock": "12:20", "say": "He's gone.", "keys": ["gone"] },
+    { "id": "L08", "shot": "she_sits",     "clock": "12:20", "say": "And she is sitting next to you again.", "keys": ["next", "again"] },
+    { "id": "L09", "shot": "blank_eyes",   "clock": "12:21", "say": "You don't know her. You paid for that.", "keys": ["paid"] },
+    { "id": "L10", "shot": "her_eyes",     "clock": "12:21", "say": "But she knows you.", "keys": ["knows"] },
+    { "id": "L11", "shot": "fog_breath",   "clock": "12:21", "say": "She breathes on the window, and writes.", "keys": ["writes"] },
+    { "id": "L12", "shot": "fog_40",       "clock": "12:22", "say": "Forty years.", "caption": "40 YEARS.", "keys": ["40"], "fog": "40 YEARS" },
+    { "id": "L13", "shot": "fog_safe",     "clock": "12:22", "say": "The rules keep you safe.", "keys": ["safe"], "fog": "THE RULES KEEP YOU SAFE" },
+    { "id": "L14", "shot": "fog_here",     "clock": "12:23", "say": "They also keep you here.", "keys": ["here"], "fog": "THEY ALSO KEEP YOU HERE" },
+    { "id": "L15", "shot": "fog_beanie",   "clock": "12:23", "say": "Then she draws a tiny beanie. Something in you remembers.", "keys": ["beanie", "remembers"] },
+    { "id": "L16", "shot": "tap_glass",    "clock": "12:24", "say": "She taps the glass.", "keys": ["taps"] },
+    { "id": "L17", "shot": "rule1_crack",  "clock": "12:24", "say": "Rule number one. The only rule you've never broken.", "keys": ["one", "never"], "rule": [1, "DON'T LOOK OUT THE WINDOWS"] },
+    { "id": "L18", "shot": "choice",       "clock": "12:24", "say": "Do you look out the window?", "keys": ["window"], "choice": ["LOOK", "DON'T LOOK"] },
+    { "id": "L19", "shot": "endcard",      "clock": "12:24", "say": "Comment below. Follow for the finale.", "keys": ["comment", "finale"] }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "THE LAST TRAIN",
+  "episode": 6,
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "lines": [
+    { "id": "L01", "shot": "head_turn",    "clock": "12:24", "say": "Imagine you finally look out the window.", "keys": ["window"] },
+    { "id": "L02", "shot": "look_callback","clock": "12:24", "say": "Most of you said look. So you look.", "keys": ["look"] },
+    { "id": "L03", "shot": "runner",       "clock": "12:25", "say": "The thing keeping pace with the train is right there.", "keys": ["pace"] },
+    { "id": "L04", "shot": "runner_beanie","clock": "12:25", "say": "A stickman. In a yellow beanie.", "keys": ["yellow", "beanie"] },
+    { "id": "L05", "shot": "another",      "clock": "12:25", "say": "Then another. And another.", "keys": ["another"] },
+    { "id": "L06", "shot": "crowd",        "clock": "12:26", "say": "Dozens of you, running beside the train.", "keys": ["dozens"] },
+    { "id": "L07", "shot": "pointing",     "clock": "12:26", "say": "They're not chasing you. They're pointing at the front.", "keys": ["pointing", "front"] },
+    { "id": "L08", "shot": "runner_face",  "clock": "12:27", "say": "Every one of them kept the rules.", "keys": ["kept", "rules"] },
+    { "id": "L09", "shot": "still_out",    "clock": "12:27", "say": "That's why they're still out there.", "keys": ["still"] },
+    { "id": "L10", "shot": "intercom",     "clock": "12:28", "say": "The intercom crackles.", "keys": ["intercom"] },
+    { "id": "L11", "shot": "intercom_text","clock": "12:28", "say": "You broke rule one.", "keys": ["broke"], "ticker": "YOU BROKE RULE ONE." },
+    { "id": "L12", "shot": "rule0",        "clock": "12:28", "say": "Then one more rule. The first one. Rule zero. Nobody gets off.", "keys": ["zero", "nobody"], "rule": [0, "NOBODY GETS OFF"] },
+    { "id": "L13", "shot": "hand_squeeze", "clock": "12:29", "say": "She squeezes your hand.", "keys": ["hand"] },
+    { "id": "L14", "shot": "final_dark",   "clock": "12:29", "say": "The lights go out.", "keys": ["out"] },
+    { "id": "L15", "shot": "wake_1147",    "clock": "11:47", "say": "You wake up. Eleven forty-seven P M.", "caption": "You wake up. 11:47 PM.", "keys": ["11:47"] },
+    { "id": "L16", "shot": "empty_car",    "clock": "11:47", "say": "The car is completely empty.", "keys": ["empty"] },
+    { "id": "L17", "shot": "photo_back",   "clock": "11:47", "say": "But the photo in your pocket isn't blank anymore.", "keys": ["photo", "blank"] },
+    { "id": "L18", "shot": "bag_seat",     "clock": "11:47", "say": "And there's a bag on the seat beside you.", "keys": ["bag"] },
+    { "id": "L19", "shot": "choice",       "clock": "11:47", "say": "Did you escape?", "keys": ["escape"], "choice": ["ESCAPED", "STILL LOOPING"] },
+    { "id": "L20", "shot": "endcard",      "clock": "11:47", "say": "Comment below. Should we ride again?", "keys": ["comment", "again"] }
+  ]
+}

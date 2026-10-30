@@ -1,0 +1,29 @@
+{
+  "title": "THE LAST TRAIN",
+  "episode": 4,
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "lines": [
+    { "id": "L01", "shot": "window_sleeper", "clock": "12:13", "say": "Imagine you see yourself through a train window. Asleep.", "keys": ["yourself", "asleep"] },
+    { "id": "L02", "shot": "pay_callback", "clock": "12:12", "say": "Most of you said pay. So you take the ticket.", "keys": ["pay"] },
+    { "id": "L03", "shot": "photo_fade", "clock": "12:12", "say": "The photo turns white in your hand.", "keys": ["white"] },
+    { "id": "L04", "shot": "blank_look", "clock": "12:12", "say": "You can't remember why it mattered.", "keys": ["remember"] },
+    { "id": "L05", "shot": "train_in", "clock": "12:13", "say": "Twelve thirteen. The train pulls in.", "caption": "12:13. The train pulls in.", "keys": ["12:13", "train"] },
+    { "id": "L06", "shot": "same_car", "clock": "12:13", "say": "Same train. Same car.", "keys": ["same", "car"] },
+    { "id": "L07", "shot": "track_windows", "clock": "12:14", "say": "You walk along the windows.", "keys": ["windows"] },
+    { "id": "L08", "shot": "your_seat", "clock": "12:14", "say": "Someone is asleep in your seat.", "keys": ["asleep", "seat"] },
+    { "id": "L09", "shot": "beanie_glass", "clock": "12:14", "say": "Yellow beanie.", "keys": ["yellow", "beanie"] },
+    { "id": "L10", "shot": "its_you", "clock": "12:14", "say": "It's you.", "keys": ["you"] },
+    { "id": "L11", "shot": "same_bag", "clock": "12:14", "say": "Same beanie. Same bag, lying on the floor where it fell.", "keys": ["bag", "floor"] },
+    { "id": "L12", "shot": "phone_glass", "clock": "12:15", "say": "His phone lights up. Eleven forty-seven P M.", "caption": "His phone lights up. 11:47 PM.", "keys": ["11:47"] },
+    { "id": "L13", "shot": "doors_open", "clock": "12:15", "say": "The doors open.", "keys": ["doors"] },
+    { "id": "L14", "shot": "punch", "clock": "12:15", "say": "The attendant punches your ticket.", "keys": ["punches"] },
+    { "id": "L15", "shot": "rule7", "clock": "12:16", "say": "Rule number seven. One passenger per ticket.", "keys": ["seven", "ticket"], "rule": [7, "ONE PASSENGER PER TICKET"] },
+    { "id": "L16", "shot": "two_tickets", "clock": "12:16", "say": "Then you see it. The sleeping you is holding the same ticket.", "keys": ["same", "ticket"] },
+    { "id": "L17", "shot": "punched", "clock": "12:16", "say": "Already punched.", "keys": ["punched"] },
+    { "id": "L18", "shot": "one_rides", "clock": "12:16", "say": "Only one of you is getting on this train.", "keys": ["one", "train"] },
+    { "id": "L19", "shot": "doors_closing", "clock": "12:17", "say": "The doors start to close.", "keys": ["close"] },
+    { "id": "L20", "shot": "choice", "clock": "12:17", "say": "Do you wake him up, or take his seat?", "keys": ["wake", "seat"], "choice": ["WAKE HIM", "TAKE HIS SEAT"] },
+    { "id": "L21", "shot": "endcard", "clock": "12:17", "say": "Comment below. Follow for day five.", "caption": "Comment below. Follow for day 5.", "keys": ["comment", "5"] }
+  ]
+}
