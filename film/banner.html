@@ -110,6 +110,103 @@ const BANNERS = [
     ctx.textAlign = 'left';
     inkText(ctx, 'FOLLOW THE RULES.', 800, 486, '64px Anton', YELLOW, 12);
   } },
+
+  // 4. the banner IS the train window: you look out (breaking rule 1) and Steff is pressed against the glass
+  { id: 'window', draw(ctx) {
+    // carriage wall
+    ctx.fillStyle = '#7d8a7f'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#6b786d'; for (let x = 0; x < W; x += 256) ctx.fillRect(x, 0, 6, H);
+    ctx.fillStyle = '#5c675e'; ctx.fillRect(0, 900, W, H - 900);
+    const wx = 900, wy = 330, ww = 900, wh = 500;
+    // window frame
+    ctx.fillStyle = '#c9cfc9'; rr(ctx, wx - 26, wy - 26, ww + 52, wh + 52, 70); ctx.fill();
+    ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.save(); rr(ctx, wx, wy, ww, wh, 50); ctx.clip();
+    // outside: tunnel at speed
+    const g = ctx.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#05070b'); g.addColorStop(1, '#141a24');
+    ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+    ctx.strokeStyle = 'rgba(255,220,150,0.18)'; ctx.lineCap = 'round';
+    for (let i = 0; i < 18; i++) { const y = wy + 30 + (i * 97) % wh, x = wx + (i * 331) % ww; ctx.lineWidth = 3 + (i % 3) * 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 260, y); ctx.stroke(); }
+    // Steff on the other side of the glass, hands flat on it
+    const pose = { ...stand({ eyes: 'open' }), handL: [-0.36, 1.86], handR: [0.36, 1.86], armBendL: 1, armBendR: -1 };
+    const k = 820, gx = wx + ww / 2, gy = wy + wh / 2 + 1.82 * k + 20;
+    fig(ctx, pose, gx, gy, k);
+    const sv = solve(pose);
+    for (const h of [sv.hL, sv.hR]) { // palms squashed on the glass
+      const x = gx + h[0] * k, y = gy - h[1] * k;
+      ctx.beginPath(); ctx.arc(x, y, 46, 0, 7); ctx.fillStyle = CREAM; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke();
+    }
+    // breath fog + glass sheen
+    glow(ctx, gx, wy + wh / 2 + 150, 170, 'rgba(220,230,240,0.22)');
+    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+    ctx.beginPath(); ctx.moveTo(wx + 80, wy); ctx.lineTo(wx + 260, wy); ctx.lineTo(wx + 60, wy + wh); ctx.lineTo(wx - 120, wy + wh); ctx.fill();
+    ctx.restore();
+    // the rule, stuck to the wall beside the window
+    ctx.save(); ctx.translate(440, 440); ctx.rotate(-0.04);
+    ctx.fillStyle = '#f4efe2'; ctx.fillRect(0, 0, 400, 240); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, 400, 240);
+    ctx.fillStyle = RED; ctx.fillRect(0, 0, 400, 54);
+    ctx.fillStyle = '#fff'; ctx.font = '28px "JetBrains Mono"'; ctx.fillText('RULE #1', 22, 37);
+    ctx.fillStyle = INK; ctx.font = '56px Anton'; ctx.fillText("DON'T LOOK", 22, 130); ctx.fillText('OUT THE WINDOW', 22, 202);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(20,20,24,0.75)'; ctx.font = '26px "JetBrains Mono"'; ctx.fillText('...too late.', 456, 730);
+  } },
+
+  // 5. a metro map of the series: each episode is a station, Steff is "you are here"
+  { id: 'metro', draw(ctx) {
+    ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(20,20,24,0.05)'; ctx.lineWidth = 2;
+    for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // ghost lines for future series, running off the edges
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const line = (pts, col, w = 26, dash = []) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); };
+    line([[-20, 200], [700, 200], [830, 330], [1700, 330], [1830, 200], [2100, 200]], '#3b82f6', 22, [2, 40]);
+    line([[300, 1200], [300, 900], [460, 740]], '#22a06b', 22, [2, 40]);
+    // the main line
+    const stops = [560, 760, 960, 1160, 1360, 1560].map(x => [x, 600]);
+    line([[-20, 600], ...stops, [1700, 600], [1860, 760], [2100, 760]], YELLOW, 30);
+    line([[-20, 600], ...stops, [1700, 600], [1860, 760], [2100, 760]], INK, 30, [0.01, 1e5]); // keeps caps crisp
+    const names = ['THE LAST TRAIN', 'GHOST PLATFORM', 'NO-FACE TICKETS', 'THE OTHER SEAT', '40 YEARS', '???'];
+    stops.forEach(([x, y], i) => {
+      ctx.beginPath(); ctx.arc(x, y, 24, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.save(); ctx.translate(x - 4, y + 50); ctx.rotate(0.5);
+      ctx.fillStyle = INK; ctx.font = '26px "JetBrains Mono"'; ctx.fillText(`DAY ${i + 1}`, 0, 0);
+      ctx.font = '34px Anton'; ctx.fillText(names[i], 0, 38); ctx.restore();
+    });
+    // you are here: Steff standing on day 1
+    fig(ctx, stand({ eyes: 'half', look: [0.8, 0], facing: 0 }), 560, 574, 78);
+    ctx.fillStyle = RED; rr(ctx, 596, 420, 214, 40, 8); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '22px "JetBrains Mono"'; ctx.textAlign = 'center'; ctx.fillText('◀ YOU ARE HERE', 703, 448); ctx.textAlign = 'left';
+    // line badge
+    ctx.fillStyle = INK; rr(ctx, 1190, 420, 440, 100, 50); ctx.fill();
+    ctx.beginPath(); ctx.arc(1240, 470, 38, 0, 7); ctx.fillStyle = YELLOW; ctx.fill();
+    ctx.fillStyle = INK; ctx.font = '56px Anton'; ctx.textAlign = 'center'; ctx.fillText('1', 1240, 492);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '50px Anton'; ctx.fillText('NIGHT LINE', 1296, 490);
+    ctx.fillStyle = INK; ctx.font = '900 28px Montserrat'; ctx.fillText('NEW STOP EVERY DAY', 1218, 556);
+  } },
+
+  // 6. lights out: black banner, only eyes in the dark; one pair belongs to a beanie lit by a phone
+  { id: 'lightsout', draw(ctx) {
+    ctx.fillStyle = '#030305'; ctx.fillRect(0, 0, W, H);
+    // eyes in the dark (shadow doubles, only their eyes show)
+    const eyes = [[180, 300, 1], [420, 860, 0.8], [760, 230, 0.7], [1290, 900, 0.9], [1620, 270, 1.1], [1880, 640, 0.8], [300, 620, 0.6], [1460, 560, 0.55], [960, 960, 0.6], [1780, 960, 0.7]];
+    for (const [x, y, s] of eyes) {
+      glow(ctx, x, y, 70 * s, 'rgba(255,255,255,0.06)');
+      ctx.fillStyle = '#f4f1e8';
+      for (const d of [-24, 24]) { ctx.beginPath(); ctx.arc(x + d * s, y, 11 * s, 0, 7); ctx.fill(); }
+    }
+    // Steff, lit from below by a phone screen
+    const k = 330, cx = 700, headY = 560, gy = headY + 1.82 * k;
+    const pose = { ...stand({ eyes: 'wide', look: [0.3, -0.2] }), handL: [-0.12, 1.42], handR: [0.12, 1.42], armBendL: 1, armBendR: -1 };
+    fig(ctx, pose, cx, gy, k);
+    const v = ctx.createRadialGradient(cx, headY + 40, 140, cx, headY + 40, 470); v.addColorStop(0, 'rgba(3,3,5,0)'); v.addColorStop(1, 'rgba(3,3,5,0.94)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    const phy = gy - 1.42 * k; // phone between the hands, glowing up into his face
+    ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, phy - 60, 300, 'rgba(110,160,255,0.22)'); ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#d8e6ff'; rr(ctx, cx - 34, phy - 30, 68, 104, 12); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
+    inkText(ctx, 'LIGHTS OUT?', 1000, 560, '130px Anton', '#fff', 14);
+    inkText(ctx, "DON'T MOVE.", 1000, 690, '130px Anton', RED, 14);
+  } },
 ];
 
 window.ids = BANNERS.map(b => b.id);
