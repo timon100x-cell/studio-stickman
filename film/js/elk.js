@@ -268,6 +268,13 @@ const SHOTS = {
     const dir = faceTo(WADE_SIT, [0, 0, 0]);
     wade.set({ ...sitSide(dir, { hand: [0.55 * dir, 0.85], lean: 0.12, eyes: 'wide', look: [0.6, -0.4] }), rifle: false }, WADE_SIT, camera, true);
   },
+  thumb(s) { // ?thumb=1: Day 1 thumbnail, both of you by the burning fire, eyes in the trees behind
+    setCam([0.0, 1.05, 6.4], [0.0, 1.45, 0.6], 46, 0, 0);
+    standAt(you, [-0.8, 0, 1.6], { facing: 0, eyes: 'wide', look: [0.7, 0.2] }, true);
+    standAt(wade, [0.8, 0, 1.4], { facing: 0, eyes: 'wide', look: [-0.7, 0.2] }, true);
+    eyes.visible = true; eyes.position.set(0.05, 1.15, -5.4); eyes.lookAt(camera.position);
+    return { tint: 1 };
+  },
   choice(s) {
     setCam(lv([-3.2, 1.6, 4.2], [-2.6, 1.4, 3.4], eout(s.u)), [0, 0.6, 0.5], 52, s.t, 0.006);
     const dir = faceTo(WADE_SIT, [0, 0, 0]);
@@ -286,6 +293,23 @@ SHOTLIST.splice(endIdx + 1, 0, { name: 'endcard', start: wordT('L20', 'follow') 
 SHOTLIST.forEach((s, i) => (s.end = i + 1 < SHOTLIST.length ? SHOTLIST[i + 1].start : T_END));
 const choiceStart = SHOTLIST.find(s => s.name === 'choice').start;
 
+const THUMB = q.get('thumb');
+function drawThumb(t) {
+  renderer.toneMappingExposure = 1.15; // brighter faces: a thumbnail has to read small
+  setSky(W, scene, 1);
+  W.fire.visible = W.sparks.visible = W.fireLight.visible = true;
+  setFire(W, 12.3, 1.35, 1, 1);
+  SHOTS.thumb({ t, tl: 0, u: 0 });
+  setPrintFront(W, Infinity);
+  W.snow.position.set(camera.position.x, 0, camera.position.z); setSnow(W, 7.7);
+  W.moon.position.set(camera.position.x - 14, 22, camera.position.z + 10);
+  W.moon.target.position.set(camera.position.x, 0, camera.position.z - 4); W.moon.target.updateMatrixWorld();
+  lens.uniforms.frame.value = 1; lens.uniforms.tint.value.set(1, 1, 1);
+  composer.render();
+  ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+  O.thumbTitle(ctx, q.get('day') || '1', q.get('title') || 'ELK HUNTING');
+}
+
 function lineAt(t) { let l = LINES[0]; for (const x of LINES) if (t >= x.start - 0.1) l = x; return l; }
 
 function seek(t) {
@@ -295,6 +319,7 @@ function seek(t) {
   for (const f of [you, wade]) f.hide();
   book.visible = false; eyes.visible = false; stick.visible = false; printFront = Infinity;
   let opt = {};
+  if (THUMB) return drawThumb(t);
   if (shot.name !== 'endcard') {
     const s = shot.name === 'choice'
       ? { t, tl: t - choiceStart, u: (t - choiceStart) / (T_END - choiceStart - 2), line }

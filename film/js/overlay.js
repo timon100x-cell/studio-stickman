@@ -293,3 +293,16 @@ export function thought(ctx, u, lines, head = [W / 2, 900]) {
   ctx.restore();
 }
 function clampU(x) { return Math.min(1, Math.max(0, x)); }
+
+// thumbnail title: huge DAY N, series name under it, both with thick ink outline
+export function thumbTitle(ctx, day, title) {
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const g = ctx.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 760);
+  ctx.font = '330px Anton'; ctx.lineWidth = 26; ctx.strokeStyle = INK;
+  ctx.strokeText(`DAY ${day}`, W / 2, 470); ctx.fillStyle = YELLOW; ctx.fillText(`DAY ${day}`, W / 2, 470);
+  let size = 150; ctx.font = `${size}px Anton`;
+  while (ctx.measureText(title).width > 980 && size > 80) { size -= 4; ctx.font = `${size}px Anton`; }
+  ctx.lineWidth = 18; ctx.strokeText(title, W / 2, 640); ctx.fillStyle = '#fff'; ctx.fillText(title, W / 2, 640);
+  ctx.restore();
+}

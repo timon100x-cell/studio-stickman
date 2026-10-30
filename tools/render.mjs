@@ -34,7 +34,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/${FILM}?scale=${SCALE}`);
+  await page.goto(`http://127.0.0.1:${port}/${FILM}${FILM.includes('?') ? '&' : '?'}scale=${SCALE}`);
   await page.waitForFunction(() => window.filmReady === true, null, { timeout: 120000 });
   return page;
 }
