@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Steff Profile Pictures</title>
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<script type="module">
+// Square channel avatars of Steff, drawn with the film's own stick.js.
+// Bust framing: head + beanie sit well inside the centre circle so YouTube's round crop keeps them.
+import { solve, drawFigure, STYLE, stand } from './js/stick.js';
+
+const N = 800;
+const K = 760;               // px per metre
+const HEAD_Y = 0.93 + 0.58 + 0.31; // head centre height in figure space for stand()
+
+export const OPTIONS = [
+  { id: 'curious', bg: ['#2b3a67', '#0e1424'],
+    pose: stand({ eyes: 'open', look: [0.8, 0.5], headTilt: -0.14, handL: [-0.24, 0.5], handR: [0.24, 0.5] }), extra: 'question' },
+  { id: 'happy', bg: ['#2f7a6a', '#0f2a26'],
+    pose: { ...stand({ eyes: 'happy', headTilt: 0.14, handL: [-0.24, 0.5] }), handR: [0.44, 1.98], armBendR: 1 }, extra: 'sparkle' },
+  { id: 'scared', bg: ['#4a1f2b', '#12080c'],
+    pose: stand({ eyes: 'wide', look: [-0.2, 0.1], headTilt: 0.05, handL: [-0.2, 0.5], handR: [0.2, 0.5] }), extra: 'sweat' },
+  { id: 'unimpressed', bg: ['#5a4a2a', '#1a140b'],
+    pose: stand({ eyes: 'half', look: [0.9, 0], headTilt: 0.06, handL: [-0.24, 0.5], handR: [0.24, 0.5] }) },
+];
+
+// small graphic accents in pixel space (never over the beanie)
+const ink = (ctx, w) => { ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#141418'; ctx.lineWidth = w; };
+const EXTRAS = {
+  question(ctx) {
+    ctx.font = '900 150px sans-serif'; ctx.textAlign = 'center'; ink(ctx, 14);
+    ctx.save(); ctx.translate(600, 300); ctx.rotate(0.18);
+    ctx.strokeText('?', 0, 0); ctx.fillStyle = '#f2bd1d'; ctx.fillText('?', 0, 0); ctx.restore();
+  },
+  sparkle(ctx) {
+    const star = (x, y, r) => {
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, q = k % 2 ? r * 0.32 : r; ctx.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+      ctx.closePath(); ink(ctx, 9); ctx.stroke(); ctx.fillStyle = '#f2bd1d'; ctx.fill();
+    };
+    star(200, 250, 38); star(150, 360, 22);
+  },
+  sweat(ctx) {
+    const drop = (x, y, s) => {
+      ctx.beginPath(); ctx.moveTo(x, y - 34 * s);
+      ctx.bezierCurveTo(x + 22 * s, y - 4 * s, x + 20 * s, y + 18 * s, x, y + 18 * s);
+      ctx.bezierCurveTo(x - 20 * s, y + 18 * s, x - 22 * s, y - 4 * s, x, y - 34 * s);
+      ink(ctx, 9); ctx.stroke(); ctx.fillStyle = '#9fd6ff'; ctx.fill();
+    };
+    drop(585, 375, 1.25);
+    ink(ctx, 10); ctx.strokeStyle = 'rgba(239,231,212,0.85)';
+    for (const [x, y, dx] of [[205, 330, -1], [195, 400, -1], [610, 470, 1], [600, 540, 1]]) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx * 40, y - 8); ctx.stroke();
+    }
+  },
+};
+
+window.draw = (i) => {
+  const o = OPTIONS[i];
+  const c = document.createElement('canvas'); c.width = c.height = N;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(N / 2, N * 0.42, 40, N / 2, N / 2, N * 0.72);
+  g.addColorStop(0, o.bg[0]); g.addColorStop(1, o.bg[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, N, N);
+  // soft spotlight disc behind the head
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.beginPath(); ctx.arc(N / 2, N * 0.43, N * 0.3, 0, Math.PI * 2); ctx.fill();
+  ctx.save();
+  // put the head centre at (N/2, 0.45N)
+  ctx.setTransform(K, 0, 0, -K, N / 2, N * 0.45 + HEAD_Y * K);
+  drawFigure(ctx, solve(o.pose), o.pose, STYLE.you);
+  ctx.restore();
+  EXTRAS[o.extra]?.(ctx);
+  return c;
+};
+window.png = (i) => window.draw(i).toDataURL('image/png');
+// preview sheet: each option as YouTube shows it (round), big and at comment/sidebar sizes
+window.sheet = () => {
+  const S = 400, c = document.createElement('canvas'); c.width = S * OPTIONS.length; c.height = S + 150;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0, 0, c.width, c.height);
+  const round = (src, x, y, d) => { ctx.save(); ctx.beginPath(); ctx.arc(x + d / 2, y + d / 2, d / 2, 0, 7); ctx.clip(); ctx.drawImage(src, x, y, d, d); ctx.restore(); };
+  OPTIONS.forEach((o, i) => {
+    const src = window.draw(i);
+    round(src, i * S + 20, 20, S - 40);
+    round(src, i * S + 90, S + 30, 88);
+    round(src, i * S + 210, S + 50, 48);
+    round(src, i * S + 290, S + 58, 32);
+    ctx.fillStyle = '#aaa'; ctx.font = '22px sans-serif'; ctx.fillText(`${i + 1}. ${o.id}`, i * S + 20, S + 140);
+  });
+  return c.toDataURL('image/png');
+};
+window.ids = OPTIONS.map(o => o.id);
+window.pfpReady = true;
+</script>
+</body>
+</html>

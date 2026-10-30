@@ -23,7 +23,7 @@ export function ik(root, target, l1, l2, bend) {
      hip:[x,y], lean (rad, + leans toward +x), headTilt (rad), facing (-1 left, 0 front, 1 right),
      footL, footR:[x,y]   kneeL/kneeR optional explicit, legBend (+1 knees toward +x)
      handL, handR:[x,y]   armBendL/R (+1/-1)
-     eyes: 'open'|'closed'|'wide', look:[dx,dy]
+     eyes: 'open'|'closed'|'wide'|'happy'|'half', look:[dx,dy]
    } */
 export function solve(p) {
   const hip = p.hip;
@@ -80,6 +80,12 @@ export function drawFigure(ctx, s, p, st) {
   ctx.strokeStyle = st.eyeColor || st.line;
   for (const dx of [-sep, sep]) {
     if (p.eyes === 'closed') { ctx.lineWidth = 0.016; path([[ex + dx - 0.03, ey - 0.005], [ex + dx + 0.03, ey - 0.005]]); }
+    else if (p.eyes === 'happy') { ctx.lineWidth = 0.018; ctx.beginPath(); ctx.arc(ex + dx, ey - 0.018, 0.028, 0.35, Math.PI - 0.35); ctx.stroke(); }
+    else if (p.eyes === 'half') { // heavy-lidded: dot with a flat lid across the top
+      ctx.save(); ctx.beginPath(); ctx.rect(ex + dx - 0.04, ey - 0.04, 0.08, 0.045); ctx.clip();
+      ctx.beginPath(); ctx.arc(ex + dx, ey, 0.03, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.lineWidth = 0.014; path([[ex + dx - 0.036, ey + 0.006], [ex + dx + 0.036, ey + 0.006]]);
+    }
     else { ctx.beginPath(); ctx.arc(ex + dx, ey, p.eyes === 'wide' ? 0.034 : 0.027, 0, Math.PI * 2); ctx.fill(); }
   }
   if (p.eyes === 'wide') { // tiny pupils' glint
