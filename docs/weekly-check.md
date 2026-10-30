@@ -55,3 +55,9 @@ Try to break the project on purpose. Only our own repo and files; nothing aimed 
 ## 3. Write it up
 Copy `build/harness/report.md` and the red team findings into
 `/mnt/project-files/weekly-checks/<date>-report.md`. Keep findings in two lists: **fix now** and **later**.
+
+## On GitHub (automatic)
+Every pull request and every push to the main branch runs the quick checks + red team on GitHub
+(`.github/workflows/harness.yml`, about a minute). A green tick next to the change means everything
+passed; a red cross means something FAILed: open the "Harness" check to read the report. The slow
+`--full` checks (voice, test render, mix) still run here on the studio machine, not on GitHub.
