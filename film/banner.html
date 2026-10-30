@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Steff Channel Banners</title>
+<style>
+  @font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 500 900; src: url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2); }
+  @font-face { font-family: "JetBrains Mono"; src: url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2); }
+  html, body { margin: 0; background: #000; }
+</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<script type="module">
+// YouTube channel banners (2048x1152), drawn with the film's own stick.js.
+// Everything that matters sits inside the 1235x338 safe area every device shows (SAFE below).
+import { solve, drawFigure, STYLE, stand, walk } from './js/stick.js';
+
+await Promise.all(['40px Anton', '900 40px Montserrat', '40px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+const W = 2048, H = 1152;
+const SAFE = { x: (W - 1235) / 2, y: (H - 338) / 2, w: 1235, h: 338 };
+const YELLOW = '#ffd23a', BEANIE = '#f2bd1d', RED = '#ff3b30', CREAM = '#efe7d4', INK = '#141418';
+
+// (x, y) = ground point in px, k = px per metre
+function fig(ctx, pose, x, y, k, style = STYLE.you) {
+  ctx.save(); ctx.setTransform(k, 0, 0, -k, x, y);
+  drawFigure(ctx, solve(pose), pose, style); ctx.restore();
+}
+function inkText(ctx, text, x, y, font, fill, stroke = 14) {
+  ctx.font = font; ctx.lineJoin = 'round';
+  ctx.lineWidth = stroke; ctx.strokeStyle = INK; ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+function glow(ctx, x, y, r, col) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+const BANNERS = [
+  // 1. the night platform from The Last Train: Steff alone, the train's headlights coming in
+  { id: 'platform', draw(ctx) {
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#05070d'); g.addColorStop(0.65, '#121a2e'); g.addColorStop(1, '#05060a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // tunnel mouth + approaching train lights on the right
+    ctx.fillStyle = '#020306'; rr(ctx, 1560, 360, 560, 440, 220); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter';
+    glow(ctx, 1760, 640, 520, 'rgba(255,214,140,0.35)');
+    for (const x of [1700, 1820]) { glow(ctx, x, 650, 70, 'rgba(255,240,200,0.95)'); }
+    ctx.globalCompositeOperation = 'source-over';
+    // light beams over the platform
+    ctx.fillStyle = 'rgba(255,225,160,0.06)';
+    ctx.beginPath(); ctx.moveTo(1700, 640); ctx.lineTo(0, 560); ctx.lineTo(0, 860); ctx.closePath(); ctx.fill();
+    // platform slab + yellow safety line
+    ctx.fillStyle = '#191b22'; ctx.fillRect(0, 790, W, H - 790);
+    ctx.fillStyle = YELLOW; ctx.fillRect(0, 790, W, 14);
+    ctx.fillStyle = '#0c0d11'; ctx.fillRect(0, 804, W, 30);
+    // overhead lamp above Steff
+    ctx.strokeStyle = '#2a2f3a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(620, 0); ctx.lineTo(620, 300); ctx.stroke();
+    ctx.fillStyle = '#2a2f3a'; ctx.beginPath(); ctx.moveTo(570, 300); ctx.lineTo(670, 300); ctx.lineTo(640, 330); ctx.lineTo(600, 330); ctx.fill();
+    ctx.fillStyle = 'rgba(255,230,170,0.09)';
+    ctx.beginPath(); ctx.moveTo(600, 330); ctx.lineTo(640, 330); ctx.lineTo(820, 790); ctx.lineTo(420, 790); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(620, 792, 120, 14, 0, 0, 7); ctx.fill();
+    fig(ctx, stand({ facing: 1, look: [1, 0], eyes: 'open' }), 620, 792, 165);
+    // title block
+    ctx.textBaseline = 'alphabetic';
+    inkText(ctx, 'STICKMAN THRILLERS', 820, 556, '104px Anton', '#fff', 16);
+    inkText(ctx, 'IMAGINE YOU...', 826, 640, '900 52px Montserrat', YELLOW, 10);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '30px "JetBrains Mono"';
+    ctx.fillText('NEW SHORT EVERY DAY', 828, 702);
+  } },
+
+  // 2. the doubles: a row of Steffs, one of them is you
+  { id: 'doubles', draw(ctx) {
+    const g = ctx.createRadialGradient(W / 2, 520, 80, W / 2, 600, 1200); g.addColorStop(0, '#f3dcaa'); g.addColorStop(1, '#b8894a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(20,20,24,0.12)'; ctx.fillRect(0, 812, W, H - 812);
+    ctx.fillStyle = INK; ctx.fillRect(0, 806, W, 8);
+    ctx.textAlign = 'center';
+    inkText(ctx, 'WHICH ONE IS YOU?', W / 2, 540, '118px Anton', '#fff', 18);
+    const n = 13, step = 158, k = 108;
+    for (let i = 0; i < n; i++) {
+      const x = W / 2 + (i - (n - 1) / 2) * step, mid = i === (n - 1) / 2;
+      const look = [Math.sign((n - 1) / 2 - i) * 0.9, 0];
+      const pose = mid ? stand({ eyes: 'half', headTilt: 0.06 }) : stand({ look, headTilt: (i % 3 - 1) * 0.06 });
+      fig(ctx, pose, x, 810, mid ? k * 1.12 : k);
+    }
+  } },
+
+  // 3. the rules: sticker-style rule cards, Steff peeking up from below in fear
+  { id: 'rules', draw(ctx) {
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a0d12'); g.addColorStop(1, '#0a0507');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // faint ruled-paper lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 2;
+    for (let y = 40; y < H; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    const rules = [[1, "DON'T LOOK OUT THE WINDOWS"], [2, 'NOBODY SITS NEXT TO YOU'], [3, "LIGHTS OUT? DON'T MOVE"]];
+    rules.forEach(([n, t], i) => {
+      ctx.save(); ctx.translate(800, 572 + i * 72); ctx.rotate(-0.03 + i * 0.015);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = RED; rr(ctx, 0, -42, 124, 36, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '21px "JetBrains Mono"'; ctx.fillText(`RULE #${n}`, 14, -17);
+      inkText(ctx, t, 140, -4, '52px Anton', '#fff', 10);
+      ctx.restore();
+    });
+    // Steff, big and scared, rising from the bottom edge on the left of the safe area
+    fig(ctx, stand({ eyes: 'wide', look: [0.7, 0.2], headTilt: -0.1 }), 590, 1555, 560);
+    ctx.textAlign = 'left';
+    inkText(ctx, 'FOLLOW THE RULES.', 800, 486, '64px Anton', YELLOW, 12);
+  } },
+];
+
+window.ids = BANNERS.map(b => b.id);
+window.draw = (i, guides = false) => {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  BANNERS[i].draw(ctx);
+  if (guides) { // what each device shows: TV = all, desktop = 2048x423 band, safe = all devices
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.fillRect(0, 0, W, (H - 423) / 2); ctx.fillRect(0, (H + 423) / 2, W, (H - 423) / 2);
+    ctx.setLineDash([16, 10]); ctx.lineWidth = 4; ctx.strokeStyle = '#3cf';
+    ctx.strokeRect(SAFE.x, SAFE.y, SAFE.w, SAFE.h);
+  }
+  return c.toDataURL('image/png');
+};
+window.bannerReady = true;
+</script>
+</body>
+</html>
