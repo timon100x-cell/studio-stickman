@@ -6,6 +6,7 @@ export const B = { thigh: 0.47, shin: 0.47, upper: 0.34, fore: 0.32, torso: 0.58
 const W_M = 2.2, H_M = 2.45, PAD = 0.06; // plane size in metres; feet sit PAD above the bottom edge
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp2 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
 // 2-bone IK: returns [joint, end] (end clamped to reach). bend=+1 bends counter-clockwise.
 export function ik(root, target, l1, l2, bend) {
@@ -23,7 +24,7 @@ export function ik(root, target, l1, l2, bend) {
      hip:[x,y], lean (rad, + leans toward +x), headTilt (rad), facing (-1 left, 0 front, 1 right),
      footL, footR:[x,y]   kneeL/kneeR optional explicit, legBend (+1 knees toward +x)
      handL, handR:[x,y]   armBendL/R (+1/-1)
-     eyes: 'open'|'closed'|'wide', look:[dx,dy]
+     eyes: 'open'|'closed'|'wide'|'happy'|'half', look:[dx,dy]
    } */
 export function solve(p) {
   const hip = p.hip;
@@ -50,6 +51,10 @@ export const STYLE = {
   you: { body: '#efe7d4', line: '#141418', mark: 'beanie' },
   woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
   shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8' },
+  // farm-series Steff: same yellow, as a wide-brim straw hat, plus a red bandana
+  farmer: { body: '#efe7d4', line: '#141418', mark: 'strawhat', bandana: true },
+  // Wade, Steff's cousin (The Elk Hunt): blaze-orange hunter's cap
+  wade: { body: '#e3dccb', line: '#141418', mark: 'cap' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -58,6 +63,13 @@ export function drawFigure(ctx, s, p, st) {
   const limbs = [[s.hip, s.kL, s.fL], [s.hip, s.kR, s.fR], [s.sh, s.eL, s.hL], [s.sh, s.eR, s.hR], [s.hip, s.neck]];
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const path = pts => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const q of pts.slice(1)) ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  // slung rifle (p.rifle) sits behind the body: shoulder to opposite hip, barrel past the shoulder
+  if (p.rifle) {
+    const f = p.facing || 1, a = [s.sh[0] + 0.12 * f, s.sh[1] + 0.22], b = [s.hip[0] - 0.2 * f, s.hip[1] - 0.12];
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.075; path([a, b]);
+    ctx.strokeStyle = '#6b4a2e'; ctx.lineWidth = 0.04; path([lerp2(a, b, 0.55), b]); // wooden stock
+  }
   // long hair falls behind everything
   if (st.mark === 'hair') {
     ctx.strokeStyle = '#26262b'; ctx.lineWidth = 0.05;
@@ -80,6 +92,12 @@ export function drawFigure(ctx, s, p, st) {
   ctx.strokeStyle = st.eyeColor || st.line;
   for (const dx of [-sep, sep]) {
     if (p.eyes === 'closed') { ctx.lineWidth = 0.016; path([[ex + dx - 0.03, ey - 0.005], [ex + dx + 0.03, ey - 0.005]]); }
+    else if (p.eyes === 'happy') { ctx.lineWidth = 0.018; ctx.beginPath(); ctx.arc(ex + dx, ey - 0.018, 0.028, 0.35, Math.PI - 0.35); ctx.stroke(); }
+    else if (p.eyes === 'half') { // heavy-lidded: dot with a flat lid across the top
+      ctx.save(); ctx.beginPath(); ctx.rect(ex + dx - 0.04, ey - 0.04, 0.08, 0.045); ctx.clip();
+      ctx.beginPath(); ctx.arc(ex + dx, ey, 0.03, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.lineWidth = 0.014; path([[ex + dx - 0.036, ey + 0.006], [ex + dx + 0.036, ey + 0.006]]);
+    }
     else { ctx.beginPath(); ctx.arc(ex + dx, ey, p.eyes === 'wide' ? 0.034 : 0.027, 0, Math.PI * 2); ctx.fill(); }
   }
   if (p.eyes === 'wide') { // tiny pupils' glint
@@ -87,7 +105,32 @@ export function drawFigure(ctx, s, p, st) {
     for (const dx of [-sep, sep]) { ctx.beginPath(); ctx.arc(ex + dx + 0.01, ey + 0.012, 0.008, 0, 7); ctx.fill(); }
   }
   // the mark
-  if (st.mark === 'beanie') {
+  if (st.bandana) { // knotted neckerchief, drawn under the chin
+    const tilt = p.lean || 0;
+    ctx.save(); ctx.translate(s.neck[0], s.neck[1]); ctx.rotate(-tilt);
+    ctx.beginPath(); ctx.moveTo(-0.11, 0.07); ctx.quadraticCurveTo(0, 0.02, 0.11, 0.07); ctx.lineTo(0, -0.1); ctx.closePath();
+    ctx.fillStyle = '#c8322b'; ctx.fill(); ctx.lineWidth = OUT * 1.1; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.fillStyle = '#f4f1e8'; for (const [x, y] of [[-0.05, 0.04], [0.04, 0.03], [0, -0.03]]) { ctx.beginPath(); ctx.arc(x, y, 0.009, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  if (st.mark === 'strawhat') {
+    const tilt = (p.headTilt || 0) + (p.lean || 0);
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
+    ctx.lineWidth = OUT * 1.4; ctx.strokeStyle = st.line;
+    // brim: a wide flat ellipse resting on the head
+    ctx.beginPath(); ctx.ellipse(0, 0.085, r * 1.95, 0.055, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#f2bd1d'; ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.clip(); ctx.lineWidth = 0.008; ctx.strokeStyle = 'rgba(150,100,10,0.55)';
+    for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(i * 0.07, 0.03); ctx.lineTo(i * 0.085, 0.14); ctx.stroke(); }
+    ctx.restore();
+    // crown: rounded block with a pinched top
+    ctx.beginPath(); ctx.moveTo(-r * 0.78, 0.095);
+    ctx.lineTo(-r * 0.7, 0.29); ctx.quadraticCurveTo(-r * 0.35, 0.335, 0, 0.3); ctx.quadraticCurveTo(r * 0.35, 0.335, r * 0.7, 0.29);
+    ctx.lineTo(r * 0.78, 0.095); ctx.closePath();
+    ctx.fillStyle = '#f2bd1d'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-r * 0.76, 0.1, r * 1.52, 0.05); ctx.fillStyle = '#d49b10'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (st.mark === 'beanie') {
     const tilt = (p.headTilt || 0) + (p.lean || 0);
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
     ctx.beginPath(); ctx.arc(0, 0.05, r * 1.02, 0.1, Math.PI - 0.1); ctx.closePath();
@@ -96,6 +139,19 @@ export function drawFigure(ctx, s, p, st) {
     ctx.fillStyle = st === STYLE.shadow ? '#5a4b16' : '#d49b10';
     ctx.beginPath(); ctx.rect(-r * 0.98, 0.06, r * 1.96, 0.065); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(0, r + 0.05, 0.045, 0, 7); ctx.fillStyle = st === STYLE.shadow ? '#6b5a1c' : '#f2bd1d'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (st.mark === 'cap') {
+    // hunter's cap: dome + bill pointing the way he faces (front view: short bill straight down)
+    const tilt = (p.headTilt || 0) + (p.lean || 0), f = p.facing || 0;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
+    ctx.lineWidth = OUT * 1.4; ctx.strokeStyle = st.line;
+    ctx.beginPath(); ctx.arc(0, 0.04, r * 1.03, 0.05, Math.PI - 0.05); ctx.closePath();
+    ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    if (f) ctx.ellipse(f * r * 1.05, 0.055, r * 0.62, 0.035, 0, 0, Math.PI * 2);
+    else ctx.ellipse(0, 0.035, r * 0.95, 0.04, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#e8670c'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();

@@ -7,7 +7,8 @@
    and snapped to their real start in the audio.
 5. Takes are laid on one timeline with pauses; writes build/voice.wav + build/timeline.json.
 
-Usage: .venv/bin/python -I tools/voice.py
+Usage: .venv/bin/python -I tools/voice.py [story/<episode>/script.json]   (default story/script.json)
+A line can set its own pause with "gap": seconds.
 """
 import difflib
 import json
@@ -84,7 +85,7 @@ def resample(x, sr_in, sr_out):
 
 
 def main():
-    script = json.loads((ROOT / "story/script.json").read_text())
+    script = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "story/script.json").read_text())
     TAKES.mkdir(parents=True, exist_ok=True)
 
     from kokoro_onnx import Kokoro
@@ -142,7 +143,7 @@ def main():
             problems += 1
         print(f"{line['id']} {dur:5.2f}s match={ratio:.2f} words={matched}/{len(cap_words)} heard='{''.join(w.word for w in heard).strip()}'{flag}")
 
-        t += GAP_BEFORE.get(line["id"], GAP)
+        t += line.get("gap", GAP_BEFORE.get(line["id"], GAP))
         keys = [k.lower() for k in line.get("keys", [])]
         words = []
         for i, w in enumerate(cap_words):
@@ -161,8 +162,8 @@ def main():
         mix[i:i + len(take)] += take
     mix = mix[: int(total * SR)]
     sf.write(BUILD / "voice.wav", mix, SR)
-    (BUILD / "timeline.json").write_text(json.dumps({"title": script["title"], "episode": script["episode"],
-                                                     "duration": round(total, 3), "lines": timeline}, indent=1))
+    head = {k: script[k] for k in ("title", "episode", "hud", "choice") if k in script}
+    (BUILD / "timeline.json").write_text(json.dumps({**head, "duration": round(total, 3), "lines": timeline}, indent=1))
     print(f"total {total:.2f}s, {len(timeline)} lines, {problems} flagged")
 
 

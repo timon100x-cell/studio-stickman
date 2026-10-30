@@ -1,6 +1,7 @@
 // Render film/film.html frame by frame with Playwright, piping JPEGs into ffmpeg.
 //   node tools/render.mjs stills 1.2 8.5 ...      -> build/stills/*.png  (+ contact sheet)
 //   node tools/render.mjs video [--workers 3]     -> build/master.mp4 + build/phone.mp4
+//   add --film film/elk.html to render another film page (default film/film.html)
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
@@ -13,6 +14,7 @@ const BUILD = path.join(ROOT, 'build');
 const [mode = 'stills', ...rest] = process.argv.slice(2);
 const opt = k => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : undefined; };
 const SCALE = opt('scale') || '0.6667';
+const FILM = opt('film') || 'film/film.html'; // another film page, e.g. --film film/elk.html
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 function serve() {
@@ -30,7 +32,7 @@ async function openPage(browser, port) {
   const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/film/film.html?scale=${SCALE}`);
+  await page.goto(`http://127.0.0.1:${port}/${FILM}?scale=${SCALE}`);
   await page.waitForFunction(() => window.filmReady === true, null, { timeout: 120000 });
   return page;
 }
