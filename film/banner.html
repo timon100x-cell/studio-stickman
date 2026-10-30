@@ -300,6 +300,14 @@ const BANNERS = [
     ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
     ctx.strokeStyle = '#efe7d4'; ctx.lineWidth = 6; ctx.strokeRect(bx + 70, by - 120, 80, 120);
     ctx.beginPath(); ctx.moveTo(bx + 70, by - 120); ctx.lineTo(bx + 150, by); ctx.moveTo(bx + 150, by - 120); ctx.lineTo(bx + 70, by); ctx.stroke();
+    // gambrel roof: dark shingles overhanging the walls, with a light trim edge
+    const roof = [[bx - 26, by - 136], [bx + 52, by - 244], [bx + 168, by - 244], [bx + 246, by - 136]];
+    const rp = () => { ctx.beginPath(); roof.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); };
+    ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+    rp(); ctx.lineWidth = 44; ctx.strokeStyle = INK; ctx.stroke();
+    rp(); ctx.lineWidth = 32; ctx.strokeStyle = '#4a3f3b'; ctx.stroke();
+    ctx.save(); ctx.translate(0, -8); rp(); ctx.lineWidth = 6; ctx.strokeStyle = '#6e615b'; ctx.stroke(); ctx.restore();
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
     ctx.fillStyle = '#ffd98a'; ctx.fillRect(bx + 95, by - 190, 30, 30);
     ctx.globalCompositeOperation = 'lighter'; glow(ctx, bx + 110, by - 175, 90, 'rgba(255,210,120,0.6)'); ctx.globalCompositeOperation = 'source-over';
     // fence posts along the horizon
