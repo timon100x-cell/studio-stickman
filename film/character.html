@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Main Character Sheet</title>
+<style>
+  @font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 500 900; src: url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2); }
+  @font-face { font-family: "JetBrains Mono"; src: url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2); }
+  html, body { margin: 0; background: #000; }
+</style>
+<script type="importmap">{ "imports": { "three": "../node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="sheet" width="2400" height="1500"></canvas>
+<script type="module">
+// Reference sheet for the series' main character, drawn with the film's own stick.js.
+import { solve, drawFigure, STYLE, stand, sit, walk, run } from './js/stick.js';
+
+await Promise.all(['40px Anton', '900 40px Montserrat', '40px "JetBrains Mono"'].map(f => document.fonts.load(f)));
+const c = document.getElementById('sheet'), ctx = c.getContext('2d');
+const ME = STYLE.you;
+
+// draw a pose: (x, y) = ground point in px, k = px per metre
+function fig(pose, x, y, k, style = ME, silhouette = false) {
+  ctx.save();
+  ctx.setTransform(k, 0, 0, -k, x, y);
+  if (silhouette) ctx.filter = 'brightness(0)';
+  drawFigure(ctx, solve(pose), pose, style);
+  ctx.restore();
+}
+function panel(x, y, w, h, label, bg = ['#1b2234', '#07080c']) {
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, bg[0]); g.addColorStop(1, bg[1]);
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 8; ctx.strokeRect(x, y, w, h);
+  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '26px "JetBrains Mono"'; ctx.fillText(label, x + 24, y + h - 24);
+}
+
+ctx.fillStyle = '#0b0c10'; ctx.fillRect(0, 0, c.width, c.height);
+// title block
+ctx.fillStyle = '#fff'; ctx.font = '96px Anton'; ctx.fillText('MAIN CHARACTER', 40, 120);
+ctx.fillStyle = '#ffd23a'; ctx.font = '900 40px Montserrat'; ctx.fillText('YELLOW BEANIE + MOUSTACHE', 44, 180);
+ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.font = '26px "JetBrains Mono"';
+['cream body #efe7d4 · ink outline #141418', 'beanie #f2bd1d / band #d49b10 · moustache #3b2a20', 'dot eyes, no mouth, ever'].forEach((s, i) => ctx.fillText(s, 46, 232 + i * 36));
+
+// row 1: turnaround
+panel(40, 360, 520, 1100, 'FRONT');
+fig(stand({}), 300, 1300, 420);
+panel(580, 360, 520, 1100, 'PROFILE / WALK');
+fig(walk(0.12, 1), 820, 1300, 420);
+panel(1120, 360, 520, 1100, 'SEATED');
+fig(sit({ look: [0.4, 0] }), 1380, 1300, 420);
+
+// head close-ups (expressions)
+const heads = [
+  ['NEUTRAL', { eyes: 'open' }],
+  ['SCARED', { eyes: 'wide' }],
+  ['ASLEEP', { eyes: 'closed', headTilt: 0.25 }],
+  ['LOOKS AWAY', { eyes: 'open', look: [1, 0.2], headTilt: -0.1 }],
+];
+heads.forEach(([name, o], i) => {
+  const x = 1660 + (i % 2) * 360, y = 40 + Math.floor(i / 2) * 400;
+  panel(x, y, 340, 380, name);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, 340, 330); ctx.clip();
+  fig(stand(o), x + 170, y + 1300, 620);
+  ctx.restore();
+});
+
+// silhouette + phone-size readability
+panel(1660, 840, 340, 620, 'SILHOUETTE', ['#d9d4c7', '#bdb7a8']);
+fig(stand({}), 1830, 1400, 260, ME, true);
+panel(2020, 840, 340, 620, 'PHONE SIZE');
+fig(run(1.2, 1), 2120, 1380, 110);
+fig(stand({ eyes: 'wide' }), 2260, 1380, 70);
+ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '20px "JetBrains Mono"';
+ctx.fillText('still reads small', 2040, 900);
+
+window.sheetReady = true;
+</script>
+</body>
+</html>
