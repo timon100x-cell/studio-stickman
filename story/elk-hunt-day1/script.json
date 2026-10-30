@@ -122,7 +122,7 @@
     {
       "id": "L12",
       "shot": "almanac",
-      "clock": "4:58 PM",
+      "clock": "6:58 PM",
       "say": "Grandpa's almanac has a page about these woods.",
       "keys": [
         "almanac",
@@ -132,23 +132,23 @@
     {
       "id": "L13",
       "shot": "almanac_page",
-      "clock": "4:58 PM",
-      "say": "A fire nobody lit is not for you. Don't sit by it.",
-      "caption": "\"A fire nobody lit is not for you. Don't sit by it.\"",
+      "clock": "6:58 PM",
+      "say": "A fire still warm is not for you. Don't sit by it.",
+      "caption": "\"A fire still warm is not for you. Don't sit by it.\"",
       "keys": [
-        "nobody",
+        "warm",
         "sit"
       ],
       "note": [
-        "A FIRE NOBODY LIT",
-        "IS NOT FOR YOU.",
-        "DON'T SIT BY IT."
+        "A fire still warm",
+        "is not for you.",
+        "Don't sit by it."
       ]
     },
     {
       "id": "L14",
       "shot": "wade_sits",
-      "clock": "5:02 PM",
+      "clock": "7:02 PM",
       "say": "Wade is already sitting by it, warming his hands.",
       "keys": [
         "sitting",
@@ -158,7 +158,7 @@
     {
       "id": "L15",
       "shot": "cold_dark",
-      "clock": "5:20 PM",
+      "clock": "7:20 PM",
       "say": "It's dark. It's ten below. It's the only fire for miles.",
       "caption": "It's dark. It's 10 below. It's the only fire for miles.",
       "keys": [
@@ -169,7 +169,7 @@
     {
       "id": "L16",
       "shot": "treeline",
-      "clock": "5:21 PM",
+      "clock": "7:21 PM",
       "say": "Then, in the tree line, a branch snaps.",
       "keys": [
         "branch",
@@ -179,7 +179,7 @@
     {
       "id": "L17",
       "shot": "fire_flare",
-      "clock": "5:21 PM",
+      "clock": "7:21 PM",
       "say": "And the fire flares up. Like someone just fed it.",
       "keys": [
         "flares",
@@ -189,7 +189,7 @@
     {
       "id": "L18",
       "shot": "wade_stay",
-      "clock": "5:22 PM",
+      "clock": "7:22 PM",
       "say": "Wade won't look away from it. We stay, he says.",
       "keys": [
         "stay"
@@ -198,7 +198,7 @@
     {
       "id": "L19",
       "shot": "choice",
-      "clock": "5:22 PM",
+      "clock": "7:22 PM",
       "say": "Do you stay by the fire, or move camp?",
       "keys": [
         "stay",
@@ -208,7 +208,7 @@
     {
       "id": "L20",
       "shot": "endcard",
-      "clock": "5:22 PM",
+      "clock": "7:22 PM",
       "say": "Comment below. Follow for day two.",
       "caption": "Comment below. Follow for day 2.",
       "keys": [

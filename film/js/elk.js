@@ -6,7 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Figure, STYLE, stand, walk } from './stick.js';
-import { buildForest, setSky, setFire, setSnow, SPOT } from './forest.js';
+import { buildForest, setSky, setDay, setFire, setSnow, SPOT } from './forest.js';
 import * as O from './overlay.js';
 
 const OUT_W = 1080, OUT_H = 1920, FPS = 30;
@@ -149,7 +149,8 @@ const T_FLARE = wordT('L17', 'flares');
 function mood(t) {
   const n = t < cutOf(byId.L05) ? 0 : t < cutOf(byId.L15) ? 0.35 + 0.25 * clamp((t - cutOf(byId.L05)) / 25) : 1;
   const flare = t < T_FLARE ? 1 : 1 + 1.6 * Math.exp(-(t - T_FLARE) * 1.4) + 0.25;
-  return { night: n, flare };
+  const sun = t >= cutOf(byId.L03) && t < cutOf(byId.L05) ? 1 : 0; // the afternoon hike is bright and sunny
+  return { night: n, flare, sun };
 }
 
 // ---------- shots ----------
@@ -214,10 +215,12 @@ const SHOTS = {
     book.position.set(at[0] + 0.0 * side, 1.0, at[2] + 0.12);
     book.lookAt(camera.position.x, 1.3, camera.position.z); book.rotateX(-0.25);
   },
-  almanac_page(s) {
-    setCam([0.9, 1.25, 2.7], [0, 0.4, 0], 50, s.t, 0.004);
-    standAt(wade, WADE_STAND, { facing: faceTo(WADE_STAND, [0, 0, 0]) });
-    return { note: s.line.note, tint: 0.55 };
+  almanac_page(s) { // the almanac line, as a thought cloud over your head
+    setCam(lv([-2.35, 1.5, 4.6], [-2.3, 1.5, 4.4], s.u), [-1.9, 2.05, 1.25], 50, s.t, 0.004);
+    standAt(you, YOU_AT, { facing: 0, look: [0.4, 0.6], headTilt: -0.08 });
+    camera.updateMatrixWorld();
+    const h = new THREE.Vector3(YOU_AT[0], 2.05, YOU_AT[2]).project(camera);
+    return { thought: s.line.note, head: [(h.x + 1) / 2 * OUT_W, (1 - h.y) / 2 * OUT_H], tint: 0.8 };
   },
   wade_sits(s) { // Wade already sitting by the fire, warming his hands; you standing back
     setCam(lv([-3.4, 1.5, 4.4], [-3.2, 1.45, 4.1], s.u), [0, 0.6, 0.6], 50, s.t, 0.008);
@@ -282,6 +285,7 @@ function seek(t) {
       : { t, tl: t - shot.start, u: (t - shot.start) / (shot.end - shot.start), line };
     const m = mood(t);
     setSky(W, scene, m.night);
+    if (m.sun) setDay(W, scene);
     // the fire only exists once you reach the clearing
     const lit = t >= cutOf(byId.L05) ? 1 : 0;
     W.fire.visible = W.sparks.visible = !!lit; W.fireLight.visible = !!lit;
@@ -303,8 +307,9 @@ function seek(t) {
   O.hud(ctx, TL.episode, line.clock, TL.hud || '');
   if (opt.card) O.placeCard(ctx, (t - shot.start) / (shot.end - shot.start), opt.card);
   if (opt.note) O.note(ctx, (t - shot.start) / (shot.end - shot.start), opt.note);
+  if (opt.thought) O.thought(ctx, (t - shot.start) / (shot.end - shot.start), opt.thought, opt.head);
   if (opt.choice) O.choice(ctx, (t - choiceStart) / 3, t, ['STAY OR', 'MOVE CAMP?'], TL.choice || ['STAY', 'MOVE CAMP']);
-  else O.caption(ctx, line, t, opt.note ? 1500 : opt.capY || 1330);
+  else O.caption(ctx, line, t, opt.note ? 1500 : opt.thought ? 1720 : opt.capY || 1330);
 }
 
 window.seek = seek;

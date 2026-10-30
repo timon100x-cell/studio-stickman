@@ -263,3 +263,33 @@ export function note(ctx, u, lines) {
   lines.forEach((l, i) => { ctx.fillText(l.slice(0, Math.max(0, n)), -270, -120 + i * 120); n -= l.length; });
   ctx.restore();
 }
+
+// thought cloud above a character's head (head = [x, y] on screen), handwritten lines inside
+export function thought(ctx, u, lines, head = [W / 2, 900]) {
+  const s = back(u / 0.2);
+  if (s <= 0) return;
+  const cx = W / 2, cy = 470;
+  ctx.save();
+  // cloud: ink silhouette slightly bigger, cream fill on top = one clean outline around the union
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(s, s);
+  const puffs = [[-330, 10, 130], [-200, -110, 140], [0, -150, 160], [200, -110, 140], [330, 10, 130], [210, 130, 140], [0, 160, 150], [-210, 130, 140], [0, 0, 260]];
+  const blob = grow => { ctx.beginPath(); for (const [x, y, r] of puffs) { ctx.moveTo(x + r + grow, y); ctx.arc(x, y, r + grow, 0, 7); } ctx.fill(); };
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 40; ctx.fillStyle = INK; blob(9);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#f6f1e4'; blob(0);
+  ctx.fillStyle = '#2a1c10'; ctx.font = '700 86px Caveat'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const total = lines.join('').length; let n = Math.floor(total * clampU((u - 0.15) / 0.45));
+  lines.forEach((l, i) => { ctx.fillText(l.slice(0, Math.max(0, n)), 0, -95 + i * 95); n -= l.length; });
+  ctx.restore();
+  // trail of small bubbles from beside the head up to the cloud
+  const a = [head[0] + 170, head[1] - 20], z = [cx + 150, cy + 330];
+  for (let i = 0; i < 3; i++) {
+    const k = i / 2.4, d = clampU((u - i * 0.05) / 0.12);
+    if (d <= 0) continue;
+    const r = (14 + i * 10) * d;
+    ctx.beginPath(); ctx.arc(a[0] + (z[0] - a[0]) * k, a[1] + (z[1] - a[1]) * k, r, 0, 7);
+    ctx.fillStyle = '#f6f1e4'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  ctx.restore();
+}
+function clampU(x) { return Math.min(1, Math.max(0, x)); }

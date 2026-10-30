@@ -205,3 +205,14 @@ export function setSnow(W, t) {
   });
   p.needsUpdate = true;
 }
+
+// bright winter afternoon: blue sky, white sun, crisp shadows (overrides setSky)
+export function setDay(W, scene) {
+  const ctx = W.skyCtx, gr = ctx.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#3f7fd6'); gr.addColorStop(0.45, '#8cc0f2'); gr.addColorStop(0.53, '#dcecfb'); gr.addColorStop(1, '#c9d8ea');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, 4, 256); W.skyTex.needsUpdate = true;
+  W.stars.material.opacity = 0;
+  scene.fog.color.set('#cfe0f5'); scene.fog.near = 18; scene.fog.far = 85;
+  W.hemi.color.set('#d8ebff'); W.hemi.groundColor.set('#8a96a8'); W.hemi.intensity = 1.25;
+  W.moon.color.set('#fff2d6'); W.moon.intensity = 2.8;
+}
