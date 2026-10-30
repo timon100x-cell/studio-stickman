@@ -1,0 +1,226 @@
+{
+  "title": "THE ELK HUNT",
+  "series": "Gallow Creek",
+  "episode": 2,
+  "subtitle": "It Knows Your Name",
+  "upload_title": "The Elk Hunt, Day 2: You Stayed by the Fire",
+  "voice": "am_onyx",
+  "speed": 0.96,
+  "hud": "GALLOW CREEK · BACKCOUNTRY",
+  "branch": "STAY (Day 1 vote). MOVE CAMP swaps L01-L02 for the alt lines; everything from L03 on is shared.",
+  "choice": [
+    "ANSWER IT",
+    "WAKE WADE"
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "shot": "fire_3am",
+      "clock": "3:04 AM",
+      "say": "You stayed by the fire. At three AM, it's still burning.",
+      "caption": "You stayed by the fire. At 3 AM, it's still burning.",
+      "keys": [
+        "stayed",
+        "burning"
+      ],
+      "alt_move_camp": "You moved camp. Two miles in the dark. And in the new clearing, a fire is waiting."
+    },
+    {
+      "id": "L02",
+      "shot": "fire_unfed",
+      "clock": "3:04 AM",
+      "say": "Nobody has fed it in five hours.",
+      "keys": [
+        "nobody",
+        "five"
+      ],
+      "alt_move_camp": "Still warm. Burning like it was never put out."
+    },
+    {
+      "id": "L03",
+      "shot": "place_card",
+      "clock": "3:04 AM",
+      "say": "Gallow Creek, Montana. Night two.",
+      "keys": [
+        "gallow",
+        "two"
+      ],
+      "card": [
+        "GALLOW CREEK, MONTANA",
+        "NIGHT TWO"
+      ]
+    },
+    {
+      "id": "L04",
+      "shot": "tent_wade_asleep",
+      "clock": "3:05 AM",
+      "say": "Wade is asleep next to you, his orange cap pulled over his eyes.",
+      "keys": [
+        "asleep",
+        "cap"
+      ]
+    },
+    {
+      "id": "L05",
+      "shot": "tent_pole_tap",
+      "clock": "10:12 PM",
+      "say": "Before he dozed off, he tapped the tent pole goodnight. Two taps, then one. Like when you were kids.",
+      "keys": [
+        "two",
+        "one"
+      ],
+      "note": "flashback inset: Wade's glove taps the pole two-and-one (plant for Day 3)"
+    },
+    {
+      "id": "L06",
+      "shot": "wade_laughs_boots",
+      "clock": "10:12 PM",
+      "say": "He laughed at you for sleeping in your boots.",
+      "keys": [
+        "laughed",
+        "boots"
+      ]
+    },
+    {
+      "id": "L07",
+      "shot": "almanac_flashlight",
+      "clock": "3:06 AM",
+      "say": "You can't sleep. You open grandpa's almanac.",
+      "keys": [
+        "sleep",
+        "almanac"
+      ]
+    },
+    {
+      "id": "L08",
+      "shot": "almanac_page",
+      "clock": "3:06 AM",
+      "who": "grandpa",
+      "say": "If them woods ever learn yer name, don't you tell 'em nothin' else.",
+      "caption": "\"If them woods ever learn yer name, don't you tell 'em nothin' else.\"",
+      "keys": [
+        "name",
+        "nothin'"
+      ],
+      "note": [
+        "If them woods",
+        "ever learn yer name,",
+        "don't you tell 'em",
+        "nothin' else."
+      ]
+    },
+    {
+      "id": "L09",
+      "shot": "tent_listen",
+      "clock": "3:07 AM",
+      "say": "You close it. The fire crackles. The woods are dead quiet.",
+      "keys": [
+        "crackles",
+        "quiet"
+      ]
+    },
+    {
+      "id": "L10",
+      "shot": "treeline_dark",
+      "clock": "3:08 AM",
+      "say": "Then, from the trees, someone calls your name.",
+      "keys": [
+        "calls",
+        "name"
+      ]
+    },
+    {
+      "id": "L11",
+      "shot": "treeline_dark",
+      "clock": "3:08 AM",
+      "who": "wade_call",
+      "say": "Steff...",
+      "caption": "\"Steff...\"",
+      "keys": [
+        "steff"
+      ],
+      "note": "far off, reverb; voice to be picked at the shots gate"
+    },
+    {
+      "id": "L12",
+      "shot": "you_freeze",
+      "clock": "3:08 AM",
+      "say": "It's Wade's voice.",
+      "keys": [
+        "wade's"
+      ]
+    },
+    {
+      "id": "L13",
+      "shot": "wade_breathing",
+      "clock": "3:08 AM",
+      "say": "But Wade is right here. Asleep. You can hear him breathing.",
+      "keys": [
+        "here",
+        "breathing"
+      ]
+    },
+    {
+      "id": "L14",
+      "shot": "tent_wall_glow",
+      "clock": "3:09 AM",
+      "who": "wade_call",
+      "say": "Steff. Come sit with me.",
+      "caption": "\"Steff. Come sit with me.\"",
+      "keys": [
+        "sit"
+      ],
+      "note": "close, just outside the tent, no reverb"
+    },
+    {
+      "id": "L15",
+      "shot": "tent_wall_glow",
+      "clock": "3:09 AM",
+      "say": "It's closer now. It's by the fire.",
+      "keys": [
+        "closer",
+        "fire"
+      ]
+    },
+    {
+      "id": "L16",
+      "shot": "shadow_sits",
+      "clock": "3:09 AM",
+      "say": "On the tent wall, a shadow sits down in the firelight.",
+      "keys": [
+        "shadow",
+        "sits"
+      ]
+    },
+    {
+      "id": "L17",
+      "shot": "shadow_cap",
+      "clock": "3:09 AM",
+      "say": "It's wearing a cap.",
+      "keys": [
+        "cap"
+      ]
+    },
+    {
+      "id": "L18",
+      "shot": "choice",
+      "clock": "3:10 AM",
+      "say": "Do you answer it, so it stops? Or wake Wade, knowing he'll go out there?",
+      "keys": [
+        "answer",
+        "wake"
+      ]
+    },
+    {
+      "id": "L19",
+      "shot": "endcard",
+      "clock": "3:10 AM",
+      "say": "Comment below. Follow for day three.",
+      "caption": "Comment below. Follow for day 3.",
+      "keys": [
+        "comment",
+        "3"
+      ]
+    }
+  ]
+}
