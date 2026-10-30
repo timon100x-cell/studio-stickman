@@ -3,7 +3,7 @@
 
   "music": {
     "file": "music/tension_drone",
-    "gain_db": -13,
+    "gain_db": -14.5,
     "fade_in": 1.5,
     "fade_out": 2.0,
     "duck_db": 3,
