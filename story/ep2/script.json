@@ -1,0 +1,30 @@
+{
+  "title": "THE LAST TRAIN",
+  "episode": 2,
+  "voice": "am_onyx",
+  "speed": 1.0,
+  "lines": [
+    { "id": "L01", "shot": "step_off",    "clock": "11:59", "say": "Imagine you step off the last train, onto a station that doesn't exist.", "keys": ["station", "exist"] },
+    { "id": "L02", "shot": "platform_feet","clock": "11:59", "say": "Most of you said get off. So you did.", "keys": ["get", "off"] },
+    { "id": "L03", "shot": "train_leaves", "clock": "12:00", "say": "Midnight. The doors close behind you, and the train is gone.", "caption": "12:00. The doors close behind you, and the train is gone.", "keys": ["gone"] },
+    { "id": "L04", "shot": "blank_sign",   "clock": "12:00", "say": "The station sign is blank.", "keys": ["blank"] },
+    { "id": "L05", "shot": "speaker",      "clock": "12:01", "say": "A speaker crackles. It's the same voice from the train.", "keys": ["same", "voice"] },
+    { "id": "L06", "shot": "speaker_text", "clock": "12:01", "say": "Welcome. The rules still apply.", "keys": ["rules"], "ticker": "WELCOME. THE RULES STILL APPLY." },
+    { "id": "L07", "shot": "rule4",        "clock": "12:01", "say": "Rule number four. Never say your name out loud.", "keys": ["four", "name"], "rule": [4, "NEVER SAY YOUR NAME"] },
+    { "id": "L08", "shot": "tunnel_steps", "clock": "12:02", "say": "Footsteps echo from the tunnel.", "keys": ["footsteps"] },
+    { "id": "L09", "shot": "attendant_walk","clock": "12:02", "say": "A station attendant walks up to you with a clipboard.", "keys": ["clipboard"] },
+    { "id": "L10", "shot": "clipboard",    "clock": "12:03", "say": "Every name on it is crossed out.", "keys": ["crossed"] },
+    { "id": "L11", "shot": "clipboard_thumb","clock": "12:03", "say": "Except one.", "keys": ["one"] },
+    { "id": "L12", "shot": "who_are_you",  "clock": "12:03", "say": "He leans in. Who are you?", "keys": ["who"] },
+    { "id": "L13", "shot": "eyes_close",   "clock": "12:03", "say": "You say nothing.", "keys": ["nothing"] },
+    { "id": "L14", "shot": "rule5",        "clock": "12:04", "say": "Rule number five. Always answer the staff.", "keys": ["five", "staff"], "rule": [5, "ALWAYS ANSWER THE STAFF"] },
+    { "id": "L15", "shot": "point",        "clock": "12:04", "say": "So you point at the name on his clipboard.", "keys": ["point"] },
+    { "id": "L16", "shot": "thumb_moves",  "clock": "12:04", "say": "He moves his thumb. It's yours.", "keys": ["yours"] },
+    { "id": "L17", "shot": "says_name",    "clock": "12:05", "say": "And he reads it out loud.", "keys": ["loud"] },
+    { "id": "L18", "shot": "red_lights",   "clock": "12:05", "say": "Every light on the platform turns red.", "keys": ["red"] },
+    { "id": "L19", "shot": "ticket_office","clock": "12:06", "say": "The speaker calls your name from the ticket office.", "keys": ["ticket", "office"] },
+    { "id": "L20", "shot": "push_window",  "clock": "12:06", "say": "And waits.", "keys": ["waits"] },
+    { "id": "L21", "shot": "choice",       "clock": "12:06", "say": "Do you answer?", "keys": ["answer"], "choice": ["ANSWER", "STAY SILENT"] },
+    { "id": "L22", "shot": "endcard",      "clock": "12:06", "say": "Comment below. Follow for day three.", "caption": "Comment below. Follow for day 3.", "keys": ["comment", "3"] }
+  ]
+}
