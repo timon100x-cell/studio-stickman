@@ -197,7 +197,11 @@ def check_script(rep, script_path, film, cast_path):
 
     hits = [f"{l['id']}: '{w}'" for l in lines for w in BANNED if re.search(rf"\b{w}\b", l.get("say", ""), re.I)]
     rep.check(A, "no banned words (storytelling guide #9)", hits, warn=True)
-    rep.check(A, "first line starts 'Imagine you'", [] if lines[0].get("say", "").lower().startswith("imagine you") else [lines[0].get("say", "")], warn=True)
+    first = lines[0].get("say", "").lower()
+    if s.get("episode", 1) == 1:
+        rep.check(A, "first line starts 'Imagine you'", [] if first.startswith("imagine you") else [first], warn=True)
+    else:  # Day 2+ opens on yesterday's vote result ("You stayed by the fire.")
+        rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if first.startswith("you ") else [first], warn=True)
     end = lines[-1].get("say", "")
     rep.check(A, "end card ritual 'Comment below. Follow for day N.'", [] if re.match(r"Comment below\. Follow for day \w+\.", end) else [end], warn=True)
     return s
