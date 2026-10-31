@@ -1,40 +1,223 @@
 {
-  "_doc": "Sound design for THE LAST TRAIN Day 2 (GET OFF). Same refs as story/sound.json; reuses the Day 1 sound library (story/sound_sources.json), no new downloads.",
-
-  "music": {
-    "file": "music/fright_night",
-    "gain_db": -10,
-    "fade_in": 1.5,
-    "fade_out": 2.0,
-    "duck_db": 3,
-    "dips": [
-      { "at": { "word": ["L20", "reads"] }, "pre": 0.3, "dur": 1.2, "depth_db": -12 },
-      { "at": { "word": ["L21", "red"] }, "pre": 0.8, "dur": 0.15, "depth_db": -40 },
-      { "at": { "line": "L24" }, "pre": 0.6, "dur": 0.1, "depth_db": -30 }
-    ]
-  },
-
-  "voice_fx": { "L08": "intercom" },
-
-  "beds": [
-    { "file": "music/tension_drone", "gain_db": -24, "from": { "t": 0 }, "to": { "end": true }, "fade": 1.5 },
-    { "file": "sfx/train_rumble_loop", "gain_db": -22, "from": { "t": 0 }, "to": { "cut": "L06" }, "fade": 2.0 },
-    { "file": "sfx/station_ambience", "gain_db": -20, "from": { "cut": "L05" }, "to": { "cut": "L07" }, "fade": 1.5 },
-    { "file": "sfx/empty_station_wind", "gain_db": -24, "from": { "cut": "L06" }, "to": { "end": true }, "fade": 1.0 }
-  ],
-
-  "cues": [
-    { "sfx": "sfx/door_close",        "at": { "word": ["L03", "doors"] }, "offset": 0.2, "gain_db": -13 },
-    { "sfx": "sfx/intercom_crackle",  "at": { "word": ["L07", "crackles"] }, "gain_db": -12, "fx": "intercom" },
-    { "sfx": "sfx/intercom_chime",    "at": { "cut": "L08" }, "offset": -0.25, "gain_db": -14, "fx": "intercom" },
-    { "sfx": "sfx/rule_hit",          "at": { "cut": "L09" },              "gain_db": -9 },
-    { "sfx": "sfx/running_footsteps", "at": { "word": ["L10", "footsteps"] }, "gain_db": -15, "fx": "far", "until": { "cut": "L12" } },
-    { "sfx": "sfx/rule_hit",          "at": { "cut": "L16" },              "gain_db": -9 },
-    { "sfx": "sfx/tension_riser",     "at": { "line": "L19" },              "gain_db": -16, "until": { "word": ["L21", "red"] } },
-    { "sfx": "sfx/reveal_hit",        "at": { "word": ["L21", "red"] }, "offset": -0.1, "gain_db": -7 },
-    { "sfx": "sfx/fluorescent_flicker","at": { "word": ["L21", "red"] }, "offset": 0.1, "gain_db": -14 },
-    { "sfx": "sfx/intercom_crackle",  "at": { "word": ["L22", "calls"] }, "gain_db": -14, "fx": "intercom" },
-    { "sfx": "sfx/heartbeat",         "at": { "line": "L24" }, "offset": -0.4, "gain_db": -12, "until": { "word": ["L25", "follow"] } },
-    { "sfx": "sfx/end_hit",           "at": { "word": ["L25", "follow"] }, "offset": -0.1, "gain_db": -10 }
+ "_doc": "Sound design for THE LAST TRAIN Day 2 (GET OFF). Same refs as story/sound.json; reuses the Day 1 sound library (story/sound_sources.json), no new downloads.",
+ "music": {
+  "file": "music/fright_night",
+  "gain_db": -9.5,
+  "fade_in": 1.5,
+  "fade_out": 2.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "word": [
+      "L20",
+      "reads"
+     ]
+    },
+    "pre": 0.3,
+    "dur": 1.2,
+    "depth_db": -12
+   },
+   {
+    "at": {
+     "word": [
+      "L21",
+      "red"
+     ]
+    },
+    "pre": 0.8,
+    "dur": 0.15,
+    "depth_db": -40
+   },
+   {
+    "at": {
+     "line": "L24"
+    },
+    "pre": 0.6,
+    "dur": 0.1,
+    "depth_db": -30
+   }
   ]
+ },
+ "voice_fx": {
+  "L08": "intercom"
+ },
+ "beds": [
+  {
+   "file": "music/tension_drone",
+   "gain_db": -24,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/train_rumble_loop",
+   "gain_db": -22,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "cut": "L06"
+   },
+   "fade": 2.0
+  },
+  {
+   "file": "sfx/station_ambience",
+   "gain_db": -20,
+   "from": {
+    "cut": "L05"
+   },
+   "to": {
+    "cut": "L07"
+   },
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/empty_station_wind",
+   "gain_db": -24,
+   "from": {
+    "cut": "L06"
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 1.0
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/door_close",
+   "at": {
+    "word": [
+     "L03",
+     "doors"
+    ]
+   },
+   "offset": 0.2,
+   "gain_db": -13
+  },
+  {
+   "sfx": "sfx/intercom_crackle",
+   "at": {
+    "word": [
+     "L07",
+     "crackles"
+    ]
+   },
+   "gain_db": -12,
+   "fx": "intercom"
+  },
+  {
+   "sfx": "sfx/intercom_chime",
+   "at": {
+    "cut": "L08"
+   },
+   "offset": -0.25,
+   "gain_db": -14,
+   "fx": "intercom"
+  },
+  {
+   "sfx": "sfx/rule_hit",
+   "at": {
+    "cut": "L09"
+   },
+   "gain_db": -9
+  },
+  {
+   "sfx": "sfx/running_footsteps",
+   "at": {
+    "word": [
+     "L10",
+     "footsteps"
+    ]
+   },
+   "gain_db": -15,
+   "fx": "far",
+   "until": {
+    "cut": "L12"
+   }
+  },
+  {
+   "sfx": "sfx/rule_hit",
+   "at": {
+    "cut": "L16"
+   },
+   "gain_db": -9
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "line": "L19"
+   },
+   "gain_db": -16,
+   "until": {
+    "word": [
+     "L21",
+     "red"
+    ]
+   }
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "word": [
+     "L21",
+     "red"
+    ]
+   },
+   "offset": -0.1,
+   "gain_db": -7
+  },
+  {
+   "sfx": "sfx/fluorescent_flicker",
+   "at": {
+    "word": [
+     "L21",
+     "red"
+    ]
+   },
+   "offset": 0.1,
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/intercom_crackle",
+   "at": {
+    "word": [
+     "L22",
+     "calls"
+    ]
+   },
+   "gain_db": -14,
+   "fx": "intercom"
+  },
+  {
+   "sfx": "sfx/heartbeat",
+   "at": {
+    "line": "L24"
+   },
+   "offset": -0.4,
+   "gain_db": -12,
+   "until": {
+    "word": [
+     "L25",
+     "follow"
+    ]
+   }
+  },
+  {
+   "sfx": "sfx/end_hit",
+   "at": {
+    "word": [
+     "L25",
+     "follow"
+    ]
+   },
+   "offset": -0.1,
+   "gain_db": -10
+  }
+ ]
 }
