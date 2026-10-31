@@ -342,6 +342,15 @@ const SHOTS = {
     double.set(stand({ look: [0, 0] }), [DOOR_X - 0.25, 0, -4.3], camera);
     return { doors: eio(s.tl / 1.2) };
   },
+  thumb(s) { // ?thumb=1: thumbnail, you on the bench, the black runner in the window behind you
+    setCam([-5.0, 0.95, -1.2], [-5.1, 1.2, 0.86], 74, 0, 0);
+    W.bag.position.set(...BAG_SEAT);
+    const side = sgn(screenSide(YOU, [1, 0]));
+    you.set(sit({ eyes: 'wide', look: [side, 0.1], headTilt: -side * 0.1 }), YOU, camera, true);
+    runner.set(stand({ look: [0, 0] }), [-4.3, -0.25, 2.05], camera);
+    W.runLight.position.set(-4.3, 1.3, 2.25); W.runLight.intensity = 7;
+    return { tint: 1 };
+  },
   choice(s) {
     setCam(lv([DOOR_X, 1.4, 0.7], [DOOR_X, 1.35, 0.1], eout(s.u)), [DOOR_X, 1.2, -3], 56, s.t, 0.006);
     double.set(stand({ look: [0, 0] }), [DOOR_X - 0.25, 0, -4.3], camera);
@@ -368,6 +377,16 @@ function seek(t) {
   // defaults: bag is wherever time says it is; doors closed
   placeBag(t);
   let opt = {};
+  if (q.get('thumb')) {
+    renderer.toneMappingExposure = 1.1;
+    applyLights(0, camera); const o = SHOTS.thumb({ t: 0, tl: 0, u: 0 }); applyLights(0, camera, true);
+    drawLed(W, 'LINE 4', 104);
+    lens.uniforms.frame.value = 1; lens.uniforms.fisheye.value = 0; lens.uniforms.tint.value.set(1, 1, 1);
+    composer.render();
+    ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+    O.thumbTitle(ctx, q.get('day') || '1', q.get('title') || TL.title);
+    return;
+  }
   if (shot.name !== 'endcard') {
     const s = shot.name === 'choice'
       ? { t, tl: t - choiceStart, u: (t - choiceStart) / (T_END - choiceStart - 2), line }
