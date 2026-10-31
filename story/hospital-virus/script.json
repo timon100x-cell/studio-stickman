@@ -4,8 +4,8 @@
  "voice": "am_onyx",
  "speed": 1.2,
  "choice": [
-  "RUN TO THE STADIUM",
-  "TAKE THE NORTH ROAD"
+  "SAVE THE KIDS",
+  "SAVE YOURSELF"
  ],
  "lines": [
   {
@@ -964,12 +964,10 @@
    "id": "L083",
    "day": "DAY 10: NOON",
    "shot": "choice",
-   "say": "Do you run to the stadium to save those kids... or take the north road and live?",
+   "say": "Do you run to the stadium and save those kids... or take the north road and save yourself?",
    "keys": [
-    "stadium",
-    "north",
-    "road",
-    "live"
+    "kids",
+    "yourself"
    ],
    "gap": 0.7
   },

@@ -169,7 +169,7 @@ def main():
     # ---- music: looped bed, ducked under the voice, with dips ----
     music = np.zeros((N, 2), np.float32)
     m = snd.get("music")
-    if m and (clip := load(m["file"])) is not None:
+    if m and (clip := load(m["file"], m.get("fx"))) is not None:
         place(music, clip, 0, db(m.get("gain_db", -13)), length=tl["duration"], loop=True, fade=0.05)
         fi, fo = int(m.get("fade_in", 1) * SR), int(m.get("fade_out", 2) * SR)
         music[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]

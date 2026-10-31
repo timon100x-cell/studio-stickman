@@ -1195,8 +1195,8 @@ function choiceCard(u, t) {
   const k = back(u / 0.2);
   ctx.save(); ctx.translate(OUT_W / 2, 250); ctx.scale(k, k);
   ctx.font = '120px Anton'; ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
-  ctx.strokeText('SAVE THE KIDS', 0, 0); ctx.fillStyle = '#fff'; ctx.fillText('SAVE THE KIDS', 0, 0);
-  ctx.strokeText('OR LIVE?', 0, 130); ctx.fillStyle = YELLOW; ctx.fillText('OR LIVE?', 0, 130);
+  ctx.strokeText('THE KIDS', 0, 0); ctx.fillStyle = '#fff'; ctx.fillText('THE KIDS', 0, 0);
+  ctx.strokeText('OR YOURSELF?', 0, 130); ctx.fillStyle = YELLOW; ctx.fillText('OR YOURSELF?', 0, 130);
   ctx.restore();
   const pill = (x, label, col, d) => {
     const s = back((u - d) / 0.2); if (s <= 0) return;
@@ -1205,7 +1205,7 @@ function choiceCard(u, t) {
     ctx.fillStyle = col; rr(-pw / 2, -55, pw, 110, 55); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, 4); ctx.restore();
   };
-  const [a, b] = TL.choice || ['RUN TO THE STADIUM', 'TAKE THE NORTH ROAD'];
+  const [a, b] = TL.choice || ['SAVE THE KIDS', 'SAVE YOURSELF'];
   pill(OUT_W / 2 - 440, a, '#22b04b', 0.15);
   pill(OUT_W / 2 + 440, b, '#e0302a', 0.25);
   if (u > 0.35) { ctx.fillStyle = `rgba(255,255,255,${0.75 + 0.25 * Math.sin(t * 6)})`; ctx.font = '700 34px "JetBrains Mono"'; ctx.fillText('COMMENT BELOW ↓', OUT_W / 2, 900); }

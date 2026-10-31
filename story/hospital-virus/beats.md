@@ -4,7 +4,7 @@
 almost everyone and only a few survived. Some are infected, zombie-like but smart. Animals aren't
 affected, and some have started talking because of the virus.
 **Format:** 16:9, a cold open plus Day 1-10 with titled day cards. 82 lines, 885 words, about 6 min at 1.2x.
-**Ending:** a vote, RUN TO THE STADIUM / TAKE THE NORTH ROAD. Part 2 follows the winner.
+**Ending:** a vote, SAVE THE KIDS / SAVE YOURSELF. Part 2 follows the winner.
 
 ## The turn (one sentence, Day 7, about 70%)
 The rescue broadcast is the infected. They taught themselves to talk, just like the animals, and the

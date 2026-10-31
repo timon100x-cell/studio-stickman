@@ -115,7 +115,7 @@ Narrator unless marked. Shot names in brackets.
 - And on the other side of the city, the north road. Empty. For the first time in weeks, nobody is guarding it.  _[north_road]_
 - **BEEPER (crow):** Go. Woods. Live.  _[beeper_live]_
 - The stadium is two miles away. You can barely run a hundred metres.  _[stadium_far]_
-- Do you run to the stadium to save those kids... or take the north road and live?  _[choice]_
+- Do you run to the stadium and save those kids... or take the north road and save yourself?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_
 
-**Vote:** RUN TO THE STADIUM / TAKE THE NORTH ROAD
+**Vote:** SAVE THE KIDS / SAVE YOURSELF
