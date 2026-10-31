@@ -1,77 +1,68 @@
-# The Night Nurse (long-form): beat sheet
+# Visiting Hours (long-form): beat sheet
 
-**Format:** one long-form video (16:9), Day 1 to Day 10 as chapters, each opening on a "DAY N" card.
-**Length:** 99 lines, 1,099 words. At the usual 1.2x voice speed that is about 6.7 min with pauses,
-about 7 min with the day cards. At normal 1.0x speed it would be about 8 min.
-**Ending:** a vote (Part 2 follows the winning choice). Easy to change to a closed ending if you prefer.
+**Format:** one 16:9 video. A cold open, then Day 1 to Day 10, each with a title card ("Day 4: The Roof").
+**Length:** 96 lines, 922 words, about 6 min at the usual 1.2x voice speed with pauses and day cards.
+**Ending:** a vote, OPEN THE DOOR / KEEP IT SHUT. Part 2 follows the winning choice.
+(Variation C, picked by timon on 2026-10-31. A and B are in `variations/`.)
 
-## The turn (one sentence)
-The "nurse" who has been caring for you every night is Theo, the boy you have been protecting:
-a patient left behind when the hospital closed in 1994, still waiting for Nurse June, and every patient
-he has looked after "went home" on Day 10. (Day 9, last third of the video.)
+## The turn (one sentence, Day 7, about 70%)
+The cold voice on the speakers was protecting you. It's a 1994 tape left by a night sister. The friendly
+people outside are what the hospital was sealed against, and you let them see you when you waved from the roof.
 
-## The engine
-- **The whiteboard** by your bed is the day counter *inside the story*. Every morning someone has
-  updated it. On Day 5 the "Your nurse is" line gets filled in. On Day 10 it says THEO.
-- **The heart monitors** beep with nobody attached. They speed up when Theo is near. (He is near on
-  Day 1, Day 2's tray, Day 6 "his monitor is racing", Day 7 basement, Day 8 night, Day 9 office.)
-- **Survival problems** give each day a job, like the long-form channels do: water, getting noticed,
-  an injury, seeing who comes, a person, medicine, staying awake, the locked door.
+## Why Steff stays
+1. **Weak:** a head injury. The room swings, and he has to go down the stairs sitting (Day 1). He's clear-headed by Day 4.
+2. **Sealed:** the front doors are chained and padlocked *from the inside* with no key, and every window has a steel shutter.
+3. **Someone to protect:** Nell, 10, from Day 2. She wants her dad, who knocks every night.
 
-## Fair-play clues (a rewatch pays off)
-| Clue | Planted | Paid off |
+## Fair-play clues (a rewatch pays off; pin "first clue at 0:xx")
+| Clue | Where | What it really means |
 |---|---|---|
-| The "3" on the board is written backwards | Day 3 | Theo's backwards E (Day 6), Day 9 |
-| Stitches tied in little bows, a smiling-sun sticker | Day 4 | Theo's drawing has a sun on your hand (Day 6), sticker sheet + thread (Day 9) |
-| The nurse line says "Me" | Day 5 | Day 10: "Your nurse is Theo" |
-| Bare footprints (drawn small on screen, never said) | Day 5 | Day 8: soft steps, no shoes |
-| Theo hums a song | Day 6 | The night visitor hums it (Day 8). You blame June. |
-| Theo's monitor is racing when you meet | Day 6 | Monitors race whenever the visitor is near |
-| Hospital closed in 1994 | Day 3 | Theo admitted the week it closed (Day 9) |
+| The chain is on the *inside* ("whoever locked them is still in here") | Day 1 | It was locked to keep things out, not you in |
+| One link worn bright, scraping at night | Day 1, 6, 9 | They have been working at the chain from outside |
+| The voice says "visitors", never "patients" | Every PA line | The warning is about the people outside |
+| Everyone on the street looks up at once | Day 4 | They aren't people. Now they've seen you |
+| The friendly man wants the key from "the woman upstairs" | Day 5 | They need you to open the door yourself (Day 7 log) |
+| "Visiting hours are over" sounds kind | Day 9 | The viewer's feeling flips before the choice |
 
 ## Beats (but / therefore)
-| Day | Beat | Wrong detail | Open question |
-|---|---|---|---|
-| 1 | Wake up; monitor beeps, not hooked to you; pull the plug, it keeps going | odd → impossible | Who is it beeping for? |
-| 1 | Board: Day 1, nurse blank. Ward made up, pen still on chart. **But** the doors are chained from outside. **Therefore** you call for help; the phone on your own ward rings | impossible | Who's up there? |
-| 2 | Board says Day 2 and you didn't change it. Water runs out, **therefore** you raid a vending machine. **But** a tray of steaming soup has your name, and follows you to your bed | active | Who is feeding you? |
-| 3 | Backwards 3. You need to be seen, **therefore** the roof. A man looks right at you **but** walks on. The sign: closed 1994 | impossible | How were the beds made this morning? |
-| 4 | Deep cut, no bandages anywhere, **but** you wake up stitched, knots in bows, a sun sticker | active (it touched you) | Why didn't you wake? |
-| 5 | Board: "Your nurse is: ME". **Therefore** a powder trap. Bare footprints walk in and stand by your bed a long time | active | What did it watch you for? |
-| 6 | Crying upstairs: Theo, 7 or 8, waiting for Nurse June, "back on day ten". His advice: pretend to sleep. **But** his drawing knows about the sun on your hand, and his E is backwards | a person (stakes) | Can you get him out too? |
-| 7 | Theo's fever, **therefore** the dark basement. Medicine found, **but** dozens of old whiteboards, all "Day 10", all in your board's handwriting. A monitor starts racing in the dark | backpack: Day 10 is a deadline | What happens on Day 10? |
-| 8 | Two days left, **therefore** you pretend to sleep. Beeps climb 60, 70, 90. Cold fingers take your pulse, marker squeaks, Theo's song. You blame June. Theo's bed is empty | active, closest yet | Did she take him? |
-| 9 | Theo is back. **Therefore** you break into Staff Only. His chart: admitted 1994. June's note: "Back on day ten." She never came. **But** the markers, the stickers, the bows are here. The backwards 3. The backwards E. **TURN** (slow, short lines). Theo in the doorway | the reveal | What will he do? |
-| 10 | You wake in bed, not knowing how. Board: YOUR NURSE IS: THEO. He holds the front-door key: "Everybody goes home on day ten." Every monitor beats at once. The eraser would make it Day 1 again | final image: his small cold hand | **Take his hand, or wipe the board?** |
+| Part | Beat | Open question |
+|---|---|---|
+| Cold open | Monitor beeps unplugged. **But** a cold voice says don't open the doors. Board: doors open Day 10 | Who's keeping you in, and what happens on Day 10? |
+| Day 1 | Too weak to walk, **therefore** a whole day to get downstairs. Chained from inside, shutters, bright link, scraping | Who is still in here? What's scraping? |
+| Day 2 | No water, **therefore** you search and find Nell, who knows the working tap. She waits for her dad | Is her dad coming? |
+| Day 3 | Dad knocks. **But** the voice forbids it. Nell: "I hate you" | Why stop a girl's dad? (viewer sides against the voice) |
+| Day 4 | You signal from the roof. **But** the whole street looks up at once. Then a second voice knows your name | Who are they? |
+| Day 5 | The friendly man promises rescue, **but** you need the key, and the voice says stay away | Who do you trust? |
+| Day 6 | Bolt cutters found (progress). **But** the voices multiply, all happy, and the link is rubbed all night | Cut the chain at sunrise? |
+| Day 7 | **TURN.** The PA room is empty: a 1994 tape and a log. "They sound like the people you love." You waved. **Therefore** you run to Nell. **But** the cutters are gone | Did she open it? |
+| Day 8 | Nell at the doors. You take the cutters (she bites). You drop them down the lift shaft. Cost: no way out for you either | Can the chain hold? |
+| Day 9 | The link is nearly through, **therefore** a bed barricade. Nell: "What if it really is him?" The voice sounds kind | What if he's real? |
+| Day 10 | The link snaps. Silence. Then only Dad, sobbing: "I'm real." Nell holds your hand | **Open the door, or keep it shut?** |
 
-**Both choices cost something.** Take his hand: you leave, but every name in the basement "went home"
-too, and the man outside looked straight through you. Wipe the board: you stay safe for ten more
-days, trapped, with Theo, and he waits again.
+**Both choices cost something.** Keep it shut: you're sealed in for good with no way out, and if he's
+real, Nell's dad goes home without her. Open it: everything in Ada's log says what's outside isn't people.
 
-## Checklist (story/storytelling-guide.md)
-1. Turn in one sentence, in the last third: yes (Day 9 of 10, ~75% through).
-2. First line wrong, first frame shows it: your opening line is setup ("deserted hospital"), so the
-   wrongness lands in line 2-3 (beeping monitor with dangling wires, ~4 s). **The first frame shows
-   the monitor beeping with the wires hanging loose**, so the hook works with the sound off.
-3. First wrong detail by ~8 s: yes (~5 s), impossible by ~9 s (plug pulled, still beeping).
-4. But/therefore: checked in the table above; no "and then" joins.
-5. Open question at every point: yes; each day ends on a small cliff.
-6. You act every day (pull plug, call, smash, climb, trap, fetch medicine, fake sleep, break lock).
-   Theo wants June to come back; that want drives the ending.
-7. Escalation: odd (beeps) → impossible (unplugged, phone, closed 1994) → active (follows you,
-   stitches you, takes your pulse, names itself).
-8. No vouching lines found.
-9. No banned words (checked: creepy, scary, terrifying, eerie, suddenly).
-10. The turn gets the most short lines in a row (Day 9: "She never came back." / "The backwards three." /
-    "The backwards E.").
-11. Both choices cost; the last image before the question is his small cold hand.
-12. Length: long-form, so the 160-175 word target doesn't apply; 1,099 words ≈ 7 min.
-13. Nothing borrowed: no zombies, no lockdown supplies run, no numbered rules, no train, no mother,
-    no name list (the basement boards are one name each, shown not read out), no doubles of Steff.
+## Checklist (story/storytelling-guide.md, plus the long-form research)
+1. Turn in one sentence, at about 70% (end of Day 7): yes.
+2. Opens with your line. Wrong by line 2 (wires loose); the first frame is the monitor with hanging wires.
+3. Promise and deadline in the first 30 s: "Doors open: Day 10" plus a voice forbidding it (about 20 s).
+4. But/therefore: see the table. No "and then" joins.
+5. An open question at every point; each day ends on a tease line.
+6. You act every day (crawl down, search, hold Nell back, signal, answer, find the cutters, break into PA, take the cutters, barricade). Nell wants her dad. The voices want in. Ada wants you safe.
+7. Escalation: odd (beeping, a voice) → impossible (the street looks up at once) → active (voices know your name, the link wears through).
+8. No vouching lines.
+9. No banned words (creepy, scary, terrifying, eerie, suddenly): checked.
+10. The turn gets the most short lines in a row (Day 7: "Nobody's there." / "You think of the roof." / "You waved.").
+11. Both choices cost. The last image is Nell holding your hand while every monitor beeps.
+12. Long-form length: about 6 min (timon OK'd 6 min).
+13. Nothing borrowed: no zombies, no survival-science, no cut/flour trap/footprints (PresiFlicks), no "X Days Trapped in a Hospital" title (Sketchy Survival). No train, rules list, mother, name list or doubles (Last Train).
 
-## Notes for later gates (not needed now)
-- **Theo's voice:** our voice engine has no child voice. Options at the shots gate: a female Kokoro
-  voice pitched up, with samples for you to pick.
-- **Steff's look:** works with the beanie or the straw hat.
-- **Render:** 16:9 and ~7 min means new hospital sets and a long render (roughly 2 to 3 hours, run
-  in chunks).
+## Voices needed (samples at the next gate)
+| who | Character | Suggestion |
+|---|---|---|
+| (narrator) | You | am_onyx, as always |
+| ada | Sister Ada on the PA, an old tape | A female voice, slightly slow, with a tape/speaker filter (crackle, band-pass) |
+| nell | Nell, 10 | A female voice pitched up |
+| dad | Nell's dad, warm and hoarse | A male voice, through-the-shutter filter (muffled) |
+| man | The friendly man | A different male voice, same muffled filter |
+| crowd | "You waved at us" | All the outside voices layered |

@@ -1,135 +1,135 @@
-# The Night Nurse: full script (read-through)
+# Visiting Hours: full script (read-through)
 
-Narrator unless marked THEO. Shot names in brackets.
+Narrator unless marked. Shot names in brackets.
 
 
-## DAY 1
+## COLD OPEN
 
 - Imagine you wake up in a deserted hospital.  _[opener_monitor]_
-- The heart monitor next to your bed is beeping. Steady. Sixty beats a minute.  _[monitor_close]_
-- But the wires aren't stuck to you. They hang off the bed, touching nothing.  _[leads_dangle]_
-- You pull the plug out of the wall.  _[pull_plug]_
-- It keeps beeping.  _[plug_beep]_
-- Holloway General. Ward Four.  _[place_card]_
-- There's a band on your wrist. Your name, in neat pen. Steff.  _[wristband]_
-- And on the wall, a whiteboard. Today is Day One. Your nurse is... blank.  _[board_d1]_
-- You walk the ward. Twelve beds. All made. Fresh pillows, tight corners.  _[ward_beds]_
-- On the desk, a chart is half filled in. The pen is still on the page.  _[desk_chart]_
-- Downstairs, the front doors are chained shut. From the outside.  _[front_doors]_
-- The phone on the front desk still has a dial tone. You call for help.  _[desk_phone]_
-- Somewhere above you, a phone starts ringing.  _[phone_rings_up]_
-- It's the phone at the nurses' station. On your ward.  _[ward_phone]_
-- You don't go up to answer it. You sleep with your back to the wall, and the monitor beeps until morning.  _[night1]_
+- The heart monitor next to your bed is beeping. But the wires aren't stuck to you.  _[monitor_loose]_
+- You pull the plug. It keeps beeping.  _[pull_plug]_
+- Then the speakers in the ceiling click on. A woman's voice. Calm. Cold.  _[speaker_ceiling]_
+- **ADA (PA):** Visiting hours are over. Do not open the doors to visitors.  _[pa_warning]_
+- On the whiteboard, in red marker. Day One. Doors open: Day Ten.  _[board_d1]_
+- In ten days, those doors open. And somebody really doesn't want you near them.  _[promise]_
+- Visiting Hours.  _[title_card]_
 
-## DAY 2
+## DAY 1: THE CHAIN
 
-- You wake up, and the board says Day Two. You didn't change it.  _[board_d2]_
-- First problem. Water. The taps cough out brown water, then nothing.  _[taps_dry]_
-- On floor two, a vending machine still has power. You smash the glass with a fire extinguisher.  _[vending_smash]_
-- Six bottles of water. Crackers. A handful of chocolate bars. Enough for a few days.  _[vending_loot]_
-- But in the cafeteria, one table is set. One tray. Soup. Still steaming.  _[cafeteria_table]_
-- A folded card beside the spoon says Steff.  _[name_card]_
-- You leave it. You eat crackers on the stairs, where you can see both doors.  _[stairs_eat]_
-- When you get back to your room, the tray is waiting on your bed.  _[tray_on_bed]_
-- The soup is still steaming.  _[soup_steam]_
-- And the monitor is beeping a little faster.  _[monitor_faster]_
+- Holloway General. Ward Two.  _[place_card]_
+- Your head is wrapped in a bandage. When you stand, the room swings like a boat.  _[head_bandage]_
+- It takes you all day to get downstairs, one step at a time, sitting down.  _[stairs_sitting]_
+- The front doors are chained. Padlocked. From the inside.  _[front_doors]_
+- Whoever locked them is still in here.  _[inside_hit]_
+- Every window has a steel shutter, pulled down to the floor.  _[shutters]_
+- The chain is thick and rusty. But one link is worn bright, like something has been rubbing at it.  _[bright_link]_
+- At six o'clock, the speakers click on again.  _[six_oclock]_
+- **ADA (PA):** Visiting hours are over.  _[pa_six]_
+- That night, from downstairs, a soft scraping. Metal on metal.  _[night_scrape]_
 
-## DAY 3
+## DAY 2: NELL
 
-- The board says Day Three. Except the three is written backwards.  _[board_d3]_
-- Second problem. Nobody knows you're here. So you head for the roof.  _[roof_plan]_
-- Above floor four, the stairwell lights are dead. You climb by touch, counting steps.  _[stairwell_dark]_
-- The roof door opens onto wind... and the city. Buses. Traffic lights. Windows glowing.  _[roof_city]_
-- Across the road, a man is walking his dog. You shout. You wave both arms.  _[street_man]_
-- He looks right at the hospital. Right at you.  _[man_looks]_
-- And keeps walking.  _[man_walks]_
-- Then you see the fence around the car park. And the sign on it.  _[fence_sign]_
-- Holloway General. Closed. Nineteen ninety-four.  _[sign_close]_
-- The beds downstairs were made this morning.  _[beds_memory]_
+- First problem. Water. The taps on your ward are dry.  _[taps_dry]_
+- You follow a sound down the corridor. Crunching.  _[crunching]_
+- In the playroom, a girl is eating cereal straight from the box. Ten, maybe. Red wellies.  _[nell_cereal]_
+- **NELL:** You're the one who was asleep.  _[nell_asleep]_
+- Her name is Nell. She came in the night of the storm. She doesn't know where everybody went.  _[nell_storm]_
+- She shows you the kitchen tap that still works, and where the biscuits are.  _[nell_tap]_
+- **NELL:** My dad's coming to get me. He comes to the window every night.  _[nell_dad]_
+- That's two of you to get out now.  _[two_of_you]_
 
-## DAY 4
+## DAY 3: THE KNOCK
 
-- On the way down, in the dark, your hand goes through a broken window. A deep cut, right across the palm.  _[hand_cut]_
-- There are no bandages on the ward. Every drawer is empty. You wrap it in your sleeve.  _[drawers_empty]_
-- You fall asleep holding it closed.  _[sleep_holding]_
-- When you wake up, your hand is stitched. Seven neat stitches. Every knot tied in a little bow.  _[hand_stitched]_
-- And on the bandage, a sticker. A smiling sun.  _[sun_sticker]_
-- Someone sat on your bed... held your hand... and you didn't wake up.  _[bed_dent]_
+- That night, three slow knocks on the shutters downstairs.  _[three_knocks]_
+- A man's voice. Warm. A little hoarse.  _[dad_voice_intro]_
+- **DAD (outside):** Nell? Nell, sweetheart, it's Daddy. Open the door.  _[dad_open]_
+- Nell is out of bed before you can stop her.  _[nell_runs]_
+- The speakers click on, louder than ever.  _[pa_loud]_
+- **ADA (PA):** Do not open the doors to visitors.  _[pa_d3]_
+- **NELL:** I hate you! I hate you!  _[nell_hate]_
+- You hold her until she stops shaking. Whoever that woman is, she's keeping a little girl from her dad.  _[you_hold]_
 
-## DAY 5
+## DAY 4: THE ROOF
 
-- Day Five. And this time, the nurse line is filled in.  _[board_d5]_
-- One word. Me.  _[board_me]_
-- Third problem. You need to see who comes at night. You find baby powder in maternity and pour it across the doorway.  _[powder_plan]_
-- You try to stay awake. Somewhere after midnight, the beeping puts you under.  _[stay_awake]_
-- In the morning, there are footprints in the powder. Bare feet.  _[footprints]_
-- They walk in, stop beside your bed...  _[prints_stop]_
-- ...and stand there. The powder is pressed flat. They stood there a long time.  _[prints_flat]_
+- Your head is clear now. Second problem. Get someone to come for you.  _[roof_plan]_
+- You climb to the roof. The city is right there. Buses. Lights. A man walking his dog.  _[roof_city]_
+- You wave both arms.  _[wave]_
+- He stops. He looks up. He waves back.  _[man_waves]_
+- Then the woman behind him stops. And the cyclist. And the people at the bus stop.  _[others_stop]_
+- Every person on that street turns and looks up at you. All at once.  _[all_look]_
+- Then they all walk on.  _[walk_on]_
+- That night, there's a second voice at the shutters.  _[second_voice]_
+- It knows your name.  _[knows_name]_
 
-## DAY 6
+## DAY 5: THE FRIENDLY MAN
 
-- On day six, you hear crying. Upstairs. The children's ward.  _[crying_hall]_
-- A boy in a hospital gown sits on a bed, knees up. Seven, maybe eight. His monitor is racing.  _[theo_bed]_
-- **THEO:** "Are you new?"  _[theo_new]_
-- His name is Theo. He's been here a long time. He doesn't know how long.  _[theo_name]_
-- **THEO:** "I'm waiting for Nurse June. She's coming back on day ten. She promised."  _[theo_june]_
-- **THEO:** "She comes at night. Just pretend you're asleep. She gets sad if you're awake."  _[theo_warn]_
-- He gives you a drawing. You, in your bed, with a sun on your hand.  _[theo_drawing]_
-- He signs it Theo. The E is backwards.  _[theo_sign]_
-- That night, he sleeps in the bed next to yours, and hums himself to sleep. A song you don't know.  _[theo_hum]_
+- **FRIENDLY MAN (outside):** Steff? Saw you on the roof, mate. Hang on. We're getting you out.  _[man_saw]_
+- You press your face to the shutter. Someone's here.  _[face_shutter]_
+- **FRIENDLY MAN (outside):** Just take the chain off from your side.  _[man_chain]_
+- You tell him you can't. There's no key.  _[no_key]_
+- **FRIENDLY MAN (outside):** The woman upstairs has it. Get the key, Steff.  _[man_key]_
+- The speakers crackle.  _[pa_crackle]_
+- **ADA (PA):** Steff. Stay away from the windows.  _[pa_name]_
+- She knows your name too.  _[she_knows]_
 
-## DAY 7
+## DAY 6: THE BOLT CUTTERS
 
-- Day seven. Theo is burning up. Fourth problem. Medicine.  _[theo_fever]_
-- The pharmacy is in the basement. And the basement has no lights.  _[basement_door]_
-- **THEO:** "Don't go down there."  _[theo_dont]_
-- You take a torch and go anyway.  _[torch_stairs]_
-- You find the pharmacy. Fever syrup. Children's dose.  _[pharmacy]_
-- But next door is a storeroom. Stacked against the wall... whiteboards. Dozens of them.  _[storeroom]_
-- Every one says the same thing. Today is Day Ten. A different name on each.  _[boards_day10]_
-- All in the same handwriting as yours.  _[boards_hand]_
-- Then, down the hall, in the dark, a monitor starts beeping. Fast.  _[basement_beep]_
-- You run.  _[you_run]_
+- Third problem. The chain.  _[chain_problem]_
+- In the basement, Nell holds the torch while you search.  _[basement_search]_
+- Behind the boiler, a pair of bolt cutters as long as her arm.  _[cutters_found]_
+- You'll cut the chain at sunrise.  _[sunrise_plan]_
+- That night, there are more voices. Nell's dad. The friendly man. A woman singing. An old man laughing.  _[more_voices]_
+- All of them so happy to see you.  _[so_happy]_
+- And all night, through the gap in the doors, something rubs at that bright link.  _[link_rub]_
 
-## DAY 8
+## DAY 7: THE TAPE
 
-- Day eight. Two days left. So you do what Theo told you. You pretend to sleep.  _[d8_plan]_
-- Midnight. The monitor beeps sixty. Then seventy. Then ninety.  _[d8_beeps]_
-- The door opens. A shadow stretches across the floor.  _[d8_door]_
-- Soft steps. No shoes.  _[d8_steps]_
-- Fingers on your wrist. Cold. Taking your pulse.  _[d8_pulse]_
-- The squeak of a marker on the board.  _[d8_marker]_
-- And humming. The same song Theo hummed.  _[d8_hum]_
-- Nurse June taught him that song, you think.  _[d8_think]_
-- When the steps are gone, you open your eyes. The board says Day Nine. And Theo's bed is empty.  _[d8_empty]_
+- Before you cut anything, you want to see the woman's face.  _[see_her]_
+- The speaker wires lead up to floor five. A door marked Public Address. You break it open.  _[pa_door]_
+- Nobody's there.  _[nobody]_
+- Just an old tape machine on a timer, and a microphone thick with dust.  _[tape_machine]_
+- The label says Sister Ada Crane, night sister. Nineteen ninety-four.  _[tape_label]_
+- Next to it, her logbook. The last page is in shaky handwriting.  _[logbook]_
+- They look like people. They sound like the people you love.  _[log_1]_
+- They can't come in unless someone opens the door.  _[log_2]_
+- Don't let them see you. Once they've seen you, they don't stop.  _[log_3]_
+- You think of the roof.  _[think_roof]_
+- You waved.  _[you_waved]_
+- You run down to tell Nell. Her bed is empty. And the bolt cutters are gone.  _[bed_empty]_
 
-## DAY 9
+## DAY 8: THE DOORS
 
-- At sunrise, Theo is back in his bed, asleep, like nothing happened.  _[d9_back]_
-- Last night's steps came from one door. End of the ward. Staff only. Always locked.  _[d9_door]_
-- You break the lock with the extinguisher.  _[d9_break]_
-- Inside, a nurse's office. A chart for every patient. Yours is on top.  _[d9_office]_
-- Under it is Theo's. Admitted nineteen ninety-four. The week the hospital closed.  _[d9_note]_
-- Clipped to it, a note in grown-up writing. "Back on day ten. Be good. June."  _[d9_june]_
-- She never came back.  _[d9_never]_
-- And on the shelf beside it... a box of markers. A sheet of sun stickers. A spool of thread, tied off in little bows.  _[d9_box]_
-- The backwards three.  _[d9_three]_
-- The backwards E.  _[d9_e]_
-- The board in your room was never written by a nurse.  _[d9_ward]_
-- Behind you, the office monitor starts beeping. Fast.  _[d9_doorway]_
-- Theo is standing in the doorway.  _[d9_theo]_
+- You find her at the front doors, both hands on the cutters. Too heavy. She's crying.  _[nell_doors]_
+- **NELL:** Daddy says it's okay. He says you're mean.  _[nell_mean]_
+- **ALL THE VOICES (outside):** Come on, Steff. You waved at us.  _[all_voices]_
+- You pull the cutters away. She bites your hand.  _[pull_cutters]_
+- You drop them down the lift shaft. Five floors.  _[lift_shaft]_
+- No way out now. Not for you, either.  _[no_way]_
+- Nell won't speak to you for the rest of the day.  _[silent_nell]_
 
-## DAY 10
+## DAY 9: THE LINK
 
-- You wake up in your bed. You don't remember walking back.  _[d10_wake]_
-- The board is already written. Today is Day Ten. Your nurse is... Theo.  _[d10_board]_
-- He's at the door, holding the key to the front chains.  _[d10_key]_
-- **THEO:** "It's day ten. Everybody goes home on day ten."  _[d10_line]_
-- You think of the boards in the basement. Dozens of names. All of them went home on day ten.  _[d10_boards]_
-- Every monitor in the hospital is beeping at once.  _[d10_monitors]_
-- He holds out his hand. Small. And cold.  _[d10_hand]_
-- Under the board, there's an eraser. Wipe the board, and it's Day One again. Ten more days. With Theo.  _[d10_eraser]_
-- Do you take his hand... or wipe the board?  _[d10_choice]_
+- The bright link is almost worn through.  _[link_thin]_
+- You drag beds down the stairs, one at a time, and pile them against the doors.  _[beds_pile]_
+- Nell helps, without a word. Then, very quietly...  _[nell_helps]_
+- **NELL:** What if it really is him?  _[nell_real]_
+- You don't have an answer.  _[no_answer]_
+- At six o'clock, the speakers click on.  _[pa_kind_intro]_
+- **ADA (PA):** Visiting hours are over.  _[pa_d9]_
+- For the first time, she sounds kind.  _[kind]_
+
+## DAY 10: DOORS OPEN
+
+- Morning. Someone has changed the board. Doors open. Today.  _[board_d10]_
+- At dawn, the link snaps. The chain slides to the floor.  _[link_snaps]_
+- Only the beds are holding the doors now.  _[beds_hold]_
+- Then all the voices stop.  _[voices_stop]_
+- Silence.  _[silence]_
+- Then just one voice. Nell's dad. He's sobbing.  _[one_voice]_
+- **DAD (outside):** Nell, please. I've been looking for you for ten days. I'm real. I promise you I'm real.  _[dad_real]_
+- Nell looks at you. She's holding your hand.  _[nell_hand]_
+- Every monitor in the building is beeping at once.  _[monitors_all]_
+- Do you move the beds and open the door... or keep it shut?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_
 
-**Vote:** TAKE HIS HAND / WIPE THE BOARD
+**Vote:** OPEN THE DOOR / KEEP IT SHUT
