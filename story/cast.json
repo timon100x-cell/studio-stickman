@@ -1,5 +1,26 @@
 {
-  "_doc": "Standard voice per character, used by tools/voice.py for any script line with \"who\": \"<name>\". Lines without \"who\" use the script's narrator voice. fx is an ffmpeg filter chain applied to the raw 24 kHz Kokoro take. Samples timon picked on 2026-10-30: /mnt/project-files/farm-series/voice-samples/.",
-  "grandpa": { "voice": "am_santa", "speed": 0.88, "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,vibrato=f=5:d=0.08", "note": "funny old hillbilly; write his lines in dialect (y'all, ain't, I'll be)" },
-  "dutch":   { "voice": "am_puck",  "speed": 0.92, "fx": "asetrate=24000*0.97,aresample=24000,atempo=1.03", "note": "the mule, reggae-style; write his lines in light patois (ya mon, dat, dere)" }
+ "_doc": "Standard voice per character, used by tools/voice.py for any script line with \"who\": \"<name>\". Lines without \"who\" use the script's narrator voice. fx is an ffmpeg filter chain applied to the raw 24 kHz Kokoro take. Samples timon picked on 2026-10-30: /mnt/project-files/farm-series/voice-samples/.",
+ "grandpa": {
+  "voice": "am_santa",
+  "speed": 0.88,
+  "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,vibrato=f=5:d=0.08",
+  "note": "funny old hillbilly; write his lines in dialect (y'all, ain't, I'll be)"
+ },
+ "dutch": {
+  "voice": "am_puck",
+  "speed": 0.92,
+  "fx": "asetrate=24000*0.97,aresample=24000,atempo=1.03",
+  "note": "the mule, reggae-style; write his lines in light patois (ya mon, dat, dere)"
+ },
+ "inspector": {
+  "voice": "am_santa",
+  "speed": 0.95,
+  "fx": "asetrate=24000*0.95,aresample=24000,atempo=1.0526",
+  "note": "The Last Train ticket inspector: Santa voice, slightly lower, no wobble; calm and polite"
+ },
+ "woman": {
+  "voice": "af_nicole",
+  "speed": 0.95,
+  "note": "The Last Train woman: soft, breathy female voice; few words"
+ }
 }
