@@ -19,6 +19,9 @@ const BUILD = path.resolve(ROOT, opt('out') || 'build');
 fs.mkdirSync(BUILD, { recursive: true });
 const SCALE = opt('scale') || '0.6667';
 const FILM = opt('film') || 'film/film.html'; // another film page, e.g. --film film/elk.html
+// --landscape: 16:9 long-form (1920x1080) instead of the 9:16 Shorts frame (1080x1920)
+const LAND = rest.includes('--landscape');
+const [VW, VH, OW, OH] = LAND ? [960, 540, 1920, 1080] : [540, 960, 1080, 1920];
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
 function serve() {
@@ -36,7 +39,7 @@ function serve() {
 }
 
 async function openPage(browser, port) {
-  const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH } });
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('[page]', m.text()); });
   page.on('pageerror', e => console.log('[pageerror]', e.message));
   await page.goto(`http://127.0.0.1:${port}/${FILM}${FILM.includes('?') ? '&' : '?'}scale=${SCALE}`);
@@ -68,7 +71,7 @@ async function launch() {
   if (GL === 'llvmpipe') {
     const x = await startXvfb();
     return chromium.launch({ headless: false, env: { ...process.env, DISPLAY: x.name },
-      args: ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist', '--enable-webgl', '--window-size=600,1000'] });
+      args: ['--use-gl=angle', '--use-angle=gl', '--ignore-gpu-blocklist', '--enable-webgl', LAND ? '--window-size=1000,600' : '--window-size=600,1000'] });
   }
   return chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
 }
@@ -99,10 +102,10 @@ async function stills(times) {
   }
   await browser.close(); srv.close(); await closeXvfb();
   if (files.length > 1) {
-    const cols = Math.min(files.length, 6);
+    const cols = Math.min(files.length, LAND ? 3 : 6), [tw, th] = LAND ? [480, 270] : [270, 480];
     execFileSync('ffmpeg', ['-loglevel', 'error', '-y', ...files.flatMap(f => ['-i', f]),
-      '-filter_complex', files.map((_, i) => `[${i}]scale=270:480[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') + `xstack=inputs=${files.length}:layout=` +
-        files.map((_, i) => `${(i % cols) * 270}_${Math.floor(i / cols) * 480}`).join('|') + `:fill=black`,
+      '-filter_complex', files.map((_, i) => `[${i}]scale=${tw}:${th}[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') + `xstack=inputs=${files.length}:layout=` +
+        files.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|') + `:fill=black`,
       path.join(BUILD, 'sheet.jpg')]);
     console.log('contact sheet: build/sheet.jpg');
   }
@@ -111,7 +114,7 @@ async function stills(times) {
 async function renderRange(port, browser, f0, f1, file, fps) {
   const page = await openPage(browser, port);
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', `${fps}`, '-c:v', 'mjpeg', '-i', '-',
-    '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', `scale=${OW}:${OH}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', file], { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   // ask for the next frame while the current one is still being written to ffmpeg
   let next = f0 < f1 ? page.evaluate(t => window.grab(t, 0.93), f0 / fps) : null;
@@ -154,5 +157,5 @@ async function video() {
   console.log(`picture done: ${last - first} frames in ${(secs / 60).toFixed(1)} min (${(secs * 1000 / (last - first)).toFixed(0)} ms/frame, ${GL}); run tools/mix.py to add the sound`);
 }
 
-if (mode === 'stills') await stills(rest.filter((x, i) => !x.startsWith('--') && !rest[i - 1]?.startsWith('--') && !isNaN(+x)));
+if (mode === 'stills') await stills(rest.filter((x, i) => !x.startsWith('--') && !(rest[i - 1]?.startsWith('--') && rest[i - 1] !== '--landscape') && !isNaN(+x)));
 else await video();

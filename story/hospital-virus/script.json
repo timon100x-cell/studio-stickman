@@ -17,8 +17,7 @@
     "crow",
     "chest"
    ],
-   "chapter": "COLD OPEN",
-   "gap": 0.3
+   "gap": 0.35
   },
   {
    "id": "L002",
@@ -94,7 +93,7 @@
    "keys": [
     "broadcast"
    ],
-   "gap": 1.2
+   "gap": 0.6
   },
   {
    "id": "L009",
@@ -103,10 +102,14 @@
    "say": "Saint Hilda's Hospital. Ward Seven.",
    "caption": "Saint Hilda's Hospital. Ward 7.",
    "keys": [
-    "seven"
+    "7"
    ],
    "chapter": "DAY 1: THE CROW",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 1",
+    "THE CROW"
+   ]
   },
   {
    "id": "L010",
@@ -183,7 +186,7 @@
    "keys": [
     "quiet"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L017",
@@ -194,7 +197,11 @@
     "water"
    ],
    "chapter": "DAY 2: THE GUARD",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 2",
+    "THE GUARD"
+   ]
   },
   {
    "id": "L018",
@@ -282,7 +289,7 @@
    "keys": [
     "men"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L026",
@@ -294,7 +301,11 @@
     "minute"
    ],
    "chapter": "DAY 3: THE ANIMALS",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 3",
+    "THE ANIMALS"
+   ]
   },
   {
    "id": "L027",
@@ -380,7 +391,7 @@
     "three",
     "alone"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L035",
@@ -392,7 +403,11 @@
     "weeks"
    ],
    "chapter": "DAY 4: THE SANDWICH",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 4",
+    "THE SANDWICH"
+   ]
   },
   {
    "id": "L036",
@@ -467,7 +482,7 @@
     "window",
     "frame"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L043",
@@ -478,7 +493,11 @@
     "slowly"
    ],
    "chapter": "DAY 5: THE LIGHTS",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 5",
+    "THE LIGHTS"
+   ]
   },
   {
    "id": "L044",
@@ -534,7 +553,7 @@
    "keys": [
     "shoulder"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L049",
@@ -545,7 +564,11 @@
     "crackles"
    ],
    "chapter": "DAY 6: THE GIRL",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 6",
+    "THE GIRL"
+   ]
   },
   {
    "id": "L050",
@@ -602,7 +625,7 @@
     "line",
     "stadium"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
    "id": "L055",
@@ -614,7 +637,11 @@
     "room"
    ],
    "chapter": "DAY 7: THE VOICE",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 7",
+    "THE VOICE"
+   ]
   },
   {
    "id": "L056",
@@ -658,7 +685,7 @@
     "learning",
     "talk"
    ],
-   "gap": 0.3
+   "gap": 0.7
   },
   {
    "id": "L060",
@@ -685,16 +712,27 @@
    "id": "L062",
    "day": "DAY 7: THE VOICE",
    "shot": "guard_speaks",
-   "say": "He opens his mouth... and the voice from the radio comes out. Day seven of ten.",
+   "say": "He opens his mouth... and the voice from the radio comes out.",
+   "keys": [
+    "mouth",
+    "radio"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L063",
+   "day": "DAY 7: THE VOICE",
+   "shot": "guard_speaks",
+   "say": "Day seven of ten.",
    "who": "radio",
    "keys": [
     "seven",
     "ten"
    ],
-   "gap": 0.3
+   "gap": 0.25
   },
   {
-   "id": "L063",
+   "id": "L064",
    "day": "DAY 7: THE VOICE",
    "shot": "not_rescue",
    "say": "There is no rescue. There's a stadium full of them. Waiting for survivors.",
@@ -704,10 +742,10 @@
     "them",
     "survivors"
    ],
-   "gap": 1.2
+   "gap": 0.7
   },
   {
-   "id": "L064",
+   "id": "L065",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "run",
    "say": "You run. He's faster than he looks.",
@@ -715,10 +753,14 @@
     "run"
    ],
    "chapter": "DAY 8: THE FIRE ESCAPE",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 8",
+    "THE FIRE ESCAPE"
+   ]
   },
   {
-   "id": "L065",
+   "id": "L066",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "beeper_face",
    "say": "Beeper flies straight at his face. You hear a crack.",
@@ -729,7 +771,7 @@
    "gap": 0.3
   },
   {
-   "id": "L066",
+   "id": "L067",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "fire_escape",
    "say": "You make it to the fire escape. Beeper doesn't follow.",
@@ -741,7 +783,7 @@
    "gap": 0.3
   },
   {
-   "id": "L067",
+   "id": "L068",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "stairwell_call",
    "say": "Above you, the guard calls down the stairwell in the radio voice. Come alone. Come alone.",
@@ -752,7 +794,7 @@
    "gap": 0.3
   },
   {
-   "id": "L068",
+   "id": "L069",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "beeper_wing",
    "say": "You find him at the bottom of the stairs, one wing bent the wrong way.",
@@ -762,7 +804,7 @@
    "gap": 0.3
   },
   {
-   "id": "L069",
+   "id": "L070",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "beeper_hurt",
    "say": "Hurts. Steff. Hurts.",
@@ -773,7 +815,7 @@
    "gap": 0.3
   },
   {
-   "id": "L070",
+   "id": "L071",
    "day": "DAY 8: THE FIRE ESCAPE",
    "shot": "splint",
    "say": "You splint it with a lolly stick and tape. He doesn't say anything else all night.",
@@ -782,10 +824,10 @@
     "stick",
     "night"
    ],
-   "gap": 1.2
+   "gap": 0.3
   },
   {
-   "id": "L071",
+   "id": "L072",
    "day": "DAY 9: THE WARNING",
    "shot": "cable_cut",
    "say": "You try to warn the girl over the radio. The cable has been cut.",
@@ -794,10 +836,14 @@
     "cut"
    ],
    "chapter": "DAY 9: THE WARNING",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 9",
+    "THE WARNING"
+   ]
   },
   {
-   "id": "L072",
+   "id": "L073",
    "day": "DAY 9: THE WARNING",
    "shot": "they_knew",
    "say": "They knew you'd try.",
@@ -807,7 +853,7 @@
    "gap": 0.3
   },
   {
-   "id": "L073",
+   "id": "L074",
    "day": "DAY 9: THE WARNING",
    "shot": "mirrors",
    "say": "So you drag every mirror from the bathrooms up to the roof, to flash a signal at the stadium.",
@@ -817,7 +863,7 @@
    "gap": 0.3
   },
   {
-   "id": "L074",
+   "id": "L075",
    "day": "DAY 9: THE WARNING",
    "shot": "clouds",
    "say": "But the sun stays behind the clouds all day. Nothing.",
@@ -828,7 +874,7 @@
    "gap": 0.3
   },
   {
-   "id": "L075",
+   "id": "L076",
    "day": "DAY 9: THE WARNING",
    "shot": "beeper_try",
    "say": "Try. Steff. Try.",
@@ -839,20 +885,30 @@
    "gap": 0.3
   },
   {
-   "id": "L076",
+   "id": "L077",
    "day": "DAY 9: THE WARNING",
    "shot": "girl_again",
-   "say": "Then her voice, one last time. We're nearly there. We can see the lights!",
+   "say": "Then her voice, one last time.",
+   "keys": [
+    "last",
+    "time"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L078",
+   "day": "DAY 9: THE WARNING",
+   "shot": "girl_again",
+   "say": "We're nearly there. We can see the lights!",
    "who": "girl",
    "keys": [
     "nearly",
-    "there",
     "lights"
    ],
-   "gap": 1.2
+   "gap": 0.25
   },
   {
-   "id": "L077",
+   "id": "L079",
    "day": "DAY 10: NOON",
    "shot": "roof_noon",
    "say": "Day ten. Noon. From the roof, you can see two small figures walking toward the stadium gate.",
@@ -862,10 +918,14 @@
     "gate"
    ],
    "chapter": "DAY 10: NOON",
-   "gap": 0.3
+   "gap": 1.8,
+   "card": [
+    "DAY 10",
+    "NOON"
+   ]
   },
   {
-   "id": "L078",
+   "id": "L080",
    "day": "DAY 10: NOON",
    "shot": "north_road",
    "say": "And on the other side of the city, the north road. Empty. For the first time in weeks, nobody is guarding it.",
@@ -877,7 +937,7 @@
    "gap": 0.3
   },
   {
-   "id": "L079",
+   "id": "L081",
    "day": "DAY 10: NOON",
    "shot": "beeper_live",
    "say": "Go. Woods. Live.",
@@ -888,7 +948,7 @@
    "gap": 0.3
   },
   {
-   "id": "L080",
+   "id": "L082",
    "day": "DAY 10: NOON",
    "shot": "stadium_far",
    "say": "The stadium is two miles away. You can barely run a hundred metres.",
@@ -901,7 +961,7 @@
    "gap": 0.3
   },
   {
-   "id": "L081",
+   "id": "L083",
    "day": "DAY 10: NOON",
    "shot": "choice",
    "say": "Do you run to the stadium to save those kids... or take the north road and live?",
@@ -911,20 +971,21 @@
     "road",
     "live"
    ],
-   "gap": 0.3
+   "gap": 0.7
   },
   {
-   "id": "L082",
+   "id": "L084",
    "day": "DAY 10: NOON",
    "shot": "end_card",
    "say": "Comment below. Part two follows your choice.",
    "caption": "Comment below. Part 2 follows your choice.",
    "keys": [
-    "two",
+    "2",
     "your",
     "choice"
    ],
-   "gap": 0.5
+   "gap": 0.7
   }
- ]
+ ],
+ "episode": 1
 }

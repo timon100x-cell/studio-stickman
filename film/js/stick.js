@@ -55,6 +55,11 @@ export const STYLE = {
   farmer: { body: '#efe7d4', line: '#141418', mark: 'strawhat', bandana: true },
   // Wade, Steff's cousin (The Elk Hunt): blaze-orange hunter's cap
   wade: { body: '#e3dccb', line: '#141418', mark: 'cap' },
+  // The Broadcast: the infected (grey skin, milky eyes) and the infected security guard (navy cap)
+  infected: { body: '#8e958c', line: '#101112', mark: 'none', eyeColor: '#e6ece2', gown: '#7f9aa3' },
+  guard: { body: '#8e958c', line: '#101112', mark: 'guardcap', eyeColor: '#e6ece2', gown: '#2b3445' },
+  // Steff in a hospital gown (beanie stays: it's the character's mark)
+  patient: { body: '#efe7d4', line: '#141418', mark: 'beanie', gown: '#9cc3c9' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -80,6 +85,13 @@ export function drawFigure(ctx, s, p, st) {
   }
   ctx.strokeStyle = st.line; ctx.lineWidth = LIMB + 2 * OUT; limbs.forEach(path);
   ctx.strokeStyle = st.body; ctx.lineWidth = LIMB; limbs.forEach(path);
+  // hospital gown / uniform: tunic from the shoulders to just below the hips
+  if (st.gown) {
+    const ln = s.neck, hp = s.hip, w0 = 0.16, w1 = 0.24;
+    ctx.beginPath(); ctx.moveTo(ln[0] - w0, ln[1] - 0.02); ctx.lineTo(ln[0] + w0, ln[1] - 0.02);
+    ctx.lineTo(hp[0] + w1, hp[1] - 0.24); ctx.lineTo(hp[0] - w1, hp[1] - 0.24); ctx.closePath();
+    ctx.fillStyle = st.gown; ctx.fill(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+  }
   // head
   const [hx, hy] = s.head, r = B.head;
   ctx.beginPath(); ctx.arc(hx, hy, r, 0, Math.PI * 2);
@@ -99,6 +111,9 @@ export function drawFigure(ctx, s, p, st) {
       ctx.lineWidth = 0.014; path([[ex + dx - 0.036, ey + 0.006], [ex + dx + 0.036, ey + 0.006]]);
     }
     else { ctx.beginPath(); ctx.arc(ex + dx, ey, p.eyes === 'wide' ? 0.034 : 0.027, 0, Math.PI * 2); ctx.fill(); }
+  }
+  if (p.mouth && st !== STYLE.you && st !== STYLE.patient) { // dark open mouth (infected speaking)
+    ctx.fillStyle = '#1a0d0d'; ctx.beginPath(); ctx.ellipse(hx + f * 0.06, hy - 0.11, 0.045, 0.03 + 0.05 * p.mouth, 0, 0, 7); ctx.fill();
   }
   if (p.eyes === 'wide') { // tiny pupils' glint
     ctx.fillStyle = st.body;
@@ -152,6 +167,17 @@ export function drawFigure(ctx, s, p, st) {
     else ctx.ellipse(0, 0.035, r * 0.95, 0.04, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#e8670c'; ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.restore();
+  } else if (st.mark === 'guardcap') { // security guard's peaked cap, dark navy
+    const tilt = (p.headTilt || 0) + (p.lean || 0), f = p.facing || 0;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
+    ctx.lineWidth = OUT * 1.4; ctx.strokeStyle = st.line;
+    ctx.beginPath(); ctx.moveTo(-r * 1.0, 0.07); ctx.lineTo(-r * 1.1, 0.2); ctx.lineTo(r * 1.1, 0.2); ctx.lineTo(r * 1.0, 0.07); ctx.closePath();
+    ctx.fillStyle = '#1f2838'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.rect(-r * 0.25, 0.1, r * 0.5, 0.06); ctx.fillStyle = '#c9a23a'; ctx.fill();
+    ctx.beginPath();
+    if (f) ctx.ellipse(f * r * 0.95, 0.07, r * 0.55, 0.03, 0, 0, Math.PI * 2); else ctx.ellipse(0, 0.06, r * 0.9, 0.035, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#121822'; ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();
