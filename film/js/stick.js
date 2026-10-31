@@ -57,6 +57,8 @@ export const STYLE = {
   farmer: { body: '#efe7d4', line: '#141418', mark: 'strawhat', bandana: true },
   // Wade, Steff's cousin (The Elk Hunt): blaze-orange hunter's cap
   wade: { body: '#e3dccb', line: '#141418', mark: 'cap' },
+  // the station attendant (The Last Train, Day 2): grey stickman in a dark peaked cap
+  attendant: { body: '#a3a5a8', line: '#141418', mark: 'cap', cap: '#262a35', bill: '#15171e' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -148,12 +150,12 @@ export function drawFigure(ctx, s, p, st) {
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
     ctx.lineWidth = OUT * 1.4; ctx.strokeStyle = st.line;
     ctx.beginPath(); ctx.arc(0, 0.04, r * 1.03, 0.05, Math.PI - 0.05); ctx.closePath();
-    ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = st.cap || '#ff8c1a'; ctx.fill(); ctx.stroke();
     ctx.beginPath();
     if (f) ctx.ellipse(f * r * 1.05, 0.055, r * 0.62, 0.035, 0, 0, Math.PI * 2);
     else ctx.ellipse(0, 0.035, r * 0.95, 0.04, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#e8670c'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = st.bill || '#e8670c'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = st.cap || '#ff8c1a'; ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();

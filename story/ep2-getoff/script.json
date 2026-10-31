@@ -17,7 +17,8 @@
    "keys": [
     "off",
     "didn't"
-   ]
+   ],
+   "gap": 0.292
   },
   {
    "id": "L02",
@@ -27,7 +28,8 @@
    "keys": [
     "get",
     "off"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L03",
@@ -37,7 +39,8 @@
    "keys": [
     "waves",
     "knows"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L04",
@@ -46,18 +49,19 @@
    "say": "Your bag is still on the train, where it fell.",
    "keys": [
     "bag",
-    "floor"
-   ]
+    "fell"
+   ],
+   "gap": 0.233
   },
   {
    "id": "L05",
    "shot": "train_leaves",
    "clock": "12:00",
    "say": "Midnight. The train is gone.",
-   "caption": "12:00. The train is gone.",
    "keys": [
     "gone"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L06",
@@ -66,7 +70,8 @@
    "say": "The station sign is blank.",
    "keys": [
     "blank"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L07",
@@ -74,8 +79,9 @@
    "clock": "12:01",
    "say": "A speaker crackles. The driver's voice.",
    "keys": [
-    "driver"
-   ]
+    "voice"
+   ],
+   "gap": 0.233
   },
   {
    "id": "L08",
@@ -85,7 +91,8 @@
    "keys": [
     "rules"
    ],
-   "ticker": "WELCOME. THE RULES STILL APPLY."
+   "ticker": "WELCOME. THE RULES STILL APPLY.",
+   "gap": 0.233
   },
   {
    "id": "L09",
@@ -99,7 +106,8 @@
    "rule": [
     4,
     "NEVER SAY YOUR NAME"
-   ]
+   ],
+   "gap": 0.417
   },
   {
    "id": "L10",
@@ -108,7 +116,8 @@
    "say": "Then footsteps, coming out of the tunnel.",
    "keys": [
     "footsteps"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L11",
@@ -117,7 +126,8 @@
    "say": "An attendant with a clipboard.",
    "keys": [
     "clipboard"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L12",
@@ -126,7 +136,8 @@
    "say": "Every name on it is crossed out.",
    "keys": [
     "crossed"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L13",
@@ -136,7 +147,8 @@
    "keys": [
     "one",
     "thumb"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L14",
@@ -145,7 +157,8 @@
    "say": "He leans in. Who are you?",
    "keys": [
     "who"
-   ]
+   ],
+   "gap": 0.375
   },
   {
    "id": "L15",
@@ -154,7 +167,8 @@
    "say": "You say nothing.",
    "keys": [
     "nothing"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L16",
@@ -168,7 +182,8 @@
    "rule": [
     5,
     "ALWAYS ANSWER THE STAFF"
-   ]
+   ],
+   "gap": 0.417
   },
   {
    "id": "L17",
@@ -177,7 +192,8 @@
    "say": "So you point at the name under his thumb.",
    "keys": [
     "point"
-   ]
+   ],
+   "gap": 0.233
   },
   {
    "id": "L18",
@@ -186,7 +202,8 @@
    "say": "He lifts it. It's yours.",
    "keys": [
     "yours"
-   ]
+   ],
+   "gap": 0.5
   },
   {
    "id": "L19",
@@ -195,7 +212,8 @@
    "say": "He uncaps a pen.",
    "keys": [
     "pen"
-   ]
+   ],
+   "gap": 0.417
   },
   {
    "id": "L20",
@@ -204,7 +222,8 @@
    "say": "And before he crosses it out, he reads it out loud.",
    "keys": [
     "loud"
-   ]
+   ],
+   "gap": 0.333
   },
   {
    "id": "L21",
@@ -213,7 +232,8 @@
    "say": "Every light on the platform turns red.",
    "keys": [
     "red"
-   ]
+   ],
+   "gap": 0.583
   },
   {
    "id": "L22",
@@ -223,7 +243,8 @@
    "keys": [
     "ticket",
     "name"
-   ]
+   ],
+   "gap": 0.5
   },
   {
    "id": "L23",
@@ -233,7 +254,8 @@
    "keys": [
     "her",
     "waits"
-   ]
+   ],
+   "gap": 0.583
   },
   {
    "id": "L24",
@@ -242,7 +264,8 @@
    "say": "Do you answer?",
    "keys": [
     "answer"
-   ]
+   ],
+   "gap": 0.5
   },
   {
    "id": "L25",
@@ -253,7 +276,8 @@
    "keys": [
     "comment",
     "3"
-   ]
+   ],
+   "gap": 0.75
   }
  ]
 }
