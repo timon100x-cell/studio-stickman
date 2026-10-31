@@ -1,0 +1,243 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 3,
+ "branch": "Day 2 vote = ANSWER (after the GET OFF Day 2)",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "PAY",
+  "REFUSE"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "pen_stop",
+   "clock": "12:06",
+   "say": "You answered. The pen stopped an inch from your name.",
+   "keys": [
+    "pen",
+    "name"
+   ],
+   "gap": 0.292
+  },
+  {
+   "id": "L02",
+   "shot": "say_here",
+   "clock": "12:06",
+   "say": "Most of you said answer. So you said one word. Here.",
+   "keys": [
+    "answer",
+    "here"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L03",
+   "shot": "pen_away",
+   "clock": "12:06",
+   "say": "Not your name. Just here. And he puts the pen away.",
+   "keys": [
+    "pen",
+    "away"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L04",
+   "shot": "office_calls",
+   "clock": "12:07",
+   "say": "But the ticket office is still calling you. In her voice.",
+   "keys": [
+    "her",
+    "voice"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L05",
+   "shot": "shutter_up",
+   "clock": "12:07",
+   "say": "You walk up. The window slides open.",
+   "keys": [
+    "window"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L06",
+   "shot": "clerk_reveal",
+   "clock": "12:07",
+   "say": "It's not her. The clerk behind the glass has no face.",
+   "keys": [
+    "no",
+    "face"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L07",
+   "shot": "clerk_voice",
+   "clock": "12:07",
+   "say": "And her voice is coming out of him.",
+   "keys": [
+    "out",
+    "him"
+   ],
+   "gap": 0.333
+  },
+  {
+   "id": "L08",
+   "shot": "board_flip",
+   "clock": "12:08",
+   "say": "The board above him flips. Twelve thirteen. Home.",
+   "keys": [
+    "12:13",
+    "home"
+   ],
+   "caption": "The board above him flips. 12:13. HOME.",
+   "gap": 0.233
+  },
+  {
+   "id": "L09",
+   "shot": "rule6",
+   "clock": "12:08",
+   "say": "Rule number six. Never refuse a trade.",
+   "keys": [
+    "six",
+    "trade"
+   ],
+   "rule": [
+    6,
+    "NEVER REFUSE A TRADE"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L10",
+   "shot": "ticket_slide",
+   "clock": "12:09",
+   "say": "He slides one ticket under the glass.",
+   "keys": [
+    "ticket"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L11",
+   "shot": "ticket_price",
+   "clock": "12:09",
+   "say": "The price is printed on it. One memory.",
+   "keys": [
+    "one",
+    "memory"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L12",
+   "shot": "photo_slide",
+   "clock": "12:10",
+   "say": "Then he slides a photo next to it.",
+   "keys": [
+    "photo"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L13",
+   "shot": "photo_close",
+   "clock": "12:10",
+   "say": "A woman, holding a baby in a tiny yellow beanie.",
+   "keys": [
+    "yellow",
+    "beanie"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L14",
+   "shot": "match_cut",
+   "clock": "12:10",
+   "say": "It's her. The woman who waved at you.",
+   "keys": [
+    "waved"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L15",
+   "shot": "baby_close",
+   "clock": "12:11",
+   "say": "And the baby is you.",
+   "keys": [
+    "you"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L16",
+   "shot": "memory_two_shot",
+   "clock": "12:11",
+   "say": "That's the memory he wants.",
+   "keys": [
+    "memory"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L17",
+   "shot": "ticket_photo",
+   "clock": "12:11",
+   "say": "Pay, and you forget her. Refuse, and you break rule six.",
+   "keys": [
+    "forget",
+    "six"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L18",
+   "shot": "tunnel_horn",
+   "clock": "12:12",
+   "say": "A horn echoes in the tunnel.",
+   "keys": [
+    "horn"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L19",
+   "shot": "clock_1212",
+   "clock": "12:12",
+   "say": "Twelve twelve. One minute.",
+   "keys": [
+    "12:12",
+    "minute"
+   ],
+   "caption": "12:12. One minute.",
+   "gap": 0.233
+  },
+  {
+   "id": "L20",
+   "shot": "choice",
+   "clock": "12:12",
+   "say": "Do you pay?",
+   "keys": [
+    "pay"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L21",
+   "shot": "endcard",
+   "clock": "12:12",
+   "say": "Comment below. Follow for day four.",
+   "keys": [
+    "comment",
+    "4"
+   ],
+   "caption": "Comment below. Follow for day 4.",
+   "gap": 0.75
+  }
+ ]
+}
