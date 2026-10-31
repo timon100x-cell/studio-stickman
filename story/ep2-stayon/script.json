@@ -178,10 +178,10 @@
    "id": "L16",
    "shot": "woman_answers",
    "clock": "12:04",
-   "say": "And answers for you. She says your name.",
+   "say": "She answers him herself. She says her own name.",
    "keys": [
-    "your",
-    "name"
+    "her",
+    "own"
    ],
    "gap": 0.583
   },
@@ -210,7 +210,7 @@
    "id": "L19",
    "shot": "writing",
    "clock": "12:05",
-   "say": "Her name isn't on the list. So he starts writing it.",
+   "say": "Her name was never on the list. Now he starts writing it.",
    "keys": [
     "writing"
    ],
