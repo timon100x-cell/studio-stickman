@@ -44,7 +44,9 @@ def search(query, music=False):
 def get(item_id, name, title="", music=False):
     kind = "music" if music else "sfx"
     ext = "mp3" if music else "wav"
-    url = f"https://assets.mixkit.co/active_storage/{kind}/{item_id}/{item_id}.{ext}"
+    # music tracks are served from /music/, sound effects from /active_storage/sfx/
+    url = (f"https://assets.mixkit.co/music/{item_id}/{item_id}.mp3" if music
+           else f"https://assets.mixkit.co/active_storage/sfx/{item_id}/{item_id}.wav")
     dest = LIB / f"{name}.{ext}"
     dest.parent.mkdir(parents=True, exist_ok=True)
     data = http(url)

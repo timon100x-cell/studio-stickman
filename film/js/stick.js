@@ -51,6 +51,8 @@ export const STYLE = {
   you: { body: '#efe7d4', line: '#141418', mark: 'beanie' },
   woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
   shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8' },
+  // pure black figure, no hat, no eyes: nobody can tell who it is yet
+  silhouette: { body: '#050506', line: '#050506', mark: 'none' },
   // farm-series Steff: same yellow, as a wide-brim straw hat, plus a red bandana
   farmer: { body: '#efe7d4', line: '#141418', mark: 'strawhat', bandana: true },
   // Wade, Steff's cousin (The Elk Hunt): blaze-orange hunter's cap
