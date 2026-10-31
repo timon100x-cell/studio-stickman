@@ -379,6 +379,23 @@ function seek(t) {
   for (const f of [you, woman, insp]) f.hide();
   placeBag(t);
   let opt = {};
+  if (q.get('thumb')) { // ?thumb=1&day=2&title=...: you and her on the bench, the inspector leaning over you
+    renderer.toneMappingExposure = 1.1;
+    const tt = T_WALK1 + 0.5;
+    applyLights(tt);
+    setCam([-2.85, 1.45, -1.25], [-5.0, 1.75, 0.5], 64, 0, 0);
+    placeBag(tt);
+    placeYou(tt, { eyes: 'wide', look: [-0.5, 0.5] }, true);
+    placeWoman(tt, { look: [-0.6, 0.2], handOn: true }, true);
+    placeInsp(tt, { lean: 0.22, look: [0.8, -0.4] }, true);
+    applyLights(tt);
+    drawLed(W, 'LINE 4', 104);
+    lens.uniforms.frame.value = 1; lens.uniforms.tint.value.set(1, 1, 1);
+    composer.render();
+    ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+    O.thumbTitle(ctx, q.get('day') || '2', q.get('title') || TL.title);
+    return;
+  }
   if (shot.name !== 'endcard') {
     const s = shot.name === 'choice'
       ? { t, tl: t - choiceStart, u: (t - choiceStart) / (T_END - choiceStart - 2), line }
