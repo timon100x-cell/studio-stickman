@@ -2,12 +2,14 @@
 
 Picks up from the v3 Day 1 ending: the woman is sitting next to you, your bag was pushed onto
 the floor, and at 11:59 the doors open on a station that isn't on the map. The vote said
-**STAY ON**. About 64 s at 1.2x, 167 words. Everything happens inside the Day 1 car (reuse the set).
+**STAY ON**. About 64 s at 1.2x, 166 words. Everything happens inside the Day 1 car (reuse the set).
+
+**Voices:** the inspector says "Who are you?" (Santa voice, cast `inspector`); the woman says "Steff. His name is Steff." (female voice, cast `woman`).
 
 **New character:** the inspector, the grey stickman in a dark peaked cap (`STYLE.attendant`).
 
-**Turn (one sentence):** you're trapped between rule 4 and rule 5, so she answers instead and
-says her own name. She breaks rule 4 for you, and the inspector starts writing *her* name on his list.
+**Turn (one sentence):** you're trapped between rule 4 and rule 5, so she answers for you and
+says your name out loud. Then the inspector starts writing *her* name on his list, not yours.
 
 | t | Beat | Open question | Shot |
 |---|------|---------------|------|
@@ -22,9 +24,9 @@ says her own name. She breaks rule 4 for you, and the inspector starts writing *
 | 30-33 s | Every name on his list is crossed out. Except one | Whose? | Clipboard insert, thumb over the last name |
 | 33-35 s | "Who are you?" | | Two-shot over the woman's shoulder |
 | 35-39 s | **But** rule 5: Always answer the staff | You can't win | Rule sticker |
-| 39-46 s | **Turn:** before you can speak, she puts her hand over yours and answers instead. She says her own name | | Close on the two hands, then her face |
+| 39-46 s | **Turn:** before you can speak, she puts her hand over yours and answers for you: "Steff. His name is Steff." | | Close on the two hands, then her face |
 | 46-49 s | Every light in the car turns red | | Red emergency light, wide |
-| 49-56 s | **Therefore** he uncaps his pen and turns to her. Her name was never on the list. Now he starts writing it | Is she taking your place? | Pen insert: new letters under STEFF |
+| 49-56 s | **Therefore** he uncaps his pen and turns to her. Her name isn't on the list, so he starts writing it | Is she taking your place? | Pen insert: new letters under STEFF |
 | 56-64 s | **DO YOU STOP HIM?** STOP HIM / STAY SILENT. Comment below, follow for Day 3 | | Choice, end card |
 
 **Rules so far:** 1 Windows, 2 Seat, 3 Lights out, **4 Never say your name**, **5 Always answer the staff**.
@@ -45,5 +47,5 @@ to the staff; if STAY SILENT wins, she's written on the list in your place.
 9. Banned words? **None.**
 10. Turn gets the most lines in a row? **Yes**, L15-L19. Long/short rhythm, e.g. L16 then L17.
 11. Both choices cost? **Yes:** stopping him means speaking to staff when your name is the danger; staying silent lets her take your place. The last image before the question is his pen writing.
-12. Length? 167 words at 1.2x, about 64 s.
+12. Length? 166 words at 1.2x, about 64 s.
 13. Borrowed from MrBallen? **No.**

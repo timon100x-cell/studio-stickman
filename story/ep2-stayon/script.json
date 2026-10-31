@@ -189,9 +189,10 @@
    "id": "L17",
    "shot": "woman_answers",
    "clock": "12:04",
-   "say": "She answers him herself.",
+   "say": "She answers for you.",
    "keys": [
-    "herself"
+    "for",
+    "you"
    ],
    "gap": 0.583
   },
@@ -200,9 +201,9 @@
    "shot": "woman_says_name",
    "clock": "12:04",
    "who": "woman",
-   "say": "Ellen. My name is Ellen.",
+   "say": "Steff. His name is Steff.",
    "keys": [
-    "ellen"
+    "steff"
    ],
    "gap": 0.333
   },
@@ -231,7 +232,7 @@
    "id": "L21",
    "shot": "writing",
    "clock": "12:05",
-   "say": "Her name was never on the list. Now he starts writing it.",
+   "say": "Her name isn't on the list. So he starts writing it.",
    "keys": [
     "writing"
    ],
