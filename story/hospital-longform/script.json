@@ -1,0 +1,1137 @@
+{
+ "title": "THE NIGHT NURSE",
+ "format": "long-form 16:9",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "TAKE HIS HAND",
+  "WIPE THE BOARD"
+ ],
+ "lines": [
+  {
+   "id": "L001",
+   "day": "DAY 1",
+   "shot": "opener_monitor",
+   "say": "Imagine you wake up in a deserted hospital.",
+   "keys": [
+    "deserted",
+    "hospital"
+   ],
+   "chapter": "DAY 1",
+   "gap": 0.3
+  },
+  {
+   "id": "L002",
+   "day": "DAY 1",
+   "shot": "monitor_close",
+   "say": "The heart monitor next to your bed is beeping. Steady. Sixty beats a minute.",
+   "keys": [
+    "monitor",
+    "sixty"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L003",
+   "day": "DAY 1",
+   "shot": "leads_dangle",
+   "say": "But the wires aren't stuck to you. They hang off the bed, touching nothing.",
+   "keys": [
+    "touching",
+    "nothing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L004",
+   "day": "DAY 1",
+   "shot": "pull_plug",
+   "say": "You pull the plug out of the wall.",
+   "keys": [
+    "plug"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L005",
+   "day": "DAY 1",
+   "shot": "plug_beep",
+   "say": "It keeps beeping.",
+   "keys": [
+    "beeping"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L006",
+   "day": "DAY 1",
+   "shot": "place_card",
+   "say": "Holloway General. Ward Four.",
+   "caption": "Holloway General. Ward 4.",
+   "keys": [
+    "four"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L007",
+   "day": "DAY 1",
+   "shot": "wristband",
+   "say": "There's a band on your wrist. Your name, in neat pen. Steff.",
+   "keys": [
+    "wrist",
+    "steff"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L008",
+   "day": "DAY 1",
+   "shot": "board_d1",
+   "say": "And on the wall, a whiteboard. Today is Day One. Your nurse is... blank.",
+   "caption": "And on the wall, a whiteboard. TODAY IS DAY 1. YOUR NURSE IS: ____",
+   "keys": [
+    "whiteboard",
+    "day",
+    "one",
+    "blank"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L009",
+   "day": "DAY 1",
+   "shot": "ward_beds",
+   "say": "You walk the ward. Twelve beds. All made. Fresh pillows, tight corners.",
+   "keys": [
+    "made"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L010",
+   "day": "DAY 1",
+   "shot": "desk_chart",
+   "say": "On the desk, a chart is half filled in. The pen is still on the page.",
+   "keys": [
+    "pen"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L011",
+   "day": "DAY 1",
+   "shot": "front_doors",
+   "say": "Downstairs, the front doors are chained shut. From the outside.",
+   "keys": [
+    "chained",
+    "outside"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L012",
+   "day": "DAY 1",
+   "shot": "desk_phone",
+   "say": "The phone on the front desk still has a dial tone. You call for help.",
+   "keys": [
+    "dial",
+    "tone"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L013",
+   "day": "DAY 1",
+   "shot": "phone_rings_up",
+   "say": "Somewhere above you, a phone starts ringing.",
+   "keys": [
+    "above",
+    "ringing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L014",
+   "day": "DAY 1",
+   "shot": "ward_phone",
+   "say": "It's the phone at the nurses' station. On your ward.",
+   "keys": [
+    "your",
+    "ward"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L015",
+   "day": "DAY 1",
+   "shot": "night1",
+   "say": "You don't go up to answer it. You sleep with your back to the wall, and the monitor beeps until morning.",
+   "keys": [
+    "answer",
+    "monitor"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L016",
+   "day": "DAY 2",
+   "shot": "board_d2",
+   "say": "You wake up, and the board says Day Two. You didn't change it.",
+   "caption": "You wake up, and the board says DAY 2. You didn't change it.",
+   "keys": [
+    "day",
+    "two",
+    "change"
+   ],
+   "chapter": "DAY 2",
+   "gap": 0.3
+  },
+  {
+   "id": "L017",
+   "day": "DAY 2",
+   "shot": "taps_dry",
+   "say": "First problem. Water. The taps cough out brown water, then nothing.",
+   "keys": [
+    "water",
+    "nothing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L018",
+   "day": "DAY 2",
+   "shot": "vending_smash",
+   "say": "On floor two, a vending machine still has power. You smash the glass with a fire extinguisher.",
+   "keys": [
+    "power",
+    "extinguisher"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L019",
+   "day": "DAY 2",
+   "shot": "vending_loot",
+   "say": "Six bottles of water. Crackers. A handful of chocolate bars. Enough for a few days.",
+   "keys": [
+    "enough"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L020",
+   "day": "DAY 2",
+   "shot": "cafeteria_table",
+   "say": "But in the cafeteria, one table is set. One tray. Soup. Still steaming.",
+   "keys": [
+    "cafeteria",
+    "soup",
+    "steaming"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L021",
+   "day": "DAY 2",
+   "shot": "name_card",
+   "say": "A folded card beside the spoon says Steff.",
+   "keys": [
+    "steff"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L022",
+   "day": "DAY 2",
+   "shot": "stairs_eat",
+   "say": "You leave it. You eat crackers on the stairs, where you can see both doors.",
+   "keys": [
+    "stairs",
+    "both",
+    "doors"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L023",
+   "day": "DAY 2",
+   "shot": "tray_on_bed",
+   "say": "When you get back to your room, the tray is waiting on your bed.",
+   "keys": [
+    "tray",
+    "bed"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L024",
+   "day": "DAY 2",
+   "shot": "soup_steam",
+   "say": "The soup is still steaming.",
+   "keys": [
+    "steaming"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L025",
+   "day": "DAY 2",
+   "shot": "monitor_faster",
+   "say": "And the monitor is beeping a little faster.",
+   "keys": [
+    "faster"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L026",
+   "day": "DAY 3",
+   "shot": "board_d3",
+   "say": "The board says Day Three. Except the three is written backwards.",
+   "caption": "The board says DAY 3. Except the three is written backwards.",
+   "keys": [
+    "day",
+    "three",
+    "backwards"
+   ],
+   "chapter": "DAY 3",
+   "gap": 0.3
+  },
+  {
+   "id": "L027",
+   "day": "DAY 3",
+   "shot": "roof_plan",
+   "say": "Second problem. Nobody knows you're here. So you head for the roof.",
+   "keys": [
+    "knows",
+    "roof"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L028",
+   "day": "DAY 3",
+   "shot": "stairwell_dark",
+   "say": "Above floor four, the stairwell lights are dead. You climb by touch, counting steps.",
+   "keys": [
+    "dead",
+    "touch"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L029",
+   "day": "DAY 3",
+   "shot": "roof_city",
+   "say": "The roof door opens onto wind... and the city. Buses. Traffic lights. Windows glowing.",
+   "keys": [
+    "city",
+    "glowing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L030",
+   "day": "DAY 3",
+   "shot": "street_man",
+   "say": "Across the road, a man is walking his dog. You shout. You wave both arms.",
+   "keys": [
+    "dog",
+    "shout"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L031",
+   "day": "DAY 3",
+   "shot": "man_looks",
+   "say": "He looks right at the hospital. Right at you.",
+   "keys": [
+    "you"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L032",
+   "day": "DAY 3",
+   "shot": "man_walks",
+   "say": "And keeps walking.",
+   "keys": [
+    "walking"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L033",
+   "day": "DAY 3",
+   "shot": "fence_sign",
+   "say": "Then you see the fence around the car park. And the sign on it.",
+   "keys": [
+    "fence"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L034",
+   "day": "DAY 3",
+   "shot": "sign_close",
+   "say": "Holloway General. Closed. Nineteen ninety-four.",
+   "caption": "Holloway General. CLOSED 1994.",
+   "keys": [
+    "closed",
+    "four"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L035",
+   "day": "DAY 3",
+   "shot": "beds_memory",
+   "say": "The beds downstairs were made this morning.",
+   "keys": [
+    "made",
+    "morning"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L036",
+   "day": "DAY 4",
+   "shot": "hand_cut",
+   "say": "On the way down, in the dark, your hand goes through a broken window. A deep cut, right across the palm.",
+   "keys": [
+    "broken",
+    "cut"
+   ],
+   "chapter": "DAY 4",
+   "gap": 0.3
+  },
+  {
+   "id": "L037",
+   "day": "DAY 4",
+   "shot": "drawers_empty",
+   "say": "There are no bandages on the ward. Every drawer is empty. You wrap it in your sleeve.",
+   "keys": [
+    "drawer",
+    "empty"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L038",
+   "day": "DAY 4",
+   "shot": "sleep_holding",
+   "say": "You fall asleep holding it closed.",
+   "keys": [
+    "closed"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L039",
+   "day": "DAY 4",
+   "shot": "hand_stitched",
+   "say": "When you wake up, your hand is stitched. Seven neat stitches. Every knot tied in a little bow.",
+   "keys": [
+    "stitched",
+    "bow"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L040",
+   "day": "DAY 4",
+   "shot": "sun_sticker",
+   "say": "And on the bandage, a sticker. A smiling sun.",
+   "keys": [
+    "smiling",
+    "sun"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L041",
+   "day": "DAY 4",
+   "shot": "bed_dent",
+   "say": "Someone sat on your bed... held your hand... and you didn't wake up.",
+   "keys": [
+    "hand",
+    "wake",
+    "up"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L042",
+   "day": "DAY 5",
+   "shot": "board_d5",
+   "say": "Day Five. And this time, the nurse line is filled in.",
+   "caption": "DAY 5. And this time, the nurse line is filled in.",
+   "keys": [
+    "five",
+    "filled",
+    "in"
+   ],
+   "chapter": "DAY 5",
+   "gap": 0.3
+  },
+  {
+   "id": "L043",
+   "day": "DAY 5",
+   "shot": "board_me",
+   "say": "One word. Me.",
+   "caption": "One word. ME.",
+   "keys": [
+    "me"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L044",
+   "day": "DAY 5",
+   "shot": "powder_plan",
+   "say": "Third problem. You need to see who comes at night. You find baby powder in maternity and pour it across the doorway.",
+   "keys": [
+    "see",
+    "powder",
+    "doorway"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L045",
+   "day": "DAY 5",
+   "shot": "stay_awake",
+   "say": "You try to stay awake. Somewhere after midnight, the beeping puts you under.",
+   "keys": [
+    "beeping",
+    "under"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L046",
+   "day": "DAY 5",
+   "shot": "footprints",
+   "say": "In the morning, there are footprints in the powder. Bare feet.",
+   "keys": [
+    "footprints",
+    "bare",
+    "feet"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L047",
+   "day": "DAY 5",
+   "shot": "prints_stop",
+   "say": "They walk in, stop beside your bed...",
+   "keys": [
+    "stop"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L048",
+   "day": "DAY 5",
+   "shot": "prints_flat",
+   "say": "...and stand there. The powder is pressed flat. They stood there a long time.",
+   "keys": [
+    "flat",
+    "long",
+    "time"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L049",
+   "day": "DAY 6",
+   "shot": "crying_hall",
+   "say": "On day six, you hear crying. Upstairs. The children's ward.",
+   "keys": [
+    "crying",
+    "children's",
+    "ward"
+   ],
+   "chapter": "DAY 6",
+   "gap": 0.3
+  },
+  {
+   "id": "L050",
+   "day": "DAY 6",
+   "shot": "theo_bed",
+   "say": "A boy in a hospital gown sits on a bed, knees up. Seven, maybe eight. His monitor is racing.",
+   "keys": [
+    "seven",
+    "eight",
+    "racing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L051",
+   "day": "DAY 6",
+   "shot": "theo_new",
+   "say": "\"Are you new?\"",
+   "who": "theo",
+   "keys": [
+    "new"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L052",
+   "day": "DAY 6",
+   "shot": "theo_name",
+   "say": "His name is Theo. He's been here a long time. He doesn't know how long.",
+   "keys": [
+    "theo",
+    "how",
+    "long"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L053",
+   "day": "DAY 6",
+   "shot": "theo_june",
+   "say": "\"I'm waiting for Nurse June. She's coming back on day ten. She promised.\"",
+   "who": "theo",
+   "keys": [
+    "june",
+    "ten",
+    "promised"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L054",
+   "day": "DAY 6",
+   "shot": "theo_warn",
+   "say": "\"She comes at night. Just pretend you're asleep. She gets sad if you're awake.\"",
+   "who": "theo",
+   "keys": [
+    "night",
+    "asleep",
+    "sad"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L055",
+   "day": "DAY 6",
+   "shot": "theo_drawing",
+   "say": "He gives you a drawing. You, in your bed, with a sun on your hand.",
+   "keys": [
+    "drawing",
+    "sun",
+    "hand"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L056",
+   "day": "DAY 6",
+   "shot": "theo_sign",
+   "say": "He signs it Theo. The E is backwards.",
+   "keys": [
+    "theo",
+    "backwards"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L057",
+   "day": "DAY 6",
+   "shot": "theo_hum",
+   "say": "That night, he sleeps in the bed next to yours, and hums himself to sleep. A song you don't know.",
+   "keys": [
+    "hums",
+    "song"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L058",
+   "day": "DAY 7",
+   "shot": "theo_fever",
+   "say": "Day seven. Theo is burning up. Fourth problem. Medicine.",
+   "keys": [
+    "burning",
+    "up",
+    "medicine"
+   ],
+   "chapter": "DAY 7",
+   "gap": 0.3
+  },
+  {
+   "id": "L059",
+   "day": "DAY 7",
+   "shot": "basement_door",
+   "say": "The pharmacy is in the basement. And the basement has no lights.",
+   "keys": [
+    "basement",
+    "lights"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L060",
+   "day": "DAY 7",
+   "shot": "theo_dont",
+   "say": "\"Don't go down there.\"",
+   "who": "theo",
+   "keys": [
+    "down"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L061",
+   "day": "DAY 7",
+   "shot": "torch_stairs",
+   "say": "You take a torch and go anyway.",
+   "keys": [
+    "torch"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L062",
+   "day": "DAY 7",
+   "shot": "pharmacy",
+   "say": "You find the pharmacy. Fever syrup. Children's dose.",
+   "keys": [
+    "syrup"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L063",
+   "day": "DAY 7",
+   "shot": "storeroom",
+   "say": "But next door is a storeroom. Stacked against the wall... whiteboards. Dozens of them.",
+   "keys": [
+    "storeroom",
+    "whiteboards",
+    "dozens"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L064",
+   "day": "DAY 7",
+   "shot": "boards_day10",
+   "say": "Every one says the same thing. Today is Day Ten. A different name on each.",
+   "caption": "Every one says the same thing. TODAY IS DAY 10. A different name on each.",
+   "keys": [
+    "day",
+    "ten",
+    "name"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L065",
+   "day": "DAY 7",
+   "shot": "boards_hand",
+   "say": "All in the same handwriting as yours.",
+   "keys": [
+    "same",
+    "handwriting"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L066",
+   "day": "DAY 7",
+   "shot": "basement_beep",
+   "say": "Then, down the hall, in the dark, a monitor starts beeping. Fast.",
+   "keys": [
+    "beeping",
+    "fast"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L067",
+   "day": "DAY 7",
+   "shot": "you_run",
+   "say": "You run.",
+   "keys": [
+    "run"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L068",
+   "day": "DAY 8",
+   "shot": "d8_plan",
+   "say": "Day eight. Two days left. So you do what Theo told you. You pretend to sleep.",
+   "keys": [
+    "left",
+    "pretend",
+    "sleep"
+   ],
+   "chapter": "DAY 8",
+   "gap": 0.3
+  },
+  {
+   "id": "L069",
+   "day": "DAY 8",
+   "shot": "d8_beeps",
+   "say": "Midnight. The monitor beeps sixty. Then seventy. Then ninety.",
+   "keys": [
+    "sixty",
+    "seventy",
+    "ninety"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L070",
+   "day": "DAY 8",
+   "shot": "d8_door",
+   "say": "The door opens. A shadow stretches across the floor.",
+   "keys": [
+    "opens",
+    "shadow"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L071",
+   "day": "DAY 8",
+   "shot": "d8_steps",
+   "say": "Soft steps. No shoes.",
+   "keys": [
+    "no",
+    "shoes"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L072",
+   "day": "DAY 8",
+   "shot": "d8_pulse",
+   "say": "Fingers on your wrist. Cold. Taking your pulse.",
+   "keys": [
+    "wrist",
+    "cold",
+    "pulse"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L073",
+   "day": "DAY 8",
+   "shot": "d8_marker",
+   "say": "The squeak of a marker on the board.",
+   "keys": [
+    "squeak",
+    "board"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L074",
+   "day": "DAY 8",
+   "shot": "d8_hum",
+   "say": "And humming. The same song Theo hummed.",
+   "keys": [
+    "humming",
+    "song"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L075",
+   "day": "DAY 8",
+   "shot": "d8_think",
+   "say": "Nurse June taught him that song, you think.",
+   "keys": [
+    "taught",
+    "him"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L076",
+   "day": "DAY 8",
+   "shot": "d8_empty",
+   "say": "When the steps are gone, you open your eyes. The board says Day Nine. And Theo's bed is empty.",
+   "caption": "When the steps are gone, you open your eyes. The board says DAY 9. And Theo's bed is empty.",
+   "keys": [
+    "day",
+    "nine",
+    "empty"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L077",
+   "day": "DAY 9",
+   "shot": "d9_back",
+   "say": "At sunrise, Theo is back in his bed, asleep, like nothing happened.",
+   "keys": [
+    "asleep"
+   ],
+   "chapter": "DAY 9",
+   "gap": 0.3
+  },
+  {
+   "id": "L078",
+   "day": "DAY 9",
+   "shot": "d9_door",
+   "say": "Last night's steps came from one door. End of the ward. Staff only. Always locked.",
+   "keys": [
+    "door",
+    "staff",
+    "only",
+    "locked"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L079",
+   "day": "DAY 9",
+   "shot": "d9_break",
+   "say": "You break the lock with the extinguisher.",
+   "keys": [
+    "extinguisher"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L080",
+   "day": "DAY 9",
+   "shot": "d9_office",
+   "say": "Inside, a nurse's office. A chart for every patient. Yours is on top.",
+   "keys": [
+    "office",
+    "chart"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L081",
+   "day": "DAY 9",
+   "shot": "d9_note",
+   "say": "Under it is Theo's. Admitted nineteen ninety-four. The week the hospital closed.",
+   "caption": "Under it is Theo's. Admitted 1994. The week the hospital closed.",
+   "keys": [
+    "four",
+    "closed"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L082",
+   "day": "DAY 9",
+   "shot": "d9_june",
+   "say": "Clipped to it, a note in grown-up writing. \"Back on day ten. Be good. June.\"",
+   "caption": "Clipped to it, a note in grown-up writing. \"Back on Day 10. Be good. June.\"",
+   "keys": [
+    "day",
+    "ten",
+    "june"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L083",
+   "day": "DAY 9",
+   "shot": "d9_never",
+   "say": "She never came back.",
+   "keys": [
+    "came",
+    "back"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L084",
+   "day": "DAY 9",
+   "shot": "d9_box",
+   "say": "And on the shelf beside it... a box of markers. A sheet of sun stickers. A spool of thread, tied off in little bows.",
+   "keys": [
+    "markers",
+    "sun",
+    "stickers",
+    "bows"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L085",
+   "day": "DAY 9",
+   "shot": "d9_three",
+   "say": "The backwards three.",
+   "keys": [
+    "three"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L086",
+   "day": "DAY 9",
+   "shot": "d9_e",
+   "say": "The backwards E.",
+   "keys": [
+    "e"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L087",
+   "day": "DAY 9",
+   "shot": "d9_ward",
+   "say": "The board in your room was never written by a nurse.",
+   "keys": [
+    "nurse"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L088",
+   "day": "DAY 9",
+   "shot": "d9_doorway",
+   "say": "Behind you, the office monitor starts beeping. Fast.",
+   "keys": [
+    "beeping",
+    "fast"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L089",
+   "day": "DAY 9",
+   "shot": "d9_theo",
+   "say": "Theo is standing in the doorway.",
+   "keys": [
+    "doorway"
+   ],
+   "gap": 1.2
+  },
+  {
+   "id": "L090",
+   "day": "DAY 10",
+   "shot": "d10_wake",
+   "say": "You wake up in your bed. You don't remember walking back.",
+   "keys": [
+    "bed",
+    "walking",
+    "back"
+   ],
+   "chapter": "DAY 10",
+   "gap": 0.3
+  },
+  {
+   "id": "L091",
+   "day": "DAY 10",
+   "shot": "d10_board",
+   "say": "The board is already written. Today is Day Ten. Your nurse is... Theo.",
+   "caption": "The board is already written. TODAY IS DAY 10. YOUR NURSE IS: THEO",
+   "keys": [
+    "day",
+    "ten",
+    "theo"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L092",
+   "day": "DAY 10",
+   "shot": "d10_key",
+   "say": "He's at the door, holding the key to the front chains.",
+   "keys": [
+    "key",
+    "chains"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L093",
+   "day": "DAY 10",
+   "shot": "d10_line",
+   "say": "\"It's day ten. Everybody goes home on day ten.\"",
+   "who": "theo",
+   "keys": [
+    "everybody",
+    "home"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L094",
+   "day": "DAY 10",
+   "shot": "d10_boards",
+   "say": "You think of the boards in the basement. Dozens of names. All of them went home on day ten.",
+   "keys": [
+    "home",
+    "ten"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L095",
+   "day": "DAY 10",
+   "shot": "d10_monitors",
+   "say": "Every monitor in the hospital is beeping at once.",
+   "keys": [
+    "once"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L096",
+   "day": "DAY 10",
+   "shot": "d10_hand",
+   "say": "He holds out his hand. Small. And cold.",
+   "keys": [
+    "hand",
+    "cold"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L097",
+   "day": "DAY 10",
+   "shot": "d10_eraser",
+   "say": "Under the board, there's an eraser. Wipe the board, and it's Day One again. Ten more days. With Theo.",
+   "keys": [
+    "eraser",
+    "day",
+    "one",
+    "theo"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L098",
+   "day": "DAY 10",
+   "shot": "d10_choice",
+   "say": "Do you take his hand... or wipe the board?",
+   "keys": [
+    "hand",
+    "wipe",
+    "board"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L099",
+   "day": "DAY 10",
+   "shot": "end_card",
+   "say": "Comment below. Part two follows your choice.",
+   "caption": "Comment below. Part 2 follows your choice.",
+   "keys": [
+    "two",
+    "your",
+    "choice"
+   ],
+   "gap": 0.5
+  }
+ ]
+}
