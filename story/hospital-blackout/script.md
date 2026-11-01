@@ -1,6 +1,6 @@
 # Ten Days Dark: script
 
-127 lines, 1788 words, about 10.0 min at 1.2x with day cards. Vote: GO TO THE FORD / TRAVEL ALONE.
+138 lines, 2044 words, about 11.4 min at 1.2x with day cards. Vote: GO TO THE FORD / TRAVEL ALONE.
 
 
 **COLD OPEN**
@@ -73,6 +73,7 @@
 - You find a fire extinguisher. The first hit jars your whole arm. The fourth one snaps the lock.  _[extinguisher]_
 - Inside, there's bandages. Saline. And one box of antibiotics. Fourteen tablets.  _[pills_found]_
 - You swallow the first one dry, right there on the floor.  _[first_pill]_
+- Then you rinse the wound with saline. Not hand gel. Gel kills germs, but it also kills the skin that's trying to heal.  _[saline_clean]_
 - Then you hear engines. It's three o'clock. They're back early.  _[engines_early]_
 - You hobble for the stairs with the box in your teeth.  _[hobble_stairs]_
 - You turn the lock just as boots hit the stairwell.  _[lock_in]_
@@ -101,7 +102,13 @@
 - The streets are full of cars with their doors hanging open. Every shop window is smashed. The only sound is birds.  _[streets]_
 - At a corner, a pack of dogs blocks the road. Hungry. They stopped being anyone's pets weeks ago.  _[dog_pack]_
 - You don't run. Running makes you prey. You back away slowly, and throw your last cereal bar as far as you can.  _[dont_run]_
-- That night, you make a fire from hand gel, gauze and cardboard... inside a steel bin, so nobody sees the glow.  _[bin_fire]_
+- That night, you need a fire. But you have no lighter. No matches.  _[no_lighter]_
+- So you take the battery out of a TV remote... and a gum wrapper from your pocket.  _[battery]_
+- You cut the foil wrapper so it's thin in the middle, like a bow tie.  _[wrapper_cut]_
+- You hold one end on each side of the battery. The thin part glows red... and catches fire.  _[wrapper_flame]_
+- You drop it onto gauze soaked in hand gel. Hand gel is mostly alcohol. It burns like a torch.  _[gel_gauze]_
+- You build it up with cardboard inside a steel bin, so nobody sees the glow.  _[bin_hide]_
+- Then you fill a soup can from a rain barrel and boil it for one full minute. Now it's safe to drink.  _[boil_can]_
 - You sleep in the back of an ambulance, wrapped in a foil blanket.  _[ambulance]_
 - Just before you close your eyes, you hear something outside. Paws on gravel. Circling the ambulance.  _[footsteps]_
 - When you sit up, they stop. When you lie down, they start again.  _[stop_when]_
@@ -112,7 +119,7 @@
 - Then, between the static, a different voice.  _[new_voice]_
 - MILLER'S FORD RADIO: This is Miller's Ford, on the river north of the city. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.  _[ford_call]_
 - A doctor. For a leg that's still not right.  _[doctor_word]_
-- You start walking north.  _[walk_north]_
+- You start walking north. No compass. But at noon, your shadow points north. So you follow your shadow.  _[walk_north]_
 - And all day, something follows you. A grey shape, always one street behind.  _[followed]_
 - In an old camper van, you find a can of hot dogs. You know exactly what to do with them.  _[camper]_
 - At dusk, you sit down in the middle of the road. Back turned. Eyes on the ground. You toss a hot dog behind you.  _[lure]_
@@ -135,20 +142,24 @@
 - You put your hand on his muzzle. Quiet. Quiet.  _[hand_muzzle]_
 - Wire's boots walk right over the grate. Biscuit doesn't make a sound.  _[boots_over]_
 - The trucks move on. Wire hasn't found you. But he's still hunting.  _[trucks_fade]_
+- That night it rains. You stretch a shower curtain between two fences and funnel it into every bottle you have.  _[rain_catch]_
 
-**DAY 9: THE BRIDGE**
+**DAY 9: THE RAFT**
 
-- By evening, you reach the river. Miller's Ford is on the other side.  _[river]_
-- The only bridge has a checkpoint. A fire barrel. Four of Wire's men.  _[checkpoint]_
-- You watch them for hours. Everyone who crosses has a scarf over his face. Nobody checks faces. They check scarves.  _[watch_hours]_
-- So you tear a strip off your flannel shirt and tie it over your nose. You hide the blue cap under your shirt.  _[scarf_disguise]_
-- Biscuit slips into the water downstream and starts to swim.  _[biscuit_swims]_
-- At midnight, the guards change over. You walk onto the bridge like you belong there.  _[shift_change]_
-- RAIDER: Hey. You. Where's your bat?  _[raider_bat]_
-- Your heart stops. You hold up your broom handle.  _[heart_stops]_
-- RAIDER: That's a broom, idiot. Go on.  _[raider_laugh]_
-- He laughs, and waves you through.  _[waved_through]_
-- On the far bank, you drop into the wet grass. Biscuit shakes river water all over you.  _[far_bank]_
+- By evening, you reach the river. Miller's Ford is on the other side. You need to see it with your own eyes.  _[river]_
+- But the only bridge has a checkpoint. A fire barrel. Four of Wire's men, checking everyone who crosses.  _[checkpoint]_
+- You're not walking past Wire's men. So you'll cross without the bridge.  _[no_bridge]_
+- The river is too wide and too cold to swim on that leg.  _[too_wide]_
+- Behind a garage, you find empty plastic jugs. Milk jugs. Oil jugs. A water cooler bottle. You screw every cap on tight. Sealed and empty, each one floats like a balloon.  _[jugs]_
+- You lay an old wooden door on top, and tie the jugs underneath with garden hose and strips of your shirt.  _[door_raft]_
+- You push it into the shallows and climb on. It sinks a little... and holds.  _[test_float]_
+- You start upstream of where you want to land. You don't fight the current. You let it carry you across at an angle, and paddle with your broom handle.  _[current_trick]_
+- Biscuit paddles beside you, nose just above the water.  _[biscuit_swims]_
+- Halfway across, a flashlight sweeps the river from the bridge. You lie flat on the door.  _[flashlight]_
+- RAIDER: Something's in the water!  _[raider_water]_
+- RAIDER: It's a dog, idiot. Go back to sleep.  _[raider_dog]_
+- The raft scrapes onto the far bank. You crawl into the wet grass and wring out every piece of clothing. Wet clothes steal your heat.  _[far_bank]_
+- You sleep curled up with Biscuit. A big dog is a better blanket than foil.  _[warm_up]_
 
 **DAY 10: THE FORD**
 

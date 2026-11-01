@@ -646,6 +646,17 @@
   {
    "id": "L057",
    "day": "DAY 4: THE CAGE",
+   "shot": "saline_clean",
+   "say": "Then you rinse the wound with saline. Not hand gel. Gel kills germs, but it also kills the skin that's trying to heal.",
+   "keys": [
+    "saline"
+   ],
+   "chapter": "DAY 4: THE CAGE",
+   "gap": 0.3
+  },
+  {
+   "id": "L058",
+   "day": "DAY 4: THE CAGE",
    "shot": "engines_early",
    "say": "Then you hear engines. It's three o'clock. They're back early.",
    "keys": [
@@ -655,7 +666,7 @@
    "gap": 0.3
   },
   {
-   "id": "L058",
+   "id": "L059",
    "day": "DAY 4: THE CAGE",
    "shot": "hobble_stairs",
    "say": "You hobble for the stairs with the box in your teeth.",
@@ -666,7 +677,7 @@
    "gap": 0.3
   },
   {
-   "id": "L059",
+   "id": "L060",
    "day": "DAY 4: THE CAGE",
    "shot": "lock_in",
    "say": "You turn the lock just as boots hit the stairwell.",
@@ -677,7 +688,7 @@
    "gap": 0.3
   },
   {
-   "id": "L060",
+   "id": "L061",
    "day": "DAY 4: THE CAGE",
    "shot": "blood_trail",
    "say": "Then you look down. Your wound has opened. And there's a trail of blood drops all the way up the stairs, to your door.",
@@ -688,7 +699,7 @@
    "gap": 0.3
   },
   {
-   "id": "L061",
+   "id": "L062",
    "day": "DAY 5: HUNTED",
    "shot": "cans_rattle",
    "say": "At first light, the cans in the corridor start rattling.",
@@ -703,7 +714,7 @@
    ]
   },
   {
-   "id": "L062",
+   "id": "L063",
    "day": "DAY 5: HUNTED",
    "shot": "wire_door",
    "say": "Somebody opened my cage. And they bled all the way up my stairs.",
@@ -715,7 +726,7 @@
    "who": "wire"
   },
   {
-   "id": "L063",
+   "id": "L064",
    "day": "DAY 5: HUNTED",
    "shot": "door_kick",
    "say": "The cracked door shakes. He's kicking it.",
@@ -726,7 +737,7 @@
    "gap": 0.3
   },
   {
-   "id": "L064",
+   "id": "L065",
    "day": "DAY 5: HUNTED",
    "shot": "ledge_escape",
    "say": "You stuff the tablets in your sock, grab the radio by its strap, and climb out of the window onto the ledge. Four floors up.",
@@ -737,7 +748,7 @@
    "gap": 0.3
   },
   {
-   "id": "L065",
+   "id": "L066",
    "day": "DAY 5: HUNTED",
    "shot": "crash_below",
    "say": "Then, downstairs, something crashes through the canteen. Something big, barking like thunder.",
@@ -748,7 +759,7 @@
    "gap": 0.3
   },
   {
-   "id": "L066",
+   "id": "L067",
    "day": "DAY 5: HUNTED",
    "shot": "men_chase",
    "say": "Two of the men run down to see what it is.",
@@ -759,7 +770,7 @@
    "gap": 0.3
   },
   {
-   "id": "L067",
+   "id": "L068",
    "day": "DAY 5: HUNTED",
    "shot": "shuffle_ledge",
    "say": "You shuffle along the ledge to the next window. Your leg screams with every step.",
@@ -770,7 +781,7 @@
    "gap": 0.3
   },
   {
-   "id": "L068",
+   "id": "L069",
    "day": "DAY 5: HUNTED",
    "shot": "room_torn",
    "say": "Behind you, they tear your room apart. Your water. Your crackers. Your crutch.",
@@ -781,7 +792,7 @@
    "gap": 0.3
   },
   {
-   "id": "L069",
+   "id": "L070",
    "day": "DAY 5: HUNTED",
    "shot": "bracelet_read",
    "say": "Then Wire picks up your hospital bracelet.",
@@ -792,7 +803,7 @@
    "gap": 0.3
   },
   {
-   "id": "L070",
+   "id": "L071",
    "day": "DAY 5: HUNTED",
    "shot": "wire_name",
    "say": "Steff. Room fourteen. Those were my pills, Steff. I'll find you.",
@@ -804,7 +815,7 @@
    "who": "wire"
   },
   {
-   "id": "L071",
+   "id": "L072",
    "day": "DAY 5: HUNTED",
    "shot": "numb_fingers",
    "say": "You stay on that ledge until your fingers go numb.",
@@ -815,7 +826,7 @@
    "gap": 0.3
   },
   {
-   "id": "L072",
+   "id": "L073",
    "day": "DAY 5: HUNTED",
    "shot": "line_stops",
    "say": "That night, you check your leg. The red line hasn't moved. For the first time, it hasn't moved.",
@@ -826,7 +837,7 @@
    "gap": 0.3
   },
   {
-   "id": "L073",
+   "id": "L074",
    "day": "DAY 6: OUTSIDE",
    "shot": "must_leave",
    "say": "You can't stay. Wire knows your name. And he knows your room.",
@@ -841,7 +852,7 @@
    ]
   },
   {
-   "id": "L074",
+   "id": "L075",
    "day": "DAY 6: OUTSIDE",
    "shot": "lost_property",
    "say": "In a lost-property box behind the nurses' station, you find jeans, a flannel shirt, and boots a size too big. You leave the gown on the floor.",
@@ -852,7 +863,7 @@
    "gap": 0.3
   },
   {
-   "id": "L075",
+   "id": "L076",
    "day": "DAY 6: OUTSIDE",
    "shot": "walk_out",
    "say": "At sunrise, you walk out of the hospital on a broom handle, with a pillowcase full of everything you own, and the radio on your back.",
@@ -863,7 +874,7 @@
    "gap": 0.3
   },
   {
-   "id": "L076",
+   "id": "L077",
    "day": "DAY 6: OUTSIDE",
    "shot": "streets",
    "say": "The streets are full of cars with their doors hanging open. Every shop window is smashed. The only sound is birds.",
@@ -874,7 +885,7 @@
    "gap": 0.3
   },
   {
-   "id": "L077",
+   "id": "L078",
    "day": "DAY 6: OUTSIDE",
    "shot": "dog_pack",
    "say": "At a corner, a pack of dogs blocks the road. Hungry. They stopped being anyone's pets weeks ago.",
@@ -885,7 +896,7 @@
    "gap": 0.3
   },
   {
-   "id": "L078",
+   "id": "L079",
    "day": "DAY 6: OUTSIDE",
    "shot": "dont_run",
    "say": "You don't run. Running makes you prey. You back away slowly, and throw your last cereal bar as far as you can.",
@@ -896,10 +907,65 @@
    "gap": 0.3
   },
   {
-   "id": "L079",
+   "id": "L080",
    "day": "DAY 6: OUTSIDE",
-   "shot": "bin_fire",
-   "say": "That night, you make a fire from hand gel, gauze and cardboard... inside a steel bin, so nobody sees the glow.",
+   "shot": "no_lighter",
+   "say": "That night, you need a fire. But you have no lighter. No matches.",
+   "keys": [
+    "lighter"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L081",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "battery",
+   "say": "So you take the battery out of a TV remote... and a gum wrapper from your pocket.",
+   "keys": [
+    "battery"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L082",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "wrapper_cut",
+   "say": "You cut the foil wrapper so it's thin in the middle, like a bow tie.",
+   "keys": [
+    "thin"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L083",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "wrapper_flame",
+   "say": "You hold one end on each side of the battery. The thin part glows red... and catches fire.",
+   "keys": [
+    "catches"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L084",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "gel_gauze",
+   "say": "You drop it onto gauze soaked in hand gel. Hand gel is mostly alcohol. It burns like a torch.",
+   "keys": [
+    "alcohol"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L085",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "bin_hide",
+   "say": "You build it up with cardboard inside a steel bin, so nobody sees the glow.",
    "keys": [
     "glow"
    ],
@@ -907,7 +973,18 @@
    "gap": 0.3
   },
   {
-   "id": "L080",
+   "id": "L086",
+   "day": "DAY 6: OUTSIDE",
+   "shot": "boil_can",
+   "say": "Then you fill a soup can from a rain barrel and boil it for one full minute. Now it's safe to drink.",
+   "keys": [
+    "boil"
+   ],
+   "chapter": "DAY 6: OUTSIDE",
+   "gap": 0.3
+  },
+  {
+   "id": "L087",
    "day": "DAY 6: OUTSIDE",
    "shot": "ambulance",
    "say": "You sleep in the back of an ambulance, wrapped in a foil blanket.",
@@ -918,7 +995,7 @@
    "gap": 0.3
   },
   {
-   "id": "L081",
+   "id": "L088",
    "day": "DAY 6: OUTSIDE",
    "shot": "footsteps",
    "say": "Just before you close your eyes, you hear something outside. Paws on gravel. Circling the ambulance.",
@@ -929,7 +1006,7 @@
    "gap": 0.3
   },
   {
-   "id": "L082",
+   "id": "L089",
    "day": "DAY 6: OUTSIDE",
    "shot": "stop_when",
    "say": "When you sit up, they stop. When you lie down, they start again.",
@@ -940,7 +1017,7 @@
    "gap": 0.3
   },
   {
-   "id": "L083",
+   "id": "L090",
    "day": "DAY 7: THE SHADOW",
    "shot": "crank_again",
    "say": "In the morning, you crank the radio. Same message as always. Help is not coming.",
@@ -955,7 +1032,7 @@
    ]
   },
   {
-   "id": "L084",
+   "id": "L091",
    "day": "DAY 7: THE SHADOW",
    "shot": "new_voice",
    "say": "Then, between the static, a different voice.",
@@ -966,7 +1043,7 @@
    "gap": 0.3
   },
   {
-   "id": "L085",
+   "id": "L092",
    "day": "DAY 7: THE SHADOW",
    "shot": "ford_call",
    "say": "This is Miller's Ford, on the river north of the city. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.",
@@ -978,7 +1055,7 @@
    "who": "ford"
   },
   {
-   "id": "L086",
+   "id": "L093",
    "day": "DAY 7: THE SHADOW",
    "shot": "doctor_word",
    "say": "A doctor. For a leg that's still not right.",
@@ -989,18 +1066,18 @@
    "gap": 0.3
   },
   {
-   "id": "L087",
+   "id": "L094",
    "day": "DAY 7: THE SHADOW",
    "shot": "walk_north",
-   "say": "You start walking north.",
+   "say": "You start walking north. No compass. But at noon, your shadow points north. So you follow your shadow.",
    "keys": [
-    "north"
+    "shadow"
    ],
    "chapter": "DAY 7: THE SHADOW",
    "gap": 0.3
   },
   {
-   "id": "L088",
+   "id": "L095",
    "day": "DAY 7: THE SHADOW",
    "shot": "followed",
    "say": "And all day, something follows you. A grey shape, always one street behind.",
@@ -1011,7 +1088,7 @@
    "gap": 0.3
   },
   {
-   "id": "L089",
+   "id": "L096",
    "day": "DAY 7: THE SHADOW",
    "shot": "camper",
    "say": "In an old camper van, you find a can of hot dogs. You know exactly what to do with them.",
@@ -1022,7 +1099,7 @@
    "gap": 0.3
   },
   {
-   "id": "L090",
+   "id": "L097",
    "day": "DAY 7: THE SHADOW",
    "shot": "lure",
    "say": "At dusk, you sit down in the middle of the road. Back turned. Eyes on the ground. You toss a hot dog behind you.",
@@ -1033,7 +1110,7 @@
    "gap": 0.3
   },
   {
-   "id": "L091",
+   "id": "L098",
    "day": "DAY 7: THE SHADOW",
    "shot": "closer",
    "say": "Then another one. A little closer. Then another.",
@@ -1044,7 +1121,7 @@
    "gap": 0.3
   },
   {
-   "id": "L092",
+   "id": "L099",
    "day": "DAY 7: THE SHADOW",
    "shot": "breath",
    "say": "You feel hot breath on your neck.",
@@ -1055,7 +1132,7 @@
    "gap": 0.3
   },
   {
-   "id": "L093",
+   "id": "L100",
    "day": "DAY 7: THE SHADOW",
    "shot": "wolf_dog",
    "say": "It's huge. Grey. Ribs showing. One ear torn. It looks like a wolf... but it's wearing a collar.",
@@ -1066,7 +1143,7 @@
    "gap": 0.3
   },
   {
-   "id": "L094",
+   "id": "L101",
    "day": "DAY 7: THE SHADOW",
    "shot": "tag",
    "say": "The tag says Biscuit.",
@@ -1077,7 +1154,7 @@
    "gap": 0.3
   },
   {
-   "id": "L095",
+   "id": "L102",
    "day": "DAY 7: THE SHADOW",
    "shot": "day1_shadow",
    "say": "The shadow outside your door on Day One. The crash in the canteen. It was him. All along.",
@@ -1088,7 +1165,7 @@
    "gap": 0.3
   },
   {
-   "id": "L096",
+   "id": "L103",
    "day": "DAY 7: THE SHADOW",
    "shot": "biscuit_laugh",
    "say": "The wolf that saved your life is called Biscuit. You laugh until your ribs hurt.",
@@ -1099,7 +1176,7 @@
    "gap": 0.3
   },
   {
-   "id": "L097",
+   "id": "L104",
    "day": "DAY 7: THE SHADOW",
    "shot": "last_dog",
    "say": "You hold out the last hot dog. He takes it gently. That night, he sleeps against your back.",
@@ -1110,7 +1187,7 @@
    "gap": 0.3
   },
   {
-   "id": "L098",
+   "id": "L105",
    "day": "DAY 8: THE CAP",
    "shot": "cap_store",
    "say": "In a sports shop with no windows left, there's one thing still on a hook. A blue baseball cap.",
@@ -1125,7 +1202,7 @@
    ]
   },
   {
-   "id": "L099",
+   "id": "L106",
    "day": "DAY 8: THE CAP",
    "shot": "cap_on",
    "say": "You put it on, and pull it low. Now you don't look like a patient. You look like nobody.",
@@ -1136,7 +1213,7 @@
    "gap": 0.3
   },
   {
-   "id": "L100",
+   "id": "L107",
    "day": "DAY 8: THE CAP",
    "shot": "engines_close",
    "say": "Around noon, you hear engines. Two pickups, crawling down the street.",
@@ -1147,7 +1224,7 @@
    "gap": 0.3
   },
   {
-   "id": "L101",
+   "id": "L108",
    "day": "DAY 8: THE CAP",
    "shot": "wire_shout",
    "say": "Steff! I know you're out here, Steff!",
@@ -1159,7 +1236,7 @@
    "who": "wire"
   },
   {
-   "id": "L102",
+   "id": "L109",
    "day": "DAY 8: THE CAP",
    "shot": "storm_drain",
    "say": "You drop into a storm drain, up to your waist in cold water. Biscuit squeezes in after you.",
@@ -1170,7 +1247,7 @@
    "gap": 0.3
   },
   {
-   "id": "L103",
+   "id": "L110",
    "day": "DAY 8: THE CAP",
    "shot": "growl_start",
    "say": "His lips pull back. He starts to growl.",
@@ -1181,7 +1258,7 @@
    "gap": 0.3
   },
   {
-   "id": "L104",
+   "id": "L111",
    "day": "DAY 8: THE CAP",
    "shot": "hand_muzzle",
    "say": "You put your hand on his muzzle. Quiet. Quiet.",
@@ -1192,7 +1269,7 @@
    "gap": 0.3
   },
   {
-   "id": "L105",
+   "id": "L112",
    "day": "DAY 8: THE CAP",
    "shot": "boots_over",
    "say": "Wire's boots walk right over the grate. Biscuit doesn't make a sound.",
@@ -1203,7 +1280,7 @@
    "gap": 0.3
   },
   {
-   "id": "L106",
+   "id": "L113",
    "day": "DAY 8: THE CAP",
    "shot": "trucks_fade",
    "say": "The trucks move on. Wire hasn't found you. But he's still hunting.",
@@ -1214,133 +1291,176 @@
    "gap": 0.3
   },
   {
-   "id": "L107",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "river",
-   "say": "By evening, you reach the river. Miller's Ford is on the other side.",
-   "keys": [
-    "river"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 1.8,
-   "card": [
-    "DAY 9",
-    "THE BRIDGE"
-   ]
-  },
-  {
-   "id": "L108",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "checkpoint",
-   "say": "The only bridge has a checkpoint. A fire barrel. Four of Wire's men.",
-   "keys": [
-    "checkpoint"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3
-  },
-  {
-   "id": "L109",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "watch_hours",
-   "say": "You watch them for hours. Everyone who crosses has a scarf over his face. Nobody checks faces. They check scarves.",
-   "keys": [
-    "scarves"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3
-  },
-  {
-   "id": "L110",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "scarf_disguise",
-   "say": "So you tear a strip off your flannel shirt and tie it over your nose. You hide the blue cap under your shirt.",
-   "keys": [
-    "strip",
-    "nose"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3
-  },
-  {
-   "id": "L111",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "biscuit_swims",
-   "say": "Biscuit slips into the water downstream and starts to swim.",
-   "keys": [],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3
-  },
-  {
-   "id": "L112",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "shift_change",
-   "say": "At midnight, the guards change over. You walk onto the bridge like you belong there.",
-   "keys": [
-    "midnight"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3
-  },
-  {
-   "id": "L113",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "raider_bat",
-   "say": "Hey. You. Where's your bat?",
-   "keys": [
-    "bat"
-   ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3,
-   "who": "raider"
-  },
-  {
    "id": "L114",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "heart_stops",
-   "say": "Your heart stops. You hold up your broom handle.",
+   "day": "DAY 8: THE CAP",
+   "shot": "rain_catch",
+   "say": "That night it rains. You stretch a shower curtain between two fences and funnel it into every bottle you have.",
    "keys": [
-    "broom"
+    "curtain"
    ],
-   "chapter": "DAY 9: THE BRIDGE",
+   "chapter": "DAY 8: THE CAP",
    "gap": 0.3
   },
   {
    "id": "L115",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "raider_laugh",
-   "say": "That's a broom, idiot. Go on.",
+   "day": "DAY 9: THE RAFT",
+   "shot": "river",
+   "say": "By evening, you reach the river. Miller's Ford is on the other side. You need to see it with your own eyes.",
    "keys": [
-    "idiot"
+    "river"
    ],
-   "chapter": "DAY 9: THE BRIDGE",
-   "gap": 0.3,
-   "who": "raider"
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 1.8,
+   "card": [
+    "DAY 9",
+    "THE RAFT"
+   ]
   },
   {
    "id": "L116",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "waved_through",
-   "say": "He laughs, and waves you through.",
+   "day": "DAY 9: THE RAFT",
+   "shot": "checkpoint",
+   "say": "But the only bridge has a checkpoint. A fire barrel. Four of Wire's men, checking everyone who crosses.",
    "keys": [
-    "through"
+    "checkpoint"
    ],
-   "chapter": "DAY 9: THE BRIDGE",
+   "chapter": "DAY 9: THE RAFT",
    "gap": 0.3
   },
   {
    "id": "L117",
-   "day": "DAY 9: THE BRIDGE",
-   "shot": "far_bank",
-   "say": "On the far bank, you drop into the wet grass. Biscuit shakes river water all over you.",
+   "day": "DAY 9: THE RAFT",
+   "shot": "no_bridge",
+   "say": "You're not walking past Wire's men. So you'll cross without the bridge.",
    "keys": [
-    "bank"
+    "without"
    ],
-   "chapter": "DAY 9: THE BRIDGE",
+   "chapter": "DAY 9: THE RAFT",
    "gap": 0.3
   },
   {
    "id": "L118",
+   "day": "DAY 9: THE RAFT",
+   "shot": "too_wide",
+   "say": "The river is too wide and too cold to swim on that leg.",
+   "keys": [
+    "swim"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L119",
+   "day": "DAY 9: THE RAFT",
+   "shot": "jugs",
+   "say": "Behind a garage, you find empty plastic jugs. Milk jugs. Oil jugs. A water cooler bottle. You screw every cap on tight. Sealed and empty, each one floats like a balloon.",
+   "keys": [
+    "floats"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L120",
+   "day": "DAY 9: THE RAFT",
+   "shot": "door_raft",
+   "say": "You lay an old wooden door on top, and tie the jugs underneath with garden hose and strips of your shirt.",
+   "keys": [
+    "door"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L121",
+   "day": "DAY 9: THE RAFT",
+   "shot": "test_float",
+   "say": "You push it into the shallows and climb on. It sinks a little... and holds.",
+   "keys": [
+    "holds"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L122",
+   "day": "DAY 9: THE RAFT",
+   "shot": "current_trick",
+   "say": "You start upstream of where you want to land. You don't fight the current. You let it carry you across at an angle, and paddle with your broom handle.",
+   "keys": [
+    "current"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L123",
+   "day": "DAY 9: THE RAFT",
+   "shot": "biscuit_swims",
+   "say": "Biscuit paddles beside you, nose just above the water.",
+   "keys": [],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L124",
+   "day": "DAY 9: THE RAFT",
+   "shot": "flashlight",
+   "say": "Halfway across, a flashlight sweeps the river from the bridge. You lie flat on the door.",
+   "keys": [
+    "flat"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L125",
+   "day": "DAY 9: THE RAFT",
+   "shot": "raider_water",
+   "say": "Something's in the water!",
+   "keys": [
+    "water"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3,
+   "who": "raider"
+  },
+  {
+   "id": "L126",
+   "day": "DAY 9: THE RAFT",
+   "shot": "raider_dog",
+   "say": "It's a dog, idiot. Go back to sleep.",
+   "keys": [
+    "dog"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3,
+   "who": "raider"
+  },
+  {
+   "id": "L127",
+   "day": "DAY 9: THE RAFT",
+   "shot": "far_bank",
+   "say": "The raft scrapes onto the far bank. You crawl into the wet grass and wring out every piece of clothing. Wet clothes steal your heat.",
+   "keys": [
+    "wring"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L128",
+   "day": "DAY 9: THE RAFT",
+   "shot": "warm_up",
+   "say": "You sleep curled up with Biscuit. A big dog is a better blanket than foil.",
+   "keys": [
+    "blanket"
+   ],
+   "chapter": "DAY 9: THE RAFT",
+   "gap": 0.3
+  },
+  {
+   "id": "L129",
    "day": "DAY 10: THE FORD",
    "shot": "hill_climb",
    "say": "At dawn, you climb the hill above the river.",
@@ -1355,7 +1475,7 @@
    ]
   },
   {
-   "id": "L119",
+   "id": "L130",
    "day": "DAY 10: THE FORD",
    "shot": "settlement",
    "say": "And there it is. Miller's Ford. A wall made of cars and fences. Smoke from real chimneys. Kids running in a yard.",
@@ -1366,7 +1486,7 @@
    "gap": 0.3
   },
   {
-   "id": "L120",
+   "id": "L131",
    "day": "DAY 10: THE FORD",
    "shot": "gate_open",
    "say": "The gate opens. A line of people walks in. A woman with a bag checks each of them.",
@@ -1377,7 +1497,7 @@
    "gap": 0.3
   },
   {
-   "id": "L121",
+   "id": "L132",
    "day": "DAY 10: THE FORD",
    "shot": "hand_over",
    "say": "And everyone hands something over at the gate.",
@@ -1388,7 +1508,7 @@
    "gap": 0.3
   },
   {
-   "id": "L122",
+   "id": "L133",
    "day": "DAY 10: THE FORD",
    "shot": "everything",
    "say": "If you go in, they'll want what you have. Your radio. Your four last tablets.",
@@ -1399,7 +1519,7 @@
    "gap": 0.3
   },
   {
-   "id": "L123",
+   "id": "L134",
    "day": "DAY 10: THE FORD",
    "shot": "wire_follow",
    "say": "And Wire is hunting you. If he follows you here, you bring him to their gate.",
@@ -1410,7 +1530,7 @@
    "gap": 0.3
   },
   {
-   "id": "L124",
+   "id": "L135",
    "day": "DAY 10: THE FORD",
    "shot": "biscuit_hackles",
    "say": "Biscuit sees the crowd, and the hair on his back stands up. He's been wild too long. He might not follow you in.",
@@ -1421,7 +1541,7 @@
    "gap": 0.3
   },
   {
-   "id": "L125",
+   "id": "L136",
    "day": "DAY 10: THE FORD",
    "shot": "alone_option",
    "say": "Or you keep your pills, your radio and your dog... and keep walking. Alone.",
@@ -1432,7 +1552,7 @@
    "gap": 0.3
   },
   {
-   "id": "L126",
+   "id": "L137",
    "day": "DAY 10: THE FORD",
    "shot": "choice",
    "say": "Do you go to Miller's Ford... or travel alone?",
@@ -1444,7 +1564,7 @@
    "gap": 0.3
   },
   {
-   "id": "L127",
+   "id": "L138",
    "day": "DAY 10: THE FORD",
    "shot": "end_card",
    "say": "Comment below. Part two follows your choice.",
