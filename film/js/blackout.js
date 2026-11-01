@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Figure, STYLE, stand, sit, walk, run } from './stick.js';
+import { drawDog } from './dog.js';
 
 const OUT_W = 1920, OUT_H = 1080, FPS = 30;
 const q = new URLSearchParams(location.search);
@@ -342,7 +343,7 @@ const boots = new THREE.Group();
   box(2.8, 0.2, 0.5, con, 0, 2.2, DZ - 0.95, drain); box(2.8, 0.2, 0.5, con, 0, 2.2, DZ + 0.95, drain);
   for (let x = -1.3; x <= 1.3; x += 0.2) box(0.06, 0.12, 1.4, M.dark, x, 2.2, DZ, drain);
   const water = new THREE.Mesh(new THREE.PlaneGeometry(14, 2.4), new THREE.MeshStandardMaterial({ color: '#30403f', roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.85 }));
-  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.55, DZ); drain.add(water);
+  water.rotation.x = -Math.PI / 2; water.position.set(0, 0.07, DZ); drain.add(water);
   grateLight.position.set(0, 3.5, DZ); grateLight.target.position.set(0, 0, DZ); drain.add(grateLight, grateLight.target);
   for (const dx of [-0.15, 0.15]) { box(0.14, 0.12, 0.32, M.dark, dx, 2.36, 0, boots); box(0.1, 0.5, 0.1, M.dark, dx, 2.62, -0.02, boots); }
   drain.add(boots);
@@ -429,24 +430,76 @@ function makePickup(col) {
 }
 const pickups = [makePickup('#2d3a2e'), makePickup('#5a1f1a')];
 
-// ================= RIVER + HILL + MILLER'S FORD (x -300) =================
+// ================= CITY RIVER + MILLER'S FORD (x -300) =================
+// The river runs along x (water z -20..20). The bridge at x 40 crosses it, and its road leads north
+// past an apartment block (Steff's lookout, x 50..62, z 108..120) to the Ford's wall across a city park at z 150.
 const RX = -300; const Q = (x, y, z) => [x + RX, y, z];
 const river = new THREE.Group(); scene.add(river);
 const waterTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#2b4a5a'; g.fillRect(0, 0, w, h); const r = rng(12); g.strokeStyle = 'rgba(190,220,235,0.35)'; g.lineWidth = 2; for (let i = 0; i < 70; i++) { const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 10, y - 3, x + 22, y); g.stroke(); } }, [40, 8]);
 const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, roughness: 0.2, metalness: 0.3, color: '#ffffff' });
-const fordGlow = [], smokes = [], fordPeople = [];
-let barrelFire, raftGrp, bridgeBeam, garageGrp;
-const SETTLE = Q(-40, 0, 230), HILLTOP = Q(-30, 14, 95);
+let barrelFire, raftGrp, bridgeBeam, garageGrp, gateL, gateR, stairGrp, aptRoom;
+const GATE = Q(40, 0, 150), APT = { x0: 50, x1: 62, z0: 108, z1: 120, top: 18.3 };
+const AW = Q(54.5, 0, 120); // the broken window (north wall of the top floor)
+const STAIR = Q(150, 0, -150);
+// building facade: window grid that tiles 8 m wide x 6 m high
+const facadeTex = (base, win, seed) => canvasTex(256, 192, (c, w, h) => {
+  c.fillStyle = base; c.fillRect(0, 0, w, h); const r = rng(seed);
+  for (let y = 18; y < h; y += 96) for (let x = 14; x < w; x += 85) {
+    c.fillStyle = r() > 0.8 ? '#0b0e12' : win; c.fillRect(x, y, 56, 58);
+    c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(x - 4, y + 58, 64, 6);
+    if (r() > 0.7) { c.strokeStyle = '#d8dde0'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 8, y + 4); c.lineTo(x + 30, y + 30); c.lineTo(x + 50, y + 10); c.stroke(); }
+  }
+});
+const FACADES = [facadeTex('#9a8f80', '#1d2731', 3), facadeTex('#7d6152', '#18212a', 5), facadeTex('#b5ad9c', '#22303b', 7), facadeTex('#6f7579', '#151b22', 9), facadeTex('#a07a5c', '#1c252e', 11)];
+FACADES.forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; });
+const FAC_MATS = FACADES.map(t => std('#fff', { map: t, roughness: 0.9 }));
+function building(x, z, w, d, h, k, roof = true, parent = river) { // x, z = centre (local river coords), k = facade index
+  const geo = new THREE.BoxGeometry(w, h, d), uv = geo.attributes.uv;
+  const dims = [[d, h], [d, h], [0, 0], [0, 0], [w, h], [w, h]];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * dims[f][0] / 8, uv.getY(i) * dims[f][1] / 6); }
+  const m = new THREE.Mesh(geo, FAC_MATS[k % FAC_MATS.length]); m.position.set(...Q(x, h / 2 + 0.3, z)); m.castShadow = m.receiveShadow = true; parent.add(m);
+  if (roof) box(w + 0.4, 0.5, d + 0.4, M.concrete, ...Q(x, h + 0.55, z), parent); // roof edge
+  return m;
+}
+const CAR_COLS = ['#5d6a74', '#7a2e2e', '#2f4f6f', '#8a8a83', '#2f2f33', '#6f6248', '#3d4a3c'];
+function rcar(x, z, rot, c, open) { const gr = new THREE.Group(); river.add(gr); const m = std(c, { roughness: 0.7 }); box(1.9, 0.75, 4.2, m, 0, 0.55, 0, gr); box(1.6, 0.6, 2.1, m, 0, 1.2, 0.2, gr); box(1.62, 0.4, 0.05, M.dark, 0, 1.2, 1.26, gr, false); for (const [wx, wz] of [[-0.95, -1.3], [0.95, -1.3], [-0.95, 1.3], [0.95, 1.3]]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.2, 12), M.dark); wh.rotation.z = Math.PI / 2; wh.position.set(wx, 0.33, wz); gr.add(wh); } if (open) { const dd = box(0.06, 0.7, 1.1, m, 1.3, 0.75, -0.1, gr); dd.rotation.y = 0.9; } gr.position.set(...Q(x, 0.3, z)); gr.rotation.y = rot; return gr; }
+function chair(x, z, rot, tip = 0) { // a broken wooden chair, one leg snapped
+  const gr = new THREE.Group(); river.add(gr); const w = std('#7a5636');
+  box(0.45, 0.05, 0.45, w, 0, 0.45, 0, gr); box(0.45, 0.5, 0.05, w, 0, 0.72, -0.2, gr);
+  for (const [lx, lz, lh] of [[-0.19, -0.19, 0.45], [0.19, -0.19, 0.45], [-0.19, 0.19, 0.45], [0.19, 0.19, 0.22]]) box(0.05, lh, 0.05, w, lx, 0.45 - lh / 2, lz, gr);
+  gr.position.set(...Q(x, 0.3, z)); gr.rotation.set(tip, rot, tip ? 0.25 : 0.12); return gr;
+}
+function bag(x, z, c = '#2c2f33', s = 1) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.32 * s, 10, 8), std(c, { roughness: 0.6 })); b.scale.set(1.2, 0.7, 1); b.position.set(...Q(x, 0.3 + 0.2 * s, z)); b.castShadow = true; river.add(b); return b; }
+function rubble(x, z, n, seed, spread = 3) { const r = rng(seed); for (let i = 0; i < n; i++) { const t = box(0.2 + r() * 0.7, 0.04 + r() * 0.1, 0.2 + r() * 0.5, std(['#6d675d', '#4a3f35', '#8a8577', '#3a3d40'][i % 4]), ...Q(x + (r() - 0.5) * spread * 2, 0.33, z + (r() - 0.5) * spread * 2), river, false); t.rotation.y = r() * 3; } }
+function jersey(x, z, rot = 0, len = 3) { // concrete road block
+  const gr = new THREE.Group(); river.add(gr); const c = std('#a9a69d', { roughness: 0.95 });
+  box(len, 0.25, 0.62, c, 0, 0.125, 0, gr); box(len, 0.65, 0.3, c, 0, 0.55, 0, gr); box(len, 0.05, 0.32, std('#c8c1a8'), 0, 0.9, 0, gr);
+  gr.position.set(...Q(x, 0.3, z)); gr.rotation.y = rot; return gr;
+}
+function parkTree(x, z, s = 1) { const tr = box(0.35 * s, 3 * s, 0.35 * s, std('#4a3a2c'), ...Q(x, 0.3 + 1.5 * s, z), river); const cr = new THREE.Mesh(new THREE.IcosahedronGeometry(2.4 * s, 1), std('#3f5a33', { flatShading: true })); cr.position.set(...Q(x, 0.3 + 4.2 * s, z)); cr.castShadow = true; river.add(cr); }
 {
   const water = new THREE.Mesh(new THREE.PlaneGeometry(800, 40), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(...Q(0, 0.05, 0)); river.add(water);
-  const grass = std('#4f6b3c', { roughness: 1 });
-  const near = new THREE.Mesh(new THREE.PlaneGeometry(800, 300), grass); near.rotation.x = -Math.PI / 2; near.position.set(...Q(0, 0.3, -170)); river.add(near);
-  const far = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), grass); far.rotation.x = -Math.PI / 2; far.position.set(...Q(0, 0.3, 270)); river.add(far);
-  for (const z of [-20, 20]) { const b = box(800, 0.6, 3, std('#5b4e3a'), ...Q(0, 0.1, z), river, false); b.rotation.x = z < 0 ? -0.2 : 0.2; }
-  // bridge along z at x = 40
-  box(7, 0.6, 50, M.concrete, ...Q(40, 4, 0), river);
+  const pave = std('#77756f', { roughness: 0.95 }), grass = std('#4f6b3c', { roughness: 1 });
+  const g1 = new THREE.Mesh(new THREE.PlaneGeometry(800, 300), M.asphalt); g1.rotation.x = -Math.PI / 2; g1.position.set(...Q(0, 0.3, -170)); g1.receiveShadow = true; river.add(g1);
+  const g2 = new THREE.Mesh(new THREE.PlaneGeometry(800, 500), M.asphalt); g2.rotation.x = -Math.PI / 2; g2.position.set(...Q(0, 0.3, 282)); g2.receiveShadow = true; river.add(g2);
+  // concrete embankments; the far side has a strip of wet grass between the water and the riverside road
+  for (const z of [-20, 20]) { const b = box(800, 0.6, 3, std('#6a6862'), ...Q(0, 0.1, z), river, false); b.rotation.x = z < 0 ? -0.2 : 0.2; }
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(800, 12), grass); strip.rotation.x = -Math.PI / 2; strip.position.set(...Q(0, 0.31, 27)); strip.receiveShadow = true; river.add(strip);
+  box(800, 0.03, 9, std('#2a2c2f'), ...Q(0, 0.31, -44), river, false); // near riverside road
+  box(800, 0.03, 9, std('#2a2c2f'), ...Q(0, 0.31, 38), river, false); // far riverside road
+  box(10, 0.03, 108, std('#2a2c2f'), ...Q(40, 0.32, 98), river, false); // the road north from the bridge to the Ford
+  for (let z = 50; z < 146; z += 8) box(0.2, 0.01, 3, M.line, ...Q(40, 0.34, z), river, false);
+  for (const x of [34.2, 45.8]) box(1.6, 0.15, 108, pave, ...Q(x, 0.38, 98), river, false); // sidewalks
+  // quay railings (left open by the garage, where the raft goes in)
+  for (const z of [-21.6, 21.6]) for (let x = -200; x < 200; x += 2.5) { if (z < 0 && x > -18 && x < 12) continue; if (Math.abs(x - 40) < 5) continue; box(0.06, 1.0, 0.06, M.metal, ...Q(x, 0.8, z), river, false); }
+  for (const z of [-21.6, 21.6]) for (const [a, b] of z < 0 ? [[-200, -18], [12, 35], [45, 200]] : [[-200, 35], [45, 200]]) box(b - a, 0.06, 0.06, M.metal, ...Q((a + b) / 2, 1.3, z), river, false);
+  // dead street lamps
+  for (let x = -60; x < 120; x += 18) for (const z of [-24.5, 33]) { if (Math.abs(x - 40) < 6) continue; box(0.14, 6, 0.14, std('#3a3d40', { metalness: 0.4 }), ...Q(x, 3.3, z), river); box(1.2, 0.12, 0.25, std('#3a3d40'), ...Q(x, 6.3, z + (z < 0 ? -0.5 : 0.5)), river); }
+  // the bridge along z at x = 40, with ramps down to both riverside roads
+  box(7, 0.6, 48, M.concrete, ...Q(40, 4, 0), river);
+  for (const [zc, rot] of [[-35, 0.167], [35, -0.167]]) { const rp = box(7, 0.6, 22.4, M.concrete, ...Q(40, 2.15, zc), river); rp.rotation.x = rot; }
   for (const z of [-12, 0, 12]) box(2, 4, 2, M.concrete, ...Q(40, 2, z), river);
-  for (const x of [36.6, 43.4]) box(0.15, 1, 50, M.metal, ...Q(x, 4.8, 0), river);
+  for (const x of [36.6, 43.4]) box(0.15, 1, 48, M.metal, ...Q(x, 4.8, 0), river);
   box(1.8, 0.08, 0.1, std('#c4231a'), ...Q(40, 5.0, -14), river); // checkpoint bar
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.9, 12), std('#4a3a2a', { metalness: 0.5 })); barrel.position.set(...Q(38, 4.75, -16)); river.add(barrel);
   // near-bank garage with jugs
@@ -460,31 +513,103 @@ const SETTLE = Q(-40, 0, 230), HILLTOP = Q(-30, 14, 95);
   box(0.9, 0.06, 2.0, std('#8a6a44'), 0, 0.32, 0, raftGrp);
   for (let i = 0; i < 8; i++) { const j = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.32, 10), std(['#eef2f2', '#3a7bd5', '#e9e1a8'][i % 3], { roughness: 0.4 })); j.rotation.x = Math.PI / 2; j.position.set(i % 2 ? 0.28 : -0.28, 0.15, -0.8 + Math.floor(i / 2) * 0.53); raftGrp.add(j); }
   box(0.04, 0.04, 2.1, std('#2f6b35'), 0.45, 0.3, 0, raftGrp); box(0.04, 0.04, 2.1, std('#2f6b35'), -0.45, 0.3, 0, raftGrp); // garden hose
-  // the hill (far bank) and Miller's Ford beyond it
-  const hill = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), grass); hill.scale.y = 0.23; hill.position.set(...Q(-30, 0.3, 95)); hill.receiveShadow = true; river.add(hill);
-  const valley = new THREE.Mesh(new THREE.PlaneGeometry(300, 200), std('#5f7a45')); valley.rotation.x = -Math.PI / 2; valley.position.set(...Q(-40, 0.35, 230)); river.add(valley);
-  // the wall: a ring of cars and fences around houses
-  const cols = ['#5d6a74', '#7a2e2e', '#2f4f6f', '#8a8a83', '#6f6248', '#3d4a3c'];
-  for (let i = 0; i < 44; i++) {
-    const a = i / 44 * Math.PI * 2; if (Math.abs(a - Math.PI * 1.5) < 0.12) continue; // gate gap facing the hill
-    const x = SETTLE[0] + Math.cos(a) * 30, z = SETTLE[2] + Math.sin(a) * 30;
-    const c = box(4.2, 1.5, 1.9, std(cols[i % 6]), x, 0.9, z, river); c.rotation.y = -a + Math.PI / 2;
+  // near-bank city block
+  const rb = rng(57);
+  for (let x = -200; x < 200;) { const w = 12 + rb() * 14; if (x + w > 32 && x < 48) { x = 48; continue; } building(x + w / 2, -60 - rb() * 3, w - 1, 14, 10 + rb() * 32, Math.floor(rb() * 5)); x += w + (rb() > 0.7 ? 6 : 0.5); }
+  // far bank: riverside buildings, then the street north to the Ford lined both sides
+  for (let x = -200; x < 200;) { const w = 12 + rb() * 14; if (x + w > 28 && x < 52) { x = 52; continue; } building(x + w / 2, 52 + rb() * 3, w - 1, 12, 12 + rb() * 26, Math.floor(rb() * 5)); x += w + 0.5; }
+  for (const [x, z0, z1, h, k] of [[23, 52, 70, 16, 0], [23, 74, 96, 22, 2], [23, 100, 122, 14, 4], [57, 52, 66, 18, 3], [57, 70, 84, 12, 1], [57, 88, 104, 24, 0]]) building(x, (z0 + z1) / 2, 12, z1 - z0, h, k);
+  for (const [x, z, h, k] of [[5, 85, 30, 3], [5, 115, 20, 1], [76, 80, 34, 2], [76, 112, 26, 4], [-8, 60, 40, 0], [92, 60, 38, 1]]) building(x, z, 14, 18, h, k);
+  // abandoned cars in the middle of the streets, debris, bags, broken chairs
+  [[-30, -43, 1.5], [-12, -45, 1.8], [8, -42.5, 1.3], [24, -45, 1.65], [62, -43.5, 1.2], [-40, 38, 1.4], [-6, 37, 1.9], [18, 39, 1.55], [60, 38.5, 1.25], [39, 70, 0.3], [41.5, 92, -0.25], [38.5, 112, 0.5], [42, 126, -0.15]].forEach(([x, z, rot], i) => rcar(x, z, rot, CAR_COLS[i % CAR_COLS.length], i % 3 === 0));
+  chair(-7.5, -27.8, 0.7, 1.4); chair(36, 101, 2.2, 0); chair(44.5, 132.5, -0.6, 1.5); chair(14, 36, 1.1, 1.45);
+  bag(-6.2, -28.6, '#3b4a6b'); bag(1.5, -27.4, '#2c2f33', 0.8); bag(38, 82, '#6b3b3b'); bag(43.5, 118, '#2f3f2c', 0.9); bag(37, 136, '#3b4a6b', 0.8); bag(-14, 37.5, '#4a4036');
+  rubble(-2, -29, 10, 61, 3); rubble(40, 75, 14, 62, 4); rubble(40, 108, 12, 63, 4); rubble(40, 130, 10, 64, 3); rubble(30, 40, 10, 65, 6);
+  for (const [x, z] of [[-30, 26], [-14, 28], [8, 29], [-2, 26], [58, 28], [70, 26]]) parkTree(x, z, 0.8);
+
+  // ---------- MILLER'S FORD: one wall of concrete blocks across a city park, a steel gate, road blocks ----------
+  const park = new THREE.Mesh(new THREE.PlaneGeometry(220, 110), grass); park.rotation.x = -Math.PI / 2; park.position.set(...Q(40, 0.33, 206)); park.receiveShadow = true; river.add(park);
+  const wallC = [std('#a19e95', { roughness: 0.95 }), std('#9a978e', { roughness: 0.95 }), std('#a8a59b', { roughness: 0.95 })];
+  for (let x = -30; x < 110; x += 1.54) {
+    if (x > 36.2 && x < 43.8) continue;
+    box(1.5, 3.6, 0.35, wallC[Math.abs(Math.floor(x * 7)) % 3], ...Q(x, 2.1, 150), river);
+    box(1.5, 0.35, 1.2, wallC[0], ...Q(x, 0.47, 150.2), river);
   }
-  const r2 = rng(44);
-  for (let i = 0; i < 9; i++) {
-    const a = r2() * 6.28, d = 6 + r2() * 16, x = SETTLE[0] + Math.cos(a) * d, z = SETTLE[2] + Math.sin(a) * d;
-    const h = new THREE.Group(); river.add(h); h.position.set(x, 0.3, z); h.rotation.y = r2() * 3;
-    box(6, 3.4, 5, std(['#c9b99a', '#9a6b4a', '#d8d2c2'][i % 3]), 0, 1.7, 0, h);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6, 2.2, 4), std('#5a3a2a')); roof.rotation.y = Math.PI / 4; roof.position.y = 4.5; h.add(roof);
-    box(0.6, 2, 0.6, std('#6a4a3a'), 1.6, 5, 0.8, h);
-    const lit = box(0.8, 0.8, 0.05, glow('#ffcf7a', 0), 1.2, 1.8, 2.52, h); fordGlow.push(lit);
-    const sm = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: '#bfc3c6', transparent: true, opacity: 0.45, depthWrite: false }));
-    sm.userData.base = [x + Math.cos(h.rotation.y) * 1.6, 7, z]; river.add(sm); smokes.push(sm);
+  // razor wire along the top
+  const coil = new THREE.InstancedMesh(new THREE.TorusGeometry(0.28, 0.018, 4, 14), std('#9aa0a4', { metalness: 0.7, roughness: 0.4 }), 300);
+  { const m4 = new THREE.Matrix4(), qt = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0)); let n = 0;
+    for (let x = -30; x < 110 && n < 300; x += 0.5) { if (x > 35.6 && x < 44.4) continue; m4.compose(new THREE.Vector3(...Q(x, 4.2, 150)), qt, new THREE.Vector3(1, 1, 1)); coil.setMatrixAt(n++, m4); }
+    coil.count = n; river.add(coil); }
+  // the gate: two steel leaves between dark posts
+  for (const x of [36.1, 43.9]) box(0.6, 4.4, 0.6, std('#3b3e40', { metalness: 0.5 }), ...Q(x, 2.5, 150), river);
+  box(8.4, 0.5, 0.5, std('#3b3e40', { metalness: 0.5 }), ...Q(40, 4.6, 150), river);
+  const steel = std('#5f6569', { metalness: 0.6, roughness: 0.45 });
+  const leaf = side => { const g = new THREE.Group(); river.add(g); box(3.6, 3.4, 0.12, steel, side * 1.8, 2.0, 0, g); for (let y = 0.7; y < 3.6; y += 0.55) box(3.6, 0.1, 0.2, std('#4a4f53', { metalness: 0.6 }), side * 1.8, y, 0, g); box(0.12, 3.4, 0.22, std('#4a4f53'), side * 3.55, 2.0, 0, g); return g; };
+  gateL = leaf(1); gateL.position.set(...Q(36.4, 0.3, 150)); gateR = leaf(-1); gateR.position.set(...Q(43.6, 0.3, 150));
+  // painted sign on the wall
+  const signTex = canvasTex(640, 200, (c, w, h) => { c.fillStyle = '#e8e2cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#1d1d1f'; c.font = '900 92px Montserrat'; c.textAlign = 'center'; c.fillText("MILLER'S FORD", w / 2, 108); c.font = '800 40px Montserrat'; c.fillStyle = '#b02a20'; c.fillText('CHECKPOINT. WAIT IN LINE.', w / 2, 170); });
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2), std('#fff', { map: signTex })); sign.rotation.y = Math.PI; sign.position.set(...Q(49.5, 2.4, 149.79)); river.add(sign);
+  // road blocks: a chicane of jersey barriers and concrete cubes on the approach
+  jersey(37.4, 139, 0, 6); jersey(42.6, 143.5, 0, 6); jersey(31, 146.5, 0, 6); jersey(49, 146.5, 0, 6);
+  for (const [x, z] of [[33.6, 134], [46.4, 134], [30, 140], [50, 140]]) box(1.4, 1.4, 1.4, wallC[1], ...Q(x, 1.0, z), river);
+  for (const [x, z] of [[20, 128], [60, 128]]) jersey(x, z, 0, 9);
+  // behind the wall: the park continues; a tree line hides the ground, army tent roofs show above it
+  for (let x = -26; x < 108; x += 4.2) parkTree(x + Math.sin(x) * 1.2, 155 + Math.cos(x * 1.7) * 1.2, 1.05);
+  for (let x = -20; x < 100; x += 7) parkTree(x + 2, 196 + Math.sin(x) * 3, 1.2);
+  const tentM = [std('#56603f', { roughness: 0.9 }), std('#4d5638', { roughness: 0.9 })];
+  for (const [x, z, rot] of [[22, 168, 0], [32, 172, 0.1], [44, 167, 0], [54, 173, -0.1], [64, 168, 0], [28, 182, 0], [48, 183, 0.05], [38, 179, 0]]) {
+    const tsh = new THREE.Shape([[-2.3, 0], [2.3, 0], [2.3, 1.3], [0, 3.0], [-2.3, 1.3]].map(([u, v]) => new THREE.Vector2(u, v)));
+    const tg = new THREE.ExtrudeGeometry(tsh, { depth: 7, bevelEnabled: false }); tg.translate(0, -1.3, -3.5);
+    const t = new THREE.Mesh(tg, tentM[Math.round(x) % 2]); t.rotation.y = rot;
+    t.position.set(...Q(x, 1.6, z)); t.castShadow = t.receiveShadow = true; river.add(t);
   }
-  for (const dx of [-3, 3]) box(0.4, 3.5, 0.4, M.wood, SETTLE[0] + dx, 1.75, SETTLE[2] - 30, river);
-  // trees along the banks
-  for (let i = 0; i < 40; i++) { const x = -200 + r2() * 400, z = (r2() > 0.5 ? 1 : -1) * (26 + r2() * 30); if (Math.abs(x - 40) < 8 || (z < 0 && x > -30 && x < 15)) continue; const t = new THREE.Mesh(new THREE.ConeGeometry(2 + r2() * 1.5, 6 + r2() * 4, 8), std('#2f4a2c')); t.position.set(...Q(x, 3.5, z)); t.castShadow = true; river.add(t); }
+  box(0.08, 7, 0.08, M.metal, ...Q(46, 3.8, 160), river); // flag pole
+  const flag = box(1.4, 0.8, 0.02, std('#3d5a8a'), ...Q(46.7, 6.9, 160), river); flag.rotation.y = 0.3;
+
+  // ---------- the apartment block (Steff's lookout): solid lower floors + an open top floor ----------
+  building((APT.x0 + APT.x1) / 2, (APT.z0 + APT.z1) / 2, APT.x1 - APT.x0, APT.z1 - APT.z0, APT.top - 0.3, 2, false);
+  aptRoom = new THREE.Group(); river.add(aptRoom);
+  const paper = std('#8f8468', { roughness: 0.95 }), outer = std('#b5ad9c', { roughness: 0.9 }), T = APT.top, Hh = 3, wt = 0.25;
+  const W = (w, h, d, x, y, z, m = paper) => box(w, h, d, m, ...Q(x, y, z), aptRoom);
+  W(APT.x1 - APT.x0, 0.12, APT.z1 - APT.z0, 56, T + 0.06, 114, std('#6b5440', { roughness: 0.9 })); // floorboards
+  W(APT.x1 - APT.x0 + 0.3, 0.35, APT.z1 - APT.z0 + 0.3, 56, T + Hh + 0.17, 114, M.concrete); // roof
+  W(wt, Hh, APT.z1 - APT.z0, APT.x0, T + Hh / 2, 114); W(wt, Hh, APT.z1 - APT.z0, APT.x1, T + Hh / 2, 114); W(APT.x1 - APT.x0, Hh, wt, 56, T + Hh / 2, APT.z0);
+  // north wall with the window hole (x 53.4..55.6, y T+0.9..T+2.4)
+  const z1 = APT.z1;
+  W(53.4 - APT.x0, Hh, wt, (APT.x0 + 53.4) / 2, T + Hh / 2, z1); W(APT.x1 - 55.6, Hh, wt, (55.6 + APT.x1) / 2, T + Hh / 2, z1);
+  W(2.2, 0.9, wt, 54.5, T + 0.45, z1); W(2.2, Hh - 2.4, wt, 54.5, T + 2.4 + (Hh - 2.4) / 2, z1);
+  const frm = std('#d6d0c0'); W(2.3, 0.1, 0.35, 54.5, T + 0.9, z1, frm); W(2.3, 0.1, 0.35, 54.5, T + 2.4, z1, frm); W(0.1, 1.5, 0.35, 53.4, T + 1.65, z1, frm); W(0.1, 1.5, 0.35, 55.6, T + 1.65, z1, frm); W(0.06, 1.5, 0.2, 54.5, T + 1.65, z1, frm);
+  // jagged glass left in the frame
+  const glassM = new THREE.MeshStandardMaterial({ color: '#cfe0e6', roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+  for (const tri of [[[53.45, 0.95], [54.3, 0.95], [53.45, 1.6]], [[55.55, 0.95], [54.9, 0.95], [55.55, 1.35]], [[53.45, 2.35], [54.1, 2.35], [53.45, 1.9]], [[55.55, 2.35], [54.6, 2.35], [55.55, 2.0]], [[54.55, 2.35], [54.95, 2.35], [54.6, 1.95]]]) {
+    const sh = new THREE.Shape(); sh.moveTo(tri[0][0], tri[0][1]); sh.lineTo(tri[1][0], tri[1][1]); sh.lineTo(tri[2][0], tri[2][1]); sh.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), glassM); m.position.set(RX, T, z1 + 0.02); aptRoom.add(m);
+  }
+  for (let i = 0; i < 9; i++) { const sh = box(0.12, 0.01, 0.08, glassM, ...Q(53.8 + (i * 0.37) % 1.6, T + 0.13, 119.1 - (i * 0.23) % 0.8), aptRoom, false); sh.rotation.y = i; }
+  // outer skin of the top floor (so it matches the facade from outside)
+  W(APT.x1 - APT.x0 + 0.02, 0.2, 0.02, 56, T + 0.05, z1 + 0.14, outer);
+  // things left behind: a mattress, a tipped table, a chair
+  W(1.9, 0.22, 1.4, 58.6, T + 0.23, 111.4, std('#8d9ea6')); const tb = W(1.2, 0.06, 0.8, 59.5, T + 0.45, 117.6, std('#6b4d34')); tb.rotation.x = 1.3;
+  const lamp = new THREE.PointLight('#ffe4c4', 6, 9, 1.6); lamp.position.set(...Q(54.5, T + 2.2, 117.5)); aptRoom.add(lamp);
+
+  // ---------- the stairwell (an enclosed set, hidden far behind the near-bank blocks) ----------
+  stairGrp = new THREE.Group(); river.add(stairGrp); stairGrp.position.set(...STAIR);
+  const sw = std('#b9b29d', { roughness: 0.95, side: THREE.BackSide });
+  const shaft = new THREE.Mesh(new THREE.BoxGeometry(4.4, 7.2, 7), sw); shaft.position.set(0, 3.6, 0); shaft.receiveShadow = true; stairGrp.add(shaft);
+  const conc = std('#8f8c84', { roughness: 0.95 });
+  box(4.4, 0.2, 2, conc, 0, 0.1, -2.5, stairGrp); // bottom landing
+  for (let i = 0; i < 10; i++) box(2, 0.18, 0.3, conc, -1.1, 0.27 + i * 0.18, -1.35 + i * 0.3, stairGrp); // flight 1 up along +z
+  box(4.4, 0.2, 1.6, conc, 0, 1.9, 2.7, stairGrp); // half landing
+  for (let i = 0; i < 10; i++) box(2, 0.18, 0.3, conc, 1.1, 2.07 + i * 0.18, 1.65 - i * 0.3, stairGrp); // flight 2 back along -z
+  box(4.4, 0.2, 1.6, conc, 0, 3.7, -2.7, stairGrp); // floor landing
+  box(0.06, 0.06, 3.3, M.metal, 0, 1.6, 0.2, stairGrp).rotation.x = -0.54; // handrail
+  const swin = box(1.4, 1.0, 0.05, glow('#ffd9a8', 1.4), 0, 3.2, 3.48, stairGrp, false);
+  const sl = new THREE.PointLight('#ffd2a0', 18, 12, 1.4); sl.position.set(0, 3.2, 2.6); stairGrp.add(sl);
+  const sl2 = new THREE.PointLight('#a8b8d8', 4, 10, 1.4); sl2.position.set(0, 1.2, -2.5); stairGrp.add(sl2);
+  const tagTex = canvasTex(256, 128, (c, w, h) => { c.fillStyle = 'rgba(0,0,0,0)'; c.clearRect(0, 0, w, h); c.font = '900 64px Montserrat'; c.fillStyle = '#b02a20'; c.fillText('6 →', 30, 90); });
+  const tag = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), new THREE.MeshStandardMaterial({ map: tagTex, transparent: true })); tag.rotation.y = Math.PI / 2; tag.position.set(-2.18, 2.6, -2.6); stairGrp.add(tag);
 }
+const handBag = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.3, 0.2), std('#6b4a2c')); handBag.castShadow = true; handBag.visible = false; river.add(handBag);
 barrelFire = new THREE.PointLight('#ff9a3c', 0, 25, 1.5); barrelFire.position.set(...Q(38, 5.6, -16)); river.add(barrelFire);
 const barrelFlame = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8), glow('#ffb24a', 3)); barrelFlame.position.set(...Q(38, 5.6, -16)); river.add(barrelFlame);
 bridgeBeam = new THREE.SpotLight('#fff3d0', 0, 70, 0.12, 0.4, 1.0); bridgeBeam.position.set(...Q(39, 5.6, -6)); river.add(bridgeBeam, bridgeBeam.target);
@@ -505,6 +630,11 @@ const flames = [0, 1, 2].map(i => { const m = new THREE.Mesh(new THREE.ConeGeome
 const rainGeo = new THREE.BufferGeometry(); const RN = 1500; const rainPos = new Float32Array(RN * 6); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
 const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: '#c8d4e6', transparent: true, opacity: 0.45 })); rain.frustumCulled = false; scene.add(rain);
 function updateRain(t, c) { for (let i = 0; i < RN; i++) { const x = c[0] + (hash(i) - 0.5) * 30, z = c[2] + (hash(i + 7) - 0.5) * 30, y = 12 - ((t * 9 + hash(i + 3) * 12) % 12); rainPos.set([x, y, z, x + 0.03, y - 0.45, z], i * 6); } rainGeo.attributes.position.needsUpdate = true; }
+// street clutter for the outside city set too: bags and broken chairs (reuse the river builders, then move them over)
+for (const [fn, x, z, rot] of [[chair, -24, 29.5, 0.6], [chair, 12, 22.5, 2.1], [chair, -52, 30.2, 1.2], [bag, -18, 30.5], [bag, 6, 21.5], [bag, -44, 23.8], [bag, 22, 29.8]]) {
+  const o = fn === chair ? chair(0, 0, rot, fn === chair && x > 0 ? 1.4 : 0) : bag(0, 0, ['#3b4a6b', '#6b3b3b', '#2c2f33'][Math.abs(x) % 3]);
+  river.remove(o); outside.add(o); const y = o.position.y; o.position.set(...P(x, y - 0.3, z));
+}
 
 // ---------- 2D sprites on camera-facing planes ----------
 class Sprite {
@@ -515,7 +645,7 @@ class Sprite {
     this.tex = new THREE.CanvasTexture(c); this.tex.colorSpace = THREE.SRGBColorSpace;
     const geo = new THREE.PlaneGeometry(wm, hm); geo.translate(0, hm / 2, 0);
     this.mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, emissive: '#fff', emissiveMap: this.tex, emissiveIntensity: 0.06 }));
-    this.mesh.castShadow = true;
+    this.mesh.castShadow = false;
     this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: 0.5 });
     scene.add(this.mesh);
   }
@@ -532,70 +662,6 @@ class Sprite {
   }
   hide() { this.mesh.visible = false; }
 }
-// Biscuit: a huge grey wolf-like dog, in profile. p = {f, step, mode:'stand'|'walk'|'sit'|'lie'|'swim'|'creep', growl, tongue, collar, col, dark (silhouette), tail, ears, eye}
-function drawDog(g, p) {
-  const f = p.f || 1, dark = p.dark, col = dark ? '#050608' : (p.col || '#8d9196'), belly = dark ? '#050608' : (p.belly || '#c9ccce'), ln = dark ? '#050608' : '#16171a';
-  const mode = p.mode || 'stand', step = p.step || 0;
-  const low = mode === 'creep' ? -0.14 : mode === 'lie' ? -0.42 : 0;
-  g.lineWidth = 0.025; g.strokeStyle = ln;
-  if (mode === 'swim') { // head and back line above the water
-    g.fillStyle = col; g.beginPath(); g.ellipse(-0.1 * f, 0.05, 0.42, 0.08, 0, Math.PI, 0, true); g.fill(); g.stroke();
-    g.save(); g.translate(0.35 * f, 0.12); dogHead(g, p, f, col, ln); g.restore();
-    g.strokeStyle = 'rgba(220,235,245,0.8)'; g.lineWidth = 0.02; for (const x of [-0.5, -0.2, 0.15, 0.5]) { g.beginPath(); g.moveTo((x - 0.12) * f, 0.02); g.quadraticCurveTo(x * f, 0.06, (x + 0.12) * f, 0.02); g.stroke(); }
-    return;
-  }
-  // legs
-  const legs = mode === 'sit' ? [[0.3, 0], [0.42, 0.8]] : [[-0.42, 0], [-0.3, 1.6], [0.3, 3.1], [0.42, 4.7]];
-  g.strokeStyle = ln; g.lineWidth = 0.075;
-  const legTop = 0.62 + low;
-  if (mode === 'lie') { g.beginPath(); g.moveTo(0.3 * f, 0.12); g.lineTo(0.75 * f, 0.03); g.stroke(); g.beginPath(); g.moveTo(-0.4 * f, 0.1); g.lineTo(-0.1 * f, 0.03); g.stroke(); }
-  else for (const [x, ph] of legs) { const sw = (mode === 'walk' || mode === 'creep') ? Math.sin(step + ph) * 0.12 : 0; g.beginPath(); g.moveTo(x * f, legTop); g.lineTo((x + sw) * f, legTop * 0.45); g.lineTo((x + sw * 0.6 + 0.04) * f, 0.0); g.stroke(); }
-  g.strokeStyle = col; g.lineWidth = 0.05;
-  if (mode !== 'lie') for (const [x, ph] of legs) { const sw = (mode === 'walk' || mode === 'creep') ? Math.sin(step + ph) * 0.12 : 0; g.beginPath(); g.moveTo(x * f, legTop); g.lineTo((x + sw) * f, legTop * 0.45); g.lineTo((x + sw * 0.6 + 0.04) * f, 0.02); g.stroke(); }
-  g.strokeStyle = ln; g.lineWidth = 0.025;
-  // tail
-  const tw = p.tail ?? 0.2;
-  g.fillStyle = col; g.beginPath(); g.moveTo(-0.5 * f, 0.72 + low); g.quadraticCurveTo(-0.8 * f, 0.7 + low + tw * 0.5, -0.88 * f, 0.4 + low + tw); g.quadraticCurveTo(-0.72 * f, 0.55 + low, -0.48 * f, 0.6 + low); g.closePath(); g.fill(); g.stroke();
-  if (p.shepherd && !dark) { g.strokeStyle = '#1c1714'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(-0.52 * f, 0.72 + low); g.quadraticCurveTo(-0.76 * f, 0.7 + low + tw * 0.5, -0.84 * f, 0.47 + low + tw); g.stroke(); g.strokeStyle = ln; g.lineWidth = 0.025; }
-  // body (sit: tilted up)
-  g.save(); if (mode === 'sit') { g.translate(-0.1 * f, 0.08); g.rotate(f * 0.38); }
-  g.fillStyle = col; g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.fill(); g.stroke();
-  g.fillStyle = belly; g.beginPath(); g.ellipse(0.05 * f, 0.62 + low, 0.38, 0.08, 0, 0, Math.PI); g.fill();
-  if (p.shepherd && !dark) { // German shepherd: black saddle over the back
-    g.save(); g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.clip();
-    g.fillStyle = '#1c1714'; g.beginPath(); g.moveTo(-0.52 * f, 0.84 + low); g.quadraticCurveTo(-0.1 * f, 0.72 + low, 0.36 * f, 0.82 + low); g.lineTo(0.42 * f, 1.0 + low); g.lineTo(-0.6 * f, 1.0 + low); g.closePath(); g.fill();
-    g.restore(); g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.lineWidth = 0.025; g.strokeStyle = ln; g.stroke();
-  }
-  if (p.hackles) { g.fillStyle = col; for (let i = 0; i < 7; i++) { const x = (-0.3 + i * 0.1) * f; g.beginPath(); g.moveTo(x - 0.04, 0.93 + low); g.lineTo(x + 0.02 * f, 1.04 + low); g.lineTo(x + 0.05, 0.93 + low); g.fill(); g.stroke(); } }
-  if (!dark && p.ribs) { g.strokeStyle = 'rgba(40,40,45,0.5)'; g.lineWidth = 0.012; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc((0.05 + i * 0.08) * f, 0.74 + low, 0.14, Math.PI * 1.15, Math.PI * 1.6); g.stroke(); } }
-  g.restore();
-  // neck + head
-  const hx = mode === 'sit' ? 0.42 : 0.5, hy = mode === 'sit' ? 1.25 : 0.98 + low * (mode === 'creep' ? 0.6 : 1);
-  g.fillStyle = col; g.strokeStyle = ln; g.lineWidth = 0.025;
-  g.beginPath(); g.moveTo(0.3 * f, 0.82 + low); g.lineTo((hx - 0.05) * f, hy + 0.08); g.lineTo((hx + 0.1) * f, hy - 0.08); g.lineTo(0.5 * f, 0.66 + low); g.closePath(); g.fill(); g.stroke();
-  if (p.collar && !dark) { g.strokeStyle = '#b02a20'; g.lineWidth = 0.05; g.beginPath(); g.moveTo((hx - 0.1) * f, hy - 0.02); g.lineTo((hx + 0.06) * f, hy - 0.16); g.stroke(); g.fillStyle = '#d8b13a'; g.beginPath(); g.arc((hx + 0.04) * f, hy - 0.22, 0.035, 0, 7); g.fill(); }
-  g.save(); g.translate(hx * f, hy); dogHead(g, p, f, col, ln); g.restore();
-}
-function dogHead(g, p, f, col, ln) {
-  g.fillStyle = col; g.strokeStyle = ln; g.lineWidth = 0.025;
-  g.beginPath(); g.ellipse(0, 0, 0.17, 0.14, 0, 0, 7); g.fill(); g.stroke();
-  // pointed ears (flat back when growling)
-  const ea = p.growl ? -0.9 : (p.ears ?? 0);
-  for (const dx of [-0.07, 0.03]) { g.save(); g.translate(dx * f, 0.1); g.rotate(-ea * f * 0.5); g.beginPath(); g.moveTo(-0.06, 0); g.lineTo(0.01 * f, 0.24); g.lineTo(0.07, 0); g.closePath(); g.fill(); g.stroke();
-    if (p.shepherd && !p.dark) { g.fillStyle = '#d98f8a'; g.beginPath(); g.moveTo(-0.025, 0.02); g.lineTo(0.01 * f, 0.17); g.lineTo(0.04, 0.02); g.closePath(); g.fill(); g.fillStyle = col; }
-    g.restore(); }
-  // snout
-  const o = p.growl ? 0.05 : 0;
-  g.beginPath(); g.moveTo(0.08 * f, 0.06); g.lineTo(0.36 * f, 0.0); g.lineTo(0.36 * f, -0.06 - o * 0.3); g.lineTo(0.06 * f, -0.1); g.closePath(); g.fill(); g.stroke();
-  if (p.shepherd && !p.dark) { g.fillStyle = '#2a211b'; g.beginPath(); g.moveTo(0.16 * f, 0.04); g.lineTo(0.36 * f, 0.0); g.lineTo(0.36 * f, -0.06 - o * 0.3); g.lineTo(0.14 * f, -0.09); g.closePath(); g.fill(); g.fillStyle = col; }
-  g.fillStyle = ln; g.beginPath(); g.arc(0.36 * f, -0.01, 0.03, 0, 7); g.fill();
-  if (p.growl && !p.dark) { g.fillStyle = '#5a1a1a'; g.beginPath(); g.moveTo(0.12 * f, -0.07); g.lineTo(0.34 * f, -0.06); g.lineTo(0.3 * f, -0.12); g.lineTo(0.12 * f, -0.1); g.closePath(); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo((0.15 + i * 0.045) * f, -0.065); g.lineTo((0.17 + i * 0.045) * f, -0.09); g.lineTo((0.19 + i * 0.045) * f, -0.065); g.fill(); } }
-  if (p.tongue && !p.dark) { g.fillStyle = '#e06a7a'; g.beginPath(); g.ellipse(0.24 * f, -0.13, 0.04, 0.06, 0, 0, 7); g.fill(); }
-  // eye: glowing yellow in the dark
-  g.fillStyle = p.dark ? '#ffd23a' : (p.eye || '#e9b93a'); g.beginPath(); g.ellipse(0.08 * f, 0.03, 0.03, p.dark ? 0.016 : 0.022, 0, 0, 7); g.fill();
-  if (!p.dark) { g.fillStyle = '#000'; g.beginPath(); g.arc(0.09 * f, 0.03, 0.012, 0, 7); g.fill(); }
-  if (p.tornEar && !p.dark) { g.fillStyle = col; g.strokeStyle = ln; }
-}
 const biscuit = new Sprite(2.0, 1.6, 900, drawDog);
 const pack = [0, 1, 2, 3].map(() => new Sprite(2.0, 1.6, 400, drawDog));
 const SPRITES = [biscuit, ...pack];
@@ -606,7 +672,8 @@ const wire = new Figure(STYLE.wire);
 const raiders = [...Array(6)].map(() => new Figure(STYLE.raider));
 const SETTLER = [{ body: '#e8dfcc', line: '#141418', mark: 'hair', shirt: '#6b7d5a', pants: '#4a4036' }, { body: '#ddd5c4', line: '#141418', mark: 'none', shirt: '#7a5a3a', pants: '#2f3a4a' }, { body: '#efe7d4', line: '#141418', mark: 'hair', shirt: '#a85a3a', pants: '#3a3a3a' }];
 const settlers = [...Array(9)].map((_, i) => new Figure(SETTLER[i % 3]));
-const FIGS = [steffG, steffF, steffC, wire, ...raiders, ...settlers];
+const militia = [...Array(4)].map(() => new Figure(STYLE.militia));
+const FIGS = [steffG, steffF, steffC, wire, ...raiders, ...settlers, ...militia];
 FIGS.forEach(f => scene.add(f.mesh));
 // which Steff: gown until he dresses on Day 6, flannel until the cap on Day 8
 const DRESS_AT = () => byShot('lost_property'), CAP_AT = () => byShot('cap_on');
@@ -659,14 +726,14 @@ const talk = (s, rate = 9) => (s.line.who && s.t > s.line.start && s.t < s.line.
 let ST;
 function resetState() {
   ST = { mood: 'day', set: 'ward', radio: 0, lamp: 1, corrLamp: 1, doorsOpen: 0, debris: true, paws: false, blood: false, jar: false, cans: false, cansShake: 0, padlock: true, cereal: false, mess: false,
-    pole: true, door: 0, trucks: [], torch: null, fire: null, rain: false, raft: null, barrel: false, beam: null, fordLit: 0, smoke: true, boots: null, cap: true, ext: true, lost: true, ambDoor: true };
+    pole: true, door: 0, trucks: [], torch: null, fire: null, rain: false, raft: null, barrel: false, beam: null, fordLit: 0, gate: 0, handBag: null, sunDir: null, smoke: true, boots: null, cap: true, ext: true, lost: true, ambDoor: true };
 }
 const SET_CENTER = { ward: [-1, 1.2, -1], corridor: [0, 1.2, CZ], outside: P(-10, 0, 20), drain: [0, 1, DZ], river: Q(0, 0, 0), insert: [0, 1, IZ], black: [0, 0, IZ] };
 function applyState(t) {
   const m = setMood(ST.mood);
   const night = ST.mood === 'night';
   const span = ST.set === 'outside' || ST.set === 'river' ? 80 : 10;
-  const dir = ST.set === 'ward' ? [0.35, 0.5, -1] : night ? [-0.4, 1, 0.5] : ST.mood === 'dusk' || ST.mood === 'dawn' ? [-0.9, 0.35, 0.3] : [0.5, 0.8, 0.45];
+  const dir = ST.sunDir ? ST.sunDir : ST.set === 'ward' ? [0.35, 0.5, -1] : night ? [-0.4, 1, 0.5] : ST.mood === 'dusk' || ST.mood === 'dawn' ? [-0.9, 0.35, 0.3] : [0.5, 0.8, 0.45];
   aimSun(ST.sunAt || SET_CENTER[ST.set], dir, span);
   ward.visible = ST.set === 'ward'; corr.visible = ST.set === 'corridor'; outside.visible = ST.set === 'outside'; drain.visible = ST.set === 'drain';
   river.visible = ST.set === 'river'; insertGrp.visible = ST.set === 'insert';
@@ -689,8 +756,8 @@ function applyState(t) {
   barrelFire.intensity = ST.barrel ? 30 * (0.85 + 0.2 * noise(t, 8, 2)) : 0; barrelFlame.visible = ST.barrel; barrelFlame.scale.y = 0.8 + 0.3 * noise(t, 11, 3);
   if (ST.beam) { bridgeBeam.intensity = 400; bridgeBeam.target.position.set(...ST.beam); bridgeBeam.target.updateMatrixWorld(); beamCone.visible = true; beamCone.position.copy(bridgeBeam.position); beamCone.lookAt(new THREE.Vector3(...ST.beam)); beamCone.rotateX(-Math.PI / 2); }
   else { bridgeBeam.intensity = 0; beamCone.visible = false; }
-  fordGlow.forEach(g => (g.material.emissiveIntensity = ST.fordLit * 2.5));
-  smokes.forEach((s, i) => { s.visible = ST.smoke; const b = s.userData.base, k = ((t * 0.15 + i * 0.37) % 1); s.position.set(b[0] + k * 3, b[1] + k * 9, b[2]); s.scale.setScalar(0.8 + k * 2.4); s.material.opacity = 0.5 * (1 - k); });
+  handBag.visible = !!ST.handBag; if (ST.handBag) handBag.position.set(...ST.handBag);
+  const ga = 1.35 * clamp(ST.gate || 0); gateL.rotation.y = -ga; gateR.rotation.y = ga;
   boots.visible = !!ST.boots; if (ST.boots) boots.position.set(ST.boots, 0, DZ);
   grateLight.intensity = ST.mood === 'night' ? 4 : 30;
   shopGrp.userData.cap.visible = ST.cap;
@@ -781,8 +848,10 @@ function radioArt(g, s, o = {}) {
 }
 
 // ---------- staging helpers ----------
-const HC = Q(-30, 0, 95);
-const H = (x, z, up = 0) => { const q = Q(x, 0, z), r = Math.hypot(q[0] - HC[0], q[2] - HC[2]); q[1] = (r < 60 ? 0.3 + 0.23 * Math.sqrt(3600 - r * r) : 0.3) + up; return q; };
+const SW = (x, y, z) => [STAIR[0] + x, y, STAIR[2] + z];
+const FORD_SUN = [0.55, 0.9, -0.6]; // morning sun from behind the lookout, so the guards' faces are lit
+const FL = APT.top + 0.12; // top-floor floorboards
+const WIN_OUT = Q(54.3, 19.75, 120.45); // just outside the broken window (telephoto shots)
 const BED_SIT = [-2.75, 0, WARD.bedZ + 0.56];
 const rl = s => RED_LINE[(s.line.day || '').split(':')[0]] ?? 0.4;
 function sitBed(s, o = {}) {
@@ -796,7 +865,7 @@ const corrNight = () => { ST.set = 'corridor'; ST.mood = 'night'; ST.corrLamp = 
 const corrDay = () => { ST.set = 'corridor'; ST.mood = 'day'; ST.corrLamp = 0.6; };
 const street = (mood = 'day') => { ST.set = 'outside'; ST.mood = mood; };
 const riv = (mood = 'dusk') => { ST.set = 'river'; ST.mood = mood; };
-const dogAt = (p, at, sc = 1) => biscuit.set({ col: '#b5793f', belly: '#dcac6c', shepherd: true, collar: true, f: 1, ...p }, at, sc);
+const dogAt = (p, at, sc = 1) => biscuit.set({ collar: true, tornEar: true, f: 1, ...p }, at, sc);
 const RAIDER_LOOT = (s, n = 3, x0 = -10, dir = 1, hold = true) => raiders.slice(0, n).forEach((r, i) => walker(r, [x0 - i * 1.8 * dir, 0, CZ + (i % 2 ? 0.4 : -0.3)], [dir, 0], s.tl * 0.9, { handL: hold ? [0.35, 1.0] : undefined, handR: hold ? [0.4, 1.05] : undefined, hires: i === 0 }));
 const peep = { peep: true };
 const truckRow = (x, z, rot, lights) => [[P(x, 0, z), rot, lights], [P(x - 7 * Math.sin(rot + Math.PI / 2) * 0 - 8 * Math.sin(rot), 0, z - 8 * Math.cos(rot)), rot, lights]];
@@ -924,9 +993,9 @@ const SHOTS = {
     dogAt({ dark: true, mode: 'stand', f: -1 }, [14.5, 0, CZ + 0.2], 1);
     return { tint: 0.7 };
   },
-  wolf_shadow(s) { corrNight(); ST.corrLamp = 0.15; ST.torch = [[0.5, 1.4, CZ + 0.5], [lerp(8, 4.5, s.u), 1.0, CZ - 1.3]];
-    move(s, [0.5, 1.3, CZ + 1.1], [1.0, 1.3, CZ + 1.1], [[6, 1.2, CZ - 1.3], [4.5, 1.2, CZ - 1.3]], [48, 44], 0.005);
-    dogAt({ dark: true, mode: 'creep', f: -1, step: s.tl * 4, growl: true }, [lerp(8, 4.5, s.u), 0.15, CZ - 1.17], 1.9);
+  wolf_shadow(s) { corrNight(); ST.corrLamp = 0.15; ST.torch = [[0.5, 1.4, CZ + 0.5], [lerp(8, 4.5, s.u), 0.7, CZ - 0.35]];
+    move(s, [0.5, 1.3, CZ + 1.1], [1.0, 1.3, CZ + 1.1], [[6, 0.9, CZ - 0.4], [4.5, 0.9, CZ - 0.4]], [48, 44], 0.005);
+    dogAt({ dark: true, mode: 'creep', f: -1, step: s.tl * 4, growl: true }, [lerp(8, 4.5, s.u), 0, CZ - 0.35], 1.45);
     raiders[0].set({ ...stand({ facing: 1, eyes: 'wide', look: [1, 0], handR: [0.4, 1.1] }), lean: -0.1 }, r14At(0.6), camera, true);
     return { tint: 0.85 };
   },
@@ -1151,14 +1220,14 @@ const SHOTS = {
   },
   dog_pack(s) { street('day');
     move(s, P(-48, 1.6, 33), P(-47.5, 1.5, 32.5), P(-40, 0.8, 27.5), [46, 42], 0.004);
-    pack.forEach((d, i) => d.set({ col: ['#6a4e33', '#3a3530', '#8a6a44', '#5a5a52'][i], f: -1, mode: i === 1 ? 'creep' : 'stand', growl: i < 2, step: s.t * 2 }, P(-37 + i * 0.9, 0, 26 + (i % 2) * 1.2), 0.85));
+    pack.forEach((d, i) => d.set({ plain: true, col: ['#6a4e33', '#3a3530', '#8a6a44', '#5a5a52'][i], f: -1, mode: i === 1 ? 'creep' : 'stand', growl: i < 2, step: s.t * 2 }, P(-37 + i * 0.9, 0, 26 + (i % 2) * 1.2), 0.85));
     ME.set({ ...stand({ facing: 1, eyes: 'wide', look: [1, 0] }), stick: 'broom' }, P(-44, 0, 29.5), camera, true);
   },
   dont_run(s) { street('day');
     setCam(P(-41, 1.1, 33.5), P(-40.5, 1.0, 27), 46, s.t, 0.005);
     const thr = s.u > 0.55;
     ME.set({ ...stand({ facing: 1, look: [1, 0.2], handR: thr ? [0.55, 1.6] : [0.35, 0.9] }), stick: null }, P(-43.5 - s.tl * 0.15, 0, 29.5), camera, true);
-    pack.forEach((d, i) => d.set({ col: ['#6a4e33', '#3a3530', '#8a6a44', '#5a5a52'][i], f: thr ? 1 : -1, mode: thr ? 'walk' : 'stand', step: s.t * 9 }, P(-37 + i * 0.9 + (thr ? (s.u - 0.55) * 8 : 0), 0, 26 + (i % 2) * 1.2), 0.85));
+    pack.forEach((d, i) => d.set({ plain: true, col: ['#6a4e33', '#3a3530', '#8a6a44', '#5a5a52'][i], f: thr ? 1 : -1, mode: thr ? 'walk' : 'stand', step: s.t * 9 }, P(-37 + i * 0.9 + (thr ? (s.u - 0.55) * 8 : 0), 0, 26 + (i % 2) * 1.2), 0.85));
   },
   no_lighter(s) { street('dusk');
     move(s, P(-21.5, 1.5, 20), P(-22, 1.45, 19.6), P(-25.5, 0.9, 17), [46, 42]);
@@ -1244,9 +1313,9 @@ const SHOTS = {
     dogAt({ mode: 'creep', step: s.tl * 3, f: 1, ears: 0.3 }, P(-91 + s.u * 4, 0, 27.2), 1);
   },
   breath(s) { street('dusk');
-    move(s, P(-83.2, 1.0, 29.2), P(-83.4, 0.95, 29.0), P(-84.4, 0.85, 28.0), [32, 26], 0.002);
+    move(s, P(-83.6, 1.0, 30.6), P(-83.8, 0.95, 30.3), P(-84.7, 0.85, 27.8), [38, 32], 0.002);
     ME.set({ ...floorSit({ facing: 1, eyes: 'wide', look: [0.4, 0] }) }, P(-84, 0, 28), camera, true);
-    dogAt({ mode: 'stand', f: 1, tongue: true }, P(-85.2, 0, 27.7), 1);
+    dogAt({ mode: 'stand', f: 1, tongue: true, head: 0.3 }, P(-85.5, 0, 27.5), 1);
   },
   wolf_dog(s) { street('dusk');
     move(s, P(-86.6, 0.8, 30.5), P(-86.4, 0.9, 30.0), P(-86.4, 0.9, 27.4), [40, 34], 0.003);
@@ -1259,9 +1328,9 @@ const SHOTS = {
       g.fillStyle = '#d8b13a'; g.beginPath(); g.arc(0, 260, 230, 0, 7); g.fill(); g.lineWidth = 12; g.stroke(); g.fillStyle = '#e8c860'; g.beginPath(); g.arc(-40, 220, 150, 0, 7); g.globalAlpha = 0.3; g.fill(); g.globalAlpha = 1;
       g.beginPath(); g.arc(0, 50, 30, 0, 7); g.lineWidth = 10; g.stroke();
       T(g, 'BISCUIT', 0, 270, '900 96px Montserrat'); g.restore(); }, { mood: 'dusk' }); },
-  day1_shadow(s) { corrNight(); ST.corrLamp = 0.15; ST.torch = [[0.5, 1.4, CZ + 0.5], [lerp(6.5, 5, s.u), 1.0, CZ - 1.3]];
-    move(s, [0.8, 1.3, CZ + 1.1], [1.0, 1.3, CZ + 1.1], [5, 1.2, CZ - 1.3], [48, 46], 0.005);
-    dogAt({ dark: true, mode: 'creep', f: -1, step: s.tl * 4, growl: true }, [lerp(6.5, 5, s.u), 0.15, CZ - 1.17], 1.9);
+  day1_shadow(s) { corrNight(); ST.corrLamp = 0.15; ST.torch = [[0.5, 1.4, CZ + 0.5], [lerp(6.5, 5, s.u), 0.7, CZ - 0.35]];
+    move(s, [0.8, 1.3, CZ + 1.1], [1.0, 1.3, CZ + 1.1], [5.5, 0.9, CZ - 0.4], [48, 46], 0.005);
+    dogAt({ dark: true, mode: 'creep', f: -1, step: s.tl * 4, growl: true }, [lerp(6.5, 5, s.u), 0, CZ - 0.35], 1.45);
     return { tint: 0.6, flash: 1 };
   },
   biscuit_laugh(s) { street('dusk');
@@ -1295,16 +1364,16 @@ const SHOTS = {
   storm_drain(s) { ST.set = 'drain'; ST.mood = 'day';
     move(s, [3.5, 1.3, DZ + 0.8], [2.8, 1.2, DZ + 0.6], [0, 1.0, DZ], [48, 44], 0.004);
     ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, 0.6], handL: [-0.3, 1.0], handR: [0.3, 1.0] }), hip: [0, 0.93] }, [0, 0, DZ - 0.2], camera, true);
-    dogAt({ mode: 'sit', f: -1 }, [lerp(-3, -0.9, eout(s.u * 2)), 0.1, DZ + 0.3], 1);
+    dogAt({ mode: 'sit', f: -1 }, [lerp(-3, -0.9, eout(s.u * 2)), 0.02, DZ + 0.3], 1);
   },
   growl_start(s) { ST.set = 'drain'; ST.mood = 'day';
     move(s, [0.8, 1.0, DZ + 1.1], [0.6, 1.0, DZ + 1.0], [-0.9, 0.8, DZ + 0.3], [44, 40], 0.002);
-    dogAt({ mode: 'sit', f: 1, growl: s.u > 0.25 }, [-0.9, 0.1, DZ + 0.3], 1);
+    dogAt({ mode: 'sit', f: 1, growl: s.u > 0.25 }, [-0.9, 0.02, DZ + 0.3], 1);
   },
   hand_muzzle(s) { ST.set = 'drain'; ST.mood = 'day';
     move(s, [1.6, 1.3, DZ + 1.1], [1.5, 1.3, DZ + 1.0], [-0.4, 0.9, DZ + 0.1], [46, 44], 0.002);
-    ME.set({ ...stand({ facing: -1, eyes: 'open', look: [-0.6, -0.4], handL: [-0.55, 1.15], handR: [0.2, 1.0] }) }, [0, 0, DZ - 0.2], camera, true);
-    dogAt({ mode: 'sit', f: 1, growl: s.u < 0.3, ears: 0 }, [-0.9, 0.1, DZ + 0.3], 1);
+    ME.set({ ...stand({ facing: -1, eyes: 'open', look: [-0.6, -0.4], handL: [-0.5, 0.98], handR: [0.2, 1.0] }) }, [0, 0, DZ - 0.2], camera, true);
+    dogAt({ mode: 'sit', f: 1, growl: s.u < 0.3, ears: 0 }, [-0.9, 0.02, DZ + 0.3], 1);
   },
   boots_over(s) { ST.set = 'drain'; ST.mood = 'day'; ST.boots = lerp(-2.4, 2.4, s.u);
     setCam([0.2, 0.9, DZ + 0.4], [0, 2.3, DZ], 52, s.t, 0.002);
@@ -1386,51 +1455,77 @@ const SHOTS = {
     dogAt({ mode: 'lie', f: -1 }, Q(2.2, 0.3, 26.8), 1);
     return { tint: 0.85 };
   },
-  // DAY 10
-  hill_climb(s) { riv('dawn'); ST.fordLit = 0.6;
-    move(s, H(-37, 74, 1.6), H(-36, 77, 1.6), [H(-30, 84, 1), H(-30, 88, 1)], [46, 42], 0.004);
-    const d = s.u * 5;
-    ME.set({ ...walk(d, sgn(screenSide(H(-30, 85), [0, 1])), { lean: 0.25 }), stick: 'broom', handR: [0.38, 1.0] }, H(-30, 83 + d), camera, true);
-    dogAt({ mode: 'walk', step: s.tl * 6, f: 1 }, H(-28.6, 82 + d), 1);
+  // DAY 10 — an apartment block down the street from Miller's Ford
+  apartment_stairs(s) { riv('dawn'); ST.sunAt = STAIR;
+    move(s, SW(1.3, 0.9, -3.1), SW(1.2, 1.0, -3.0), [SW(-1.0, 1.4, 0.0), SW(-1.0, 1.8, 0.6)], [56, 50], 0.003);
+    const z = -1.2 + s.u * 2.3, at = SW(-1.05, 0.36 + 0.6 * (z + 1.35), z);
+    ME.set({ ...walk(s.u * 4, sgn(screenSide(at, [0, 1])), { lean: 0.2 }), stick: 'broom', handR: [0.38, 1.0] }, at, camera, true);
+    const dp = SW(0.1, 2.0, 2.75);
+    dogAt({ mode: 'stand', f: sgn(screenSide(dp, [1, 0])), head: 0.4, tongue: true }, dp, 0.95);
   },
-  settlement(s) { riv('dawn'); ST.fordLit = 0.8; ST.sunAt = SETTLE;
-    move(s, Q(-32, 16.5, 92), Q(-33, 16.4, 94), [Q(-40, 3, 200), Q(-40, 3, 220)], [40, 30], 0.003);
-    settlers.slice(6).forEach((f, i) => { f.set(run(s.t * 8 + i, i % 2 ? 1 : -1), [SETTLE[0] - 4 + i * 3 + Math.sin(s.t + i) * 2, 0.3, SETTLE[2] - 6], camera); f.mesh.scale.setScalar(0.6); });
-    ME.set({ ...stand({ facing: 0, look: [0, 0] }), stick: 'broom' }, H(-28, 100), camera, true);
+  ford_window(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; ST.gate = 0;
+    move(s, Q(54.7, 20.95, 118.3), Q(54.6, 20.9, 118.75), [Q(44, 2, 150), Q(42, 2, 150)], [64, 56], 0.003);
+    fordCrowd(s, false);
+    return { tint: 0.95 };
   },
-  gate_open(s) { riv('morning'); ST.fordLit = 0.4;
-    move(s, Q(-40, 3, 182), Q(-40, 3, 186), Q(-40, 1.5, 200), [40, 36], 0.004);
-    settlers.slice(0, 6).forEach((f, i) => walker(f, [SETTLE[0] + (i - 2.5) * 0.15, 0.3, SETTLE[2] - 46 + i * 2.2], [0, 1], s.tl * 0.5));
-    settlers[6].set(stand({ facing: 0, handR: [0.3, 0.8] }), [SETTLE[0] + 3, 0.3, SETTLE[2] - 31], camera);
+  tent_roofs(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN;
+    move(s, WIN_OUT, WIN_OUT, [Q(34, 3, 164), Q(44, 3, 164)], [24, 22], 0.002);
+    fordCrowd(s, false);
   },
-  hand_over(s) { riv('morning');
-    move(s, Q(-36, 2, 194), Q(-36.5, 2, 195), Q(-40, 1.2, 199), [36, 32], 0.003);
-    settlers[0].set(stand({ facing: 1, handR: [0.55, 1.0 + 0.1 * Math.sin(s.t * 3)] }), [SETTLE[0] - 1.2, 0.3, SETTLE[2] - 31.5], camera, true);
-    settlers[6].set(stand({ facing: -1, handL: [-0.55, 1.0] }), [SETTLE[0] + 0.6, 0.3, SETTLE[2] - 31], camera, true);
+  gate_open(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; ST.gate = eout(clamp((s.u - 0.1) * 2));
+    move(s, WIN_OUT, WIN_OUT, Q(40.0, 1.6, 147.0), [12, 10.5], 0.002);
+    fordCrowd(s, true);
+  },
+  hand_over(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; ST.gate = 1;
+    move(s, WIN_OUT, WIN_OUT, Q(40.9, 1.2, 147.6), [6, 5.6], 0.001);
+    fordCrowd(s, true, true);
   },
   everything(s) { return ins(s, g => { bg(g, 'grass'); g.save(); g.translate(-120, 0); radioArtMini(g, s); g.restore(); pillBox(g, 980, 520, 4); }, { mood: 'morning' }); },
   wire_follow(s) { riv('morning'); ST.trucks = [];
-    move(s, Q(20, 6, 40), Q(22, 6, 42), [Q(40, 4, 0), Q(40, 4, -10)], [40, 34], 0.004);
+    move(s, Q(22, 6, 40), Q(22.5, 6, 41), Q(40, 5, -11), [16, 13], 0.002);
     raiders.slice(0, 3).forEach((r, i) => r.set({ ...stand({ facing: 1 }), bat: i === 0 }, Q(39 + i, 4.3, -14 - i), camera));
     wire.set({ ...stand({ facing: 1, look: [1, 0.2] }), bat: true }, Q(40, 4.3, -10), camera, true);
   },
-  biscuit_hackles(s) { riv('morning');
-    move(s, Q(-29.4, 14.9, 93), Q(-29.6, 14.8, 93.3), Q(-30.4, 14.6, 96), [36, 30], 0.003);
-    dogAt({ mode: 'stand', f: 1, hackles: true, growl: s.u > 0.4, ears: 0.3 }, H(-30.4, 96), 1);
+  biscuit_hackles(s) { riv('morning'); ST.sunAt = GATE;
+    move(s, Q(51.6, 19.2, 117.6), Q(51.8, 19.15, 117.7), Q(54.6, 18.95, 119.0), [44, 40], 0.003);
+    const at = Q(54.3, FL, 118.85);
+    dogAt({ mode: 'stand', f: sgn(screenSide(at, [0, 1])), hackles: true, growl: s.u > 0.4, ears: 0.3, head: 0.2 }, at, 1);
   },
-  alone_option(s) { riv('morning'); ST.sunAt = HILLTOP;
-    move(s, Q(-24, 15.6, 101), Q(-25, 15.8, 102), Q(-31, 14.8, 96), [42, 38], 0.003);
-    ME.set({ ...stand({ facing: -1, look: [-1, 0] }), stick: 'broom' }, H(-31, 96), camera, true);
-    dogAt({ mode: 'sit', f: -1 }, H(-32.3, 95.6), 1);
+  alone_option(s) { riv('morning'); ST.sunAt = GATE;
+    move(s, Q(57.4, 19.5, 115.4), Q(57.2, 19.45, 115.7), Q(54.4, 19.2, 119.4), [46, 42], 0.003);
+    const sp = Q(55.4, FL, 119.0), dp = Q(53.5, FL, 118.9), toDog = sgn(screenSide(sp, [dp[0] - sp[0], dp[2] - sp[2]]));
+    ME.set({ ...stand({ facing: toDog, look: [toDog, -0.2] }), stick: 'broom' }, sp, camera, true);
+    dogAt({ mode: 'sit', f: -toDog, tongue: true }, dp, 1);
   },
-  choice(s) { riv('morning'); ST.fordLit = 0.6; ST.sunAt = HILLTOP;
-    move(s, Q(-28, 15.5, 90), Q(-28.5, 15.6, 91), [Q(-34, 12, 120), Q(-36, 10, 150)], [44, 40], 0.003);
-    ME.set({ ...stand({ facing: 0, look: [0, 0] }), stick: 'broom' }, H(-31, 95.5), camera, true);
-    dogAt({ mode: 'stand', f: 1 }, H(-33, 95.3), 1);
+  choice(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; ST.gate = 1;
+    move(s, Q(54.4, 20.6, 115.6), Q(54.4, 20.55, 116.0), [Q(51.5, 6, 150), Q(51, 6, 150)], [58, 54], 0.003);
+    fordCrowd(s, true);
+    ME.set({ ...stand({ facing: 0, look: [0, 0] }), stick: 'broom' }, Q(53.9, FL, 119.2), camera, true);
+    dogAt({ mode: 'sit', f: 1 }, Q(55.0, FL, 119.1), 0.95);
     return { choice: true };
   },
   end_card(s) { return { end: true }; },
 };
+// Miller's Ford: guards with rifles at the gate, a line of people through the road blocks
+function fordCrowd(s, check, give = false) {
+  const G = [[38.4, 148.4, 0], [41.7, 148.5, 1], [45.2, 145.6, 2], [35.0, 145.4, 3]];
+  const person = Q(40.6, 0.3, 147.3);
+  G.forEach(([x, z, i]) => {
+    const at = Q(x, 0.3, z), f = sgn(screenSide(at, [person[0] - at[0], person[2] - at[2]]));
+    const takes = give && i === 1;
+    militia[i].set({ ...stand({ facing: f, look: [f, 0] }), rifle: !takes, handR: takes ? [0.5 * f, 1.0] : [0.22 * f, 0.95], handL: takes ? [0.45 * f, 1.05] : [0.42 * f, 1.18] }, at, camera, i < 2);
+  });
+  const Qp = [[40.6, 147.3], [42.0, 141.6], [42.2, 137.6], [41.9, 135.7], [42.2, 133.8], [41.7, 131.9], [42.1, 130.0], [41.8, 128.1], [42.3, 126.3]];
+  settlers.forEach((f, i) => {
+    const [x, z] = Qp[i], at = Q(x + 0.05 * Math.sin(s.t * 0.7 + i), 0.3, z), toGate = sgn(screenSide(at, [0, 1]));
+    if (i === 0 && give) {
+      const g = Q(41.7, 0.3, 148.5), fg = sgn(screenSide(at, [g[0] - at[0], g[2] - at[2]])), k = clamp(s.u * 1.6);
+      f.set(stand({ facing: fg, look: [fg, 0], handR: [(0.3 + 0.25 * k) * fg, 1.0 + 0.05 * k] }), at, camera, true);
+      ST.handBag = lerp3(Q(40.6 + 0.0, 1.0, 147.3), Q(41.3, 1.25, 148.0), k);
+    } else f.set(stand({ facing: i === 0 && check ? toGate : toGate, look: [toGate, 0], handL: i % 3 === 1 ? [-0.3 * toGate, 0.8] : undefined }), at, camera, i < 3);
+  });
+}
+const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 function radioArtMini(g, s) {
   R(g, 330, 330, 640, 400, '#c7651e', 30, 10); g.fillStyle = '#2b2a26'; for (let y = 410; y < 690; y += 34) for (let x = 370; x < 600; x += 34) { g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); }
   R(g, 640, 400, 290, 110, '#e8dcae', 10, 6); g.fillStyle = '#c0392b'; g.fillRect(800, 404, 6, 100);

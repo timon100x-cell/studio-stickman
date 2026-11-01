@@ -1,7 +1,7 @@
-# Ten Days Dark: beat sheet (v4)
+# Ten Days Dark: beat sheet (v5)
 
 **Format:** one 16:9 long-form video. A cold open, then Day 1 to Day 10, each with a title card ("Day 7: The Shadow").
-**Length:** 138 lines, 2,044 words. About 11 minutes at the usual 1.2x voice speed, with pauses and day cards.
+**Length:** 139 lines, 2,071 words. 10.3 minutes of voice; about 11.5 minutes with day cards and pauses.
 **Ending:** a vote, GO TO THE FORD or TRAVEL ALONE. Part 2 follows the winner.
 **Tone:** grounded. No monsters, only people, the blackout and a leg that is getting worse. Steff is alone the whole way; the only company he gets is a half-wild dog.
 
@@ -15,6 +15,12 @@
 - **Why he leaves on Day 6:** Wire knows his name, his room, and that he took Wire's pills.
 - **Why he heads north:** on Day 7 the radio he carried out picks up Miller's Ford, a settlement with a doctor.
 
+## Setting: one big American city
+- Mercy General Hospital, then the streets of a big city during the blackout: abandoned cars in the middle of the road, debris, dropped bags, broken chairs.
+- **Miller's Ford** is a citizen militia that prepared for something like this. They blocked off a small part of the city's outskirts. All we ever see is one wall: concrete blocks across a city park, a steel gate, concrete roadblocks, and armed guards checking people. Army tent roofs just show above it. It's not big.
+- The river runs through the city, and its bridge leads to the Ford. Wire's men hold the bridge.
+- We never get close. The guards take something from everyone, but Steff only sees it from far away.
+
 ## Biscuit, the "wolf" (anonymous until Day 7)
 | Day | What Steff sees | What it really is |
 |---|---|---|
@@ -23,7 +29,7 @@
 | 3-4 | He leaves the peanut butter jar outside; it's licked clean and the can alarm never rang | Biscuit (four paws step over floss) |
 | 5 | Something crashes through the canteen, barking, and pulls two raiders away | Biscuit |
 | 6 | Paws on gravel circling the ambulance, stopping when he sits up | Biscuit |
-| 7 | Followed all day by a grey shape. He lures it with hot dogs (sits still, back turned, tosses each one closer). Huge, grey, torn ear, collar: "Biscuit" | The reveal, and the payoff of every clue |
+| 7 | Followed all day by a grey shape. He lures it with hot dogs (sits still, back turned, tosses each one closer). A huge black-and-tan German shepherd, ribs showing, one ear torn, collar: "Biscuit" | The reveal, and the payoff of every clue |
 
 ## Steff's look (no beanie)
 | Days | Look |
@@ -45,8 +51,8 @@
 | 6 | Outside | Lost-property clothes, gown left behind. Out at sunrise with the radio. Dog pack: don't run, throw the cereal bar. Fire from a remote's battery and a gum wrapper, hand gel and gauze, hidden in a steel bin. Boils rain water in a soup can. Ambulance bed. Paws circling outside | He's free, BUT something is following |
 | 7 | The Shadow | The radio picks up Miller's Ford: "a well, a doctor, and a wall... Gate opens at sunrise." He heads north, trailed all day. He lures and tames the "wolf": it's Biscuit, and it was Biscuit every time | Best moment: the shadow was his protector |
 | 8 | The Cap | A blue cap ("you look like nobody"). Wire's trucks crawl the streets: "Steff! I know you're out here!" Storm drain; Biscuit starts to growl, Steff holds his muzzle, and the trained dog stays silent | Saved by trust built yesterday, BUT Wire is still hunting |
-| 9 | The Raft | He wants to see Miller's Ford, BUT four of Wire's men guard the bridge, and the river is too cold to swim on that leg. THEREFORE a raft: sealed empty jugs tied under an old door with garden hose. He starts upstream and lets the current carry him across at an angle. A flashlight sweeps the water: "Something's in the water!" ... "It's a dog, idiot." Far bank: wring out wet clothes, sleep against Biscuit | He's across unseen, BUT the hardest choice is ahead |
-| 10 | The Ford | From the hill: walls of cars, real chimneys, kids. Everyone hands something over at the gate: his radio, his last four tablets. Wire may follow him there. Biscuit's hackles rise at the crowd | Both roads cost something |
+| 9 | The Raft | The city river: the only bridge leads to Miller's Ford. He wants to see it, BUT four of Wire's men guard the bridge, and the river is too cold to swim on that leg. THEREFORE a raft: sealed empty jugs tied under an old door with garden hose. He starts upstream and lets the current carry him across at an angle. A flashlight sweeps the water: "Something's in the water!" ... "It's a dog, idiot." Far bank: wring out wet clothes, sleep against Biscuit | He's across unseen, BUT the hardest choice is ahead |
+| 10 | The Ford | At dawn he climbs an empty apartment block down the street. Through a broken top-floor window: a wall of concrete blocks across a city park, a steel gate, roadblocks, and army tent roofs just showing over it. Small, but guarded. The gate opens; men with rifles check every person in line. He's too far to hear, but everyone seems to hand something over. Wire may follow him there. Biscuit's hackles rise at the guards | Both roads cost something |
 
 **Vote:** "Do you go to Miller's Ford... or travel alone?"
 - **GO TO THE FORD:** a doctor, food and people, but he gives up his pills and radio, might bring Wire to their gate, and might lose Biscuit.
@@ -82,7 +88,7 @@
 ## Staying far from Beanie Survives
 - No beanie: gown, then flannel, then a blue cap.
 - Their radio promises a "safe zone". Ours is a working settlement that wants something in return ("If you can work, you can eat", everyone hands something over at the gate), which turns it into a cost, not a rescue.
-- No bait man, no SOS or roof messages, no tower, roof, stadium or traffic-jam settings, no "N Days Trapped" title. Day 10's view is from a hill.
+- No bait man, no SOS or roof messages, no tower, roof, stadium or traffic-jam settings, no "N Days Trapped" title. Day 10's view is through a broken apartment window.
 
 ## Voices needed (samples at the shots gate)
 | Who | Voice (provisional) | Lines |

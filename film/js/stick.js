@@ -67,6 +67,8 @@ export const STYLE = {
   // raiders: scarf over the face; Wire: shaved head, dark vest, no scarf (we see who he is)
   raider: { body: '#ddd5c4', line: '#141418', mark: 'none', mask: '#3b3f45', shirt: '#4d5440', pants: '#2b2c2e' },
   wire: { body: '#ddd5c4', line: '#141418', mark: 'buzz', stubble: true, shirt: '#202124', pants: '#3a3326' },
+  // Miller's Ford militia: olive helmet, olive shirt, tan pants (pair with p.rifle)
+  militia: { body: '#e3dccb', line: '#141418', mark: 'helmet', shirt: '#56603f', pants: '#8a7b5c' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -131,6 +133,13 @@ export function drawFigure(ctx, s, p, st) {
     ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 0.06; path([h, tip]);
     ctx.strokeStyle = '#b8bcc0'; ctx.lineWidth = 0.007;
     for (let i = 0; i < 9; i++) { const m = lerp2(h, tip, 0.45 + i * 0.06); path([[m[0] - 0.05, m[1] - 0.03], [m[0] + 0.05, m[1] + 0.03]]); path([[m[0] - 0.05, m[1] + 0.03], [m[0] + 0.05, m[1] - 0.03]]); }
+  }
+  if (p.rifle) { // rifle held across the body: stock behind the right hand, barrel past the left
+    const a = s.hR, b = s.hL, dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const st0 = [a[0] - ux * 0.22, a[1] - uy * 0.22], tip = [b[0] + ux * 0.38, b[1] + uy * 0.38];
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.085; path([st0, tip]);
+    ctx.strokeStyle = '#2f3132'; ctx.lineWidth = 0.055; path([st0, tip]);
+    const m = [a[0] + ux * 0.18, a[1] + uy * 0.18]; ctx.strokeStyle = st.line; ctx.lineWidth = 0.05; path([m, [m[0] + uy * 0.13, m[1] - ux * 0.13]]);
   }
   if (p.stick) {
     const h = s.hR, g = [h[0] + 0.06 * (p.facing || 1), 0.0];
@@ -249,6 +258,9 @@ export function drawFigure(ctx, s, p, st) {
       ctx.beginPath(); ctx.arc(0, r * 1.04 + 0.05, 0.02, 0, 7); ctx.fillStyle = '#1f5fbf'; ctx.fill(); ctx.stroke();
     }
     ctx.restore();
+  } else if (st.mark === 'helmet') { // olive combat helmet with a rim
+    ctx.beginPath(); ctx.arc(hx, hy + 0.03, r * 1.12, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.fillStyle = '#4b5a3a'; ctx.fill(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(hx, hy + 0.04, r * 1.28, 0.03, 0, 0, Math.PI * 2); ctx.fillStyle = '#3f4c31'; ctx.fill(); ctx.stroke();
   } else if (st.mark === 'buzz') { // shaved head: dark shadow on the crown
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.0, 0.3, Math.PI - 0.3); ctx.closePath(); ctx.fillStyle = 'rgba(40,36,32,0.55)'; ctx.fill();
   } else if (st.mark === 'hair') {

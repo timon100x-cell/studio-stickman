@@ -1,6 +1,6 @@
 # Ten Days Dark: script
 
-138 lines, 2044 words, about 11.4 min at 1.2x with day cards. Vote: GO TO THE FORD / TRAVEL ALONE.
+139 lines, 2071 words, about 11.6 min at 1.2x with day cards. Vote: GO TO THE FORD / TRAVEL ALONE.
 
 
 **COLD OPEN**
@@ -117,15 +117,15 @@
 
 - In the morning, you crank the radio. Same message as always. Help is not coming.  _[crank_again]_
 - Then, between the static, a different voice.  _[new_voice]_
-- MILLER'S FORD RADIO: This is Miller's Ford, on the river north of the city. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.  _[ford_call]_
+- MILLER'S FORD RADIO: This is Miller's Ford, in Riverside Park, across the river. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.  _[ford_call]_
 - A doctor. For a leg that's still not right.  _[doctor_word]_
 - You start walking north. No compass. But at noon, your shadow points north. So you follow your shadow.  _[walk_north]_
-- And all day, something follows you. A grey shape, always one street behind.  _[followed]_
+- And all day, something follows you. A dark shape, always one street behind.  _[followed]_
 - In an old camper van, you find a can of hot dogs. You know exactly what to do with them.  _[camper]_
 - At dusk, you sit down in the middle of the road. Back turned. Eyes on the ground. You toss a hot dog behind you.  _[lure]_
 - Then another one. A little closer. Then another.  _[closer]_
 - You feel hot breath on your neck.  _[breath]_
-- It's huge. Grey. Ribs showing. One ear torn. It looks like a wolf... but it's wearing a collar.  _[wolf_dog]_
+- It's huge. Black and tan. Ribs showing. One ear torn. It looks like a wolf... but it's wearing a collar.  _[wolf_dog]_
 - The tag says Biscuit.  _[tag]_
 - The shadow outside your door on Day One. The crash in the canteen. It was him. All along.  _[day1_shadow]_
 - The wolf that saved your life is called Biscuit. You laugh until your ribs hurt.  _[biscuit_laugh]_
@@ -163,13 +163,14 @@
 
 **DAY 10: THE FORD**
 
-- At dawn, you climb the hill above the river.  _[hill_climb]_
-- And there it is. Miller's Ford. A wall made of cars and fences. Smoke from real chimneys. Kids running in a yard.  _[settlement]_
-- The gate opens. A line of people walks in. A woman with a bag checks each of them.  _[gate_open]_
-- And everyone hands something over at the gate.  _[hand_over]_
-- If you go in, they'll want what you have. Your radio. Your four last tablets.  _[everything]_
+- At dawn, you climb the stairs of an empty apartment building, all the way to the top floor.  _[apartment_stairs]_
+- Through a broken window, you see it. Miller's Ford. A wall of concrete blocks across the park. A steel gate. Roadblocks.  _[ford_window]_
+- Over the wall, you can just see the roofs of army tents. It's not big. But it's guarded.  _[tent_roofs]_
+- The gate opens. Men with rifles check every person in the line.  _[gate_open]_
+- You're too far away to hear. But everyone seems to hand something over.  _[hand_over]_
+- If you go in, they might want what you have. Your radio. Your four last tablets.  _[everything]_
 - And Wire is hunting you. If he follows you here, you bring him to their gate.  _[wire_follow]_
-- Biscuit sees the crowd, and the hair on his back stands up. He's been wild too long. He might not follow you in.  _[biscuit_hackles]_
+- Biscuit sees the guards, and the hair on his back stands up. He's been wild too long. He might not follow you in.  _[biscuit_hackles]_
 - Or you keep your pills, your radio and your dog... and keep walking. Alone.  _[alone_option]_
 - Do you go to Miller's Ford... or travel alone?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_

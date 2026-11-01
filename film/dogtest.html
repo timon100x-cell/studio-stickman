@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Biscuit pose sheet</title>
+<style>html,body{margin:0;background:#cfd3d6}canvas{display:block}</style></head>
+<body><canvas id="c" width="2400" height="2000"></canvas>
+<script type="module">
+// Every Biscuit pose on one sheet, so a broken pose is easy to spot (node tools/render.mjs is not needed:
+// open film/dogtest.html in a browser, or screenshot it with Playwright).
+import { drawDog } from './js/dog.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+const cells = [];
+const modes = ['stand', 'walk', 'run', 'creep', 'sit', 'lie', 'swim'];
+for (const m of modes) for (const ph of (m === 'walk' || m === 'run' || m === 'creep' ? [0, 1.6, 3.1, 4.7] : [0])) cells.push({ mode: m, step: ph });
+cells.push({ mode: 'stand', growl: true, hackles: true }, { mode: 'stand', tongue: true, wag: 1 }, { mode: 'stand', f: -1, tongue: true }, { mode: 'walk', f: -1, step: 2 },
+  { mode: 'sit', tongue: true, f: -1 }, { mode: 'creep', growl: true, step: 1, dark: true }, { mode: 'stand', dark: true }, { mode: 'stand', head: 1, ears: 0.4 }, { mode: 'stand', plain: true, col: '#6a4e33' }, { mode: 'lie', f: -1 });
+const COLS = 6, W = 400, H = 330;
+cells.forEach((p, i) => {
+  const x = (i % COLS) * W, y = Math.floor(i / COLS) * H;
+  g.fillStyle = p.dark ? '#59606a' : '#e4e7e9'; g.fillRect(x + 4, y + 4, W - 8, H - 8);
+  g.fillStyle = '#9aa1a6'; g.fillRect(x + 4, y + H - 50, W - 8, 2);
+  g.save(); g.translate(x + W / 2, y + H - 50); g.scale(200, -200); drawDog(g, { collar: true, tornEar: true, ...p }); g.restore();
+  g.fillStyle = '#222'; g.font = '16px monospace'; g.fillText(JSON.stringify(p), x + 10, y + 24);
+});
+window.ready = true;
+</script></body></html>

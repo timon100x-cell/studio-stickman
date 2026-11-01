@@ -1046,7 +1046,7 @@
    "id": "L092",
    "day": "DAY 7: THE SHADOW",
    "shot": "ford_call",
-   "say": "This is Miller's Ford, on the river north of the city. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.",
+   "say": "This is Miller's Ford, in Riverside Park, across the river. We have a well, a doctor, and a wall. If you can work, you can eat. Gate opens at sunrise.",
    "keys": [
     "doctor"
    ],
@@ -1080,7 +1080,7 @@
    "id": "L095",
    "day": "DAY 7: THE SHADOW",
    "shot": "followed",
-   "say": "And all day, something follows you. A grey shape, always one street behind.",
+   "say": "And all day, something follows you. A dark shape, always one street behind.",
    "keys": [
     "follows"
    ],
@@ -1135,7 +1135,7 @@
    "id": "L100",
    "day": "DAY 7: THE SHADOW",
    "shot": "wolf_dog",
-   "say": "It's huge. Grey. Ribs showing. One ear torn. It looks like a wolf... but it's wearing a collar.",
+   "say": "It's huge. Black and tan. Ribs showing. One ear torn. It looks like a wolf... but it's wearing a collar.",
    "keys": [
     "collar"
    ],
@@ -1462,10 +1462,10 @@
   {
    "id": "L129",
    "day": "DAY 10: THE FORD",
-   "shot": "hill_climb",
-   "say": "At dawn, you climb the hill above the river.",
+   "shot": "apartment_stairs",
+   "say": "At dawn, you climb the stairs of an empty apartment building, all the way to the top floor.",
    "keys": [
-    "hill"
+    "stairs"
    ],
    "chapter": "DAY 10: THE FORD",
    "gap": 1.8,
@@ -1477,10 +1477,11 @@
   {
    "id": "L130",
    "day": "DAY 10: THE FORD",
-   "shot": "settlement",
-   "say": "And there it is. Miller's Ford. A wall made of cars and fences. Smoke from real chimneys. Kids running in a yard.",
+   "shot": "ford_window",
+   "say": "Through a broken window, you see it. Miller's Ford. A wall of concrete blocks across the park. A steel gate. Roadblocks.",
    "keys": [
-    "wall"
+    "wall",
+    "gate"
    ],
    "chapter": "DAY 10: THE FORD",
    "gap": 0.3
@@ -1488,10 +1489,10 @@
   {
    "id": "L131",
    "day": "DAY 10: THE FORD",
-   "shot": "gate_open",
-   "say": "The gate opens. A line of people walks in. A woman with a bag checks each of them.",
+   "shot": "tent_roofs",
+   "say": "Over the wall, you can just see the roofs of army tents. It's not big. But it's guarded.",
    "keys": [
-    "gate"
+    "tents"
    ],
    "chapter": "DAY 10: THE FORD",
    "gap": 0.3
@@ -1499,10 +1500,10 @@
   {
    "id": "L132",
    "day": "DAY 10: THE FORD",
-   "shot": "hand_over",
-   "say": "And everyone hands something over at the gate.",
+   "shot": "gate_open",
+   "say": "The gate opens. Men with rifles check every person in the line.",
    "keys": [
-    "hands"
+    "rifles"
    ],
    "chapter": "DAY 10: THE FORD",
    "gap": 0.3
@@ -1510,8 +1511,19 @@
   {
    "id": "L133",
    "day": "DAY 10: THE FORD",
+   "shot": "hand_over",
+   "say": "You're too far away to hear. But everyone seems to hand something over.",
+   "keys": [
+    "hand"
+   ],
+   "chapter": "DAY 10: THE FORD",
+   "gap": 0.3
+  },
+  {
+   "id": "L134",
+   "day": "DAY 10: THE FORD",
    "shot": "everything",
-   "say": "If you go in, they'll want what you have. Your radio. Your four last tablets.",
+   "say": "If you go in, they might want what you have. Your radio. Your four last tablets.",
    "keys": [
     "four"
    ],
@@ -1519,7 +1531,7 @@
    "gap": 0.3
   },
   {
-   "id": "L134",
+   "id": "L135",
    "day": "DAY 10: THE FORD",
    "shot": "wire_follow",
    "say": "And Wire is hunting you. If he follows you here, you bring him to their gate.",
@@ -1530,10 +1542,10 @@
    "gap": 0.3
   },
   {
-   "id": "L135",
+   "id": "L136",
    "day": "DAY 10: THE FORD",
    "shot": "biscuit_hackles",
-   "say": "Biscuit sees the crowd, and the hair on his back stands up. He's been wild too long. He might not follow you in.",
+   "say": "Biscuit sees the guards, and the hair on his back stands up. He's been wild too long. He might not follow you in.",
    "keys": [
     "wild"
    ],
@@ -1541,7 +1553,7 @@
    "gap": 0.3
   },
   {
-   "id": "L136",
+   "id": "L137",
    "day": "DAY 10: THE FORD",
    "shot": "alone_option",
    "say": "Or you keep your pills, your radio and your dog... and keep walking. Alone.",
@@ -1552,7 +1564,7 @@
    "gap": 0.3
   },
   {
-   "id": "L137",
+   "id": "L138",
    "day": "DAY 10: THE FORD",
    "shot": "choice",
    "say": "Do you go to Miller's Ford... or travel alone?",
@@ -1564,7 +1576,7 @@
    "gap": 0.3
   },
   {
-   "id": "L138",
+   "id": "L139",
    "day": "DAY 10: THE FORD",
    "shot": "end_card",
    "say": "Comment below. Part two follows your choice.",
