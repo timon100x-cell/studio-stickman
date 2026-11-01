@@ -211,8 +211,16 @@ def main():
     import soundfile as sf
     sf.write(raw, mix, SR, subtype="FLOAT")
     mixwav = out / "mix.wav"
+    # two-pass loudnorm: measure first, then normalise linearly with the measured values
+    # (single-pass falls ~1 LU short on long mixes)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af",
+                           "highpass=f=30,loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    m = json.loads(meas[meas.rindex("{"):meas.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-af",
-                    "highpass=f=30,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), str(mixwav)], check=True)
+                    f"highpass=f=30,{ln}", "-ar", str(SR), str(mixwav)], check=True)
 
     # ---- report ----
     final, _ = sf.read(mixwav, dtype="float32")
