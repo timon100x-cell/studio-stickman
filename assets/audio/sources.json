@@ -23,6 +23,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/757/757.wav"
  },
+ "sfx/birds_morning": {
+  "file": "birds_morning.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2472,
+  "title": "Morning birds",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2472/2472.wav"
+ },
  "sfx/branch_snap": {
   "file": "branch_snap.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -39,6 +47,30 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1330/1330.wav"
  },
+ "sfx/chair_squeak": {
+  "file": "chair_squeak.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1016,
+  "title": "Chair seat wood squeak",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1016/1016.wav"
+ },
+ "sfx/crack": {
+  "file": "crack.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2047,
+  "title": "Martial arts fast punch",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2047/2047.wav"
+ },
+ "sfx/crow_caw": {
+  "file": "crow_caw.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 316,
+  "title": "Crow short crowing",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/316/316.wav"
+ },
  "sfx/door_close": {
   "file": "door_close.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -54,6 +86,14 @@
   "title": "Train door open",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1637/1637.wav"
+ },
+ "sfx/door_slam": {
+  "file": "door_slam.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 201,
+  "title": "Prison metal door close",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/201/201.wav"
  },
  "sfx/empty_station_wind": {
   "file": "empty_station_wind.wav",
@@ -87,6 +127,30 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav"
  },
+ "sfx/footsteps": {
+  "file": "footsteps.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 543,
+  "title": "Footsteps in a tunnel loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "sfx/glass_tap": {
+  "file": "glass_tap.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2836,
+  "title": "Glasses clinking",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2836/2836.wav"
+ },
+ "sfx/handle_click": {
+  "file": "handle_click.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2858,
+  "title": "Gear metallic lock sound",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2858/2858.wav"
+ },
  "sfx/heartbeat": {
   "file": "heartbeat.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -103,6 +167,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/542/542.wav"
  },
+ "sfx/helicopter_far": {
+  "file": "helicopter_far.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2715,
+  "title": "Helicopter flying far away",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2715/2715.wav"
+ },
+ "sfx/hit": {
+  "file": "hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 565,
+  "title": "Hard horror hit drum",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav"
+ },
  "sfx/intercom_chime": {
   "file": "intercom_chime.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -118,6 +198,14 @@
   "title": "Radio noise static and crackles",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
+ },
+ "sfx/monitor_beep": {
+  "file": "monitor_beep.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1082,
+  "title": "Censorship beep (trimmed to a monitor blip in sound.json)",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1082/1082.wav"
  },
  "sfx/mountain_wind": {
   "file": "mountain_wind.wav",
@@ -151,13 +239,45 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2599/2599.wav"
  },
+ "sfx/radio_burst": {
+  "file": "radio_burst.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2563,
+  "title": "Broken radio frequency signal",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2563/2563.wav"
+ },
+ "sfx/radio_click": {
+  "file": "radio_click.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3096,
+  "title": "Tape switch",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3096/3096.wav"
+ },
+ "sfx/radio_static": {
+  "file": "radio_static.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1446,
+  "title": "Radio noise static and crackles",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
+ },
  "sfx/reveal_hit": {
   "file": "reveal_hit.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
   "mixkit_id": 2908,
-  "title": "",
+  "title": "Movie trailer epic impact",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2908/2908.wav"
+ },
+ "sfx/room_tone": {
+  "file": "room_tone.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3199,
+  "title": "Cinematic room tone loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3199/3199.wav"
  },
  "sfx/rule_hit": {
   "file": "rule_hit.wav",
@@ -182,6 +302,14 @@
   "title": "Wooden floorboard creak",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/337/337.wav"
+ },
+ "sfx/slam_hit": {
+  "file": "slam_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3130,
+  "title": "Scary slam",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3130/3130.wav"
  },
  "sfx/snow_footsteps": {
   "file": "snow_footsteps.wav",
@@ -222,6 +350,22 @@
   "title": "Train passenger passing by rattle",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ },
+ "sfx/wind": {
+  "file": "wind.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2658,
+  "title": "Wind blowing ambience",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2658/2658.wav"
+ },
+ "sfx/wings": {
+  "file": "wings.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2697,
+  "title": "Fly wings movement",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2697/2697.wav"
  },
  "sfx/winter_wind_loop": {
   "file": "winter_wind_loop.wav",
