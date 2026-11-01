@@ -55,6 +55,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1016/1016.wav"
  },
+ "sfx/city_day": {
+  "file": "city_day.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2505,
+  "title": "Urban ambience during the day",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2505/2505.wav"
+ },
+ "sfx/city_night": {
+  "file": "city_night.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2678,
+  "title": "Urban city ambience at night",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2678/2678.wav"
+ },
  "sfx/crack": {
   "file": "crack.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -70,6 +86,38 @@
   "title": "Crow short crowing",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/316/316.wav"
+ },
+ "sfx/crowd": {
+  "file": "crowd.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 444,
+  "title": "Restaurant crowd talking ambience (far, filtered)",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/444/444.wav"
+ },
+ "sfx/dog_bark": {
+  "file": "dog_bark.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 51,
+  "title": "Annoyed big dog barking",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/51/51.wav"
+ },
+ "sfx/dog_growl": {
+  "file": "dog_growl.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 59,
+  "title": "Giant dog aggressive growl",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/59/59.wav"
+ },
+ "sfx/dog_pack": {
+  "file": "dog_pack.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 60,
+  "title": "Horde of barking dogs",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/60/60.wav"
  },
  "sfx/door_close": {
   "file": "door_close.wav",
@@ -111,6 +159,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/677/677.wav"
  },
+ "sfx/fire": {
+  "file": "fire.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1329,
+  "title": "Campfire burning crackles",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1329/1329.wav"
+ },
  "sfx/fire_whoosh": {
   "file": "fire_whoosh.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -134,6 +190,22 @@
   "title": "Footsteps in a tunnel loop",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "sfx/gate_latch": {
+  "file": "gate_latch.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1924,
+  "title": "Gate latch click",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1924/1924.wav"
+ },
+ "sfx/glass": {
+  "file": "glass.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 759,
+  "title": "Glass break with hammer thud",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/759/759.wav"
  },
  "sfx/glass_tap": {
   "file": "glass_tap.wav",
@@ -199,6 +271,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
  },
+ "sfx/metal_door": {
+  "file": "metal_door.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 200,
+  "title": "Industrial metal sliding door",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/200/200.wav"
+ },
+ "sfx/metal_hit": {
+  "file": "metal_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 833,
+  "title": "Metal hammer hit",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/833/833.wav"
+ },
  "sfx/monitor_beep": {
   "file": "monitor_beep.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -263,6 +351,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
  },
+ "sfx/rain": {
+  "file": "rain.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2393,
+  "title": "Light rain loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2393/2393.wav"
+ },
  "sfx/reveal_hit": {
   "file": "reveal_hit.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -270,6 +366,14 @@
   "title": "Movie trailer epic impact",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2908/2908.wav"
+ },
+ "sfx/river": {
+  "file": "river.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2454,
+  "title": "River water flowing",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2454/2454.wav"
  },
  "sfx/room_tone": {
   "file": "room_tone.wav",
@@ -319,6 +423,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/539/539.wav"
  },
+ "sfx/splash": {
+  "file": "splash.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1311,
+  "title": "Water splash",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1311/1311.wav"
+ },
  "sfx/station_ambience": {
   "file": "station_ambience.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -335,6 +447,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/786/786.wav"
  },
+ "sfx/thunder": {
+  "file": "thunder.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2395,
+  "title": "Thunder rumble during a storm",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2395/2395.wav"
+ },
  "sfx/train_brakes": {
   "file": "train_brakes.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -350,6 +470,22 @@
   "title": "Train passenger passing by rattle",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ },
+ "sfx/truck": {
+  "file": "truck.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1621,
+  "title": "Truck driving steady",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1621/1621.wav"
+ },
+ "sfx/truck_start": {
+  "file": "truck_start.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1623,
+  "title": "Truck start engine",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1623/1623.wav"
  },
  "sfx/wind": {
   "file": "wind.wav",
