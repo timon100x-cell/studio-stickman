@@ -50,5 +50,11 @@
     "speed": 0.95,
     "fx": "asetrate=24000*0.9,aresample=24000,atempo=1.111",
     "_note": "Ten Days Dark: Wire, raider boss (provisional, samples at the shots gate)"
+  },
+  "ford": {
+    "voice": "am_michael",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,highpass=f=380,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=2,alimiter=limit=0.9",
+    "_note": "Ten Days Dark: Miller's Ford settlement broadcast, heard through the radio (provisional)"
   }
 }
