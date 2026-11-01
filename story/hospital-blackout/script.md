@@ -1,163 +1,167 @@
 # Ten Days Dark: script
 
-126 lines, 1624 words, about 9.1 min at 1.2x with day cards. Vote: JOIN THEM / GO ALONE.
+130 lines, 1727 words, about 9.7 min at 1.2x with day cards. Vote: JOIN THEM / GO ALONE.
 
 
 **COLD OPEN**
 
-- Imagine you wake up in a hospital bed... and your door has been locked from the inside.  _[door_chair]_
-- There's a chair jammed under the handle. The bolt is across.  _[door_bolt]_
-- But there's nobody in the room except you.  _[empty_room]_
-- Taped to your chest, there's a note.  _[note_chest]_
-- AMA: They're taking everything. I locked you in so they'd leave you alone. Don't open this door. Ama, night nurse.  _[note_read]_
-- Outside the window, a whole city with no lights.  _[dark_city]_
-- And somewhere down the corridor, people are laughing.  _[corridor_laugh]_
-- No power. No help. Ten days to learn how to stay alive.  _[promise]_
+- Imagine you wake up in a hospital... and the only room nobody has looted is yours.  _[untouched_room]_
+- Through the little window in your door, the corridor is wrecked. Beds on their sides. Drawers all over the floor.  _[door_window]_
+- But in here, nothing's been touched. Your water jug is still full.  _[water_jug]_
+- On the other side of the glass, there's a red sign. You read it backwards. Isolation. Infectious. Do not enter.  _[sign_backwards]_
+- You're not infectious. Somebody wanted people to think you were.  _[not_infectious]_
+- Then you see your leg.  _[leg_reveal]_
+- Under the bandage, the skin is hot and swollen. And a thin red line is creeping up toward your knee.  _[red_line]_
+- That line is an infection, spreading. If it keeps climbing, it can kill you.  _[line_kills]_
+- No doctors. No power. And whoever locked you in took the key.  _[promise]_
 - Ten Days Dark.  _[title_card]_
 
-**DAY 1: THE ROOM**
+**DAY 1: THE SIGN**
 
-- Saint Jude's Hospital. Room fourteen.  _[place_card]_
-- You pull the drip out of your arm. When you stand, your legs shake like a newborn deer's.  _[stand_shaky]_
-- There's a cast on your left arm. Stitches in your head. The last thing you remember is a car crash.  _[cast_arm]_
-- So how did the nurse get out? Your bathroom has a second door, into the room next door. It won't open. She blocked it from the other side.  _[how_out]_
-- The date on the whiteboard is three weeks old.  _[whiteboard]_
-- You press the call button. Nothing. The window only opens a hand's width, and you're on the fourth floor.  _[call_button]_
-- On the shelf, there's a little battery radio. You turn it on.  _[radio_on]_
-- RADIO: Day twenty-three of the blackout. Power is down in all fifty states. Stay indoors. Do not travel.  _[radio_broadcast]_
-- Then static. Nobody is coming.  _[static]_
-- Through the gap under the door, you watch boots go past. Four pairs. Then a hospital bed, piled with boxes.  _[boots_gap]_
-- You don't move until it's dark. You don't even flush the toilet.  _[wait_dark]_
-- That night, glass breaks somewhere below you. Someone screams, once. Then nothing.  _[night_sounds]_
-- You lie awake, telling yourself the door will hold.  _[whisper_self]_
+- Mercy General Hospital. Room fourteen.  _[place_card]_
+- The door is locked from the outside. But there's a turn lock on your side. You can leave any time you want.  _[turn_lock]_
+- You cut off your hospital bracelet. Steff. Room fourteen. You drop it on the floor.  _[bracelet]_
+- On the bedside table there's a wind-up radio. You crank it until your arm burns.  _[crank_radio]_
+- RADIO: Day nineteen of the national blackout. All fifty states are without power. Stay indoors. Help is not coming to your area.  _[radio_news]_
+- Nineteen days. You slept through all of it.  _[nineteen_days]_
+- You try to stand. Your leg folds like wet cardboard, and you hit the floor.  _[leg_folds]_
+- You remember something a nurse once told you. Draw around an infection with a pen, so you can see if it's growing.  _[pen_trick]_
+- So you draw a line around the red, and write the time next to it.  _[draw_line]_
+- Then the room starts to spin. Your face is burning.  _[fever_spin]_
+- Everything goes black.  _[black]_
+- You wake up on the floor, in the dark. Someone is trying your door handle.  _[handle_turns]_
+- RAIDER: Leave it. It's an isolation room. You want what he's got?  _[raider_isolation]_
+- The footsteps walk away.  _[steps_away]_
 
-**DAY 2: WATER**
+**DAY 2: THE NOTE**
 
-- First problem. Water. The tap in your bathroom just coughs out air.  _[tap_dry]_
-- But you remember one thing from a survival video. The tank on the back of the toilet holds clean water.  _[toilet_tank]_
-- You lift the lid. It's full. About six litres.  _[tank_full]_
-- You do the maths. Two litres a day to stay alive. That's three days. Maybe four, if you barely move.  _[ration]_
-- You drink half a cup, and make yourself stop.  _[drink_cup]_
-- Second problem. Food. In your locker there's a bag of crisps and two jelly cups.  _[food_small]_
-- That's not ten days. That's one.  _[food_count]_
-- After three weeks on a drip, your stomach is eating itself. You need food. And that means leaving the room.  _[hunger_plan]_
-- You sit with your ear against the door until the corridor goes quiet.  _[listen_door]_
-- Then you move the chair. Slide the bolt. And open it.  _[open_door]_
+- Morning. The red is past your pen line. Two centimetres in one night.  _[past_line]_
+- First problem. Water. Your jug is nearly empty, and the tap gives nothing but air.  _[water_problem]_
+- But the tank on the back of the toilet holds about six litres of clean water. Not the bowl. The tank.  _[toilet_tank]_
+- You ration it. One cup in the morning. One cup at night.  _[ration]_
+- Second problem. Food. In your drawer, two jelly cups and a packet of crackers. You eat one cracker, and put the rest back.  _[crackers]_
+- All day, you watch the corridor through the little window. Men with scarves over their faces carry out anything that isn't bolted down.  _[watch_corridor]_
+- That night, something slides under your door. Two bottles of water. And a note.  _[slide_under]_
+- AMA: Pharmacy's empty. I'll find you antibiotics. Keep the door locked. Ama.  _[ama_note]_
+- Ama. Your night nurse. She locked you in to keep you alive.  _[nurse_ama]_
+- You fall asleep listening for her footsteps.  _[listen_steps]_
+- She doesn't come back.  _[not_back]_
 
-**DAY 3: RED X**
+**DAY 3: THE ROUTINE**
 
-- The ward is wrecked. Every drawer pulled out. Every cupboard open.  _[ward_wrecked]_
-- Someone has sprayed a red X on every door. Looted. Done.  _[red_x]_
-- Except yours. Yours is still blank.  _[blank_door]_
-- Under a smashed vending machine, you find what they missed. Four cereal bars and a jar of peanut butter.  _[vending_find]_
-- And in a yellow sharps box, a scalpel blade.  _[scalpel]_
-- On the stairs, something moves. You raise your mop like a sword.  _[dog_stairs]_
-- It's a dog. Thin. Shaking. There's a name tag on his collar. Biscuit.  _[dog_reveal]_
-- You give him one finger of peanut butter. He doesn't leave your side after that.  _[dog_share]_
-- You tape it to the end of a mop handle. It's not much of a spear. But it's yours.  _[craft_spear]_
-- Then you find a bottle of red nail polish in a handbag... and paint a big red X on your own door.  _[paint_x]_
-- Now your room looks empty too.  _[looks_empty]_
+- The red line is past your knee now. You can't wait for her any longer.  _[past_knee]_
+- You unscrew the drip pole from its stand. It makes a decent crutch.  _[iv_crutch]_
+- You turn the lock. And you step out.  _[step_out]_
+- Every door on the ward has a red X sprayed on it. Searched. Emptied.  _[red_x]_
+- From the corridor window you can see the car park. Two pickup trucks. Six men.  _[carpark_watch]_
+- At exactly noon, they drive out. At dark, they come back, loaded with whatever they've taken.  _[noon]_
+- The one in front carries a baseball bat wrapped in barbed wire. The others call him Wire.  _[wire_bat]_
+- Now you know their routine. Out at noon. Back at dark.  _[routine]_
+- In the staff room, a vending machine lies on its face. Underneath, they missed four cereal bars and a jar of peanut butter.  _[vending]_
+- And under the table, something is watching you.  _[dog_eyes]_
+- A dog. Thin. Shaking. The tag on his collar says Biscuit.  _[biscuit_tag]_
+- You share the peanut butter. He follows you back to your room like he's always lived there.  _[peanut]_
+- That night, you string empty cans across the corridor on dental floss. If anyone comes, you'll hear them.  _[cans_floss]_
 
-**DAY 4: RAIDERS**
+**DAY 4: THE CAGE**
 
-- Morning. Engines in the car park.  _[engines]_
-- You count them from behind the blind. Six men. Two pickups. Scarves over their faces.  _[raiders_carpark]_
-- They walk straight into the hospital, like they own it.  _[raiders_enter]_
-- The one in front carries a bat wrapped in wire. The others walk behind him.  _[raider_bat]_
-- RAIDER: Top floor's done! Check the pharmacy again!  _[raider_shout]_
-- Their boots come up your stairs. Down your corridor. Past the first red X. The second.  _[steps_up]_
-- They stop outside yours.  _[steps_past]_
-- You hold your breath. Your spear is shaking in your hand.  _[breath_hold]_
-- Then they keep walking.  _[keep_walking]_
-- The red X worked.  _[breath_out]_
-- Biscuit didn't make a sound the whole time. Like he's done this before.  _[dog_quiet]_
-- That night, you string empty cans across the corridor on a line of dental floss. If anyone comes, you'll hear them.  _[can_alarm]_
+- You wait for noon. The trucks drive out.  _[wait_noon]_
+- Third problem. Medicine. The pharmacy shelves are bare.  _[medicine_problem]_
+- But out the back, there's a delivery cage, still padlocked. Nobody looted it, because nobody could open it.  _[cage]_
+- You find a fire extinguisher. The first hit jars your whole arm. The fourth one snaps the lock.  _[extinguisher]_
+- Inside, there's bandages. Saline. And one box of antibiotics. Fourteen tablets.  _[pills_found]_
+- You swallow the first one dry, right there on the floor.  _[first_pill]_
+- Then you hear engines. It's three o'clock. They're back early.  _[engines_early]_
+- You hobble for the stairs with the box in your teeth. Biscuit runs ahead.  _[hobble_stairs]_
+- You turn the lock just as boots hit the stairwell.  _[lock_in]_
+- Then you look down. Your wound has opened. And there's a trail of blood drops all the way up the stairs, to your door.  _[blood_trail]_
 
-**DAY 5: THE ROOF**
+**DAY 5: HUNTED**
 
-- The toilet tank is empty. Third problem. More water.  _[tank_empty]_
-- So you climb to the roof with every bowl and bedpan you can carry.  _[roof_climb]_
-- Everything you own is in a backpack you made from a pillowcase and two bandage straps.  _[pillow_pack]_
-- It's raining. You stretch a bin bag over a bucket, poke one hole in the middle, and let the roof fill it.  _[rain_catch]_
-- You drink until your stomach hurts. For the first time in five days, you're not thirsty.  _[rain_drink]_
-- From up here you can see the whole city. Smoke from a dozen fires. A burned-out bus. Not one light.  _[city_view]_
-- And on the roof of a supermarket, two streets away, someone is flashing a mirror. Three short. Three long. Three short.  _[mirror_flash]_
-- That's S O S.  _[sos]_
-- Somebody needs help. Or somebody wants you to think they do.  _[sos_doubt]_
-- That night, the radio finally says something new.  _[radio_night]_
-- RADIO: Water distribution in Denver and Atlanta only. All other areas, shelter in place.  _[radio_water]_
-- Neither of those is here.  _[not_this]_
+- At first light, the cans in the corridor start rattling.  _[cans_rattle]_
+- WIRE: Isolation room. Sure. Infectious people don't bleed all over my stairs.  _[wire_door]_
+- The door shakes. He's kicking it.  _[door_kick]_
+- You stuff the tablets in your sock, open the window, and climb out onto the ledge. Four floors up.  _[ledge_escape]_
+- Biscuit barks once and bolts between their legs. Two of them chase him down the corridor.  _[biscuit_decoy]_
+- You shuffle along the ledge to the next window. Your leg screams with every step.  _[shuffle_ledge]_
+- Behind you, they tear your room apart. Your water. Your crackers. Your radio.  _[room_torn]_
+- Then one of them picks up your hospital bracelet.  _[bracelet_read]_
+- WIRE: Steff. Room fourteen. We'll be seeing you, Steff.  _[wire_name]_
+- You stay on that ledge until your fingers go numb.  _[numb_fingers]_
+- That night, you check your leg. The red line hasn't moved. For the first time, it hasn't moved.  _[line_stops]_
 
-**DAY 6: THE CAGE**
+**DAY 6: OUTSIDE**
 
-- Your arm is hot and red under the cast. It's infected.  _[arm_red]_
-- Without antibiotics, this could kill you before any raider does.  _[infection_risk]_
-- You wait for the pickups to leave. They go out every day at noon, and come back at dark. You've been timing them.  _[timing]_
-- The pharmacy is on the ground floor. The raiders have cleaned it out twice.  _[pharmacy_door]_
-- But they were looking for pills on shelves. Not the delivery cage out the back, still padlocked.  _[delivery_cage]_
-- You don't have a key. You have a fire extinguisher. Four hits, and the lock snaps.  _[lock_break]_
-- Inside, there's bandages, saline, and one box of antibiotics.  _[antibiotics]_
-- You cut a window in the cast with the scalpel, wash the wound with saline, and wrap it tight.  _[clean_wound]_
-- You take the first pill dry, right there on the floor.  _[pill_first]_
-- Then, upstairs, the cans rattle.  _[cans_rattle]_
+- You can't stay. They know your name. And they know your room.  _[must_leave]_
+- In a lost-property box behind the nurses' station, you find jeans, a flannel shirt, and boots a size too big. You leave the gown on the floor.  _[lost_property]_
+- At sunrise, you walk out of the hospital on a stick, with a pillowcase full of everything you own.  _[walk_out]_
+- The streets are full of cars with their doors hanging open. Every shop window is smashed. The only sound is birds.  _[streets]_
+- At a corner, a pack of dogs blocks the road. Big ones. Hungry. They stopped being anyone's pets weeks ago.  _[dog_pack]_
+- You don't run. Running makes you prey. You back away slowly, and throw your last cereal bar as far as you can.  _[dont_run]_
+- That night, you make a fire from hand gel, gauze and cardboard... inside a steel bin, so nobody sees the glow.  _[bin_fire]_
+- You sleep in the back of an ambulance, wrapped in a foil blanket.  _[ambulance]_
+- Just before you close your eyes, you hear a bark you know.  _[known_bark]_
 
-**DAY 7: THE CHUTE**
+**DAY 7: THE COLLAR**
 
-- It's Biscuit who hears them first. A low growl, at the dark end of the corridor.  _[dog_growl]_
-- Somebody is in your corridor.  _[someone_corridor]_
-- You can't get back to your room. So you climb into the laundry chute and wedge your feet against the walls.  _[laundry_chute]_
-- A torch beam swings past the hatch.  _[torch_hatch]_
-- RAIDER: Somebody strung cans up here. Somebody's living here.  _[raider_cans]_
-- They kick your door in. They take your water. Your food. Your radio. Your spear.  _[room_taken]_
-- Biscuit runs. You hear him barking all the way down the stairs. Then a door slams.  _[dog_gone]_
-- But they don't find the antibiotics. Those are taped inside your cast.  _[cast_stash]_
-- You stay in that chute until your legs stop working.  _[chute_wait]_
-- When you finally climb out, the hospital is silent. Biscuit is gone.  _[dog_lost]_
+- It's Biscuit. Thinner. Muddy. Wagging so hard his whole body shakes.  _[biscuit_back]_
+- And tied to his collar with a hair band, there's a folded note.  _[collar_note]_
+- AMA: Who's been feeding our dog? A.  _[ama_collar1]_
+- Our dog. Ama is alive.  _[our_dog]_
+- You write back on the other side, with the pen from your leg. Room fourteen. You locked me in. Thank you. S.  _[write_back]_
+- You tie it back on. Biscuit trots off down the street.  _[biscuit_trots]_
+- You wait all day.  _[wait_all_day]_
+- At dusk, he comes back with a new note.  _[dusk_return]_
+- AMA: You're alive! We're at the old school, north side. Don't come at night. Wire's men drive Route Nine after dark.  _[ama_collar2]_
+- For the first time in a week, you laugh.  _[laugh]_
+- Then you hear engines on Route Nine. Two pickups. Heading north. Toward the school.  _[engines_route9]_
 
-**DAY 8: OUTSIDE**
+**DAY 8: THE BELL**
 
-- You have nothing left. And now they know someone lives here.  _[nothing_left]_
-- So for the first time in three weeks, you walk out of the hospital.  _[leave_hospital]_
-- The streets are full of cars with their doors hanging open. Shop windows smashed. A red X on every house.  _[street]_
-- At a crossroads, a man is sitting against a lamp post, calling for help. His leg is bleeding.  _[lure_man]_
-- You almost go to him. Then you notice his trainers. Brand new. Spotless. And the blood on his leg is too bright. It's paint.  _[lure_shoes]_
-- In the alley behind him, three shadows are waiting for someone kind enough to stop.  _[lure_trap]_
-- You go the long way round.  _[back_away]_
-- The night gets cold fast. You make a fire from hand gel, gauze and a cardboard box...  _[cold_night]_
-- and you light it inside a steel bin, so nobody sees the glow.  _[bin_fire]_
-- You sleep in the back of a dead ambulance, wrapped in a foil blanket.  _[ambulance_sleep]_
-- Biscuit would have kept you warm.  _[miss_dog]_
-- At dawn, the two pickups roll past. Heading for the supermarket. Heading for the mirror.  _[pickups_dawn]_
+- Biscuit can't outrun a truck. But you know a shortcut.  _[cant_outrun]_
+- You cut through back gardens and alleys, on a leg that's only just stopped burning.  _[alleys]_
+- It starts to rain.  _[rain_starts]_
+- In the window of a looted western store, there's one thing left on a hook. A brown cowboy hat.  _[hat_window]_
+- You put it on. The rain stops running into your eyes.  _[hat_on]_
+- You reach the school five minutes before the trucks.  _[school_first]_
+- You can't shout. Wire would hear you. So you do the only thing you can think of.  _[cant_shout]_
+- You ring the fire bell on the school wall. Three times. Then you run.  _[fire_bell]_
+- The pickups swing toward the noise. Toward you.  _[trucks_turn]_
+- You drop into a storm drain, up to your waist in cold water, as Wire's boots walk right over the grate.  _[storm_drain]_
+- WIRE: Steff! I know that's you, Steff!  _[wire_shout]_
+- When the engines finally fade, the school is empty. They got out. Because of you.  _[school_empty]_
+- But now Wire knows exactly who's been helping them.  _[wire_knows]_
 
-**DAY 9: THE SIGNAL**
+**DAY 9: THE BRIDGE**
 
-- You could stay hidden. That's what keeps you alive.  _[choice_hide]_
-- But if the raiders catch the people on that roof, they'll do to them what they did to your room. Or worse.  _[worse]_
-- Instead, you climb to the top of a car park with a hubcap.  _[hubcap_climb]_
-- You catch the sun, and flash it back at the supermarket. Three short. Three long. Three short.  _[hubcap_flash]_
-- Then you flash at the trucks. Over and over.  _[point_trucks]_
-- Then you drop flat, because one of the pickups slows down... and keeps going.  _[drop_flat]_
-- The mirror stops.  _[mirror_stops]_
-- An hour later, the pickups reach the supermarket... and the raiders find it empty.  _[supermarket_empty]_
-- Whoever was up there got out in time. Because of you.  _[left_in_time]_
-- The raiders set the supermarket on fire out of spite. You watch the smoke from your roof, shaking.  _[raiders_smoke]_
+- In the morning, Biscuit finds you, soaked and shaking. No note this time. He just pulls at your sleeve.  _[pull_sleeve]_
+- He leads you north. Out of the city. To the river.  _[lead_north]_
+- The only bridge has a checkpoint. A fire barrel. Four of Wire's men.  _[checkpoint]_
+- You watch them for hours. Everyone who crosses has a scarf over his face. Nobody checks faces. They check scarves.  _[watch_hours]_
+- So you tear a strip off your flannel shirt and tie it over your nose. You hide the hat under your shirt.  _[scarf_disguise]_
+- Biscuit slips into the water downstream and starts to swim.  _[biscuit_swims]_
+- At midnight, the guards change over. You walk onto the bridge like you belong there.  _[shift_change]_
+- RAIDER: Hey. You. Where's your bat?  _[raider_bat]_
+- Your heart stops. You hold up your walking stick.  _[heart_stops]_
+- RAIDER: That's a stick, idiot. Go on.  _[raider_laugh]_
+- He laughs, and waves you through.  _[waved_through]_
+- On the far bank, you drop into the wet grass. Biscuit shakes river water all over you.  _[far_bank]_
+- Then, right above your head, you hear the click of a crossbow.  _[crossbow_click]_
 
 **DAY 10: THE OFFER**
 
-- Morning. Someone knocks on the ambulance door. Three short. Three long. Three short.  _[knock_ambulance]_
-- Five people. A man with a crossbow. Two kids. An old man. And a woman in green scrubs.  _[survivors]_
-- The man with the crossbow keeps it pointed at your chest the whole time.  _[crossbow]_
-- AMA: Room fourteen. You're the one I locked in.  _[ama_line]_
-- It's Ama. The night nurse. She's been with them since the hospital fell.  _[ama_reveal]_
-- Then something shoots past their legs and jumps into your arms. Biscuit.  _[biscuit_back]_
-- The old man found him outside the hospital. He kept trying to get back in. Back to you.  _[old_man]_
-- CROSSBOW MAN: We're walking north. There's a farm with a well. You can come with us...  _[leader_offer]_
-- CROSSBOW MAN: But we share everything. Including whatever's in that cast.  _[leader_terms]_
-- AMA: He's not wrong. Out here, nobody makes it on their own.  _[ama_agree]_
-- The antibiotics are the only thing keeping your arm alive.  _[cast_everything]_
-- Six people. One farm. And raiders on every road between here and there.  _[group_cost]_
-- Or you stay alone, in a city you're just starting to understand.  _[alone_cost]_
-- You've kept yourself alive for ten days. You can make another spear. You know the red X trick. And you know when the raiders go out, and when they come back.  _[alone_skills]_
-- But under the cast, your arm is still hot.  _[arm_hot]_
+- CROSSBOW MAN: Hands where I can see them.  _[hands_up]_
+- A man with a crossbow. Behind him, a farmhouse with a well. Two kids at a window. An old man on the porch.  _[farmhouse]_
+- And running down the steps, a woman in green scrubs.  _[scrubs]_
+- AMA: Room fourteen? You walked all this way on that leg?  _[ama_meets]_
+- It's Ama. She kneels and checks your leg. The red line is fading. You've got four tablets left.  _[ama_checks]_
+- Then she sees the box. And her face changes.  _[box_look]_
+- AMA: The little one has a fever. We've had no medicine for a week.  _[ama_fever]_
+- The man with the crossbow lowers it. A little.  _[crossbow_lowers]_
+- CROSSBOW MAN: We've got a well, a roof, and five people watching your back. You can stay. But here, we share everything.  _[survivor_offer]_
+- Everything means the pills. The pills your leg still needs.  _[everything_pills]_
+- And Wire is still out there, hunting for you. If you stay, you might lead him straight here.  _[wire_follows]_
+- Or you keep the box, your hat and your stick... and go it alone.  _[alone_option]_
+- Biscuit sits between you and Ama, looking from one to the other. Even he doesn't know.  _[biscuit_between]_
 - Do you join the survivors... or go it alone?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_

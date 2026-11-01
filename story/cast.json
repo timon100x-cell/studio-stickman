@@ -36,14 +36,19 @@
     "_note": "Ten Days Dark: Nurse Ama (provisional, samples at the shots gate)"
   },
   "raider": {
-    "voice": "am_fenrir",
+    "voice": "am_adam",
     "speed": 1.0,
-    "fx": "asetrate=24000*0.92,aresample=24000,atempo=1.087",
-    "_note": "Ten Days Dark: raiders (provisional)"
+    "_note": "Ten Days Dark: Wire's men (provisional)"
   },
   "survivor": {
     "voice": "am_michael",
     "speed": 0.95,
     "_note": "Ten Days Dark: crossbow man (provisional)"
+  },
+  "wire": {
+    "voice": "am_fenrir",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.9,aresample=24000,atempo=1.111",
+    "_note": "Ten Days Dark: Wire, raider boss (provisional, samples at the shots gate)"
   }
 }
