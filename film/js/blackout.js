@@ -556,10 +556,16 @@ function drawDog(g, p) {
   // tail
   const tw = p.tail ?? 0.2;
   g.fillStyle = col; g.beginPath(); g.moveTo(-0.5 * f, 0.72 + low); g.quadraticCurveTo(-0.8 * f, 0.7 + low + tw * 0.5, -0.88 * f, 0.4 + low + tw); g.quadraticCurveTo(-0.72 * f, 0.55 + low, -0.48 * f, 0.6 + low); g.closePath(); g.fill(); g.stroke();
+  if (p.shepherd && !dark) { g.strokeStyle = '#1c1714'; g.lineWidth = 0.05; g.beginPath(); g.moveTo(-0.52 * f, 0.72 + low); g.quadraticCurveTo(-0.76 * f, 0.7 + low + tw * 0.5, -0.84 * f, 0.47 + low + tw); g.stroke(); g.strokeStyle = ln; g.lineWidth = 0.025; }
   // body (sit: tilted up)
-  g.save(); if (mode === 'sit') { g.translate(-0.15 * f, 0.15); g.rotate(f * 0.55); }
+  g.save(); if (mode === 'sit') { g.translate(-0.1 * f, 0.08); g.rotate(f * 0.38); }
   g.fillStyle = col; g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.fill(); g.stroke();
   g.fillStyle = belly; g.beginPath(); g.ellipse(0.05 * f, 0.62 + low, 0.38, 0.08, 0, 0, Math.PI); g.fill();
+  if (p.shepherd && !dark) { // German shepherd: black saddle over the back
+    g.save(); g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.clip();
+    g.fillStyle = '#1c1714'; g.beginPath(); g.moveTo(-0.52 * f, 0.84 + low); g.quadraticCurveTo(-0.1 * f, 0.72 + low, 0.36 * f, 0.82 + low); g.lineTo(0.42 * f, 1.0 + low); g.lineTo(-0.6 * f, 1.0 + low); g.closePath(); g.fill();
+    g.restore(); g.beginPath(); g.ellipse(0, 0.74 + low, 0.58, 0.22, 0, 0, 7); g.lineWidth = 0.025; g.strokeStyle = ln; g.stroke();
+  }
   if (p.hackles) { g.fillStyle = col; for (let i = 0; i < 7; i++) { const x = (-0.3 + i * 0.1) * f; g.beginPath(); g.moveTo(x - 0.04, 0.93 + low); g.lineTo(x + 0.02 * f, 1.04 + low); g.lineTo(x + 0.05, 0.93 + low); g.fill(); g.stroke(); } }
   if (!dark && p.ribs) { g.strokeStyle = 'rgba(40,40,45,0.5)'; g.lineWidth = 0.012; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc((0.05 + i * 0.08) * f, 0.74 + low, 0.14, Math.PI * 1.15, Math.PI * 1.6); g.stroke(); } }
   g.restore();
@@ -575,10 +581,13 @@ function dogHead(g, p, f, col, ln) {
   g.beginPath(); g.ellipse(0, 0, 0.17, 0.14, 0, 0, 7); g.fill(); g.stroke();
   // pointed ears (flat back when growling)
   const ea = p.growl ? -0.9 : (p.ears ?? 0);
-  for (const dx of [-0.07, 0.03]) { g.save(); g.translate(dx * f, 0.1); g.rotate(-ea * f * 0.5); g.beginPath(); g.moveTo(-0.05, 0); g.lineTo(0.01 * f, 0.2); g.lineTo(0.06, 0); g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  for (const dx of [-0.07, 0.03]) { g.save(); g.translate(dx * f, 0.1); g.rotate(-ea * f * 0.5); g.beginPath(); g.moveTo(-0.06, 0); g.lineTo(0.01 * f, 0.24); g.lineTo(0.07, 0); g.closePath(); g.fill(); g.stroke();
+    if (p.shepherd && !p.dark) { g.fillStyle = '#d98f8a'; g.beginPath(); g.moveTo(-0.025, 0.02); g.lineTo(0.01 * f, 0.17); g.lineTo(0.04, 0.02); g.closePath(); g.fill(); g.fillStyle = col; }
+    g.restore(); }
   // snout
   const o = p.growl ? 0.05 : 0;
   g.beginPath(); g.moveTo(0.08 * f, 0.06); g.lineTo(0.36 * f, 0.0); g.lineTo(0.36 * f, -0.06 - o * 0.3); g.lineTo(0.06 * f, -0.1); g.closePath(); g.fill(); g.stroke();
+  if (p.shepherd && !p.dark) { g.fillStyle = '#2a211b'; g.beginPath(); g.moveTo(0.16 * f, 0.04); g.lineTo(0.36 * f, 0.0); g.lineTo(0.36 * f, -0.06 - o * 0.3); g.lineTo(0.14 * f, -0.09); g.closePath(); g.fill(); g.fillStyle = col; }
   g.fillStyle = ln; g.beginPath(); g.arc(0.36 * f, -0.01, 0.03, 0, 7); g.fill();
   if (p.growl && !p.dark) { g.fillStyle = '#5a1a1a'; g.beginPath(); g.moveTo(0.12 * f, -0.07); g.lineTo(0.34 * f, -0.06); g.lineTo(0.3 * f, -0.12); g.lineTo(0.12 * f, -0.1); g.closePath(); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo((0.15 + i * 0.045) * f, -0.065); g.lineTo((0.17 + i * 0.045) * f, -0.09); g.lineTo((0.19 + i * 0.045) * f, -0.065); g.fill(); } }
   if (p.tongue && !p.dark) { g.fillStyle = '#e06a7a'; g.beginPath(); g.ellipse(0.24 * f, -0.13, 0.04, 0.06, 0, 0, 7); g.fill(); }
@@ -787,7 +796,7 @@ const corrNight = () => { ST.set = 'corridor'; ST.mood = 'night'; ST.corrLamp = 
 const corrDay = () => { ST.set = 'corridor'; ST.mood = 'day'; ST.corrLamp = 0.6; };
 const street = (mood = 'day') => { ST.set = 'outside'; ST.mood = mood; };
 const riv = (mood = 'dusk') => { ST.set = 'river'; ST.mood = mood; };
-const dogAt = (p, at, sc = 1) => biscuit.set({ col: '#8d9196', collar: true, ribs: true, f: 1, ...p }, at, sc);
+const dogAt = (p, at, sc = 1) => biscuit.set({ col: '#b5793f', belly: '#dcac6c', shepherd: true, collar: true, f: 1, ...p }, at, sc);
 const RAIDER_LOOT = (s, n = 3, x0 = -10, dir = 1, hold = true) => raiders.slice(0, n).forEach((r, i) => walker(r, [x0 - i * 1.8 * dir, 0, CZ + (i % 2 ? 0.4 : -0.3)], [dir, 0], s.tl * 0.9, { handL: hold ? [0.35, 1.0] : undefined, handR: hold ? [0.4, 1.05] : undefined, hires: i === 0 }));
 const peep = { peep: true };
 const truckRow = (x, z, rot, lights) => [[P(x, 0, z), rot, lights], [P(x - 7 * Math.sin(rot + Math.PI / 2) * 0 - 8 * Math.sin(rot), 0, z - 8 * Math.cos(rot)), rot, lights]];
@@ -1218,7 +1227,7 @@ const SHOTS = {
   followed(s) { street('day');
     move(s, P(-70, 1.5, 33), P(-74, 1.5, 33), [P(-60, 1, 29), P(-64, 1, 29)], [46, 44], 0.004);
     walker(ME, P(-64, 0, 29.5), [-1, 0], s.tl * 0.8, { stick: 'broom', hires: true });
-    dogAt({ mode: 'walk', step: s.tl * 6, f: -1, col: '#7d8288' }, P(-57 - s.tl * 0.8, 0, 28.5), 1);
+    dogAt({ mode: 'walk', step: s.tl * 6, f: -1 }, P(-57 - s.tl * 0.8, 0, 28.5), 1);
   },
   camper(s) { street('day');
     move(s, P(-57, 1.5, 26), P(-57.4, 1.5, 25.6), P(-60.5, 1.0, 23.4), [46, 44]);
@@ -1227,24 +1236,24 @@ const SHOTS = {
   lure(s) { street('dusk');
     move(s, P(-80, 1.6, 34), P(-80, 1.4, 33), P(-84, 0.6, 28), [44, 38]);
     ME.set({ ...floorSit({ facing: 1, eyes: 'half', look: [1, -0.6], handL: s.u > 0.6 ? [-0.6, 0.9] : [-0.3, 0.5] }) }, P(-84, 0, 28), camera, true);
-    dogAt({ mode: 'stand', f: 1, col: '#7d8288' }, P(-92, 0, 27), 1);
+    dogAt({ mode: 'stand', f: 1 }, P(-92, 0, 27), 1);
   },
   closer(s) { street('dusk');
     setCam(P(-86, 0.6, 31), P(-87, 0.6, 27.5), 40, s.t, 0.003);
     ME.set({ ...floorSit({ facing: 1, eyes: 'half', look: [1, -0.6] }) }, P(-84, 0, 28), camera, true);
-    dogAt({ mode: 'creep', step: s.tl * 3, f: 1, col: '#7d8288', ears: 0.3 }, P(-91 + s.u * 4, 0, 27.2), 1);
+    dogAt({ mode: 'creep', step: s.tl * 3, f: 1, ears: 0.3 }, P(-91 + s.u * 4, 0, 27.2), 1);
   },
   breath(s) { street('dusk');
     move(s, P(-83.2, 1.0, 29.2), P(-83.4, 0.95, 29.0), P(-84.4, 0.85, 28.0), [32, 26], 0.002);
     ME.set({ ...floorSit({ facing: 1, eyes: 'wide', look: [0.4, 0] }) }, P(-84, 0, 28), camera, true);
-    dogAt({ mode: 'stand', f: 1, col: '#7d8288', tongue: true }, P(-85.2, 0, 27.7), 1);
+    dogAt({ mode: 'stand', f: 1, tongue: true }, P(-85.2, 0, 27.7), 1);
   },
   wolf_dog(s) { street('dusk');
     move(s, P(-86.6, 0.8, 30.5), P(-86.4, 0.9, 30.0), P(-86.4, 0.9, 27.4), [40, 34], 0.003);
-    dogAt({ mode: 'stand', f: 1, col: '#7d8288', tongue: s.u > 0.5 }, P(-86.4, 0, 27.4), 1.1);
+    dogAt({ mode: 'stand', f: 1, tongue: s.u > 0.5 }, P(-86.4, 0, 27.4), 1.1);
   },
   tag(s) { return ins(s, g => { bg(g, 'dark');
-      g.fillStyle = '#7d8288'; g.fillRect(0, 0, IW, 520); g.strokeStyle = '#6a6e74'; g.lineWidth = 6; for (let i = 0; i < 90; i++) { const x = (i * 97) % IW, y = (i * 53) % 500; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20, y + 50); g.stroke(); }
+      g.fillStyle = '#b5793f'; g.fillRect(0, 0, IW, 520); g.fillStyle = '#1c1714'; g.fillRect(0, 0, IW, 200); g.strokeStyle = '#8a5a2c'; g.lineWidth = 6; for (let i = 0; i < 90; i++) { const x = (i * 97) % IW, y = (i * 53) % 500; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20, y + 50); g.stroke(); }
       g.fillStyle = '#b02a20'; g.fillRect(0, 440, IW, 120); g.strokeStyle = ink; g.lineWidth = 8; g.strokeRect(-10, 440, IW + 20, 120);
       g.save(); g.translate(900, 380 + 10 * Math.sin(s.t * 2)); g.rotate(0.06 * Math.sin(s.t * 1.5));
       g.fillStyle = '#d8b13a'; g.beginPath(); g.arc(0, 260, 230, 0, 7); g.fill(); g.lineWidth = 12; g.stroke(); g.fillStyle = '#e8c860'; g.beginPath(); g.arc(-40, 220, 150, 0, 7); g.globalAlpha = 0.3; g.fill(); g.globalAlpha = 1;
@@ -1258,12 +1267,12 @@ const SHOTS = {
   biscuit_laugh(s) { street('dusk');
     move(s, P(-82.5, 1.2, 31), P(-82.8, 1.2, 30.6), P(-84.5, 0.7, 28), [40, 36]);
     ME.set({ ...floorSit({ facing: 1, eyes: 'happy', lean: -0.25 + 0.05 * Math.sin(s.t * 14), headTilt: -0.2 }) }, P(-84, 0, 28), camera, true);
-    dogAt({ mode: 'sit', f: -1, col: '#7d8288', tongue: true, tail: 0.6 + 0.2 * Math.sin(s.t * 12) }, P(-85.6, 0, 27.6), 1);
+    dogAt({ mode: 'sit', f: -1, tongue: true, tail: 0.6 + 0.2 * Math.sin(s.t * 12) }, P(-85.6, 0, 27.6), 1);
   },
   last_dog(s) { street('night'); ST.fire = P(-82, -0.25, 25.5);
     move(s, P(-80.5, 2.2, 31), P(-81, 2.0, 30.5), P(-83.5, 0.3, 27.8), [44, 38], 0.003);
     lying(ME, { ...stand({ eyes: 'closed' }), facing: 0 }, P(-83, 0.05, 28), true);
-    dogAt({ mode: 'lie', f: -1, col: '#7d8288' }, P(-83.6, 0, 27.6), 1);
+    dogAt({ mode: 'lie', f: -1 }, P(-83.6, 0, 27.6), 1);
     return { tint: 0.9 };
   },
   // DAY 8
