@@ -60,6 +60,13 @@ export const STYLE = {
   guard: { body: '#8e958c', line: '#101112', mark: 'guardcap', eyeColor: '#e6ece2', gown: '#2b3445' },
   // Steff in a hospital gown (beanie stays: it's the character's mark)
   patient: { body: '#efe7d4', line: '#141418', mark: 'beanie', gown: '#9cc3c9' },
+  // Ten Days Dark: Steff with no hat. Stubble, bedhead. Gown + bandaged leg (Days 1-5), then flannel + jeans, then a blue cap
+  steffGown: { body: '#efe7d4', line: '#141418', mark: 'bedhead', stubble: true, gown: '#9cc3c9', bandage: true },
+  steffFlannel: { body: '#efe7d4', line: '#141418', mark: 'bedhead', stubble: true, shirt: '#a8342c', plaid: '#5e1b17', pants: '#3f5f8a', bandage: false },
+  steffCap: { body: '#efe7d4', line: '#141418', mark: 'bluecap', stubble: true, shirt: '#a8342c', plaid: '#5e1b17', pants: '#3f5f8a' },
+  // raiders: scarf over the face; Wire: shaved head, dark vest, no scarf (we see who he is)
+  raider: { body: '#ddd5c4', line: '#141418', mark: 'none', mask: '#3b3f45', shirt: '#4d5440', pants: '#2b2c2e' },
+  wire: { body: '#ddd5c4', line: '#141418', mark: 'buzz', stubble: true, shirt: '#202124', pants: '#3a3326' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -85,12 +92,50 @@ export function drawFigure(ctx, s, p, st) {
   }
   ctx.strokeStyle = st.line; ctx.lineWidth = LIMB + 2 * OUT; limbs.forEach(path);
   ctx.strokeStyle = st.body; ctx.lineWidth = LIMB; limbs.forEach(path);
+  if (st.pants) { // trouser legs over the leg strokes, down to just above the feet
+    ctx.strokeStyle = st.pants; ctx.lineWidth = LIMB * 1.05;
+    for (const [k, f] of [[s.kL, s.fL], [s.kR, s.fR]]) path([s.hip, k, lerp2(k, f, 0.82)]);
+    ctx.strokeStyle = '#3a2a1c'; ctx.lineWidth = LIMB * 1.3; // boots
+    for (const [k, f] of [[s.kL, s.fL], [s.kR, s.fR]]) path([lerp2(k, f, 0.84), f]);
+  }
+  if (st.bandage) { // bandage around the left shin, with the red line creeping up the thigh (p.redLine 0..1)
+    const a = lerp2(s.kL, s.fL, 0.25), b = lerp2(s.kL, s.fL, 0.62);
+    ctx.strokeStyle = '#f4f1e8'; ctx.lineWidth = LIMB * 1.7; path([a, b]);
+    ctx.strokeStyle = 'rgba(120,110,95,0.6)'; ctx.lineWidth = 0.006;
+    for (let i = 1; i < 5; i++) { const m = lerp2(a, b, i / 5); path([[m[0] - 0.05, m[1] - 0.012], [m[0] + 0.05, m[1] + 0.012]]); }
+    const rl = p.redLine ?? 0.5;
+    if (rl > 0) { ctx.strokeStyle = '#d0281c'; ctx.lineWidth = 0.014; const top = rl < 0.5 ? lerp2(a, s.kL, rl * 2) : lerp2(s.kL, s.hip, (rl - 0.5) * 1.4); path(rl < 0.5 ? [a, top] : [a, s.kL, top]); }
+  }
   // hospital gown / uniform: tunic from the shoulders to just below the hips
   if (st.gown) {
     const ln = s.neck, hp = s.hip, w0 = 0.16, w1 = 0.24;
     ctx.beginPath(); ctx.moveTo(ln[0] - w0, ln[1] - 0.02); ctx.lineTo(ln[0] + w0, ln[1] - 0.02);
     ctx.lineTo(hp[0] + w1, hp[1] - 0.24); ctx.lineTo(hp[0] - w1, hp[1] - 0.24); ctx.closePath();
     ctx.fillStyle = st.gown; ctx.fill(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+  }
+  if (st.shirt) { // short shirt / vest from the shoulders to the hips, flannel gets a plaid
+    const ln = s.neck, hp = s.hip, w0 = 0.15, w1 = 0.19;
+    ctx.beginPath(); ctx.moveTo(ln[0] - w0, ln[1] - 0.02); ctx.lineTo(ln[0] + w0, ln[1] - 0.02);
+    ctx.lineTo(hp[0] + w1, hp[1] - 0.06); ctx.lineTo(hp[0] - w1, hp[1] - 0.06); ctx.closePath();
+    const shirtPath = () => { ctx.beginPath(); ctx.moveTo(ln[0] - w0, ln[1] - 0.02); ctx.lineTo(ln[0] + w0, ln[1] - 0.02); ctx.lineTo(hp[0] + w1, hp[1] - 0.06); ctx.lineTo(hp[0] - w1, hp[1] - 0.06); ctx.closePath(); };
+    ctx.fillStyle = st.shirt; ctx.fill();
+    if (st.plaid) { ctx.save(); shirtPath(); ctx.clip(); ctx.strokeStyle = st.plaid; ctx.lineWidth = 0.02;
+      for (let i = -3; i <= 3; i++) { path([[ln[0] + i * 0.09, ln[1] + 0.1], [hp[0] + i * 0.09, hp[1] - 0.2]]); path([[hp[0] - 0.4, hp[1] + i * 0.1 + 0.25], [hp[0] + 0.4, hp[1] + i * 0.1 + 0.25]]); }
+      ctx.restore(); }
+    shirtPath(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+  }
+  // props held in the right hand: p.bat (barbed-wire bat), p.stick (crutch / broom handle, ground to hand)
+  if (p.bat) {
+    const h = s.hR, f = p.facing || 1, tip = [h[0] + 0.25 * f, h[1] + 0.62];
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.09; path([h, tip]);
+    ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 0.06; path([h, tip]);
+    ctx.strokeStyle = '#b8bcc0'; ctx.lineWidth = 0.007;
+    for (let i = 0; i < 9; i++) { const m = lerp2(h, tip, 0.45 + i * 0.06); path([[m[0] - 0.05, m[1] - 0.03], [m[0] + 0.05, m[1] + 0.03]]); path([[m[0] - 0.05, m[1] + 0.03], [m[0] + 0.05, m[1] - 0.03]]); }
+  }
+  if (p.stick) {
+    const h = s.hR, g = [h[0] + 0.06 * (p.facing || 1), 0.0];
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.05; path([[h[0], h[1] + 0.12], g]);
+    ctx.strokeStyle = p.stick === 'pole' ? '#c9cdd0' : '#a07a4c'; ctx.lineWidth = 0.028; path([[h[0], h[1] + 0.12], g]);
   }
   // head
   const [hx, hy] = s.head, r = B.head;
@@ -118,6 +163,17 @@ export function drawFigure(ctx, s, p, st) {
   if (p.eyes === 'wide') { // tiny pupils' glint
     ctx.fillStyle = st.body;
     for (const dx of [-sep, sep]) { ctx.beginPath(); ctx.arc(ex + dx + 0.01, ey + 0.012, 0.008, 0, 7); ctx.fill(); }
+  }
+  if (st.stubble) { // unshaven: stipple on the lower face
+    ctx.fillStyle = 'rgba(40,36,32,0.4)';
+    for (let i = 0; i < 46; i++) { const a = Math.PI * (1.08 + 0.84 * ((i * 0.618) % 1)), d = r * (0.8 + 0.17 * ((i * 0.37) % 1)); ctx.beginPath(); ctx.arc(hx + f * 0.03 + Math.cos(a) * d, hy + Math.sin(a) * d, 0.0075, 0, 7); ctx.fill(); }
+  }
+  if (st.mask || p.mask) { // scarf over nose and mouth
+    ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, r + 0.004, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = p.mask || st.mask; ctx.fillRect(hx - r - 0.01, hy - r - 0.01, 2 * r + 0.02, r * 0.95);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(hx, hy, r, Math.PI * 1.08, Math.PI * 1.92); ctx.lineWidth = OUT * 1.6; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.fillStyle = p.mask || st.mask; ctx.beginPath(); ctx.moveTo(hx - f * 0.15, hy - 0.12); ctx.lineTo(hx - f * 0.3, hy - 0.26); ctx.lineTo(hx - f * 0.2, hy - 0.28); ctx.closePath(); ctx.fill();
   }
   // the mark
   if (st.bandana) { // knotted neckerchief, drawn under the chin
@@ -179,6 +235,22 @@ export function drawFigure(ctx, s, p, st) {
     if (f) ctx.ellipse(f * r * 0.95, 0.07, r * 0.55, 0.03, 0, 0, Math.PI * 2); else ctx.ellipse(0, 0.06, r * 0.9, 0.035, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#121822'; ctx.fill(); ctx.stroke();
     ctx.restore();
+  } else if (st.mark === 'bedhead' || st.mark === 'bluecap') { // messy just-woke-up hair: uneven tufts
+    const tilt = (p.headTilt || 0) + (p.lean || 0), f = p.facing || 0;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
+    ctx.fillStyle = '#3b2a1e'; ctx.strokeStyle = st.line; ctx.lineWidth = OUT * 1.2;
+    ctx.beginPath(); ctx.arc(0, 0.02, r * 1.04, 0.15, Math.PI - 0.15); ctx.closePath(); ctx.fill();
+    const tufts = [[-0.19, 0.09, -0.32, 0.2], [-0.12, 0.17, -0.18, 0.31], [-0.03, 0.2, 0.02, 0.33], [0.07, 0.19, 0.17, 0.3], [0.16, 0.12, 0.3, 0.17], [0.2, 0.04, 0.29, 0.0]];
+    for (const [x, y, tx, ty] of tufts) { ctx.beginPath(); ctx.moveTo(x - 0.05, y - 0.04); ctx.lineTo(tx, ty); ctx.lineTo(x + 0.05, y - 0.02); ctx.closePath(); ctx.fill(); }
+    if (st.mark === 'bluecap') { // blue baseball cap over it, bill toward the facing side
+      ctx.beginPath(); ctx.arc(0, 0.05, r * 1.04, 0.05, Math.PI - 0.05); ctx.closePath(); ctx.fillStyle = '#1f5fbf'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); if (f) ctx.ellipse(f * r * 1.1, 0.06, r * 0.65, 0.035, 0, 0, Math.PI * 2); else ctx.ellipse(0, 0.04, r * 0.95, 0.04, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#17478f'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, r * 1.04 + 0.05, 0.02, 0, 7); ctx.fillStyle = '#1f5fbf'; ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  } else if (st.mark === 'buzz') { // shaved head: dark shadow on the crown
+    ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.0, 0.3, Math.PI - 0.3); ctx.closePath(); ctx.fillStyle = 'rgba(40,36,32,0.55)'; ctx.fill();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();
     ctx.fillStyle = '#26262b'; ctx.fill();
