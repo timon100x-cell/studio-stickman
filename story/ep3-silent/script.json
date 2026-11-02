@@ -3,7 +3,6 @@
  "episode": 3,
  "branch": "Day 2 vote = STAY SILENT",
  "voice": "am_onyx",
- "voice_note": "Narrator = 'Onyx dramatic' (Chatterbox, cloned from the am_onyx take); switch once tools/voice.py has the Chatterbox path.",
  "speed": 1.2,
  "choice": [
   "TAKE IT",

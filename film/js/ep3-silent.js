@@ -139,7 +139,7 @@ function applyLights(t) {
   W.runLight.intensity = 0;
   // tunnel, then the home station slides in on the door side
   const d = distAt(t), rem = D_STOP - d, atStation = rem < 34;
-  W.platform.position.x = rem;
+  W.platform.position.x = rem + 0.9; // stop with the HOME sign framed in the doorway
   W.platform.visible = atStation;
   W.tunnelSide[-1].visible = !atStation;
   W.runway.visible = false;
@@ -157,7 +157,7 @@ function applyLights(t) {
   W.platLights.forEach(p => (p.intensity = 0));
   W.platLampMeshes.forEach(m => (m.material.emissiveIntensity = 0));
   if (atStation) { // warm, steady light: it looks like home
-    W.platLights.forEach(p => { p.position.x = p.userData.x0 + rem; p.color.set('#ffc98a'); p.intensity = 9; });
+    W.platLights.forEach(p => { p.position.x = p.userData.x0 + rem + 0.9; p.color.set('#ffc98a'); p.intensity = 9; });
     W.platLampMeshes.forEach(m => { m.material.emissive.set('#ffd29a'); m.material.emissiveIntensity = 3.5; });
   }
   const door = t < T_DOORS0 ? 0 : eio((t - T_DOORS0) / (T_DOORS1 - T_DOORS0));
@@ -318,9 +318,9 @@ function clipboardInsert(c, mode, u, t) {
   const fy = { name: ny - 30, blank: ny + 40, read: (ny - 30) * eio(u) }[mode] || 0;
   c.translate(OUT_W / 2 + noise(t, 0.8, 9) * 6, 880 + noise(t, 0.7, 8) * 6); c.rotate(-0.03); c.scale(zoom, zoom); c.translate(0, -fy);
   c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 50;
-  c.fillStyle = '#7c5d3a'; c.beginPath(); c.roundRect(-380, -520, 760, 1120, 26); c.fill();
+  c.fillStyle = '#7c5d3a'; c.beginPath(); c.roundRect(-380, -520, 760, 1220, 26); c.fill();
   c.shadowBlur = 0;
-  c.fillStyle = '#ede6d3'; c.fillRect(-340, -440, 680, 1010);
+  c.fillStyle = '#ede6d3'; c.fillRect(-340, -440, 680, 1110);
   c.fillStyle = '#9da0a4'; c.beginPath(); c.roundRect(-130, -560, 260, 110, 18); c.fill();
   c.strokeStyle = '#141418'; c.lineWidth = 6; c.stroke();
   c.fillStyle = '#2a2b2f'; c.font = '700 34px "JetBrains Mono"'; c.textAlign = 'left';
