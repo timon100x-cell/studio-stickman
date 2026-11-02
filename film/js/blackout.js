@@ -1888,7 +1888,12 @@ if (V3) {
   box(0.12, 0.5, 0.02, std('#e8b21c', { roughness: 0.9 }), -0.12, 0.62, -0.25, scarf); box(0.1, 0.4, 0.02, std('#d9a020', { roughness: 0.9 }), 0.05, 0.66, -0.25, scarf); box(0.5, 0.03, 0.14, std('#e8b21c'), 0, 0.5, -0.05, scarf);
   const duffel = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.42, 6, 12), std('#2c3e5c', { roughness: 0.8 })); duffel.rotation.z = Math.PI / 2; duffel.position.set(0, 0.17, 0.05); duffel.castShadow = true; vchair.add(duffel);
   box(0.4, 0.02, 0.02, std('#c9a23a'), 0, 0.34, 0.05, vchair, false);
-  V3S.ward = { redFix, redLight, redLight2, fireGlow, flash, skyFire, mess3, vchair, scarf, duffel };
+  // a bit of corridor behind the open door: back wall, floor and a strip light, so people can run past it
+  const corrBack = new THREE.Group(); ward.add(corrBack); corrBack.visible = false;
+  box(0.1, WARD.H, 6, std('#b9c2bf', { roughness: 0.9 }), 6.3, WARD.H / 2, 1.2, corrBack); box(1.9, 0.05, 6, M.floor, 5.4, 0, 1.2, corrBack, false);
+  box(1.9, 0.05, 6, M.ceil, 5.4, WARD.H, 1.2, corrBack, false); box(0.1, 0.9, 6, std('#7d9a96'), 6.24, 0.45, 1.2, corrBack, false);
+  const corrLight = new THREE.PointLight('#e8f0ff', 0, 6, 1.5); corrLight.position.set(5.4, 2.5, 1.2); corrBack.add(corrLight);
+  V3S.ward = { redFix, redLight, redLight2, fireGlow, flash, skyFire, mess3, vchair, scarf, duffel, corrBack, corrLight };
 
   // ---------- outside: the occupied city (fire barrels, burning windows, stopped cars, bunkers, X doors, a loading dock) ----------
   const army = new THREE.Group(); outside.add(army); army.visible = false;
@@ -2101,6 +2106,7 @@ function applyV3(t) {
   W.redLight.intensity = ST.red ? 5 * (ST.red || 1) : 0; W.redLight2.intensity = ST.red ? 2.2 : 0;
   W.fireGlow.intensity = ST.fireGlow ? 9 * fl(3, 7) * ST.fireGlow : 0;
   W.flash.intensity = ST.flash ? (noise(t, 14, 3) > 0.55 ? 40 : 0) : 0;
+  W.corrBack.visible = ST.set === 'ward' && !!ST.corrBack; W.corrLight.intensity = ST.corrBack ? 6 * ST.corrBack : 0;
   W.mess3.visible = !!ST.mess3; W.vchair.visible = ST.set === 'ward'; W.scarf.visible = ST.scarf !== false; W.duffel.visible = ST.bag !== false;
   if (ST.set === 'ward' && (ST.fireGlow || ST.mood === 'red' || ST.mood === 'burn')) backdrop.material.map = W.skyFire;
   O.army.visible = !!ST.army; if (ST.army) ambulanceGrp.visible = false;
@@ -2183,36 +2189,39 @@ function hand(g, lines, x, y, size = 64, col = '#1d3f9a', lh = 1.25, upto = 1) {
   lines.forEach((l, i) => { const s = l.slice(0, Math.max(0, n)); n -= l.length; T(g, s, x, y + i * size * lh, `700 ${size}px Caveat`, col, 'left'); });
 }
 const V3_RED = { 'COLD OPEN': 0.3, 'DAY 1': 0.34, 'DAY 2': 0.42, 'DAY 3': 0.46 };
+// Steff's point of view from the pillow: breathing sway, a fever wobble, the look target eased in
+function povBed(s, look, fov = 58, wob = 1) {
+  const b = 0.012 * Math.sin(s.t * 1.7) * wob, w = 0.03 * wob;
+  const at = [-3.02 + b, 1.0 + b, -2.2], l = [look[0] + w * Math.sin(s.t * 0.9), look[1] + w * Math.sin(s.t * 1.3 + 1), look[2] + w * Math.cos(s.t * 0.7)];
+  setCam(at, l, fov, s.t, 0.002);
+}
 const v3shots = !V3 ? {} : {
   // ===== COLD OPEN =====
   rose_bed(s) { ST.set = 'ward'; ST.mood = 'morning'; ST.lamp = 0.8;
-    move(s, [-0.9, 1.35, 0.4], [-1.2, 1.3, 0.1], [[-2.6, 0.95, -2.5], [-2.7, 0.95, -2.6]], [42, 36], 0.003);
-    inBed(s, s.u > 0.15 ? 'half' : 'closed', [0.4, 0.4]);
+    povBed(s, [-2.45, 1.12, -3.1], lerp(74, 66, s.u));
     V3S.rose.set({ ...sit({ facing: 0, look: [0, -0.3], handL: [-0.12, 0.62], handR: [0.18, 0.66] }), headTilt: 0.12 }, [-2.55, 0, -3.0], camera, true);
     ST.scarf = false;
     return { tint: 0.95, lids: s.u < 0.15 ? 1 - s.u / 0.15 : s.u > 0.85 ? (s.u - 0.85) / 0.15 : 0.12 + 0.05 * Math.sin(s.t * 2), blur: 1 };
   },
   blink_black(s) { ST.set = 'ward'; ST.mood = 'day'; ST.lamp = 0.7 + 0.3 * (noise(s.t, 9, 2) > 0.2 ? 1 : 0.2);
-    setCam([-0.9, 1.3, 0.1], [-2.7, 0.95, -2.6], 36, s.t, 0.004);
-    inBed(s, 'half', [0.4, 0.4]); ST.scarf = true;
+    povBed(s, [-2.55, 0.85, -3.1], 54); ST.scarf = true;
     const k = s.u < 0.5 ? 1 : 1 - (s.u - 0.5) / 0.5;
     return { lids: k, tint: 0.95 };
   },
-  panic_ward(s) { corrDay(); ST.doorsOpen = 'some'; ST.corrLamp = 0.6 * (noise(s.t, 11, 4) > -0.3 ? 1 : 0.15);
-    setCam([-7, 1.4, CZ + 0.9], [5, 1.1, CZ - 0.2], 50, s.t, 0.02);
-    const xs = [7, 10, 5.5, 12.5, 9];
-    V3S.crowd.forEach((f, i) => { const x = xs[i] - s.tl * (2.4 + i * 0.25); f.set(run(s.tl * (12 + i), sgn(screenSide([x, 0, CZ], [-1, 0]))), [x, 0, CZ + [-0.4, 0.3, 0.6, -0.2, 0.1][i]], camera, i < 2); });
+  panic_ward(s) { ST.set = 'ward'; ST.mood = 'day'; ST.door = -1.57; ST.scarf = true; ST.corrBack = noise(s.t, 11, 4) > -0.3 ? 1 : 0.2; ST.lamp = 0.5 * ST.corrBack;
+    // from the pillow: the open door, people running past it in the corridor
+    const k = eio(clamp(s.u * 2.5)); povBed(s, [lerp(-2.5, 4.6, k), lerp(0.85, 1.1, k), lerp(-3.05, 1.2, k)], lerp(54, 22, k), 1.6);
+    V3S.crowd.forEach((f, i) => { const z = 3.4 - ((s.tl * 2.4 + i * 0.95) % 4.6); f.set(run(s.tl * (12 + i), sgn(screenSide([5.0, 0, z], [0, -1]))), [4.95 + (i % 2) * 0.35, 0, z], camera, true); });
     return { tint: 0.95, lids: 0.18 + 0.08 * Math.sin(s.t * 3) };
   },
   nurse_bed(s) { ST.set = 'ward'; ST.mood = 'day'; ST.lamp = noise(s.t, 8, 3) > -0.4 ? 0.8 : 0.1; ST.door = -1.2;
-    move(s, [1.3, 1.35, 1.5], [1.0, 1.3, 1.3], [-2.0, 1.0, -1.7], [54, 50], 0.006);
-    inBed(s, 'half', [1, 0.2]);
+    povBed(s, [-1.5, 1.45, -1.25], 56);
     const tk = talk(s);
     V3S.nurse.set({ ...stand({ facing: -1, look: [-1, -0.3], handL: [-0.45, 0.95 + 0.04 * tk], handR: [-0.3, 0.85] }), lean: -0.12 }, [-1.5, 0, -1.25], camera, true);
     return { tint: 0.95, lids: 0.2 };
   },
   lights_out(s) { ST.set = 'ward'; ST.mood = s.u < 0.45 ? 'day' : 'night'; ST.lamp = s.u < 0.45 ? 0.8 : 0; ST.door = s.u < 0.45 ? -1.2 : -1.2 * (1 - eio((s.u - 0.45) / 0.25));
-    setCam([-2.4, 1.1, -1.6], [4.0, 1.1, 1.0], 46, s.t, 0.004);
+    povBed(s, [lerp(1.0, 4.4, eio(clamp(s.u * 1.6))), 1.15, lerp(0, 1.2, eio(clamp(s.u * 1.6)))], 50);
     if (s.u < 0.6) walker(V3S.nurse, [1.8, 0, 0.5], [1, 0.35], s.tl * 1.4, { hires: true });
     return { tint: s.u < 0.45 ? 0.95 : lerp(0.6, 0.0, clamp((s.u - 0.7) / 0.3)), lids: clamp((s.u - 0.75) / 0.25) };
   },
@@ -2236,9 +2245,9 @@ const v3shots = !V3 ? {} : {
     sitBed(s, { facing: 1, eyes: 'wide', look: [1, 0.3], lean: -0.2, handL: [0.1, 0.25], handR: [0.2, 0.3] });
     return { tint: 1 };
   },
-  fever_spin(s) { wardRed(); const a = s.tl * 0.6;
-    setCam([-2.3 + Math.cos(a) * 1.4, 2.1 + 0.2 * Math.sin(s.t * 2), -2.2 + Math.sin(a) * 1.4 + 0.8], [-2.3, 0.7, -2.2], 46 + 6 * Math.sin(s.t * 3), s.t, 0.02);
-    inBed(s, 'half', [0, 0.6]);
+  fever_spin(s) { wardRed(); const a = s.tl * 0.9;
+    setCam([-3.0, 1.0, -2.2], [-1.6 + Math.cos(a) * 1.3, 2.8, -2.2 + Math.sin(a) * 1.3], 60 + 8 * Math.sin(s.t * 3), s.t, 0.02);
+    camera.rotateZ(0.25 * Math.sin(s.t * 1.1));
     return { tint: lerp(1, 0.3, s.u), blur: 1, lids: clamp((s.u - 0.55) / 0.4) };
   },
   // ===== DAY 2: THE FEVER =====
