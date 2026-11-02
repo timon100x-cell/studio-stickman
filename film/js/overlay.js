@@ -140,7 +140,7 @@ export function phoneLock(ctx, u, shake) {
   });
 }
 
-export function phoneMap(ctx, u, t, shake) {
+export function phoneMap(ctx, u, t, shake, next = ['???', 'Not found on this map']) {
   phoneFrame(ctx, shake, (x, y, w, h) => {
     ctx.fillStyle = '#0d0f14'; ctx.fillRect(x, y, w, h);
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '800 36px Montserrat'; ctx.fillText('Line 4', x + 48, y + 150);
@@ -168,10 +168,10 @@ export function phoneMap(ctx, u, t, shake) {
       const sy = y + 900;
       ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.fillStyle = '#0d0f14';
       ctx.beginPath(); ctx.arc(lx, sy, 20, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = RED; ctx.font = '800 32px Montserrat'; ctx.fillText('???', lx + 50, sy + 11);
+      ctx.fillStyle = RED; ctx.font = '800 32px Montserrat'; ctx.fillText(next[0], lx + 50, sy + 11);
       ctx.fillStyle = 'rgba(255,59,48,0.16)'; rr(ctx, x + 24, y + h - 190, w - 48, 120, 26); ctx.fill();
       ctx.fillStyle = RED; ctx.font = '800 28px Montserrat'; ctx.fillText('NEXT STATION', x + 54, y + h - 140);
-      ctx.fillStyle = '#fff'; ctx.font = '600 26px Montserrat'; ctx.fillText('Not found on this map', x + 54, y + h - 100);
+      ctx.fillStyle = '#fff'; ctx.font = '600 26px Montserrat'; ctx.fillText(next[1], x + 54, y + h - 100);
     }
     ctx.textAlign = 'center';
   });
