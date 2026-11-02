@@ -40,9 +40,9 @@
     "note": "girl on the radio (The Broadcast); sample B picked by timon 2026-10-31"
   },
   "ama": {
-    "voice": "af_sarah",
-    "speed": 1.0,
-    "_note": "Ten Days Dark: Nurse Ama (provisional, samples at the shots gate)"
+    "voice": "af_jessica",
+    "speed": 1.05,
+    "_note": "Ten Days Dark 5-min: the nurse. Sample B Jessica, picked by timon 2026-11-02."
   },
   "raider": {
     "voice": "am_adam",
@@ -65,5 +65,10 @@
     "speed": 0.95,
     "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,highpass=f=380,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=2,alimiter=limit=0.9",
     "_note": "Ten Days Dark: Miller's Ford settlement broadcast, heard through the radio (provisional)"
+  },
+  "rose": {
+    "voice": "af_bella",
+    "speed": 0.92,
+    "_note": "Ten Days Dark 5-min: Rose, Steff's girlfriend (her note, Day 9). Sample C Bella, picked by timon 2026-11-02."
   }
 }

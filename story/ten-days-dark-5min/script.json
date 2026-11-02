@@ -1,8 +1,8 @@
 {
  "title": "TEN DAYS DARK",
  "format": "long-form 16:9",
- "cut": "5-minute rewrite of Ten Days Dark: EMP attack, green army, Steff crosses the city to find Rose",
- "voice": "narrator",
+ "cut": "5-minute Ten Days Dark: EMP attack, green army, Steff crosses the city to find Rose",
+ "voice": "am_onyx",
  "choice": [
   "SEARCH THE FOREST",
   "GO INTO THE BASE"
@@ -16,7 +16,11 @@
    "shot": "rose_bed",
    "say": "Imagine you open your eyes in a hospital bed... and Rose, your girlfriend, is holding your hand.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "hospital",
+    "rose"
+   ]
   },
   {
    "id": "L002",
@@ -25,7 +29,8 @@
    "shot": "blink_black",
    "say": "You blink.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": []
   },
   {
    "id": "L003",
@@ -34,7 +39,11 @@
    "shot": "panic_ward",
    "say": "She's gone. People are running past your door. Somebody is screaming.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "gone",
+    "screaming"
+   ]
   },
   {
    "id": "L004",
@@ -44,7 +53,10 @@
    "say": "We can't move you. I'm so sorry. There's food and water here. I'm locking the door.",
    "gap": 0.3,
    "who": "ama",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "locking"
+   ]
   },
   {
    "id": "L005",
@@ -53,7 +65,8 @@
    "shot": "lights_out",
    "say": "Then every light goes out. And so do you.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": []
   },
   {
    "id": "L006",
@@ -61,7 +74,10 @@
    "chapter": "COLD OPEN",
    "shot": "title_card",
    "say": "Ten Days Dark.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "dark"
+   ]
   },
   {
    "id": "L007",
@@ -74,6 +90,10 @@
    "card": [
     "DAY 1",
     "RED LIGHT"
+   ],
+   "keys": [
+    "red",
+    "lights"
    ]
   },
   {
@@ -83,7 +103,8 @@
    "shot": "room_mess",
    "say": "The table is knocked over. Food on the floor. The door is still locked.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": []
   },
   {
    "id": "L009",
@@ -92,7 +113,10 @@
    "shot": "gunshots",
    "say": "Outside, heavy engines. Then gunfire, in long bursts.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "gunfire"
+   ]
   },
   {
    "id": "L010",
@@ -100,7 +124,11 @@
    "chapter": "DAY 1: RED LIGHT",
    "shot": "fever_spin",
    "say": "Your head is splitting. Your leg is on fire. And you're gone again.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "splitting",
+    "fire"
+   ]
   },
   {
    "id": "L011",
@@ -113,6 +141,10 @@
    "card": [
     "DAY 2",
     "THE FEVER"
+   ],
+   "keys": [
+    "silent",
+    "flickers"
    ]
   },
   {
@@ -121,7 +153,11 @@
    "chapter": "DAY 2: THE FEVER",
    "shot": "leg_reveal",
    "say": "Under the bandage, your leg is hot and red. Infection. That's the fever pulling you under.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "red",
+    "infection"
+   ]
   },
   {
    "id": "L013",
@@ -130,7 +166,11 @@
    "shot": "pen_trick",
    "say": "Draw a pen line around the red, and write the time. If it crosses the line, it's spreading.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "pen",
+    "red"
+   ]
   },
   {
    "id": "L014",
@@ -139,7 +179,11 @@
    "shot": "crawl_food",
    "say": "You crawl to the food. Water. Crackers. Slowly, or it comes back up.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "slowly",
+    "back"
+   ]
   },
   {
    "id": "L015",
@@ -148,7 +192,11 @@
    "shot": "phone_dead",
    "say": "You need to call Rose. But your phone won't turn on. Not low battery. Dead.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "rose",
+    "phone"
+   ]
   },
   {
    "id": "L016",
@@ -157,7 +205,11 @@
    "shot": "rose_real",
    "say": "Rose. She was here. Wasn't she?",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "rose",
+    "wasn't"
+   ]
   },
   {
    "id": "L017",
@@ -170,6 +222,9 @@
    "card": [
     "DAY 3",
     "THE SOLDIERS"
+   ],
+   "keys": [
+    "stand"
    ]
   },
   {
@@ -179,7 +234,10 @@
    "shot": "window_city",
    "say": "At the window, the city is burning. Not one light anywhere.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "burning"
+   ]
   },
   {
    "id": "L019",
@@ -188,7 +246,11 @@
    "shot": "cars_dead",
    "say": "Every car has stopped dead in the street. Phones. Cars. Everything with a chip in it, fried at once. This isn't a blackout. It's an attack.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "dead",
+    "chip"
+   ]
   },
   {
    "id": "L020",
@@ -197,7 +259,11 @@
    "shot": "tanks",
    "say": "Tanks roll down the avenue. Soldiers in green uniforms. No flags. No badges. Nothing to say who they are.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "tanks",
+    "green"
+   ]
   },
   {
    "id": "L021",
@@ -206,7 +272,11 @@
    "shot": "bunkers",
    "say": "Sandbag bunkers on the corners. Squads going house to house, checking every room.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "bunkers",
+    "house"
+   ]
   },
   {
    "id": "L022",
@@ -215,7 +285,10 @@
    "shot": "soldiers_hospital",
    "say": "And one squad is walking into the hospital.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "hospital"
+   ]
   },
   {
    "id": "L023",
@@ -224,16 +297,24 @@
    "shot": "four_floors",
    "say": "You're four floors up. That gives you minutes.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "four",
+    "minutes"
+   ]
   },
   {
    "id": "L024",
    "day": "DAY 3: THE SOLDIERS",
    "chapter": "DAY 3: THE SOLDIERS",
    "shot": "rose_bag",
-   "say": "Under the chair, the bag Rose brought you. Jeans. A hoodie. Your blue cap.",
+   "say": "Under the chair, the bag Rose brought you. Jeans. A flannel shirt. Your blue cap.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "rose",
+    "cap"
+   ]
   },
   {
    "id": "L025",
@@ -242,7 +323,10 @@
    "shot": "boots_stairs",
    "say": "You're still pulling your boots on when you hear theirs, on the main stairs. Doors kicked open, one by one.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "boots"
+   ]
   },
   {
    "id": "L026",
@@ -251,7 +335,11 @@
    "shot": "back_stairs",
    "say": "You take the back stairs. Down. One step at a time, on that leg.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "take",
+    "back"
+   ]
   },
   {
    "id": "L027",
@@ -260,7 +348,10 @@
    "shot": "loading_dock",
    "say": "Out through the loading dock... into the dark.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "dark"
+   ]
   },
   {
    "id": "L028",
@@ -269,7 +360,11 @@
    "shot": "home_goal",
    "say": "Your house is in the suburbs, on the far side of the city. If Rose is anywhere, she's there.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "house",
+    "suburbs"
+   ]
   },
   {
    "id": "L029",
@@ -282,6 +377,10 @@
    "card": [
     "DAY 4",
     "NIGHT ONLY"
+   ],
+   "keys": [
+    "daylight",
+    "night"
    ]
   },
   {
@@ -292,7 +391,11 @@
    "say": "In the dark, look slightly beside what you want to see. The edge of your eye sees better at night.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "dark",
+    "night"
+   ]
   },
   {
    "id": "L031",
@@ -302,7 +405,11 @@
    "say": "When a searchlight sweeps, freeze. Eyes catch movement, not shapes.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "searchlight",
+    "freeze"
+   ]
   },
   {
    "id": "L032",
@@ -312,7 +419,11 @@
    "say": "They spray an X on every house they've searched. That's where you sleep. They won't search it twice.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "x",
+    "house"
+   ]
   },
   {
    "id": "L033",
@@ -321,7 +432,11 @@
    "shot": "toilet_tank",
    "say": "Every house has clean water in the toilet tank. The tank. Not the bowl.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "house",
+    "tank"
+   ]
   },
   {
    "id": "L034",
@@ -334,6 +449,10 @@
    "card": [
     "DAY 5",
     "THE BASE"
+   ],
+   "keys": [
+    "base",
+    "fences"
    ]
   },
   {
@@ -343,7 +462,10 @@
    "shot": "trucks_people",
    "say": "Trucks full of people drive in. You watch for an hour. Nobody comes out.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "nobody"
+   ]
   },
   {
    "id": "L036",
@@ -353,7 +475,11 @@
    "say": "In a pantry, a jar of honey. On a wound, honey kills germs. Your leg needs it.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "honey",
+    "germs"
+   ]
   },
   {
    "id": "L037",
@@ -365,6 +491,9 @@
    "card": [
     "DAY 6",
     "THE DRAIN"
+   ],
+   "keys": [
+    "tank"
    ]
   },
   {
@@ -373,7 +502,10 @@
    "chapter": "DAY 6: THE DRAIN",
    "shot": "storm_drain",
    "say": "You drop into a storm drain. Waist-deep. Freezing.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "drain"
+   ]
   },
   {
    "id": "L039",
@@ -381,7 +513,11 @@
    "chapter": "DAY 6: THE DRAIN",
    "shot": "boots_over",
    "say": "Boots stop on the grate, right above your head.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "boots",
+    "grate"
+   ]
   },
   {
    "id": "L040",
@@ -390,7 +526,10 @@
    "shot": "soldier_voice",
    "say": "Voices. A language you don't know.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "language"
+   ]
   },
   {
    "id": "L041",
@@ -399,7 +538,10 @@
    "shot": "flashlight_grate",
    "say": "A flashlight shines down through the bars. You don't breathe.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "breathe"
+   ]
   },
   {
    "id": "L042",
@@ -407,7 +549,8 @@
    "chapter": "DAY 6: THE DRAIN",
    "shot": "trucks_fade",
    "say": "Then they move on.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": []
   },
   {
    "id": "L043",
@@ -419,6 +562,10 @@
    "card": [
     "DAY 7",
     "THE RIVER"
+   ],
+   "keys": [
+    "river",
+    "bunker"
    ]
   },
   {
@@ -428,7 +575,11 @@
    "shot": "jugs",
    "say": "Empty jugs with the caps screwed on float like balloons. Tie them under an old door.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "empty",
+    "balloons"
+   ]
   },
   {
    "id": "L045",
@@ -437,7 +588,10 @@
    "shot": "current_trick",
    "say": "Start upstream, and let the current carry you across.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "upstream"
+   ]
   },
   {
    "id": "L046",
@@ -445,7 +599,10 @@
    "chapter": "DAY 7: THE RIVER",
    "shot": "flashlight",
    "say": "Halfway, a searchlight sweeps the water. You lie flat. It moves on.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "searchlight"
+   ]
   },
   {
    "id": "L047",
@@ -454,7 +611,10 @@
    "shot": "far_bank",
    "say": "On the far bank, wring out every piece of clothing. Wet clothes steal your heat.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "heat"
+   ]
   },
   {
    "id": "L048",
@@ -467,6 +627,9 @@
    "card": [
     "DAY 8",
     "THE SUBURBS"
+   ],
+   "keys": [
+    "suburbs"
    ]
   },
   {
@@ -475,7 +638,11 @@
    "chapter": "DAY 8: THE SUBURBS",
    "shot": "line_stops",
    "say": "Your leg. The red is back inside the pen line. The honey is working.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "red",
+    "back"
+   ]
   },
   {
    "id": "L050",
@@ -484,7 +651,10 @@
    "shot": "rain_catch",
    "say": "It rains. A shower curtain funnels it into every bottle you have.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "tag": "SURVIVAL TRICK",
+   "keys": [
+    "rains"
+   ]
   },
   {
    "id": "L051",
@@ -497,6 +667,9 @@
    "card": [
     "DAY 9",
     "HOME"
+   ],
+   "keys": [
+    "house"
    ]
   },
   {
@@ -506,7 +679,11 @@
    "shot": "door_x",
    "say": "There's a green X on your front door. They've been here.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "green",
+    "x"
+   ]
   },
   {
    "id": "L053",
@@ -515,7 +692,10 @@
    "shot": "house_empty",
    "say": "Inside, it's empty. You say her name. Nothing.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "empty"
+   ]
   },
   {
    "id": "L054",
@@ -524,7 +704,10 @@
    "shot": "note_rose",
    "say": "On the kitchen table, a note. Her handwriting.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "note"
+   ]
   },
   {
    "id": "L055",
@@ -534,7 +717,11 @@
    "say": "Steff. They're taking people from every street. I'm going to Dad's cabin at the lake, through the forest. Come find me. I love you.",
    "gap": 0.3,
    "who": "rose",
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "cabin",
+    "forest"
+   ]
   },
   {
    "id": "L056",
@@ -542,7 +729,11 @@
    "chapter": "DAY 9: HOME",
    "shot": "stay_day",
    "say": "You can't move in daylight. So you wait, in your own house, for the dark.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "daylight",
+    "house"
+   ]
   },
   {
    "id": "L057",
@@ -555,6 +746,10 @@
    "card": [
     "DAY 10",
     "THE CHOICE"
+   ],
+   "keys": [
+    "backpack",
+    "bike"
    ]
   },
   {
@@ -564,7 +759,11 @@
    "shot": "x_date",
    "say": "Her note says Day 6. The X on your door says Day 7.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "note",
+    "day"
+   ]
   },
   {
    "id": "L059",
@@ -573,7 +772,10 @@
    "shot": "doubt",
    "say": "So did she get out before they came... or did they take her?",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "take"
+   ]
   },
   {
    "id": "L060",
@@ -582,7 +784,11 @@
    "shot": "cabin_option",
    "say": "The cabin is two nights through the forest. If she's there, she's waiting for you.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "cabin",
+    "forest"
+   ]
   },
   {
    "id": "L061",
@@ -591,7 +797,11 @@
    "shot": "base_option",
    "say": "If they took her, she's behind the fences in the park. Where nobody comes out.",
    "gap": 0.3,
-   "new_shot": true
+   "new_shot": true,
+   "keys": [
+    "fences",
+    "nobody"
+   ]
   },
   {
    "id": "L062",
@@ -599,7 +809,11 @@
    "chapter": "DAY 10: THE CHOICE",
    "shot": "choice",
    "say": "Do you search the forest... or go into the base?",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": [
+    "forest",
+    "base"
+   ]
   },
   {
    "id": "L063",
@@ -607,7 +821,13 @@
    "chapter": "DAY 10: THE CHOICE",
    "shot": "end_card",
    "say": "Comment below. Part two follows your choice.",
-   "gap": 0.3
+   "gap": 0.3,
+   "keys": []
   }
+ ],
+ "speed": 1.2,
+ "choiceTitle": [
+  "THE FOREST",
+  "OR THE BASE?"
  ]
 }

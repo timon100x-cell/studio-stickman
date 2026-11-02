@@ -817,7 +817,7 @@ function parkTree(x, z, s = 1) { const tr = box(0.35 * s, 3 * s, 0.35 * s, std('
   gateL = leaf(1); gateL.position.set(...Q(36.4, 0.3, 150)); gateR = leaf(-1); gateR.position.set(...Q(43.6, 0.3, 150));
   // painted sign on the wall
   const signTex = canvasTex(640, 200, (c, w, h) => { c.fillStyle = '#e8e2cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#1d1d1f'; c.font = '900 92px Montserrat'; c.textAlign = 'center'; c.fillText("MILLER'S FORD", w / 2, 108); c.font = '800 40px Montserrat'; c.fillStyle = '#b02a20'; c.fillText('CHECKPOINT. WAIT IN LINE.', w / 2, 170); });
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2), std('#fff', { map: signTex })); sign.rotation.y = Math.PI; sign.position.set(...Q(49.5, 2.4, 149.79)); river.add(sign);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2), std('#fff', { map: signTex })); sign.rotation.y = Math.PI; sign.position.set(...Q(49.5, 2.4, 149.79)); river.add(sign); river.userData.fordSign = sign;
   // road blocks: a chicane of jersey barriers and concrete cubes on the approach
   jersey(37.4, 139, 0, 6); jersey(42.6, 143.5, 0, 6); jersey(31, 146.5, 0, 6); jersey(49, 146.5, 0, 6);
   for (const [x, z] of [[33.6, 134], [46.4, 134], [30, 140], [50, 140]]) box(1.4, 1.4, 1.4, wallC[1], ...Q(x, 1.0, z), river);
@@ -839,7 +839,7 @@ function parkTree(x, z, s = 1) { const tr = box(0.35 * s, 3 * s, 0.35 * s, std('
   for (const x of [30, 50]) { box(0.2, 6, 0.2, std('#3b3e40', { metalness: 0.5 }), ...Q(x, 3.3, 151), river); const fl = box(1.2, 0.5, 0.4, std('#2a2c2e', { metalness: 0.5 }), ...Q(x, 6.3, 150.6), river); fl.rotation.x = 0.5; box(1.0, 0.36, 0.02, std('#d8dccf'), ...Q(x, 6.2, 150.38), river, false).rotation.x = 0.5; }
   const cart = (x, z, rot) => { const g = new THREE.Group(); river.add(g); g.position.set(...Q(x, 0.3, z)); g.rotation.y = rot; const cm = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.45, 0.85), cageMat); cm.position.y = 0.7; g.add(cm); box(0.5, 0.04, 0.8, M.metal, 0, 0.48, 0, g, false); for (const [a, b] of [[-0.22, -0.35], [0.22, -0.35], [-0.22, 0.35], [0.22, 0.35]]) box(0.03, 0.45, 0.03, M.metal, a, 0.24, b, g, false); box(0.55, 0.03, 0.03, M.metal, 0, 1.0, -0.48, g, false); const bb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 6), std(['#3b4a6b', '#6b3b3b', '#4f6b3a'][Math.round(x) % 3])); bb.position.y = 0.85; bb.scale.set(0.9, 0.7, 1.2); g.add(bb); return g; };
   cart(43.3, 131.0, 0.2); cart(40.6, 136.4, -0.3); cart(43.0, 125.0, 0.1);
-  const flag = box(1.4, 0.8, 0.02, std('#3d5a8a'), ...Q(46.7, 6.9, 160), river); flag.rotation.y = 0.3;
+  const flag = box(1.4, 0.8, 0.02, std('#3d5a8a'), ...Q(46.7, 6.9, 160), river); flag.rotation.y = 0.3; river.userData.fordFlag = flag;
 
   // ---------- the apartment block (Steff's lookout): solid lower floors + an open top floor ----------
   building((APT.x0 + APT.x1) / 2, (APT.z0 + APT.z1) / 2, APT.x1 - APT.x0, APT.z1 - APT.z0, APT.top - 0.3, 2, false);
@@ -960,7 +960,7 @@ const FIGS = [steffG, steffF, steffC, wire, ...raiders, ...settlers, ...militia]
 FIGS.forEach(f => { scene.add(f.mesh); f.mesh.rotation.order = 'YXZ'; const set = f.set.bind(f); f.set = (p, at, cam, hi) => { f._head = solve(p).head; return set(p, at, cam, hi); }; });
 // which Steff: gown until he dresses on Day 6, flannel until the cap on Day 8
 const DRESS_AT = () => byShot('lost_property'), CAP_AT = () => byShot('cap_on');
-function steffFor(t) { const d = DRESS_AT(), c = CAP_AT(); if (c && t >= c.start - 0.15) return steffC; if (d && t >= d.start + 1.2) return steffF; return steffG; }
+function steffFor(t) { if (V3) { const b = byShot('boots_stairs'); return b && t >= b.start - 0.15 ? steffC : steffG; } const d = DRESS_AT(), c = CAP_AT(); if (c && t >= c.start - 0.15) return steffC; if (d && t >= d.start + 1.2) return steffF; return steffG; }
 const RED_LINE = { 'COLD OPEN': 0.38, 'DAY 1': 0.38, 'DAY 2': 0.48, 'DAY 3': 0.62, 'DAY 4': 0.64, 'DAY 5': 0.64 };
 let ME; // the Steff figure for this frame
 const sgn = v => (v >= 0 ? 1 : -1);
@@ -1051,6 +1051,7 @@ function applyState(t) {
   throwBar.visible = !!ST.bar; if (ST.bar) { throwBar.position.set(...ST.bar); throwBar.rotation.set(ST.bar[1] * 3, ST.bar[0] * 2, 0); }
   hotDogs.forEach((h, i) => { const d = ST.hotdogs && ST.hotdogs[i]; h.visible = !!d; if (d) { h.position.set(...d); h.rotation.y = i * 1.3 + (d[3] || 0); } });
   stairGrp.userData.tag.visible = !ST.hospStair; stairGrp.userData.sw.color.set(ST.hospStair ? '#b4c7bb' : '#b9b29d');
+  applyV3(t);
   if (ST.set === 'insert') { hemi.intensity = 1; }
 }
 
@@ -1159,7 +1160,7 @@ const corrNight = () => { ST.set = 'corridor'; ST.mood = 'night'; ST.corrLamp = 
 const corrDay = () => { ST.set = 'corridor'; ST.mood = 'day'; ST.corrLamp = 0.6; };
 const street = (mood = 'day') => { ST.set = 'outside'; ST.mood = mood; };
 const riv = (mood = 'dusk') => { ST.set = 'river'; ST.mood = mood; };
-const dogAt = (p, at, sc = 1) => biscuit.set({ collar: true, tornEar: true, f: 1, ...p }, at, sc);
+const dogAt = (p, at, sc = 1) => { if (V3) return; biscuit.set({ collar: true, tornEar: true, f: 1, ...p }, at, sc); };
 const RAIDER_LOOT = (s, n = 3, x0 = -10, dir = 1, hold = true) => raiders.slice(0, n).forEach((r, i) => walker(r, [x0 - i * 1.8 * dir, 0, CZ + (i % 2 ? 0.4 : -0.3)], [dir, 0], s.tl * 0.9, { handL: hold ? [0.35, 1.0] : undefined, handR: hold ? [0.4, 1.05] : undefined, hires: i === 0 }));
 const peep = { peep: true };
 // pickups follow polylines (outside-set coords): out of their car-park bays, north to the street, then east along a lane
@@ -1847,6 +1848,683 @@ function radioArtMini(g, s) {
   R(g, 640, 400, 290, 110, '#e8dcae', 10, 6); g.fillStyle = '#c0392b'; g.fillRect(800, 404, 6, 100);
   g.strokeStyle = '#2b2a26'; g.lineWidth = 14; g.beginPath(); g.moveTo(330, 360); g.quadraticCurveTo(600, 140, 970, 360); g.stroke(); // strap
 }
+// ================= TEN DAYS DARK, 5-minute version (Rose, EMP attack, green army) =================
+// Everything below is only built and used when the timeline is the 5-minute script (it has a 'rose_bed' shot).
+// The v2 film renders exactly as before.
+const V3 = !!byShot('rose_bed');
+const V3S = {}; // v3 sets/props, filled only when V3
+if (V3) {
+  // ---------- ward: emergency light, fire glow through the window, muzzle flashes, the mess, Rose's chair, bag, scarf ----------
+  const redFix = box(0.5, 0.12, 0.16, glow('#ff2a1a', 0), 3.6, 2.6, 3.38, ward, false);
+  const redLight = new THREE.PointLight('#ff2a1a', 0, 11, 1.3); redLight.position.set(3.0, 2.4, 2.9); ward.add(redLight);
+  const redLight2 = new THREE.PointLight('#ff3020', 0, 8, 1.5); redLight2.position.set(-2.5, 2.4, -0.5); ward.add(redLight2);
+  const fireGlow = new THREE.PointLight('#ff8a3a', 0, 14, 1.2); fireGlow.position.set(1.6, 1.4, -5.2); ward.add(fireGlow);
+  const flash = new THREE.PointLight('#fff2c8', 0, 16, 1.2); flash.position.set(2.2, 1.6, -6.5); ward.add(flash);
+  const skyFire = canvasTex(1024, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#07070d'); gr.addColorStop(0.55, '#2a1210'); gr.addColorStop(1, '#5a2410');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); const r = rng(13);
+    for (const [x, s] of [[180, 1], [560, 1.4], [860, 0.9]]) { const fg = g.createRadialGradient(x, h - 60, 5, x, h - 60, 220 * s); fg.addColorStop(0, 'rgba(255,150,60,0.9)'); fg.addColorStop(0.35, 'rgba(220,80,30,0.45)'); fg.addColorStop(1, 'rgba(120,30,10,0)'); g.fillStyle = fg; g.fillRect(0, 0, w, h); }
+    for (let x = 0; x < w;) { const bw = 30 + r() * 70, bh = 80 + r() * 230; g.fillStyle = '#0a0607'; g.fillRect(x, h - bh, bw, bh); x += bw + 4; }
+    for (const [x, s] of [[180, 1], [560, 1.4], [860, 0.9]]) { g.fillStyle = 'rgba(255,170,70,0.95)'; for (let k = 0; k < 7; k++) { g.beginPath(); g.ellipse(x + (r() - 0.5) * 50 * s, h - 40 - r() * 70 * s, 8 + r() * 14 * s, 18 + r() * 34 * s, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(40,30,30,0.6)'; g.beginPath(); g.ellipse(x + 30, h - 230 * s, 60 * s, 150 * s, 0.3, 0, 7); g.fill(); }
+  });
+  // the knocked-over table, food on the floor, water bottles, the phone
+  const mess3 = new THREE.Group(); ward.add(mess3);
+  { const t3 = new THREE.Group(); mess3.add(t3); box(0.8, 0.04, 0.4, std('#c9b998'), 0, 0.95, 0, t3); box(0.04, 0.9, 0.04, M.metal, 0.38, 0.47, 0, t3); box(0.4, 0.03, 0.5, M.metal, 0.38, 0.03, 0, t3);
+    t3.position.set(-0.2, 0.2, -1.4); t3.rotation.set(0, 0.6, 1.45);
+    const r = rng(81);
+    for (let i = 0; i < 7; i++) { const b = box(0.16, 0.03, 0.11, std(['#e8c674', '#d9a441', '#f4f1e8'][i % 3]), -0.9 + r() * 1.6, 0.015, -1.6 + r() * 1.2, mess3, false); b.rotation.y = r() * 3; } // cracker packets
+    for (let i = 0; i < 3; i++) { const bt = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.24, 10), new THREE.MeshStandardMaterial({ color: '#bfe0ee', roughness: 0.1, transparent: true, opacity: 0.7 })); bt.rotation.z = Math.PI / 2; bt.rotation.y = i * 1.1; bt.position.set(-0.4 + i * 0.45, 0.04, -0.9 - i * 0.2); bt.castShadow = true; mess3.add(bt); box(0.05, 0.03, 0.05, std('#2f6fb3'), -0.28 + i * 0.45, 0.04, -0.9 - i * 0.2, mess3, false); }
+    const ap = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), std('#b8261c', { roughness: 0.4 })); ap.position.set(0.5, 0.05, -1.7); mess3.add(ap);
+    const ph = box(0.08, 0.012, 0.16, std('#111', { roughness: 0.2, metalness: 0.5 }), -1.15, 0.008, -1.1, mess3, false); ph.rotation.y = 0.4;
+    const ch = new THREE.Group(); mess3.add(ch); box(0.5, 0.06, 0.5, std('#3d6f7a'), 0, 0.46, 0, ch); box(0.5, 0.5, 0.06, std('#3d6f7a'), 0, 0.72, 0.25, ch); for (const [a, b] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]]) box(0.04, 0.46, 0.04, M.metal, a, 0.23, b, ch);
+    ch.position.set(1.4, 0.25, 0.6); ch.rotation.set(1.5, 0.4, 0); }
+  mess3.visible = false;
+  // the visitor chair behind the bed (Rose sits here), her yellow scarf left on it, the bag under it
+  const vchair = new THREE.Group(); ward.add(vchair);
+  box(0.5, 0.06, 0.45, std('#3d6f7a'), 0, 0.46, 0, vchair); box(0.5, 0.5, 0.06, std('#3d6f7a'), 0, 0.72, -0.22, vchair);
+  for (const [a, b] of [[-0.22, -0.2], [0.22, -0.2], [-0.22, 0.2], [0.22, 0.2]]) box(0.04, 0.46, 0.04, M.metal, a, 0.23, b, vchair);
+  vchair.position.set(-2.6, 0, -3.15);
+  const scarf = new THREE.Group(); vchair.add(scarf);
+  box(0.12, 0.5, 0.02, std('#e8b21c', { roughness: 0.9 }), -0.12, 0.62, -0.25, scarf); box(0.1, 0.4, 0.02, std('#d9a020', { roughness: 0.9 }), 0.05, 0.66, -0.25, scarf); box(0.5, 0.03, 0.14, std('#e8b21c'), 0, 0.5, -0.05, scarf);
+  const duffel = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.42, 6, 12), std('#2c3e5c', { roughness: 0.8 })); duffel.rotation.z = Math.PI / 2; duffel.position.set(0, 0.17, 0.05); duffel.castShadow = true; vchair.add(duffel);
+  box(0.4, 0.02, 0.02, std('#c9a23a'), 0, 0.34, 0.05, vchair, false);
+  V3S.ward = { redFix, redLight, redLight2, fireGlow, flash, skyFire, mess3, vchair, scarf, duffel };
+
+  // ---------- outside: the occupied city (fire barrels, burning windows, stopped cars, bunkers, X doors, a loading dock) ----------
+  const army = new THREE.Group(); outside.add(army); army.visible = false;
+  const OLIVE = std('#4b5a3a', { roughness: 0.75 }), OLIVE2 = std('#3e4b30', { roughness: 0.8 }), TRACK = std('#22231f', { roughness: 0.9 });
+  const sandM3 = [std('#b7a27a', { roughness: 1 }), std('#a8946d', { roughness: 1 })];
+  function sandRing(parent, at, rad, gapA = 1.2, rows = 3) {
+    const g = new THREE.Group(); parent.add(g); g.position.set(...at);
+    for (let row = 0; row < rows; row++) { const n = Math.round(2 * Math.PI * rad / 0.6); for (let k = 0; k < n; k++) { const a = (k + (row % 2) * 0.5) / n * Math.PI * 2; if (Math.abs(((a - gapA + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < 0.55) continue;
+      const sb = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), sandM3[(k + row) % 2]); sb.scale.set(1.3, 0.5, 0.8); sb.rotation.y = -a; sb.position.set(Math.cos(a) * rad, 0.16 + row * 0.3, Math.sin(a) * rad); sb.castShadow = true; g.add(sb); } }
+    const mg = new THREE.Group(); g.add(mg); box(0.08, 0.08, 1.1, std('#1c1d1f', { metalness: 0.6 }), 0, 1.05, 0.2, mg); box(0.18, 0.16, 0.4, std('#1c1d1f', { metalness: 0.6 }), 0, 1.02, -0.3, mg); box(0.03, 0.35, 0.03, std('#1c1d1f'), 0, 0.85, 0.3, mg);
+    mg.rotation.y = gapA + Math.PI; return g;
+  }
+  function makeTank(parent) {
+    const g = new THREE.Group(); parent.add(g);
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 6.6), OLIVE); hull.position.y = 1.15; hull.castShadow = hull.receiveShadow = true; g.add(hull);
+    const glacis = box(3.4, 0.2, 1.4, OLIVE, 0, 1.55, 3.0, g); glacis.rotation.x = -0.35;
+    for (const sx of [-1, 1]) { box(0.75, 0.95, 7.0, TRACK, sx * 1.75, 0.55, 0, g); box(0.85, 0.08, 6.8, OLIVE2, sx * 1.75, 1.08, 0, g);
+      for (let k = 0; k < 6; k++) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.8, 12), std('#2e302a')); w.rotation.z = Math.PI / 2; w.position.set(sx * 1.75, 0.42, -2.6 + k * 1.04); g.add(w); } }
+    const tur = new THREE.Group(); g.add(tur); tur.position.set(0, 1.65, -0.3);
+    const tb = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.45, 0.75, 8), OLIVE); tb.position.y = 0.38; tb.castShadow = true; tur.add(tb);
+    const gun = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 4.6, 10), OLIVE2); gun.rotation.x = Math.PI / 2; gun.position.set(0, 0.42, 3.2); gun.castShadow = true; tur.add(gun);
+    box(0.5, 0.3, 0.5, OLIVE2, 0.5, 0.88, -0.3, tur); box(1.0, 0.5, 0.5, OLIVE2, 0, 0.4, -1.4, tur);
+    for (let k = 0; k < 5; k++) box(0.6, 0.12, 0.3, std('#2a2c25'), -1.3 + k * 0.62, 0.2, 2.5, tur).rotation.x = 0.2; // smoke launchers / no emblem anywhere
+    const hl = glow('#fff2c0', 0); box(0.3, 0.2, 0.06, hl, -1.2, 1.35, 3.35, g); box(0.3, 0.2, 0.06, hl, 1.2, 1.35, 3.35, g);
+    const beam = new THREE.SpotLight('#fff2c0', 0, 60, 0.4, 0.5, 1.2); beam.position.set(0, 1.4, 3.5); beam.target.position.set(0, 0, 14); g.add(beam, beam.target);
+    g.userData = { tur, hl, beam }; g.visible = false; return g;
+  }
+  function makeArmyTruck(parent) {
+    const g = new THREE.Group(); parent.add(g);
+    box(2.4, 1.6, 2.2, OLIVE, 0, 1.6, 3.0, g); box(2.2, 0.6, 0.06, std('#141a20', { roughness: 0.15, metalness: 0.4 }), 0, 1.95, 4.12, g, false);
+    box(2.5, 0.25, 6.4, OLIVE2, 0, 0.9, 0.2, g);
+    const canv = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 4.6, 14, 1, true, -Math.PI / 2, Math.PI), std('#55603f', { side: THREE.DoubleSide, roughness: 0.95 })); canv.rotation.x = Math.PI / 2; canv.rotation.y = 0; canv.scale.set(0.95, 1, 0.75); canv.position.set(0, 2.0, -0.9); canv.rotation.z = 0; g.add(canv);
+    box(2.4, 1.0, 4.6, std('#55603f', { roughness: 0.95 }), 0, 1.5, -0.9, g);
+    for (const [x, z] of [[-1.1, 3.0], [1.1, 3.0], [-1.1, -0.8], [1.1, -0.8], [-1.1, -2.2], [1.1, -2.2]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.4, 14), M.dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.55, z); g.add(w); }
+    const hl = glow('#fff2c0', 0); box(0.3, 0.2, 0.06, hl, -0.9, 1.1, 4.12, g); box(0.3, 0.2, 0.06, hl, 0.9, 1.1, 4.12, g);
+    const beam = new THREE.SpotLight('#fff2c0', 0, 50, 0.45, 0.5, 1.2); beam.position.set(0, 1.2, 4.3); beam.target.position.set(0, 0, 14); g.add(beam, beam.target);
+    const search = new THREE.SpotLight('#f4f7ff', 0, 70, 0.1, 0.35, 1.0); search.position.set(0.8, 3.0, 2.6); g.add(search, search.target);
+    box(0.4, 0.4, 0.5, std('#1c1d1f', { metalness: 0.6 }), 0.8, 2.75, 2.6, g);
+    g.userData = { hl, beam, search }; g.visible = false; return g;
+  }
+  const tanks = [makeTank(outside), makeTank(outside)];
+  const atrucks = [makeArmyTruck(outside)];
+  // a searchlight cone for the outside set
+  const cone3 = new THREE.Mesh(new THREE.ConeGeometry(1.8, 26, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#f0f4ff', transparent: true, opacity: 0.06, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  cone3.geometry.translate(0, -13, 0); outside.add(cone3); cone3.visible = false;
+  // bunkers at the corners, fire barrels along the street
+  sandRing(army, P(-36, 0.15, 32.6), 1.5, -Math.PI / 2); sandRing(army, P(21, 0.15, 21.2), 1.5, Math.PI / 2 + 0.3);
+  const barrels = [];
+  for (const [x, z] of [[-48, 31.6], [-26, 21.2], [-8, 31.6], [9, 21.0], [33, 31.4], [-62, 21.4]]) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.33, 0.9, 12), std('#4a3a2a', { metalness: 0.5 })); b.position.set(...P(x, 0.45, z)); b.castShadow = true; army.add(b);
+    const fl = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8), glow('#ffb24a', 3)); fl.position.set(...P(x, 1.25, z)); army.add(fl); barrels.push(fl);
+  }
+  const barrelLights = [[-26, 21.2], [9, 21.0], [-48, 31.6]].map(([x, z]) => { const l = new THREE.PointLight('#ff9a3c', 0, 18, 1.5); l.position.set(...P(x, 1.8, z)); army.add(l); return l; });
+  // burning windows on a few blocks + smoke
+  const burnT = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGradient(64, 80, 4, 64, 70, 64); gr.addColorStop(0, 'rgba(255,230,140,1)'); gr.addColorStop(0.4, 'rgba(255,120,30,0.9)'); gr.addColorStop(1, 'rgba(120,20,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+  const burns = [];
+  for (const [x, y, z, s] of [[-52, 7, 32.9, 3], [-44, 3, 32.9, 2.2], [36, 9, 32.9, 3.2], [-20, 12, 32.9, 2.6], [60, 5, 32.9, 2.8]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: burnT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); m.position.set(...P(x, y, z)); m.rotation.y = Math.PI; army.add(m); burns.push(m); }
+  const burnLight = new THREE.PointLight('#ff7a2a', 0, 30, 1.4); burnLight.position.set(...P(-50, 6, 30)); army.add(burnLight);
+  // cars that stopped dead in the lanes (EMP): doors open, one in a lamp post, a bus
+  const lane = [[-58, 24.6, -1.62, 0], [-41, 27.4, 1.5, 1], [-29, 24.2, -1.3, 2], [-12, 27.6, 1.75, 3], [2, 24.8, -1.5, 4], [16, 27.2, 1.4, 5], [44, 24.7, -1.75, 6]];
+  lane.forEach(([x, z, r, i]) => carAt(P(x, 0, z), r, CAR_COLS[i % CAR_COLS.length], i % 2 === 0, army));
+  { const bus = new THREE.Group(); army.add(bus); box(2.5, 2.6, 11, std('#e8b21c', { roughness: 0.6 }), 0, 1.7, 0, bus); for (let k = 0; k < 6; k++) { box(0.05, 0.9, 1.4, std('#1c232b', { roughness: 0.15, metalness: 0.4 }), 1.26, 2.1, -4.2 + k * 1.7, bus, false); box(0.05, 0.9, 1.4, std('#1c232b', { roughness: 0.15, metalness: 0.4 }), -1.26, 2.1, -4.2 + k * 1.7, bus, false); }
+    for (const [x, z] of [[-1.1, -3.5], [1.1, -3.5], [-1.1, 3.5], [1.1, 3.5]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 14), M.dark); w.rotation.z = Math.PI / 2; w.position.set(x, 0.5, z); bus.add(w); }
+    bus.position.set(...P(-70, 0, 26)); bus.rotation.y = Math.PI / 2 + 0.15; }
+  // green spray X on shop doors (searched)
+  const gx = (n) => canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = '#4fbf3a'; c.lineWidth = 22; c.lineCap = 'round'; c.beginPath(); c.moveTo(40, 40); c.lineTo(200, 210); c.moveTo(210, 40); c.lineTo(50, 215); c.stroke(); if (n) { c.fillStyle = '#4fbf3a'; c.font = '900 70px Montserrat'; c.fillText(n, 196, 250); } });
+  const GX = [gx('3'), gx('4'), gx('')];
+  for (const [x, k] of [[-76, 0], [-52, 1], [-28, 0], [-4, 2], [20, 1], [44, 0], [-60, 1]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshStandardMaterial({ map: GX[k], transparent: true, alphaTest: 0.2, roughness: 0.9 })); m.position.set(...P(x + 1.0, 1.4, 32.94)); m.rotation.y = Math.PI; army.add(m); }
+  // loading dock at the back of the hospital (z -30): roller door, platform, dumpster, a bulb that's dead
+  const dock = new THREE.Group(); outside.add(dock);
+  box(8, 1.2, 3, M.concrete, ...P(6, 0.6, -31.5), dock); box(4, 3.2, 0.06, std('#6f747a', { metalness: 0.4, roughness: 0.5 }), ...P(6, 2.8, -30.04), dock, false);
+  for (let y = 1.4; y < 4.3; y += 0.25) box(4, 0.03, 0.08, std('#5d6268', { metalness: 0.4 }), ...P(6, y, -30.1), dock, false);
+  box(1.2, 2.2, 0.06, M.dark, ...P(9.4, 2.3, -30.04), dock, false); // the open side door
+  box(2.0, 1.4, 1.2, std('#2f5a3a', { metalness: 0.3 }), ...P(-1, 0.7, -32), dock); box(2.1, 0.1, 1.3, std('#26492f'), ...P(-1, 1.45, -32), dock);
+  for (const x of [3.2, 8.8]) box(0.3, 0.6, 0.3, std('#e8b21c'), ...P(x, 1.5, -33), dock);
+  V3S.out = { army, tanks, atrucks, cone3, barrels, barrelLights, burns, burnLight };
+
+  // ---------- river: the base in the park (the old Ford wall), a bunker on the bridge ----------
+  const baseTanks = [makeTank(river), makeTank(river)];
+  baseTanks[0].position.set(...Q(30, 0.3, 158)); baseTanks[0].rotation.y = 0.3; baseTanks[1].position.set(...Q(52, 0.3, 160)); baseTanks[1].rotation.y = -0.4;
+  const baseTruck = makeArmyTruck(river);
+  const bridgeBunker = sandRing(river, Q(40, 4.3, -15.5), 1.4, Math.PI / 2);
+  const baseLights = []; for (const x of [30, 50]) { const l = new THREE.SpotLight('#eef3ff', 0, 60, 0.6, 0.5, 1.2); l.position.set(...Q(x, 6.4, 150.4)); l.target.position.set(...Q(x + (x < 40 ? 4 : -4), 0, 132)); river.add(l, l.target); baseLights.push(l); }
+  const floodGlow = [30, 50].map(x => { const m = box(1.0, 0.36, 0.05, glow('#f4f7ff', 0), ...Q(x, 6.2, 150.36), river, false); m.rotation.x = 0.5; return m; });
+  const drainTorch = new THREE.SpotLight('#fff3d0', 0, 9, 0.35, 0.5, 1.2); drainTorch.position.set(0, 4.2, DZ); drain.add(drainTorch, drainTorch.target);
+  V3S.drainTorch = drainTorch;
+  SET_CENTER.sub = [0, 0, -300]; SET_CENTER.home = [0, 1, -400];
+  Object.assign(RED_LINE, { 'COLD OPEN': 0.3, 'DAY 1': 0.34, 'DAY 2': 0.42, 'DAY 3': 0.46 });
+  if (river.userData.fordSign) river.userData.fordSign.visible = false;
+  if (river.userData.fordFlag) river.userData.fordFlag.visible = false;
+  V3S.river = { baseTanks, baseTruck, bridgeBunker, baseLights, floodGlow };
+  bridgeBunker.visible = false;
+
+  // ---------- SUBURBS (x 0, z -300): a street of houses, Steff and Rose's at number 27, the forest at the end ----------
+  const SZ = -300; const S = (x, y, z) => [x, y, z + SZ];
+  const sub = new THREE.Group(); scene.add(sub); sub.visible = false;
+  { const gr = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), std('#4f6b3c', { roughness: 1 })); gr.rotation.x = -Math.PI / 2; gr.position.set(...S(0, 0, 0)); gr.receiveShadow = true; sub.add(gr);
+    box(400, 0.03, 8, std('#2f3134'), ...S(0, 0.02, 0), sub, false);
+    for (let x = -190; x < 200; x += 8) box(3, 0.01, 0.18, M.line, ...S(x, 0.04, 0), sub, false);
+    for (const z of [-5.2, 5.2]) box(400, 0.12, 1.8, M.concrete, ...S(0, 0.06, z), sub, false);
+  }
+  const HOUSE_COLS = ['#c9bfa8', '#9fb3c0', '#c7a98a', '#b7c4a3', '#d6d0c2', '#a9b8c8'];
+  function house(x, side, k, num, doorCol = '#7a2e2e', isHome = false) {
+    const g = new THREE.Group(); sub.add(g); g.position.set(...S(x, 0, side * 16)); g.rotation.y = side > 0 ? Math.PI : 0;
+    const wall = std(HOUSE_COLS[k % HOUSE_COLS.length], { roughness: 0.9 });
+    box(9, 3.2, 8, wall, 0, 1.6, 0, g);
+    const sh = new THREE.Shape([[-4.9, 0], [4.9, 0], [0, 2.6]].map(([u, v]) => new THREE.Vector2(u, v)));
+    const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 8.6, bevelEnabled: false }), std(['#4a3a34', '#3a3f46', '#5a4a3a'][k % 3], { roughness: 0.85 })); roof.position.set(0, 3.2, -4.3); roof.castShadow = true; g.add(roof);
+    // garage to the side
+    box(4, 2.8, 7, wall, 6.5, 1.4, -0.5, g); box(4.2, 0.2, 7.2, std('#4a3a34'), 6.5, 2.9, -0.5, g);
+    box(3.2, 2.2, 0.06, std('#e8e4d8'), 6.5, 1.1, 3.02, g, false); for (let y = 0.4; y < 2.2; y += 0.45) box(3.2, 0.03, 0.08, std('#cfcabd'), 6.5, y, 3.05, g, false);
+    box(1.1, 2.1, 0.08, std(doorCol), -1.5, 1.05, 4.02, g); box(0.08, 0.08, 0.06, std('#c9a23a', { metalness: 0.7 }), -1.1, 1.05, 4.08, g, false);
+    for (const wx of [1.6, -3.6]) { box(1.6, 1.2, 0.06, std('#1c232b', { roughness: 0.15, metalness: 0.4 }), wx, 1.7, 4.02, g, false); box(1.8, 0.1, 0.12, std('#eee'), wx, 1.08, 4.05, g, false); }
+    box(2.4, 0.15, 1.6, M.concrete, -1.5, 0.08, 4.8, g); box(1.2, 0.05, 7, M.concrete, -1.5, 0.03, 8.4, g); // porch, path
+    box(3.6, 0.04, 9, std('#3a3c3e'), 6.5, 0.03, 7.6, g); // driveway
+    const nt = canvasTex(128, 64, (c, w, h) => { c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, w, h); c.fillStyle = '#222'; c.font = '900 44px Montserrat'; c.textAlign = 'center'; c.fillText(String(num), w / 2, 48); });
+    const np = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.2), std('#fff', { map: nt })); np.position.set(-0.6, 2.4, 4.04); g.add(np);
+    box(0.12, 1.0, 0.12, std('#5a4632'), 1.5, 0.5, 11.3, g); box(0.4, 0.3, 0.5, std(['#2f4f6f', '#7a2e2e', '#2f2f33'][k % 3]), 1.5, 1.1, 11.3, g); // mailbox
+    for (let fx = -4.5; fx <= 4.5; fx += 0.5) box(0.08, 0.9, 0.08, std('#e8e4d8'), fx, 0.45, 11.8, g, false);
+    box(9.2, 0.08, 0.06, std('#e8e4d8'), 0, 0.75, 11.8, g, false);
+    if (isHome) { const xt = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshStandardMaterial({ map: gx('7'), transparent: true, alphaTest: 0.2 })); xt.position.set(-1.5, 1.2, 4.08); g.add(xt); }
+    else if (k % 2 === 0) { const xt = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.0), new THREE.MeshStandardMaterial({ map: GX[k % 2], transparent: true, alphaTest: 0.2 })); xt.position.set(-1.5, 1.2, 4.08); g.add(xt); }
+    return g;
+  }
+  const homes = [];
+  [-62, -42, -22, 22, 42, 62].forEach((x, i) => homes.push(house(x, -1, i, 21 + i * 2)));
+  [-62, -42, -22, 2, 22, 42].forEach((x, i) => homes.push(house(x, 1, i + 3, 20 + i * 2)));
+  const HOME = house(2, -1, 4, 27, '#2f5a8a', true); // number 27: blue door, green X
+  for (let i = 0; i < 30; i++) { const a = rng(i + 9)(); treeAt(S(-90 + i * 6.2 + a * 3, 0, (i % 2 ? 1 : -1) * (24 + a * 6)), 0.9 + a * 0.4, sub); }
+  for (let i = 0; i < 60; i++) { const r = rng(i * 3 + 1); treeAt(S(78 + r() * 50, 0, -40 + r() * 80), 1.1 + r() * 0.6, sub); } // the forest at the east end of the street
+  for (const [x, z, r, i] of [[-30, -2.4, 0.3, 0], [12, 2.6, -0.2, 1], [-52, 1.8, 1.4, 2]]) carAt(S(x, 0, z), Math.PI / 2 + r, CAR_COLS[i], i === 1, sub, i === 0);
+  const subFire = new THREE.PointLight('#ff8a3a', 0, 20, 1.4); subFire.position.set(...S(-30, 1.4, -2.4)); sub.add(subFire);
+  // horizon glow of the city fires and the base floodlights (to the west, -x)
+  const hz = canvasTex(1024, 256, (c, w, h) => { c.clearRect(0, 0, w, h); for (const [x, col, s] of [[200, 'rgba(255,120,40,', 1], [520, 'rgba(255,110,40,', 0.8], [760, 'rgba(230,240,255,', 0.9]]) { const gr = c.createRadialGradient(x, h, 5, x, h, 260 * s); gr.addColorStop(0, col + '0.85)'); gr.addColorStop(1, col + '0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); } c.fillStyle = '#05060a'; const r = rng(4); for (let x = 0; x < w;) { const bw = 20 + r() * 50, bh = 20 + r() * 110; c.fillRect(x, h - bh, bw, bh); x += bw + 2; } });
+  const horizon = new THREE.Mesh(new THREE.PlaneGeometry(260, 65), new THREE.MeshBasicMaterial({ map: hz, transparent: true, fog: false, depthWrite: false })); horizon.position.set(...S(-200, 26, 0)); horizon.rotation.y = Math.PI / 2; sub.add(horizon);
+  const sweep = new THREE.Mesh(new THREE.ConeGeometry(4, 120, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#eef3ff', transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); sweep.geometry.translate(0, 60, 0); sweep.position.set(...S(-200, 0, 30)); sub.add(sweep);
+  V3S.sub = { sub, S, HOME, subFire, horizon, sweep };
+
+  // ---------- HOME interior (x 0, z -400): hallway, kitchen, the garage with Rose's bike ----------
+  const HZ = -400; const H = (x, y, z) => [x, y, z + HZ];
+  const home = new THREE.Group(); scene.add(home); home.visible = false;
+  { const fl = std('#8a6a48', { roughness: 0.7 }), wl = std('#d9d2c2', { roughness: 0.9 }), tile = std('#c9c6bd', { roughness: 0.6 });
+    box(14, 0.1, 9, fl, ...H(0, -0.05, 0), home, false); box(14, 0.1, 9, std('#ecebe6'), ...H(0, 2.75, 0), home);
+    box(14, 2.8, 0.15, wl, ...H(0, 1.4, -4.5), home); box(0.15, 2.8, 9, wl, ...H(-7, 1.4, 0), home); box(0.15, 2.8, 9, wl, ...H(7, 1.4, 0), home);
+    // front wall (z +4.5) with the front door (x -4) and a window (x 1)
+    box(2.4, 2.8, 0.15, wl, ...H(-6.0, 1.4, 4.5), home); box(2.6, 2.8, 0.15, wl, ...H(-1.5, 1.4, 4.5), home); box(3.0, 2.8, 0.15, wl, ...H(5.5, 1.4, 4.5), home);
+    box(1.2, 0.7, 0.15, wl, ...H(-4.2, 2.45, 4.5), home); // above the door
+    box(2.2, 0.9, 0.15, wl, ...H(1.1, 0.45, 4.5), home); box(2.2, 0.5, 0.15, wl, ...H(1.1, 2.55, 4.5), home); box(1.1, 2.8, 0.15, wl, ...H(3.45, 1.4, 4.5), home);
+    // interior wall between kitchen (x>0) and hall (x<0), with an opening
+    box(0.12, 2.8, 5, wl, ...H(-2.6, 1.4, -2.0), home);
+    // kitchen: counter, fridge, table, chairs
+    box(4.5, 0.9, 0.7, std('#e8e4d8'), ...H(3.5, 0.45, -4.05), home); box(4.5, 0.05, 0.75, tile, ...H(3.5, 0.92, -4.05), home);
+    box(0.9, 1.9, 0.75, std('#eeeeea', { roughness: 0.3 }), ...H(6.3, 0.95, -4.0), home); // fridge
+    box(1.6, 0.06, 1.0, std('#7a5a3c'), ...H(2.4, 0.78, -1.0), home); for (const [a, b] of [[-0.7, -0.4], [0.7, -0.4], [-0.7, 0.4], [0.7, 0.4]]) box(0.06, 0.78, 0.06, std('#6b4d34'), ...H(2.4 + a, 0.39, -1.0 + b), home);
+    for (const [x, z, r] of [[1.4, -1.0, 0.2], [3.4, -0.9, -1.4]]) { const c = new THREE.Group(); home.add(c); box(0.45, 0.05, 0.45, std('#7a5a3c'), 0, 0.46, 0, c); box(0.45, 0.5, 0.05, std('#7a5a3c'), 0, 0.72, -0.2, c); for (const [a, b] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) box(0.04, 0.46, 0.04, std('#6b4d34'), a, 0.23, b, c); c.position.set(...H(x, 0, z)); c.rotation.y = r; }
+    // the note on the table, a mug, a pen
+    const note = box(0.3, 0.005, 0.22, std('#fbfaf2'), ...H(2.2, 0.815, -0.95), home, false); note.rotation.y = 0.2;
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.1, 12), std('#c4231a')); mug.position.set(...H(2.7, 0.86, -1.2)); home.add(mug);
+    // hallway: coat hooks, the packed backpack by the front door, a shoe rack, a photo
+    for (let k = 0; k < 4; k++) box(0.04, 0.04, 0.12, M.metal, ...H(-6.9, 1.7, -0.5 + k * 0.4), home, false);
+    box(0.06, 0.9, 0.35, std('#3d6f7a', { roughness: 0.9 }), ...H(-6.88, 1.25, 0.3), home); // a coat
+    const pack = new THREE.Group(); home.add(pack); box(0.45, 0.6, 0.28, std('#b8452c', { roughness: 0.8 }), 0, 0.3, 0, pack); box(0.38, 0.22, 0.08, std('#9a3a24'), 0, 0.25, 0.17, pack); box(0.06, 0.45, 0.04, std('#2a2a2a'), -0.12, 0.38, -0.16, pack); box(0.06, 0.45, 0.04, std('#2a2a2a'), 0.12, 0.38, -0.16, pack); const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.5, 10), std('#4f6b3a')); roll.rotation.z = Math.PI / 2; roll.position.y = 0.65; pack.add(roll);
+    pack.position.set(...H(-3.3, 0, 3.8)); pack.rotation.y = 0.3;
+    box(1.2, 0.3, 0.3, std('#6b4d34'), ...H(-6.2, 0.15, 3.9), home);
+    // window light + a lamp for night
+    const sunIn = new THREE.SpotLight('#ffe8c8', 0, 20, 0.7, 0.6, 1.2); sunIn.position.set(...H(1.1, 3.4, 8)); sunIn.target.position.set(...H(1.6, 0, -1)); home.add(sunIn, sunIn.target);
+    const inFill = new THREE.PointLight('#cfd8ff', 0, 12, 1.4); inFill.position.set(...H(0, 2.4, 0)); home.add(inFill);
+    // the garage (door in the right wall leads to it: x 7..13), Rose's bike on the wall
+    box(6, 0.1, 9, std('#6d6e69'), ...H(10, -0.05, 0), home, false); box(0.15, 2.8, 9, wl, ...H(13, 1.4, 0), home); box(6, 2.8, 0.15, wl, ...H(10, 1.4, -4.5), home); box(6, 2.8, 0.15, std('#e8e4d8'), ...H(10, 1.4, 4.5), home);
+    box(6, 0.1, 9, std('#ecebe6'), ...H(10, 2.75, 0), home);
+    const bike = new THREE.Group(); home.add(bike);
+    for (const x of [-0.55, 0.55]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.03, 6, 24), M.dark); w.position.set(x, 0.36, 0); bike.add(w); }
+    const fr = std('#2f9a8a', { metalness: 0.5, roughness: 0.4 });
+    const bar = (a, b) => { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], 0); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, d.length(), 8), fr); m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0); m.rotation.z = Math.atan2(d.y, d.x) - Math.PI / 2; bike.add(m); };
+    bar([-0.55, 0.36], [-0.05, 0.4]); bar([-0.05, 0.4], [0.45, 0.78]); bar([-0.55, 0.36], [-0.15, 0.82]); bar([-0.15, 0.82], [0.45, 0.78]); bar([-0.05, 0.4], [-0.15, 0.82]); bar([0.55, 0.36], [0.45, 0.78]); bar([0.45, 0.78], [0.4, 0.98]);
+    box(0.06, 0.04, 0.5, M.dark, 0.4, 1.0, 0, bike); box(0.22, 0.05, 0.1, M.dark, -0.15, 0.86, 0, bike);
+    const basket = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.3), cageMat); basket.position.set(0.62, 0.86, 0); bike.add(basket);
+    bike.position.set(...H(10.5, 0, -3.9)); bike.rotation.y = 0;
+    box(1.2, 0.8, 0.5, std('#7d8590', { metalness: 0.4 }), ...H(12.3, 0.4, 2.5), home); // toolbox chest
+    const gl = new THREE.PointLight('#d8e0ff', 0, 10, 1.4); gl.position.set(...H(10, 2.4, 0)); home.add(gl);
+    // the polaroid on the fridge
+    const pol = canvasTex(256, 300, (c, w, h) => { c.fillStyle = '#f7f5ee'; c.fillRect(0, 0, w, h); c.fillStyle = '#7fb0d8'; c.fillRect(16, 16, w - 32, 210); c.fillStyle = '#2f5a3a'; c.fillRect(16, 130, w - 32, 96); c.fillStyle = '#8a5a3a'; c.fillRect(150, 110, 70, 50); c.fillStyle = '#5a3a2a'; c.beginPath(); c.moveTo(140, 112); c.lineTo(185, 85); c.lineTo(230, 112); c.fill(); c.fillStyle = '#222'; c.font = '700 30px Caveat'; c.fillText('the cabin ♥', 60, 270); });
+    const pm = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.19), std('#fff', { map: pol })); pm.position.set(...H(6.1, 1.35, -3.62)); home.add(pm);
+    home.userData = { sunIn, inFill, gl, pack, bike, note };
+  }
+  V3S.home = { home, H };
+
+  // ---------- characters ----------
+  STYLE.rose = { body: '#efe7d4', line: '#141418', mark: 'hair', hairColor: '#6b3a22', shirt: '#e0b040', pants: '#3f5f8a' };
+  STYLE.nurse = { body: '#e8dfcc', line: '#141418', mark: 'hair', hairColor: '#2b2420', gown: '#4f9ea0' };
+  STYLE.soldier = { body: '#d9d2c0', line: '#141418', mark: 'helmet', mask: '#3a4630', shirt: '#5d6e47', pants: '#55663f' };
+  STYLE.patientX = { body: '#e3dccb', line: '#141418', mark: 'none', gown: '#9cc3c9' };
+  STYLE.staffX = { body: '#ddd5c4', line: '#141418', mark: 'none', gown: '#4f9ea0' };
+  STYLE.civil = { body: '#e3dccb', line: '#141418', mark: 'none', shirt: '#6b5a7a', pants: '#3a3a3a' };
+  V3S.rose = new Figure(STYLE.rose); V3S.nurse = new Figure(STYLE.nurse);
+  V3S.soldiers = [...Array(8)].map(() => new Figure(STYLE.soldier));
+  V3S.crowd = [STYLE.patientX, STYLE.staffX, STYLE.patientX, STYLE.civil, STYLE.staffX].map(s => new Figure(s));
+  const extra = [V3S.rose, V3S.nurse, ...V3S.soldiers, ...V3S.crowd];
+  extra.forEach(f => { scene.add(f.mesh); f.mesh.rotation.order = 'YXZ'; const set = f.set.bind(f); f.set = (p, at, cam, hi) => { f._head = solve(p).head; return set(p, at, cam, hi); }; FIGS.push(f); });
+  MOODS.red = { bg: '#120404', fog: '#160505', fn: 30, ff: 300, sky: '#ff4a3a', gr: '#200808', hi: 0.35, sun: '#ff3a2a', si: 0.25, ex: 1.25 };
+  MOODS.burn = { bg: '#3a2228', fog: '#4a2a26', fn: 60, ff: 460, sky: '#ffb080', gr: '#3a2a26', hi: 1.15, sun: '#ffb27a', si: 1.6, ex: 1.3 };
+  MOODS.predawn = { bg: '#2c3048', fog: '#3a3e56', fn: 50, ff: 420, sky: '#9aa6d8', gr: '#1e2230', hi: 0.75, sun: '#c9b4d8', si: 0.7, ex: 1.15 };
+}
+// per-frame v3 state (called from applyState)
+function applyV3(t) {
+  if (!V3) return;
+  const W = V3S.ward, O = V3S.out, Rv = V3S.river, Sb = V3S.sub, Hm = V3S.home;
+  const fl = (f, seed) => 0.75 + 0.25 * noise(t, f, seed);
+  W.redFix.material.emissiveIntensity = ST.red ? 3 : 0;
+  W.redLight.intensity = ST.red ? 5 * (ST.red || 1) : 0; W.redLight2.intensity = ST.red ? 2.2 : 0;
+  W.fireGlow.intensity = ST.fireGlow ? 9 * fl(3, 7) * ST.fireGlow : 0;
+  W.flash.intensity = ST.flash ? (noise(t, 14, 3) > 0.55 ? 40 : 0) : 0;
+  W.mess3.visible = !!ST.mess3; W.vchair.visible = ST.set === 'ward'; W.scarf.visible = ST.scarf !== false; W.duffel.visible = ST.bag !== false;
+  if (ST.set === 'ward' && (ST.fireGlow || ST.mood === 'red' || ST.mood === 'burn')) backdrop.material.map = W.skyFire;
+  O.army.visible = !!ST.army; if (ST.army) ambulanceGrp.visible = false;
+  O.barrels.forEach((b, i) => { b.scale.y = 0.8 + 0.3 * noise(t, 9, i); });
+  O.barrelLights.forEach((l, i) => { l.intensity = ST.army ? 26 * fl(8, i) : 0; });
+  O.burns.forEach((b, i) => { b.material.opacity = 0.75 + 0.25 * noise(t, 5, i + 3); });
+  O.burnLight.intensity = ST.army ? 60 * fl(4, 2) : 0;
+  O.tanks.forEach((p, i) => { const tr = ST.tanks3 && ST.tanks3[i]; p.visible = !!tr; if (tr) { p.position.set(...tr[0]); p.rotation.y = tr[1]; p.userData.tur.rotation.y = tr[3] || 0; const on = tr[2] ? 3 : 0; p.userData.hl.emissiveIntensity = on; p.userData.beam.intensity = tr[2] ? 80 : 0; } });
+  O.atrucks.forEach((p, i) => { const tr = ST.atr && ST.atr[i]; p.visible = !!tr; if (tr) { p.position.set(...tr[0]); p.rotation.y = tr[1]; p.userData.hl.emissiveIntensity = tr[2] ? 3 : 0; p.userData.beam.intensity = tr[2] ? 60 : 0; } });
+  if (ST.search) { const tk = O.atrucks[0], sl = tk.userData.search; tk.updateMatrixWorld(true); sl.intensity = 900; sl.target.position.set(...ST.search); tk.worldToLocal(sl.target.position); sl.target.updateMatrixWorld();
+    const src = new THREE.Vector3(); sl.getWorldPosition(src); O.cone3.visible = true; O.cone3.position.copy(src); O.cone3.lookAt(new THREE.Vector3(...ST.search)); O.cone3.rotateX(-Math.PI / 2); }
+  else { O.atrucks[0].userData.search.intensity = 0; O.cone3.visible = false; }
+  // river base
+  Rv.baseTanks.forEach(tk => { tk.visible = ST.set === 'river'; });
+  Rv.baseLights.forEach(l => { l.intensity = ST.set === 'river' ? (ST.mood === 'night' ? 500 : 120) : 0; }); Rv.floodGlow.forEach(m => { m.material.emissiveIntensity = ST.set === 'river' ? 3 : 0; });
+  Rv.bridgeBunker.visible = ST.set === 'river';
+  const bt = ST.btruck; Rv.baseTruck.visible = !!bt; if (bt) { Rv.baseTruck.position.set(...bt[0]); Rv.baseTruck.rotation.y = bt[1]; Rv.baseTruck.userData.hl.emissiveIntensity = 3; }
+  // drain torch through the grate
+  V3S.drainTorch.intensity = ST.grateTorch ? 60 : 0; if (ST.grateTorch) { V3S.drainTorch.position.set(ST.grateTorch[0], 4.2, DZ); V3S.drainTorch.target.position.set(ST.grateTorch[0] + 0.3, 0, DZ + ST.grateTorch[1]); V3S.drainTorch.target.updateMatrixWorld(); }
+  // suburbs + home
+  Sb.sub.visible = ST.set === 'sub'; Hm.home.visible = ST.set === 'home';
+  Sb.subFire.intensity = ST.set === 'sub' ? 14 * fl(7, 4) : 0;
+  Sb.sweep.rotation.z = 0.35 * Math.sin(t * 0.6); Sb.sweep.visible = ST.mood === 'night' || ST.mood === 'predawn';
+  const hu = Hm.home.userData; hu.sunIn.intensity = ST.set === 'home' ? (ST.mood === 'night' ? 0 : ST.mood === 'predawn' ? 60 : ST.mood === 'day' ? 90 : 160) : 0;
+  hu.inFill.intensity = ST.set === 'home' ? (ST.mood === 'night' ? 1.2 : 3) : 0; hu.gl.intensity = ST.set === 'home' ? 2 : 0;
+}
+// sets for v3 shots
+const sub3 = (mood = 'predawn') => { ST.set = 'sub'; ST.mood = mood; };
+const home3 = (mood = 'morning') => { ST.set = 'home'; ST.mood = mood; };
+const army3 = (mood = 'burn') => { ST.set = 'outside'; ST.mood = mood; ST.army = true; ST.smoke = true; };
+const wardRed = () => { ST.set = 'ward'; ST.mood = 'red'; ST.lamp = 0; ST.red = 1; ST.mess3 = true; };
+const wardFire = (mood = 'night') => { ST.set = 'ward'; ST.mood = mood; ST.lamp = 0; ST.fireGlow = 1; ST.mess3 = true; };
+// soldier helpers: walking squad, standing guard
+function squad(s, n, from, dir, d, o = {}) {
+  for (let i = 0; i < n; i++) {
+    const at = [from[0] - dir[0] * i * 1.6 + (i % 2) * dir[1] * 0.7, from[1] || 0, from[2] - dir[1] * i * 1.6 - (i % 2) * dir[0] * 0.7];
+    const fig = V3S.soldiers[(o.k || 0) + i], dd = d + i * 0.37;
+    const p = walk(dd, sgn(screenSide([at[0] + dir[0] * d, 0, at[2] + dir[1] * d], dir)), { lean: 0.08 });
+    const f = p.facing; fig.set({ ...p, rifle: true, handR: [0.3 * f, 1.0], handL: [0.5 * f, 1.15], armBendL: -f, armBendR: -f }, [at[0] + dir[0] * d, at[1], at[2] + dir[1] * d], camera, o.hires ?? i < 2);
+  }
+}
+function guard(i, at, toward, o = {}) {
+  const f = toward ? sgn(screenSide(at, [toward[0] - at[0], toward[2] - at[2]])) : (o.facing ?? 1);
+  V3S.soldiers[i].set({ ...stand({ facing: f, look: [f, o.lookY || 0] }), rifle: true, handR: [0.25 * f, 0.98], handL: [0.48 * f, 1.15], armBendL: -f, armBendR: -f, ...o.p }, at, camera, o.hires ?? true);
+}
+// eyelids over the frame (fever dream): k 0 open .. 1 shut
+function lids(k) {
+  if (k <= 0.001) return; k = clamp(k);
+  ctx.save(); ctx.fillStyle = '#050304';
+  const h = OUT_H / 2 * k + 6;
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(OUT_W, 0); ctx.lineTo(OUT_W, h * 0.8); ctx.quadraticCurveTo(OUT_W / 2, h * 1.45, 0, h * 0.8); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(0, OUT_H); ctx.lineTo(OUT_W, OUT_H); ctx.lineTo(OUT_W, OUT_H - h * 0.8); ctx.quadraticCurveTo(OUT_W / 2, OUT_H - h * 1.45, 0, OUT_H - h * 0.8); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+// looking out through the ward window (dark frame, a crack, dirty glass)
+function winFrame() {
+  ctx.save(); ctx.fillStyle = '#1a1c1e';
+  ctx.beginPath(); ctx.rect(0, 0, OUT_W, OUT_H); ctx.rect(70, 60, OUT_W - 140, OUT_H - 120); ctx.fill('evenodd');
+  ctx.fillRect(OUT_W / 2 - 14, 60, 28, OUT_H - 120);
+  ctx.strokeStyle = '#3a3e42'; ctx.lineWidth = 10; ctx.strokeRect(70, 60, OUT_W - 140, OUT_H - 120);
+  ctx.strokeStyle = 'rgba(220,230,235,0.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1500, 60); ctx.lineTo(1380, 260); ctx.lineTo(1450, 420); ctx.moveTo(1380, 260); ctx.lineTo(1240, 330); ctx.stroke();
+  const gr = ctx.createLinearGradient(0, 0, OUT_W, OUT_H); gr.addColorStop(0, 'rgba(255,255,255,0.05)'); gr.addColorStop(0.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0.04)'); ctx.fillStyle = gr; ctx.fillRect(70, 60, OUT_W - 140, OUT_H - 120);
+  ctx.restore();
+}
+// the survival-trick tag (top right, no numbers)
+function trickTag(line, t) {
+  const a = clamp((t - line.start + 0.2) / 0.25) * clamp((line.end + 0.6 - t) / 0.3);
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; const k = back(clamp((t - line.start + 0.2) / 0.3));
+  ctx.translate(OUT_W - 90, 70); ctx.scale(k, k);
+  ctx.font = '900 34px Montserrat'; const w = ctx.measureText('SURVIVAL TRICK').width + 90;
+  ctx.fillStyle = '#ffd23a'; rr(-w, 0, w, 64, 32); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('SURVIVAL TRICK', -w + 64, 34);
+  ctx.beginPath(); ctx.arc(-w + 34, 32, 14, 0, 7); ctx.fillStyle = '#e0302a'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
+}
+// handwriting helper for inserts
+function hand(g, lines, x, y, size = 64, col = '#1d3f9a', lh = 1.25, upto = 1) {
+  const total = lines.join('').length; let n = Math.floor(total * clamp(upto));
+  lines.forEach((l, i) => { const s = l.slice(0, Math.max(0, n)); n -= l.length; T(g, s, x, y + i * size * lh, `700 ${size}px Caveat`, col, 'left'); });
+}
+const V3_RED = { 'COLD OPEN': 0.3, 'DAY 1': 0.34, 'DAY 2': 0.42, 'DAY 3': 0.46 };
+const v3shots = !V3 ? {} : {
+  // ===== COLD OPEN =====
+  rose_bed(s) { ST.set = 'ward'; ST.mood = 'morning'; ST.lamp = 0.8;
+    move(s, [-0.9, 1.35, 0.4], [-1.2, 1.3, 0.1], [[-2.6, 0.95, -2.5], [-2.7, 0.95, -2.6]], [42, 36], 0.003);
+    inBed(s, s.u > 0.15 ? 'half' : 'closed', [0.4, 0.4]);
+    V3S.rose.set({ ...sit({ facing: 0, look: [0, -0.3], handL: [-0.12, 0.62], handR: [0.18, 0.66] }), headTilt: 0.12 }, [-2.55, 0, -3.0], camera, true);
+    ST.scarf = false;
+    return { tint: 0.95, lids: s.u < 0.15 ? 1 - s.u / 0.15 : s.u > 0.85 ? (s.u - 0.85) / 0.15 : 0.12 + 0.05 * Math.sin(s.t * 2), blur: 1 };
+  },
+  blink_black(s) { ST.set = 'ward'; ST.mood = 'day'; ST.lamp = 0.7 + 0.3 * (noise(s.t, 9, 2) > 0.2 ? 1 : 0.2);
+    setCam([-0.9, 1.3, 0.1], [-2.7, 0.95, -2.6], 36, s.t, 0.004);
+    inBed(s, 'half', [0.4, 0.4]); ST.scarf = true;
+    const k = s.u < 0.5 ? 1 : 1 - (s.u - 0.5) / 0.5;
+    return { lids: k, tint: 0.95 };
+  },
+  panic_ward(s) { corrDay(); ST.doorsOpen = 'some'; ST.corrLamp = 0.6 * (noise(s.t, 11, 4) > -0.3 ? 1 : 0.15);
+    setCam([-7, 1.4, CZ + 0.9], [5, 1.1, CZ - 0.2], 50, s.t, 0.02);
+    const xs = [7, 10, 5.5, 12.5, 9];
+    V3S.crowd.forEach((f, i) => { const x = xs[i] - s.tl * (2.4 + i * 0.25); f.set(run(s.tl * (12 + i), sgn(screenSide([x, 0, CZ], [-1, 0]))), [x, 0, CZ + [-0.4, 0.3, 0.6, -0.2, 0.1][i]], camera, i < 2); });
+    return { tint: 0.95, lids: 0.18 + 0.08 * Math.sin(s.t * 3) };
+  },
+  nurse_bed(s) { ST.set = 'ward'; ST.mood = 'day'; ST.lamp = noise(s.t, 8, 3) > -0.4 ? 0.8 : 0.1; ST.door = -1.2;
+    move(s, [1.3, 1.35, 1.5], [1.0, 1.3, 1.3], [-2.0, 1.0, -1.7], [54, 50], 0.006);
+    inBed(s, 'half', [1, 0.2]);
+    const tk = talk(s);
+    V3S.nurse.set({ ...stand({ facing: -1, look: [-1, -0.3], handL: [-0.45, 0.95 + 0.04 * tk], handR: [-0.3, 0.85] }), lean: -0.12 }, [-1.5, 0, -1.25], camera, true);
+    return { tint: 0.95, lids: 0.2 };
+  },
+  lights_out(s) { ST.set = 'ward'; ST.mood = s.u < 0.45 ? 'day' : 'night'; ST.lamp = s.u < 0.45 ? 0.8 : 0; ST.door = s.u < 0.45 ? -1.2 : -1.2 * (1 - eio((s.u - 0.45) / 0.25));
+    setCam([-2.4, 1.1, -1.6], [4.0, 1.1, 1.0], 46, s.t, 0.004);
+    if (s.u < 0.6) walker(V3S.nurse, [1.8, 0, 0.5], [1, 0.35], s.tl * 1.4, { hires: true });
+    return { tint: s.u < 0.45 ? 0.95 : lerp(0.6, 0.0, clamp((s.u - 0.7) / 0.3)), lids: clamp((s.u - 0.75) / 0.25) };
+  },
+  title_card(s) { wardRed(); ST.mood = 'night'; ST.red = 0; ST.mess3 = false;
+    move(s, [-0.8, 1.7, 2.6], [-1.1, 1.65, 2.2], [-2.5, 1.0, -2.2], [44, 42]);
+    inBed(s, 'closed');
+    return { title: 'TEN DAYS DARK', tint: 0.5 };
+  },
+  // ===== DAY 1: RED LIGHT =====
+  red_lights(s) { wardRed();
+    move(s, [1.2, 1.9, 1.2], [0.6, 1.7, 0.6], [[-1.6, 0.8, -1.8], [-2.2, 0.8, -2.1]], [52, 46], 0.004);
+    inBed(s, s.u > 0.4 ? 'half' : 'closed');
+    return { lids: clamp(0.6 - s.u * 1.2) };
+  },
+  room_mess(s) { wardRed();
+    move(s, [1.4, 0.45, 0.9], [1.0, 0.4, 0.6], [[-0.6, 0.15, -1.2], [-0.2, 0.3, -1.0]], [48, 44], 0.004);
+    return { tint: 1 };
+  },
+  gunshots(s) { wardRed(); ST.flash = 1; ST.fireGlow = 0.4;
+    setCam([1.6, 1.4, 1.4], [-0.9, 1.1, -2.6], 52, s.t, noise(s.t, 14, 3) > 0.55 ? 0.03 : 0.006);
+    sitBed(s, { facing: 1, eyes: 'wide', look: [1, 0.3], lean: -0.2, handL: [0.1, 0.25], handR: [0.2, 0.3] });
+    return { tint: 1 };
+  },
+  fever_spin(s) { wardRed(); const a = s.tl * 0.6;
+    setCam([-2.3 + Math.cos(a) * 1.4, 2.1 + 0.2 * Math.sin(s.t * 2), -2.2 + Math.sin(a) * 1.4 + 0.8], [-2.3, 0.7, -2.2], 46 + 6 * Math.sin(s.t * 3), s.t, 0.02);
+    inBed(s, 'half', [0, 0.6]);
+    return { tint: lerp(1, 0.3, s.u), blur: 1, lids: clamp((s.u - 0.55) / 0.4) };
+  },
+  // ===== DAY 2: THE FEVER =====
+  silent_dark(s) { wardFire();
+    move(s, [-1.6, 1.0, -1.0], [-1.4, 1.1, -1.1], [[0, 2.8, -1.5], [1.4, 1.6, -3.5]], [54, 48], 0.003);
+    inBed(s, 'half', [0.5, 0.8]);
+    return { lids: clamp(0.5 - s.u) };
+  },
+  sit_up(s) { wardFire();
+    move(s, [-1.0, 1.4, 0.8], [-1.3, 1.35, 0.5], [-2.8, 1.1, -2.1], [42, 38], 0.008);
+    const k = eio(clamp(s.u * 1.5));
+    sitBed(s, { facing: 1, eyes: 'half', lean: lerp(0.5, -0.05, k), headTilt: 0.25, handL: [0.05, lerp(0.3, 0.98, k)], handR: [0.35, 0.3] });
+    return { tint: 1, blur: s.u < 0.5 ? 1 : 0 };
+  },
+  leg_reveal(s) { wardFire();
+    move(s, [-1.4, 1.55, 0.6], [-1.9, 1.45, 0.1], [[-2.6, 1.15, -2.2], [-2.5, 1.05, -2.2]], [40, 36], 0.003);
+    sitBed(s, { facing: 1, eyes: 'wide', look: [0.6, -0.8], lean: 0.22, headTilt: 0.3, handL: [0.3, 0.42], handR: [0.42, 0.36] });
+  },
+  pen_trick(s) { return ins(s, g => legArt(g, { red: 0.42, open: true, pen: s.u > 0.4 ? 0.42 : null, penLabel: 'DAY 2', hand: [1070 + 30 * Math.sin(s.t * 8) * (s.u < 0.5), 520] }), { mood: 'night', tint: 0.9 }); },
+  crawl_food(s) { wardFire(); const d = Math.min(s.tl * 0.3, 1.1);
+    move(s, [1.8, 1.0, 1.4], [1.6, 0.95, 1.2], [[-1.0, 0.4, -1.1], [-0.6, 0.4, -1.1]], [46, 44], 0.004);
+    const at = [-1.7 + d, 0, -1.0], f = sgn(screenSide(at, [1, 0])), ph = Math.sin(s.tl * 4);
+    ME.set({ ...legOut({ eyes: 'half', lean: 0.35, look: [f, -0.5], handL: [0.55 * f, 0.08 + 0.1 * Math.max(0, ph)], handR: [-0.15 * f, 0.08] }), facing: f, redLine: V3_RED['DAY 2'] }, at, camera, true);
+  },
+  phone_dead(s) { return ins(s, g => { bg(g, 'floor');
+      g.save(); g.translate(900, 560); g.rotate(-0.12);
+      R(g, -230, -420, 460, 840, '#141518', 60, 12); R(g, -205, -380, 410, 760, '#050506', 30, 0);
+      g.strokeStyle = 'rgba(200,210,220,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-180, -300); g.lineTo(-40, -100); g.lineTo(-120, 120); g.stroke(); // a crack
+      g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.moveTo(-205, -380); g.lineTo(60, -380); g.lineTo(-205, 200); g.fill();
+      R(g, 228, -200, 20, 120, '#2a2b2e', 6, 4); // power button
+      g.restore();
+      const press = Math.sin(s.t * 7) > 0 && s.u < 0.8;
+      g.strokeStyle = ink; g.lineWidth = 70; g.beginPath(); g.moveTo(1500, 1100); g.lineTo(press ? 1185 : 1215, 470); g.stroke(); g.lineWidth = 52; g.strokeStyle = '#efe7d4'; g.stroke();
+      T(g, 'NO SIGNAL · NO POWER · NOTHING', 900, 1010, '800 40px "JetBrains Mono"', 'rgba(255,255,255,0.0)');
+    }, { mood: 'night', tint: 0.85 }); },
+  rose_real(s) { wardFire();
+    move(s, [-1.0, 1.25, 0.2], [-1.3, 1.2, 0.0], [[-2.6, 0.9, -3.0], [-2.6, 0.85, -3.1]], [40, 30], 0.003);
+    const on = s.u < 0.3 && Math.sin(s.t * 40) > -0.6;
+    if (on) V3S.rose.set({ ...sit({ facing: 0, look: [0, -0.2], handL: [-0.12, 0.62], handR: [0.18, 0.66] }), headTilt: 0.12 }, [-2.55, 0, -3.0], camera, true);
+    sitBed(s, { facing: -1, eyes: 'wide', look: [-1, -0.1], at: [-2.2, 0.64, -2.1], handL: [-0.3, 0.35], handR: [-0.2, 0.3] });
+    return { tint: on ? 1.1 : 0.95, blur: on ? 1 : 0 };
+  },
+  // ===== DAY 3: THE SOLDIERS =====
+  stand_up(s) { wardFire('dusk'); ST.mood = 'dusk';
+    move(s, [0.8, 1.3, 0.7], [0.5, 1.35, 0.5], [-1.5, 1.0, -1.6], [46, 44], 0.006);
+    const k = eio(clamp(s.u * 1.4)), wob = 0.06 * Math.sin(s.t * 3);
+    ME.set({ ...stand({ facing: -1, eyes: 'half', look: [-0.6, -0.2], handL: [-0.45, lerp(0.6, 0.72, k)], handR: [-0.2, 0.6] }), hip: [0, lerp(0.55, 0.93, k)], lean: -0.25 * (1 - k) + wob, redLine: V3_RED['DAY 3'] }, [-1.0, 0, -1.4], camera, true);
+  },
+  window_city(s) { army3();
+    move(s, P(3.2, 12.6, -9.3), P(2.6, 12.55, -9.3), [P(-8, 3, 26), P(-14, 3.5, 28)], [56, 52], 0.002);
+    return { win: true };
+  },
+  cars_dead(s) { army3();
+    move(s, P(-4, 12.4, -9.4), P(-5, 12.4, -9.4), [P(-34, 0.6, 25.5), P(-22, 0.6, 26)], [30, 26], 0.002);
+    return { win: true };
+  },
+  tanks(s) { army3(); const x = -36 + s.tl * 3.2;
+    move(s, P(-2, 12.4, -9.4), P(-3, 12.4, -9.4), [P(x - 3, 1.5, 24.5), P(x - 1, 1.5, 24.5)], [22, 20], 0.002);
+    ST.tanks3 = [[P(x, 0, 25.6), Math.PI / 2, true, 0.3 * Math.sin(s.t * 0.4)]];
+    squad(s, 4, P(-41, 0, 23.4), [1, 0], s.tl * 3.2, { k: 0, hires: false });
+    return { win: true };
+  },
+  bunkers(s) { army3();
+    move(s, P(-26, 12.4, -9.4), P(-28, 12.4, -9.4), [P(-37, 1.0, 31), P(-46, 1.0, 31)], [26, 24], 0.002);
+    guard(0, P(-35.3, 0.15, 32.0), P(-35, 0, 20), { hires: false }); guard(1, P(-37.0, 0.15, 33.1), P(-60, 0, 26), { hires: false });
+    const k = clamp(s.u * 1.3);
+    guard(2, P(-51.2, 0.15, 31.8), P(-51, 0, 34), { hires: false, p: { lean: k > 0.5 ? -0.25 : 0 } }); guard(3, P(-49.6, 0.15, 30.9), P(-40, 0, 26), { hires: false });
+    return { win: true };
+  },
+  soldiers_hospital(s) { army3();
+    move(s, P(5, 9.6, -9.4), P(5.3, 9.5, -9.2), [P(-1.5, 0.5, 6.5), P(-1.5, 0.5, 4)], [50, 46], 0.002);
+    squad(s, 5, P(-1.5, 0, 8 - 0), [0, -1], s.tl * 1.6, { k: 0, hires: false });
+    guard(6, P(4.5, 0, -3.5), P(0, 0, 12), { hires: false });
+    return { win: true };
+  },
+  four_floors(s) { wardFire('burn');
+    move(s, [3.4, 1.55, -0.6], [3.2, 1.5, -0.9], [1.6, 1.25, -2.9], [46, 40], 0.003);
+    ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, -0.6], handL: [-0.3, 1.05], handR: [0.3, 1.05] }), redLine: V3_RED['DAY 3'] }, [1.6, 0, -2.9], camera, true);
+    return { tint: 1 };
+  },
+  rose_bag(s) { return ins(s, g => { bg(g, 'floor');
+      R(g, 160, 260, 1480, 640, '#2c3e5c', 160, 12); R(g, 260, 330, 1280, 500, '#1f2c42', 120, 0);
+      g.save(); g.translate(560, 560); g.rotate(-0.1); R(g, -240, -170, 480, 340, '#3f5f8a', 30, 8); g.fillStyle = '#2f4a6e'; for (let i = -1; i <= 1; i++) g.fillRect(-220 + 0, i * 70 - 6, 440, 8); T(g, 'JEANS', 0, 0, '900 40px Montserrat', 'rgba(255,255,255,0.0)'); g.restore();
+      g.save(); g.translate(990, 600); g.rotate(0.08); R(g, -230, -180, 460, 360, '#a8342c', 30, 8); g.strokeStyle = '#5e1b17'; g.lineWidth = 14; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(-230 + i * 0 + (i + 3) * 70, -180); g.lineTo(-230 + (i + 3) * 70, 180); g.stroke(); g.beginPath(); g.moveTo(-230, i * 55); g.lineTo(230, i * 55); g.stroke(); } g.restore();
+      const k = eout(clamp((s.u - 0.15) / 0.4));
+      g.save(); g.translate(1330, lerp(820, 470, k)); g.rotate(-0.25 + 0.25 * k); g.fillStyle = '#1f5fbf'; g.beginPath(); g.arc(0, 0, 150, Math.PI, 0); g.closePath(); g.fill(); g.lineWidth = 10; g.strokeStyle = ink; g.stroke(); g.fillStyle = '#17478f'; g.beginPath(); g.ellipse(140, 6, 130, 34, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+    }, { mood: 'dusk', tint: 0.9 }); },
+  boots_stairs(s) { corrNight(); ST.corrLamp = 0.1; ST.doorsOpen = s.u > 0.5 ? 'some' : 0;
+    setCam([3.0, 1.3, CZ + 1.05], [-6, 1.2, CZ], 44, s.t, 0.006);
+    const x = -14 + s.tl * 1.4;
+    ST.torch = [[x + 0.8, 1.5, CZ + 0.2], [x + 8, 0.9, CZ]];
+    squad(s, 3, [x, 0, CZ], [1, 0], 0, { k: 0, hires: true });
+    return { tint: 0.95 };
+  },
+  back_stairs(s) { riv('night'); ST.sunAt = STAIR; ST.hospStair = true;
+    move(s, SW(-0.2, 3.2, 2.9), SW(-0.4, 3.0, 2.8), [SW(1.1, 2.6, 0.6), SW(1.1, 2.3, 0.0)], [60, 54], 0.01);
+    const z = -1.0 + s.u * 2.6, at = SW(1.1, 3.7 - 0.6 * clamp(z + 1.05, 0, 2.7), z), d = sgn(screenSide(at, [0, 1]));
+    const p = walk(s.u * 3.0, d, { lean: 0.12 }); p.hip[1] -= 0.04 * Math.abs(Math.sin(s.u * 14));
+    ME.set({ ...p, handL: [0.5 * d, 0.95], armBendL: -d, eyes: 'wide' }, at, camera, true);
+    return { tint: 0.85 };
+  },
+  loading_dock(s) { army3('burn'); ST.army = true;
+    const d = s.tl * 0.9;
+    setCam(P(11.6, 1.6, -35.6), P(8.6, 1.1, -30.2), 50, s.t, 0.005); ST.torch = [P(6.5, 3.2, -29), P(9.4, 0, -31)];
+    walker(ME, P(9.4, 0, -30.6), [0.55, -0.83], d, { hires: true, lean: 0.14 });
+    return { tint: 0.95 };
+  },
+  home_goal(s) { return ins(s, g => { bg(g, 'dark');
+      g.strokeStyle = 'rgba(120,140,160,0.25)'; g.lineWidth = 2; for (let x = 200; x < 1700; x += 60) { g.beginPath(); g.moveTo(x, 120); g.lineTo(x, 1000); g.stroke(); } for (let y = 120; y < 1000; y += 60) { g.beginPath(); g.moveTo(200, y); g.lineTo(1650, y); g.stroke(); }
+      g.fillStyle = '#2f6280'; g.beginPath(); g.moveTo(200, 560); g.bezierCurveTo(600, 480, 1100, 660, 1650, 560); g.lineTo(1650, 640); g.bezierCurveTo(1100, 740, 600, 560, 200, 640); g.fill();
+      for (const [x, y] of [[520, 330], [760, 420], [380, 800], [1300, 300]]) { g.fillStyle = 'rgba(255,120,40,0.5)'; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); }
+      g.fillStyle = '#e8e2cf'; g.font = '800 36px "JetBrains Mono"'; g.textAlign = 'left';
+      R(g, 330, 240, 70, 70, '#c4231a', 10, 6); T(g, 'H', 365, 277, '900 44px Montserrat', '#fff'); T(g, 'HOSPITAL', 420, 277, '800 36px "JetBrains Mono"', '#e8e2cf', 'left');
+      R(g, 1330, 820, 80, 70, '#2f5a8a', 10, 6); T(g, 'HOME', 1430, 857, '800 40px "JetBrains Mono"', YELLOW, 'left');
+      const k = eio(clamp(s.u * 1.2)); const pts = [[365, 310], [420, 470], [700, 520], [980, 640], [1120, 700], [1250, 800], [1370, 840]];
+      g.strokeStyle = YELLOW; g.lineWidth = 12; g.setLineDash([28, 22]); g.beginPath(); g.moveTo(...pts[0]);
+      const n = (pts.length - 1) * k; for (let i = 1; i <= Math.ceil(n); i++) { const a = pts[i - 1], b = pts[i], f = Math.min(1, n - (i - 1)); g.lineTo(lerp(a[0], b[0], f), lerp(a[1], b[1], f)); } g.stroke(); g.setLineDash([]);
+      T(g, 'THE RIVER', 1500, 520, '800 32px "JetBrains Mono"', '#8fc1e0');
+      T(g, '12 MILES', 900, 860, '900 64px Montserrat', '#fff');
+    }, { mood: 'night', push: 1.12 }); },
+  // ===== DAY 4: NIGHT ONLY =====
+  day_hide(s) { street('day'); ST.army = true; ST.cap = false; const x = 40 - s.tl * 4;
+    ST.tanks3 = [[P(x, 0, 25.8), -Math.PI / 2, false, 0]];
+    setCam(P(9.0, 1.3, 39.0), P(14, 1.0, 26), 52, s.t, 0.004);
+    ME.set({ ...crouch({ facing: 1, eyes: 'wide', look: [0.6, 0.2] }), hip: [0, 0.5] }, P(10.4, 0.05, 36.6), camera, true);
+    return { tint: 0.9 };
+  },
+  night_eyes(s) { return ins(s, g => { bg(g, 'dark');
+      const k = eio(clamp((s.u - 0.2) / 0.5));
+      // a soldier at the end of a dark street: faint when looked at directly, clearer from the side
+      g.fillStyle = '#0b0d12'; g.fillRect(150, 150, 1500, 820);
+      const vis = lerp(0.12, 0.75, k);
+      g.save(); g.globalAlpha = vis; g.strokeStyle = '#8a9aa8'; g.lineWidth = 16; g.lineCap = 'round';
+      g.beginPath(); g.arc(900, 420, 40, 0, 7); g.stroke(); g.beginPath(); g.moveTo(900, 460); g.lineTo(900, 600); g.moveTo(900, 600); g.lineTo(860, 720); g.moveTo(900, 600); g.lineTo(940, 720); g.moveTo(900, 500); g.lineTo(850, 570); g.moveTo(900, 500); g.lineTo(960, 560); g.stroke(); g.restore();
+      const ex = lerp(900, 640, k); // where you look
+      g.strokeStyle = YELLOW; g.lineWidth = 8; g.beginPath(); g.ellipse(ex, 870, 80, 44, 0, 0, 7); g.stroke(); g.fillStyle = YELLOW; g.beginPath(); g.arc(ex, 870, 20, 0, 7); g.fill();
+      g.setLineDash([20, 16]); g.beginPath(); g.moveTo(ex, 820); g.lineTo(ex + (900 - ex) * 0.2, 470); g.stroke(); g.setLineDash([]);
+      T(g, k > 0.5 ? 'LOOK BESIDE IT' : 'LOOK STRAIGHT AT IT', 1300, 240, '900 48px Montserrat', k > 0.5 ? GREEN : '#ff6a5a');
+    }, { mood: 'night', tint: 0.95 }); },
+  freeze(s) { army3('night'); const sx = lerp(-40, -18, esin(s.u));
+    ST.atr = [[P(-12, 0, 25.5), -Math.PI / 2 + 0.1, true]]; ST.search = P(sx, 0.5, 32.4);
+    setCam(P(-31, 1.3, 26.5), P(-29, 1.2, 32.4), 46, s.t, 0.003);
+    ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0.3, 0], handL: [-0.3, 0.6], handR: [0.3, 0.6] }), lean: 0 }, P(-29, 0.15, 32.6), camera, true);
+    return { tint: 1 };
+  },
+  x_doors(s) { army3('night'); const d = s.tl * 0.8;
+    setCam(P(-49.2, 1.4, 28.0), P(-51.5, 1.3, 32.9), 44, s.t, 0.004);
+    walker(ME, P(-49.5, 0.15, 31.6), [-0.3, 0.6], Math.min(d, 1.6), { hires: true, lean: 0.12 });
+    return { tint: 1 };
+  },
+  // ===== DAY 5: THE BASE =====
+  base_park(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; ST.gate = 0;
+    move(s, WIN_OUT, WIN_OUT, [Q(40, 2, 150), Q(42, 2, 150)], [30, 26], 0.002);
+    for (let i = 0; i < 4; i++) guard(i, Q(35 + i * 3.2, 0.3, 146.5 - (i % 2) * 1.5), Q(40, 0, 120), { hires: false });
+    return { tint: 0.95 };
+  },
+  trucks_people(s) { riv('morning'); ST.sunAt = GATE; ST.sunDir = FORD_SUN; const z = 128 + s.u * 20;
+    move(s, WIN_OUT, WIN_OUT, [Q(41, 1.5, z + 4), Q(41, 1.5, z + 6)], [30, 28], 0.002);
+    ST.btruck = [Q(41.5, 0.3, z), 0]; ST.gate = eio(clamp((s.u - 0.35) * 2.5)) * (1 - eio(clamp((s.u - 0.85) * 6)));
+    for (let i = 0; i < 2; i++) guard(i, Q(36 + i * 8, 0.3, 147), Q(40, 0, 120), { hires: false });
+    const civ = [V3S.crowd[3], V3S.crowd[0]]; civ.forEach((f, i) => f.set(stand({ facing: 0, eyes: 'wide' }), Q(41.1 + i * 0.7, 1.1, z - 3.2), camera, false));
+    return { tint: 0.95 };
+  },
+  honey_wound(s) { return ins(s, g => { legArt(g, { red: 0.46, open: true, pen: 0.42, penLabel: 'DAY 2' });
+      g.save(); g.translate(1350, 300); R(g, -120, -170, 240, 300, 'rgba(230,160,40,0.95)', 40, 10); R(g, -110, -220, 220, 70, '#f4f1e8', 14, 8); T(g, 'HONEY', 0, -20, '900 46px Montserrat', '#5a3a10'); g.restore();
+      const k = clamp((s.u - 0.3) * 2); g.fillStyle = `rgba(230,160,40,${0.7 * k})`; g.beginPath(); g.ellipse(620, 566, 110 * k + 1, 50 * k + 1, 0, 0, 7); g.fill();
+    }, { mood: 'day' }); },
+  // ===== DAY 6: THE DRAIN =====
+  engines_close(s) { army3('night'); const x = -70 + s.tl * 4;
+    ST.tanks3 = [[P(x, 0, 25.5), Math.PI / 2, true, 0]];
+    setCam(P(-12, 0.5, 30.6), P(-30, 1.2, 25.5), 40, s.t, 0.01);
+    ME.set({ ...crouch({ facing: -1, eyes: 'wide' }), hip: [0, 0.5] }, P(-14.5, 0.15, 31.3), camera, true);
+    return { tint: 1 };
+  },
+  storm_drain(s) { ST.set = 'drain'; ST.mood = 'night';
+    move(s, [3.6, 1.5, DZ + 0.85], [2.9, 1.45, DZ + 0.7], [0, 1.25, DZ - 0.2], [50, 46], 0.004);
+    ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, 0.6], handL: [-0.35, 1.05], handR: [0.35, 1.05] }), hip: [0, 0.93] }, [0.5, 0, DZ + 0.15], camera, true);
+    return { tint: 1 };
+  },
+  boots_over(s) { ST.set = 'drain'; ST.mood = 'night'; ST.boots = lerp(-2.4, 0.3, eout(clamp(s.u * 1.6))); ST.grateTorch = [lerp(0.8, 0.2, s.u), 0.1];
+    setCam([2.4, 1.2, DZ + 0.3], [0, 2.4, DZ], 50, s.t, 0.002);
+    return { tint: 0.95 };
+  },
+  soldier_voice(s) { ST.set = 'drain'; ST.mood = 'night'; ST.boots = 0.3; ST.grateTorch = [0.4 + 0.2 * Math.sin(s.t * 1.3), 0];
+    setCam([0.9, 1.05, DZ + 0.5], [0.2, 2.6, DZ], 54, s.t, 0.003);
+    guard(4, [-0.9, 2.3, DZ - 0.3], [0, 2.3, DZ + 2], { p: { lean: 0.05 } });
+    ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, 0.7], handL: [-0.3, 0.9], handR: [0.3, 0.9] }) }, [1.1, 0, DZ + 0.5], camera, true);
+    return { tint: 0.9 };
+  },
+  flashlight_grate(s) { ST.set = 'drain'; ST.mood = 'night'; ST.boots = 0.3; ST.grateTorch = [lerp(-1.0, 0.6, esin(s.u)), lerp(0.2, -0.1, s.u)];
+    setCam([2.3, 1.3, DZ + 0.9], [0, 1.4, DZ - 0.3], 54, s.t, 0.002);
+    ME.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, 0.8], handL: [-0.2, 0.7], handR: [0.2, 0.7] }) }, [0.7, 0, DZ + 0.15], camera, true);
+    return { tint: 1 };
+  },
+  trucks_fade(s) { army3('night'); const x = -20 + s.tl * 4;
+    ST.tanks3 = [[P(x, 0, 25.5), Math.PI / 2, true, 0]];
+    setCam(P(-34, 0.5, 30.6), P(x, 1.2, 25.5), 34, s.t, 0.004);
+    return { tint: 1 };
+  },
+  // ===== DAY 7: THE RIVER =====
+  river(s) { riv('night'); ST.barrel = true; ST.beam = Q(lerp(10, 26, esin(s.u)), 0, -6);
+    move(s, Q(10, 1.8, -36), Q(12, 1.8, -35.5), [Q(40, 4.5, -14), Q(40, 4.6, -14)], [34, 28], 0.003);
+    for (let i = 0; i < 3; i++) guard(i, Q(38.6 + i * 1.3, 4.3, -14.5 - (i % 2) * 1.0), Q(30, 0, -40), { hires: false });
+    return { tint: 1 };
+  },
+  // ===== DAY 8: THE SUBURBS =====
+  suburbs(s) { sub3('predawn'); const x = -80 + s.tl * 0.8;
+    setCam(V3S.sub.S(x - 4, 1.6, -4.6), V3S.sub.S(x + 8, 1.3, 1.5), 50, s.t, 0.004);
+    walker(ME, V3S.sub.S(-80, 0.1, -4.8), [1, 0], s.tl * 0.8, { hires: true });
+    return { tint: 1 };
+  },
+  line_stops(s) { return ins(s, g => legArt(g, { red: 0.36, open: false, pen: 0.42, penLabel: 'DAY 2', pen2: 0.36, pen2Label: 'DAY 8' }), { mood: 'night', tint: 0.9 }); },
+  // ===== DAY 9: HOME =====
+  house_reach(s) { sub3('predawn'); const S = V3S.sub.S;
+    move(s, S(-6, 1.5, -1.8), S(-5, 1.55, -2.4), [S(2, 2.2, -16), S(2, 2.0, -16)], [42, 36], 0.003);
+    ME.set({ ...stand({ facing: 1, look: [1, 0.1] }) }, S(-3.2, 0.1, -5.6), camera, true);
+    return { tint: 1 };
+  },
+  door_x(s) { sub3('predawn'); const S = V3S.sub.S;
+    move(s, S(1.6, 1.5, -6.4), S(1.0, 1.4, -8.6), [S(0.5, 1.2, -12), S(0.5, 1.15, -12)], [44, 36], 0.002);
+    return { tint: 1 };
+  },
+  house_empty(s) { home3('predawn'); const H = V3S.home.H;
+    move(s, H(5.8, 1.6, 3.4), H(5.2, 1.55, 3.0), [H(-1.5, 1.2, -1.5), H(-0.5, 1.2, -1.2)], [56, 50], 0.004);
+    ME.set({ ...stand({ facing: -1, look: [-1, 0.2], handL: [-0.4, 1.1], handR: [0.2, 0.5] }) }, H(-0.8, 0, 0.6), camera, true);
+    return { tint: 1 };
+  },
+  note_rose(s) { home3('predawn'); const H = V3S.home.H;
+    move(s, H(2.6, 1.7, 0.2), H(2.4, 1.45, -0.4), [H(2.2, 0.8, -0.95), H(2.2, 0.8, -0.95)], [44, 30], 0.002);
+    ME.set({ ...stand({ facing: 1, eyes: 'half', look: [0.6, -0.8], handR: [0.45, 0.85] }), lean: 0.2 }, H(1.4, 0, -0.3), camera, true);
+    return { tint: 1 };
+  },
+  note_text(s) { return ins(s, g => { bg(g, 'wood');
+      g.save(); g.translate(900, 560); g.rotate(-0.04); R(g, -520, -420, 1040, 840, '#fbfaf2', 8, 6);
+      g.strokeStyle = 'rgba(80,120,200,0.25)'; g.lineWidth = 3; for (let y = -330; y < 400; y += 78) { g.beginPath(); g.moveTo(-480, y); g.lineTo(480, y); g.stroke(); }
+      g.restore();
+      const lines = ['Steff,', "They're taking people from every street.", "I'm going to Dad's cabin at the lake,", 'through the forest. Come find me.', 'I love you.  R.', '                         Day 6'];
+      hand(g, lines, 430, 210, 60, '#1d3f9a', 1.3, s.u * 1.25);
+    }, { mood: 'morning', push: 1.1 }); },
+  stay_day(s) { home3('day'); const H = V3S.home.H;
+    move(s, H(4.6, 1.2, -2.6), H(4.4, 1.15, -2.2), [H(1.1, 0.6, 3.9), H(1.1, 0.6, 3.9)], [46, 42], 0.002);
+    ME.set({ ...floorSit({ facing: 0, eyes: 'half', look: [0.4, 0.3] }) }, H(1.9, 0, 3.95), camera, true);
+    return { tint: 1 };
+  },
+  // ===== DAY 10: THE CHOICE =====
+  garage(s) { home3('dusk'); const H = V3S.home.H; const k = esin(s.u);
+    if (s.u < 0.5) setCam(H(-1.4, 1.3, 1.4), H(-3.3, 0.4, 3.8), 44, s.t, 0.004);
+    else setCam(H(8.0, 1.5, 2.6), H(10.5, 0.6, -3.9), 48, s.t, 0.004);
+    return { tint: 1 };
+  },
+  x_date(s) { return ins(s, g => { bg(g, 'dark');
+      g.save(); g.translate(500, 560); g.rotate(-0.05); R(g, -330, -260, 660, 520, '#fbfaf2', 8, 6); hand(g, ['... I love you.  R.', '', 'Day 6'], -280, -150, 64); g.restore();
+      g.save(); g.translate(1320, 560); R(g, -300, -380, 600, 760, '#2f5a8a', 12, 10);
+      g.strokeStyle = '#4fbf3a'; g.lineWidth = 46; g.lineCap = 'round'; g.beginPath(); g.moveTo(-190, -230); g.lineTo(190, 170); g.moveTo(190, -230); g.lineTo(-190, 170); g.stroke();
+      T(g, '7', 200, 260, '900 170px Montserrat', '#4fbf3a'); g.restore();
+      const k = clamp((s.u - 0.4) * 3); if (k > 0) { T(g, 'NOTE: DAY 6', 500, 230, '900 50px Montserrat', `rgba(255,210,58,${k})`); T(g, 'SOLDIERS: DAY 7', 1320, 120, '900 50px Montserrat', `rgba(255,90,70,${k})`); }
+    }, { mood: 'day', push: 1.16 }); },
+  doubt(s) { home3('dusk'); const H = V3S.home.H;
+    move(s, H(-0.4, 1.5, 0.4), H(-0.7, 1.45, 0.8), [H(-2.9, 0.9, 3.5), H(-2.9, 0.9, 3.5)], [48, 42], 0.002);
+    ME.set({ ...stand({ facing: 0, eyes: 'open', look: [-0.6, -0.4], handL: [-0.3, 0.6], handR: [0.3, 0.6] }) }, H(-2.4, 0, 3.1), camera, true);
+    return { tint: 0.95 };
+  },
+  cabin_option(s) { return ins(s, g => { bg(g, 'sheet'); g.fillStyle = '#eeeeea'; g.fillRect(0, 0, IW, IH);
+      g.save(); g.translate(900, 470); g.rotate(-0.06);
+      R(g, -380, -430, 760, 880, '#f7f5ee', 6, 6); g.fillStyle = '#7fb0d8'; g.fillRect(-340, -390, 680, 560); g.fillStyle = '#2f5a3a'; g.fillRect(-340, -90, 680, 260);
+      for (let i = 0; i < 9; i++) { g.fillStyle = '#244a30'; g.beginPath(); g.moveTo(-340 + i * 85, -40); g.lineTo(-300 + i * 85, -200 - (i % 3) * 40); g.lineTo(-260 + i * 85, -40); g.fill(); }
+      g.fillStyle = '#5a7fa0'; g.fillRect(-340, 90, 680, 80); // the lake
+      g.fillStyle = '#8a5a3a'; g.fillRect(40, -60, 200, 130); g.fillStyle = '#5a3a2a'; g.beginPath(); g.moveTo(20, -55); g.lineTo(140, -140); g.lineTo(260, -55); g.fill();
+      // two little figures: Steff in the blue cap, Rose in mustard
+      for (const [x, col, cap] of [[-150, '#a8342c', true], [-60, '#e0b040', false]]) { g.strokeStyle = ink; g.lineWidth = 14; g.beginPath(); g.moveTo(x, 40); g.lineTo(x, -40); g.moveTo(x, 40); g.lineTo(x - 20, 110); g.moveTo(x, 40); g.lineTo(x + 20, 110); g.stroke(); g.fillStyle = col; g.fillRect(x - 24, -40, 48, 70); g.fillStyle = '#efe7d4'; g.beginPath(); g.arc(x, -75, 32, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); if (cap) { g.fillStyle = '#1f5fbf'; g.beginPath(); g.arc(x, -82, 33, Math.PI, 0); g.fill(); } else { g.fillStyle = '#6b3a22'; g.beginPath(); g.arc(x, -82, 34, Math.PI, 0); g.fill(); g.fillRect(x - 34, -82, 14, 60); g.fillRect(x + 20, -82, 14, 60); } }
+      g.strokeStyle = ink; g.lineWidth = 10; g.beginPath(); g.moveTo(-120, 0); g.lineTo(-90, 0); g.stroke();
+      T(g, 'the cabin ♥', 0, 290, '700 84px Caveat', '#222'); g.restore();
+      R(g, 860, 70, 80, 60, '#c4231a', 30, 6);
+    }, { mood: 'day', push: 1.14 }); },
+  base_option(s) { sub3('night'); const S = V3S.sub.S;
+    move(s, S(30, 2.0, 2.0), S(29, 2.0, 2.0), [S(-200, 18, 0), S(-200, 16, 4)], [22, 18], 0.002);
+    return { tint: 1 };
+  },
+  choice(s) { sub3('night'); const S = V3S.sub.S;
+    move(s, S(4, 1.4, 8), S(4.5, 1.5, 9), [S(2, 1.2, 0), S(2, 1.3, 0)], [52, 48], 0.003);
+    ME.set({ ...stand({ facing: 0, look: [0, 0.1] }) }, S(2, 0.1, -1.2), camera, true);
+    return { choice: true, tint: 0.95 };
+  },
+};
+
+Object.assign(SHOTS, v3shots);
 // ---------- shot list ----------
 const T_END = TL.duration;
 const cutOf = (l, i) => (i === 0 ? 0 : l.start - (l.card ? Math.max(0.1, l.gap || 0.1) : 0.1));
@@ -1869,7 +2547,7 @@ function chunks(words) {
   if (cur.length) out.push(cur);
   return out;
 }
-const SPEAKER = { radio: ['RADIO', '#b42318'], ford: ["MILLER'S FORD · RADIO", '#2a7a3a'], wire: ['WIRE', '#111216'], raider: ['RAIDER', '#4d5440'] };
+const SPEAKER = { radio: ['RADIO', '#b42318'], ford: ["MILLER'S FORD · RADIO", '#2a7a3a'], wire: ['WIRE', '#111216'], raider: ['RAIDER', '#4d5440'], ama: ['NURSE', '#2a7a7a'], rose: ['ROSE · HER NOTE', '#b8452c'] };
 function caption(line, t) {
   const cs = chunks(line.words);
   let idx = -1;
@@ -1962,8 +2640,9 @@ function choiceCard(u, t) {
   const k = back(u / 0.2);
   ctx.save(); ctx.translate(OUT_W / 2, 250); ctx.scale(k, k);
   ctx.font = '120px Anton'; ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
-  ctx.strokeText("MILLER'S FORD", 0, 0); ctx.fillStyle = '#fff'; ctx.fillText("MILLER'S FORD", 0, 0);
-  ctx.strokeText('OR ALONE?', 0, 130); ctx.fillStyle = YELLOW; ctx.fillText('OR ALONE?', 0, 130);
+  const [ct1, ct2] = TL.choiceTitle || ["MILLER'S FORD", 'OR ALONE?'];
+  ctx.strokeText(ct1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillText(ct1, 0, 0);
+  ctx.strokeText(ct2, 0, 130); ctx.fillStyle = YELLOW; ctx.fillText(ct2, 0, 130);
   ctx.restore();
   const pill = (x, label, col, d) => {
     const s = back((u - d) / 0.2); if (s <= 0) return;
@@ -2012,14 +2691,18 @@ function seek(t) {
   const fn = SHOTS[shot.name];
   if (!fn) throw new Error(`no shot "${shot.name}"`);
   const opt = fn(s) || {};
+  if (V3) FIGS.forEach(f => { if (f.mesh.visible && f.mesh.rotation.x === 0) f.mesh.rotation.y = Math.atan2(camera.position.x - f.mesh.position.x, camera.position.z - f.mesh.position.z); }); // shots may place figures before the camera
   applyState(t);
   lens.uniforms.frame.value = Math.round(t * FPS);
   const tint0 = opt.tint ?? 1, tint = tint0 < 0.05 ? tint0 : Math.min(1, tint0 + 0.1); lens.uniforms.tint.value.set(tint, tint, tint); // dark scenes a touch brighter
   composer.render();
   ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
   // overlay
+  if (opt.win) winFrame();
+  if (opt.lids) lids(opt.lids);
   hud(dayAt(t), t);
   if (opt.peep) peepFrame();
+  if (line.tag) trickTag(line, t);
   if (opt.ticker) ticker(opt.ticker, t);
   if (opt.card) placeCard(s.u, opt.card);
   if (opt.title) titleCard(opt.title, s.u);

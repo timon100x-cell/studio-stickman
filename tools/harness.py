@@ -84,9 +84,8 @@ def film_info(film):
     js = [ROOT / film.parent / m for m in re.findall(r'<script type="module" src="([^"]+)"', html)]
     src = "\n".join(p.read_text() for p in js if p.exists())
     shots = set()
-    m = re.search(r"const SHOTS = \{(.*?)\n\};", src, re.S)
-    if m:
-        shots = set(re.findall(r"^  (\w+)\(s\) \{", m.group(1), re.M))
+    for m in re.finditer(r"const (?:SHOTS|\w+shots) = [^{\n]*\{(.*?)\n\};", src, re.S):  # SHOTS plus extra shot tables (e.g. v3shots)
+        shots |= set(re.findall(r"^  (\w+)\(s\) \{", m.group(1), re.M))
     if "'endcard'" in src:
         shots.add("endcard")
     ids = set(re.findall(r"byId\.(L\d+)", src))

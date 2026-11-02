@@ -236,7 +236,7 @@ def main():
         mix[i:i + len(take)] += take
     mix = mix[: int(total * SR)]
     sf.write(BUILD / "voice.wav", mix, SR)
-    head = {k: script[k] for k in ("title", "episode", "hud", "choice") if k in script}
+    head = {k: script[k] for k in ("title", "episode", "hud", "choice", "choiceTitle") if k in script}
     (BUILD / "timeline.json").write_text(json.dumps({**head, "duration": round(total, 3), "lines": timeline}, indent=1))
     print(f"total {total:.2f}s, {len(timeline)} lines, {problems} flagged")
 
