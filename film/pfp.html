@@ -17,6 +17,7 @@
 <script type="module">
 // YouTube profile picture concepts (800x800, YouTube shows it as a circle, as small as 24 px).
 //   ?v=1 Campfire Steff   ?v=2 Steff & Biscuit   ?v=3 Day 10 survivor with the channel name round the edge
+//   ?v=5 survivor Steff in the old farmer avatar's layout
 //   ?v=4 Steff + Biscuit at the campfire (timon's Grok layout, redrawn in the banner style)
 // Ten Days Dark look: blue cap, stubble, red flannel (STYLE.steffCap).
 import { drawFigure, solve, STYLE } from './js/stick.js';
@@ -170,6 +171,43 @@ if (v === 4) {
   g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(fx, fy - 60, 380, [[0, 'rgba(255,140,50,0.35)'], [0.5, 'rgba(255,110,40,0.12)'], [1, 'rgba(255,90,30,0)']]); g.fillRect(0, 0, W, W); g.restore();
   g.restore();
   g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(C, C, 600, [[0, '#ffffff'], [0.6, '#e2deea'], [1, '#6a6a8c']]); g.fillRect(0, 0, W, W); g.restore();
+}
+
+if (v === 5) {
+  // The old farmer avatar's layout (big head, side-eye, sand-gold glow), now Day 10 survivor Steff:
+  // blue cap with the bill out to the side, red flannel over a grey tee, backpack straps. Drawn straight in pixels.
+  const L = '#141418', LW = 24;
+  g.fillStyle = rad(C, C, 600, [[0, '#e9c98a'], [1, '#a87a3c']]); g.fillRect(0, 0, W, W);
+  g.fillStyle = 'rgba(255,240,205,0.22)'; g.beginPath(); g.arc(405, 330, 240, 0, 7); g.fill();
+  const outline = (w = LW) => { g.lineWidth = w; g.strokeStyle = L; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); };
+  // body: flannel shirt (tapered like the old cream body), grey tee in the V, collar, backpack straps
+  const shirt = () => { g.beginPath(); g.moveTo(318, 560); g.lineTo(512, 560); g.lineTo(560, 830); g.lineTo(270, 830); g.closePath(); };
+  shirt(); g.fillStyle = '#b3382e'; g.fill();
+  g.save(); shirt(); g.clip(); g.strokeStyle = '#6a1f19'; g.lineWidth = 11;
+  for (let x = 180; x < 640; x += 46) { g.beginPath(); g.moveTo(x, 540); g.lineTo(x + (x - 415) * 0.25, 840); g.stroke(); }
+  for (let y = 585; y < 840; y += 46) { g.beginPath(); g.moveTo(240, y); g.lineTo(600, y); g.stroke(); }
+  g.strokeStyle = 'rgba(106,31,25,0.45)'; g.lineWidth = 4; for (let x = 203; x < 640; x += 46) { g.beginPath(); g.moveTo(x, 540); g.lineTo(x + (x - 415) * 0.25, 840); g.stroke(); }
+  g.restore(); shirt(); outline();
+  g.beginPath(); g.moveTo(352, 560); g.lineTo(478, 560); g.lineTo(415, 660); g.closePath(); g.fillStyle = '#7d828c'; g.fill(); outline(18); // grey tee
+  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(415 + sx * 100, 552); g.lineTo(415 + sx * 64, 530); g.lineTo(415 + sx * 8, 650); g.closePath(); g.fillStyle = '#c4443a'; g.fill(); outline(18); } // collar flaps
+  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(415 + sx * 92, 566); g.lineTo(415 + sx * 118, 830); g.lineWidth = 50; g.strokeStyle = L; g.lineCap = 'butt'; g.stroke(); g.lineWidth = 30; g.strokeStyle = '#7a5230'; g.stroke();
+    g.fillStyle = '#d8c48a'; g.fillRect(415 + sx * 108 - 18, 720, 36, 12); } // pack straps + buckles
+  // head
+  const hx = 415, hy = 372, r = 152;
+  g.beginPath(); g.arc(hx, hy, r, 0, 7); g.fillStyle = '#efe7d4'; g.fill(); outline(28);
+  // heavy-lidded side-eye, like the farmer one
+  for (const ex of [384, 492]) { const ey = 360;
+    g.save(); g.beginPath(); g.rect(ex - 30, ey, 60, 30); g.clip(); g.beginPath(); g.arc(ex, ey, 22, 0, 7); g.fillStyle = L; g.fill(); g.restore();
+    g.beginPath(); g.moveTo(ex - 30, ey - 2); g.lineTo(ex + 30, ey - 2); g.lineWidth = 12; g.strokeStyle = L; g.lineCap = 'round'; g.stroke(); }
+  // blue cap: dome sitting on the head, bill sticking out to the left, button on top
+  g.save(); g.translate(hx, hy); g.rotate(-0.1);
+  g.beginPath(); g.ellipse(-140, -78, 136, 31, -0.08, 0, 7); g.fillStyle = '#17478f'; g.fill(); outline(); // bill
+  g.beginPath(); g.moveTo(-r * 1.02, -62); g.bezierCurveTo(-r * 1.0, -r * 1.42, r * 1.0, -r * 1.42, r * 1.02, -62); g.closePath(); g.fillStyle = '#1f5fbf'; g.fill(); outline(); // crown
+  g.save(); g.beginPath(); g.moveTo(-r * 1.02, -62); g.bezierCurveTo(-r * 1.0, -r * 1.42, r * 1.0, -r * 1.42, r * 1.02, -62); g.closePath(); g.clip();
+  g.strokeStyle = 'rgba(10,30,70,0.45)'; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -r * 1.25); g.quadraticCurveTo(-30, -130, -40, -66); g.moveTo(0, -r * 1.25); g.quadraticCurveTo(30, -130, 40, -66); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(-60, -170, 70, 26, -0.3, 0, 7); g.fill(); g.restore();
+  g.beginPath(); g.ellipse(0, -r * 1.27, 20, 13, 0, 0, 7); g.fillStyle = '#1f5fbf'; g.fill(); outline(14); // button
+  g.restore();
 }
 window.ready = true;
 </script>
