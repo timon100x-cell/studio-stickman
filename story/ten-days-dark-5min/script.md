@@ -1,125 +1,98 @@
-# Ten Days Dark, 5-minute cut: script
+# Ten Days Dark, 5-minute rewrite: script
 
-88 lines, 856 words. (TRICK) = small SURVIVAL TRICK tag on screen. NEW = new shot.
+61 lines, 791 words, about 5:15-5:30 in the Onyx dramatic voice. (TRICK) = small SURVIVAL TRICK label on screen. NEW = shot that needs building.
 
 
 **COLD OPEN**
 
-- Imagine you wake up in a hospital... and yours is the only room nobody has looted.  _[untouched_room]_
-- Through the window in your door, the corridor is wrecked.  _[door_window]_
-- On the glass, a red sign. Isolation. Do not enter.  _[sign_backwards]_
-- Then you see why. Your leg.  _[leg_reveal]_
-- A red line is creeping up toward your knee. Infection. If it keeps climbing, it kills you.  _[red_line]_
-- No doctors. No power. Nobody coming.  _[promise]_
+- Imagine you open your eyes in a hospital bed... and a stranger is sitting right next to you.  _[visitor_blink NEW]_
+- You blink.  _[blink_black NEW]_
+- The stranger is gone. People are running past your door. Somebody is screaming.  _[panic_ward NEW]_
+- NURSE: We can't move you. I'm so sorry. There's food and water on the table. I'm locking the door.  _[nurse_bed NEW]_
+- Then the lights go out. And so do you.  _[lights_out NEW]_
 - Ten Days Dark.  _[title_card]_
 
-**DAY 1: THE SIGN**
+**DAY 1: RED LIGHT**
 
-- The door is locked from outside. But there's a turn lock on your side.  _[turn_lock]_
-- You cut off your hospital bracelet. Steff. Room fourteen.  _[bracelet]_
-- You crank a wind-up radio.  _[crank_radio]_
-- RADIO: Day nineteen of the national blackout. All fifty states are without power. Help is not coming.  _[radio_news]_
-- Draw a pen line around the red. If it crosses the line, it's spreading. (TRICK)  _[pen_trick]_
-- Then the fever hits. And everything goes black.  _[fever_spin]_
-- You wake up in the dark. Someone is trying your door.  _[handle_turns]_
-- RAIDER: Locked. Nobody locks an empty room.  _[raider_locked]_
-- He throws his shoulder into it. The frame cracks.  _[shoulder]_
-- So you cough. Loud and wet. His flashlight finds the sign.  _[raider_sign NEW]_
-- RAIDER: Isolation? I'm not catching that.  _[raider_flees NEW]_
-- He runs. The sign that trapped you just saved your life.  _[raider_runs]_
+- You wake up again. Only the red emergency lights are on.  _[red_lights NEW]_
+- The table is knocked over. Food is scattered across the floor. The door is still locked.  _[room_mess NEW]_
+- Outside, people are yelling. Then gunshots. Close.  _[gunshots NEW]_
+- Your skin is burning. The room tilts... and you're gone again.  _[fever_spin]_
 
-**DAY 2: THE TANK**
+**DAY 2: THE DRIP**
 
-- Morning. The red is past your pen line.  _[past_line]_
-- Water. The tap gives only air.  _[water_problem]_
-- But a toilet tank holds six litres of clean water. The tank. Not the bowl. (TRICK)  _[toilet_tank]_
-- Food. A packet of crackers. You eat one, and save the rest.  _[crackers]_
-- Outside, masked men strip the ward bare.  _[watch_corridor]_
+- The next time you wake, it's silent. Orange light flickers on the ceiling. Fires, outside.  _[silent_dark NEW]_
+- You sit up. Your head pounds. The room spins.  _[sit_up NEW]_
+- Then you see why you keep passing out. A painkiller drip in your arm, still running on its battery.  _[drip_reveal NEW]_
+- And under the bandage on your leg, the skin is hot and red. Infection. That's the fever.  _[leg_reveal]_
+- You pull out the needle, and press on the spot for a full minute, so it doesn't bleed. (TRICK)  _[pull_drip NEW]_
+- You crawl to the food on the floor. Water. Crackers. You eat... and black out again.  _[crawl_food NEW]_
 
-**DAY 3: THE ROUTINE**
+**DAY 3: THE WINDOW**
 
-- The red is past your knee. You need medicine, and nobody's bringing it.  _[past_knee]_
-- A drip pole makes a crutch.  _[iv_crutch]_
-- You turn the lock. And you step out.  _[step_out]_
-- In the car park, two pickup trucks. Six men.  _[carpark_watch]_
-- Their leader carries a baseball bat wrapped in barbed wire. They call him Wire.  _[wire_bat]_
-- Out at noon. Back at dark. Every day.  _[routine]_
-- Under a toppled vending machine, they missed four cereal bars.  _[vending]_
-- Cans on dental floss across the corridor. If anyone comes, you'll hear them. (TRICK)  _[cans_floss]_
+- This time, your head is clear. Your legs are stiff as wood. But they hold.  _[stand_up NEW]_
+- Draw a pen line around the red, and write the time. If it crosses the line, it's spreading. (TRICK)  _[pen_trick]_
+- At the window, you see the city. Fires burning in barrels. Pickup trucks crawling the streets, with men standing in the back. Holding rifles.  _[window_trucks NEW]_
+- You try the TV. Nothing. Not one light in the whole city.  _[tv_dead NEW]_
+- Then, under the visitor's chair, you find a bag. Clothes. A blue baseball cap. And a note.  _[visitor_bag NEW]_
+- "Storm warning on the news. If the power goes, get out of the city. Don't wait for anyone. M."  _[note NEW]_
+- You don't know anyone called M. But someone knew this was coming. You pull the cap on.  _[cap_on]_
 
-**DAY 4: THE CAGE**
+**DAY 4: THE HALLWAY**
 
-- At noon, you find a cage behind the pharmacy, with a brand new padlock.  _[cage]_
-- A fire extinguisher. Four hits, and the lock snaps.  _[extinguisher]_
-- Bandages. Saline. And one box of antibiotics. Fourteen tablets.  _[pills_found]_
-- You swallow the first one dry, right there on the floor.  _[first_pill]_
-- Clean the wound with saline, not hand gel. Gel kills the skin that's trying to heal. (TRICK)  _[saline_clean]_
-- Engines. Three o'clock. They're back early.  _[engines_early]_
-- You turn your lock as boots hit the stairs.  _[lock_in]_
-- Then you look down. Your wound is bleeding. A trail of blood leads... right to your door.  _[blood_trail]_
+- You turn the lock, and step out.  _[step_out]_
+- The ward is torn apart. Beds on their sides. Every drawer emptied.  _[door_window]_
+- People left in a hurry. A shoe. A half-packed suitcase. And under a bed, a wind-up radio.  _[left_hurry NEW]_
+- You crank it until your arm burns.  _[crank_radio]_
+- RADIO: ...a solar storm has burned out power stations across the country. Repairs could take months. Stay indoors. Help is not coming.  _[radio_news]_
+- Months. In a city full of guns.  _[nineteen_days]_
+- You think of every survival video you ever fell asleep to. They all say the same thing first. Get away from people.  _[youtube_memory NEW]_
+- So you're leaving the city. Quietly.  _[walk_out]_
 
-**DAY 5: HUNTED**
+**DAY 5: THE PANTRY**
 
-- At first light, the cans start rattling.  _[cans_rattle]_
-- WIRE: Somebody opened my cage. And they bled all the way up my stairs.  _[wire_door]_
-- Tablets in your sock, you climb out onto the ledge. Four floors up.  _[ledge_escape]_
-- They tear your room apart. Then Wire finds your bracelet.  _[room_torn]_
-- WIRE: Steff. Room fourteen. Those were my pills, Steff. I'll find you.  _[wire_name]_
-- That night, for the first time, the red line hasn't moved.  _[line_stops]_
+- Every shop window is smashed. Car doors hang open.  _[streets]_
+- Move at dawn and dusk, when the light is grey and shapes are hard to see. Never on the main roads. (TRICK)  _[dawn_sneak NEW]_
+- In a looted house, the pantry still has rice, dried beans, and honey. Looters grab snacks. They skip food you have to cook. (TRICK)  _[pantry NEW]_
+- And honey on a wound kills germs. It never goes bad. (TRICK)  _[honey_wound NEW]_
 
-**DAY 6: OUTSIDE**
+**DAY 6: FIRE**
 
-- Wire knows your name. You can't stay.  _[must_leave]_
-- Lost property gives you jeans, a flannel shirt, and boots.  _[lost_property]_
-- At sunrise, you walk out into a dead city.  _[walk_out]_
 - A pack of starving dogs blocks the road.  _[dog_pack]_
-- Don't run. Running makes you prey. Back away, and throw food behind them. (TRICK)  _[dont_run]_
-- Night. No lighter. No matches.  _[no_lighter]_
-- A remote battery, and a gum wrapper cut thin in the middle. (TRICK)  _[battery]_
+- Don't run. Running makes you prey. Back away, and throw them food. (TRICK)  _[dont_run]_
+- No matches? A battery, and a gum wrapper cut thin in the middle. (TRICK)  _[battery]_
 - Touch both ends. The middle glows... and catches fire.  _[wrapper_flame]_
-- Hand gel is mostly alcohol. On gauze, it burns like a torch.  _[gel_gauze]_
-- Boil rainwater one full minute, and it's safe to drink. (TRICK)  _[boil_can]_
-- You sleep in an ambulance, under a foil blanket.  _[ambulance]_
+- You keep it inside a steel bin, so nobody sees the glow.  _[bin_hide]_
+- Boil water one full minute, and it's safe to drink. (TRICK)  _[boil_can]_
 
-**DAY 7: THE SIGNAL**
+**DAY 7: THE TRUCKS**
 
-- Morning. Through the static, a new voice.  _[crank_again]_
-- MILLER'S FORD RADIO: This is Miller's Ford, across the river. We have a well, a doctor, and a wall.  _[ford_call]_
-- A doctor. For a leg that's still not right.  _[doctor_word]_
-- No compass? At noon, your shadow points north. (TRICK)  _[walk_north]_
-- In a camper van, a can of hot dogs. Your first real meal in a week.  _[camper]_
-
-**DAY 8: THE CAP**
-
-- In a looted sports shop, one blue baseball cap.  _[cap_store]_
-- Pull it low, and you look like nobody.  _[cap_on]_
-- Noon. Engines.  _[engines_close]_
-- WIRE: Steff! I know you're out here, Steff!  _[wire_shout]_
+- Noon. Engines. Coming your way.  _[engines_close]_
 - You drop into a storm drain. Waist-deep. Freezing.  _[storm_drain]_
-- His boots stop on the grate above you. You hold your breath.  _[boots_over]_
-- The trucks move on.  _[trucks_fade]_
-- That night it rains. A shower curtain funnels it into every bottle you have. (TRICK)  _[rain_catch]_
+- Boots stop on the grate, right above your head.  _[boots_over]_
+- PATROL MAN: Fresh tracks. Somebody's walking out of the city.  _[truck_voice NEW]_
+- They search for an hour. Then they move on.  _[trucks_fade]_
+- That night, the red on your leg is back inside the pen line. The honey is working.  _[line_stops]_
 
-**DAY 9: THE RAFT**
+**DAY 8: THE RAIN**
 
-- The river. Miller's Ford is on the other side.  _[river]_
-- But Wire's men guard the bridge.  _[checkpoint]_
-- And on that leg, you can't swim it.  _[too_wide]_
-- Empty jugs with the caps on tight float like balloons. (TRICK)  _[jugs]_
-- Tie them under an old door. That's a raft.  _[door_raft]_
-- Start upstream. Let the current carry you across. (TRICK)  _[current_trick]_
-- Halfway, a flashlight sweeps the water.  _[flashlight]_
-- RAIDER: Something's in the water!  _[raider_water]_
-- RAIDER: It's driftwood, idiot. Go back to sleep.  _[raider_dog]_
+- It rains. A shower curtain funnels it into every bottle you have. (TRICK)  _[rain_catch]_
+- You sleep in an ambulance, wrapped in a foil blanket. Foil keeps your body heat in. (TRICK)  _[ambulance]_
+
+**DAY 9: THE RIVER**
+
+- The river is the edge of the city. And the only bridge has a checkpoint.  _[river]_
+- Empty jugs with the caps screwed on float like balloons. Tie them under an old door. (TRICK)  _[jugs]_
+- Start upstream, and let the current carry you across. (TRICK)  _[current_trick]_
+- Halfway, a flashlight sweeps the water. You lie flat.  _[flashlight]_
+- PATROL MAN: Something's in the water!  _[raider_water]_
+- PATROL MAN: Driftwood. Go back to sleep.  _[raider_dog]_
 - On the far bank, wring out every piece of clothing. Wet clothes steal your heat. (TRICK)  _[far_bank]_
 
-**DAY 10: THE FORD**
+**DAY 10: THE EDGE**
 
-- At dawn, from the top of an empty building...  _[apartment_stairs]_
-- you see it. Miller's Ford. A concrete wall. A steel gate.  _[ford_window]_
-- Men with rifles check everyone in line. And everyone hands something over.  _[gate_open]_
-- Go in, and they may take your radio. Your last tablets.  _[everything]_
-- And if Wire follows you, you lead him to their gate.  _[wire_follow]_
-- Or you keep everything... and walk on. Alone.  _[alone_option]_
-- Do you go to Miller's Ford... or travel alone?  _[choice]_
+- At dawn, you reach the last houses. Behind you, the city. Ahead, forest, as far as you can see.  _[edge_view NEW]_
+- In the woods, nobody has guns. But there are no shops either. Every meal, you find or catch yourself. And winter is coming.  _[woods_option NEW]_
+- Back in the city, there are thousands of houses nobody has searched. Food. Medicine. And trucks full of men with rifles.  _[city_option NEW]_
+- Do you go into the woods... or go back and loot the city?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_

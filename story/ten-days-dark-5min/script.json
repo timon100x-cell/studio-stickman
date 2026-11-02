@@ -1,11 +1,11 @@
 {
  "title": "TEN DAYS DARK",
  "format": "long-form 16:9",
- "cut": "5-minute edit of Ten Days Dark v2, no Biscuit",
+ "cut": "5-minute rewrite of Ten Days Dark (fever-dream opening, escape the city), no Biscuit",
  "voice": "narrator",
  "choice": [
-  "GO TO THE FORD",
-  "TRAVEL ALONE"
+  "INTO THE WOODS",
+  "LOOT THE CITY"
  ],
  "episode": 1,
  "lines": [
@@ -13,52 +13,50 @@
    "id": "L001",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
-   "shot": "untouched_room",
-   "say": "Imagine you wake up in a hospital... and yours is the only room nobody has looted.",
-   "gap": 0.3
+   "shot": "visitor_blink",
+   "say": "Imagine you open your eyes in a hospital bed... and a stranger is sitting right next to you.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L002",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
-   "shot": "door_window",
-   "say": "Through the window in your door, the corridor is wrecked.",
-   "gap": 0.3
+   "shot": "blink_black",
+   "say": "You blink.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L003",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
-   "shot": "sign_backwards",
-   "say": "On the glass, a red sign. Isolation. Do not enter.",
-   "gap": 0.3
+   "shot": "panic_ward",
+   "say": "The stranger is gone. People are running past your door. Somebody is screaming.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L004",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
-   "shot": "leg_reveal",
-   "say": "Then you see why. Your leg.",
-   "gap": 0.3
+   "shot": "nurse_bed",
+   "say": "We can't move you. I'm so sorry. There's food and water on the table. I'm locking the door.",
+   "gap": 0.3,
+   "who": "ama",
+   "new_shot": true
   },
   {
    "id": "L005",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
-   "shot": "red_line",
-   "say": "A red line is creeping up toward your knee. Infection. If it keeps climbing, it kills you.",
-   "gap": 0.3
+   "shot": "lights_out",
+   "say": "Then the lights go out. And so do you.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L006",
-   "day": "COLD OPEN",
-   "chapter": "COLD OPEN",
-   "shot": "promise",
-   "say": "No doctors. No power. Nobody coming.",
-   "gap": 0.3
-  },
-  {
-   "id": "L007",
    "day": "COLD OPEN",
    "chapter": "COLD OPEN",
    "shot": "title_card",
@@ -66,712 +64,520 @@
    "gap": 0.3
   },
   {
-   "id": "L008",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "turn_lock",
-   "say": "The door is locked from outside. But there's a turn lock on your side.",
+   "id": "L007",
+   "day": "DAY 1: RED LIGHT",
+   "chapter": "DAY 1: RED LIGHT",
+   "shot": "red_lights",
+   "say": "You wake up again. Only the red emergency lights are on.",
    "gap": 1.4,
+   "new_shot": true,
    "card": [
     "DAY 1",
-    "THE SIGN"
+    "RED LIGHT"
    ]
   },
   {
+   "id": "L008",
+   "day": "DAY 1: RED LIGHT",
+   "chapter": "DAY 1: RED LIGHT",
+   "shot": "room_mess",
+   "say": "The table is knocked over. Food is scattered across the floor. The door is still locked.",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
    "id": "L009",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "bracelet",
-   "say": "You cut off your hospital bracelet. Steff. Room fourteen.",
-   "gap": 0.3
+   "day": "DAY 1: RED LIGHT",
+   "chapter": "DAY 1: RED LIGHT",
+   "shot": "gunshots",
+   "say": "Outside, people are yelling. Then gunshots. Close.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L010",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "crank_radio",
-   "say": "You crank a wind-up radio.",
+   "day": "DAY 1: RED LIGHT",
+   "chapter": "DAY 1: RED LIGHT",
+   "shot": "fever_spin",
+   "say": "Your skin is burning. The room tilts... and you're gone again.",
    "gap": 0.3
   },
   {
    "id": "L011",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "radio_news",
-   "say": "Day nineteen of the national blackout. All fifty states are without power. Help is not coming.",
-   "gap": 0.3,
-   "who": "radio"
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "silent_dark",
+   "say": "The next time you wake, it's silent. Orange light flickers on the ceiling. Fires, outside.",
+   "gap": 1.4,
+   "new_shot": true,
+   "card": [
+    "DAY 2",
+    "THE DRIP"
+   ]
   },
   {
    "id": "L012",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "pen_trick",
-   "say": "Draw a pen line around the red. If it crosses the line, it's spreading.",
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "sit_up",
+   "say": "You sit up. Your head pounds. The room spins.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "new_shot": true
   },
   {
    "id": "L013",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "fever_spin",
-   "say": "Then the fever hits. And everything goes black.",
-   "gap": 0.3
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "drip_reveal",
+   "say": "Then you see why you keep passing out. A painkiller drip in your arm, still running on its battery.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L014",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "handle_turns",
-   "say": "You wake up in the dark. Someone is trying your door.",
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "leg_reveal",
+   "say": "And under the bandage on your leg, the skin is hot and red. Infection. That's the fever.",
    "gap": 0.3
   },
   {
    "id": "L015",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "raider_locked",
-   "say": "Locked. Nobody locks an empty room.",
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "pull_drip",
+   "say": "You pull out the needle, and press on the spot for a full minute, so it doesn't bleed.",
    "gap": 0.3,
-   "who": "raider"
+   "tag": "SURVIVAL TRICK",
+   "new_shot": true
   },
   {
    "id": "L016",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "shoulder",
-   "say": "He throws his shoulder into it. The frame cracks.",
-   "gap": 0.3
+   "day": "DAY 2: THE DRIP",
+   "chapter": "DAY 2: THE DRIP",
+   "shot": "crawl_food",
+   "say": "You crawl to the food on the floor. Water. Crackers. You eat... and black out again.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L017",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "raider_sign",
-   "say": "So you cough. Loud and wet. His flashlight finds the sign.",
-   "gap": 0.3,
-   "new_shot": true
-  },
-  {
-   "id": "L018",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "raider_flees",
-   "say": "Isolation? I'm not catching that.",
-   "gap": 0.3,
-   "who": "raider",
-   "new_shot": true
-  },
-  {
-   "id": "L019",
-   "day": "DAY 1: THE SIGN",
-   "chapter": "DAY 1: THE SIGN",
-   "shot": "raider_runs",
-   "say": "He runs. The sign that trapped you just saved your life.",
-   "gap": 0.3
-  },
-  {
-   "id": "L020",
-   "day": "DAY 2: THE TANK",
-   "chapter": "DAY 2: THE TANK",
-   "shot": "past_line",
-   "say": "Morning. The red is past your pen line.",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "stand_up",
+   "say": "This time, your head is clear. Your legs are stiff as wood. But they hold.",
    "gap": 1.4,
+   "new_shot": true,
    "card": [
-    "DAY 2",
-    "THE TANK"
+    "DAY 3",
+    "THE WINDOW"
    ]
   },
   {
-   "id": "L021",
-   "day": "DAY 2: THE TANK",
-   "chapter": "DAY 2: THE TANK",
-   "shot": "water_problem",
-   "say": "Water. The tap gives only air.",
-   "gap": 0.3
-  },
-  {
-   "id": "L022",
-   "day": "DAY 2: THE TANK",
-   "chapter": "DAY 2: THE TANK",
-   "shot": "toilet_tank",
-   "say": "But a toilet tank holds six litres of clean water. The tank. Not the bowl.",
+   "id": "L018",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "pen_trick",
+   "say": "Draw a pen line around the red, and write the time. If it crosses the line, it's spreading.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
+   "id": "L019",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "window_trucks",
+   "say": "At the window, you see the city. Fires burning in barrels. Pickup trucks crawling the streets, with men standing in the back. Holding rifles.",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
+   "id": "L020",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "tv_dead",
+   "say": "You try the TV. Nothing. Not one light in the whole city.",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
+   "id": "L021",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "visitor_bag",
+   "say": "Then, under the visitor's chair, you find a bag. Clothes. A blue baseball cap. And a note.",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
+   "id": "L022",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "note",
+   "say": "\"Storm warning on the news. If the power goes, get out of the city. Don't wait for anyone. M.\"",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
    "id": "L023",
-   "day": "DAY 2: THE TANK",
-   "chapter": "DAY 2: THE TANK",
-   "shot": "crackers",
-   "say": "Food. A packet of crackers. You eat one, and save the rest.",
+   "day": "DAY 3: THE WINDOW",
+   "chapter": "DAY 3: THE WINDOW",
+   "shot": "cap_on",
+   "say": "You don't know anyone called M. But someone knew this was coming. You pull the cap on.",
    "gap": 0.3
   },
   {
    "id": "L024",
-   "day": "DAY 2: THE TANK",
-   "chapter": "DAY 2: THE TANK",
-   "shot": "watch_corridor",
-   "say": "Outside, masked men strip the ward bare.",
-   "gap": 0.3
-  },
-  {
-   "id": "L025",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "past_knee",
-   "say": "The red is past your knee. You need medicine, and nobody's bringing it.",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "step_out",
+   "say": "You turn the lock, and step out.",
    "gap": 1.4,
    "card": [
-    "DAY 3",
-    "THE ROUTINE"
+    "DAY 4",
+    "THE HALLWAY"
    ]
   },
   {
-   "id": "L026",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "iv_crutch",
-   "say": "A drip pole makes a crutch.",
+   "id": "L025",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "door_window",
+   "say": "The ward is torn apart. Beds on their sides. Every drawer emptied.",
    "gap": 0.3
   },
   {
+   "id": "L026",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "left_hurry",
+   "say": "People left in a hurry. A shoe. A half-packed suitcase. And under a bed, a wind-up radio.",
+   "gap": 0.3,
+   "new_shot": true
+  },
+  {
    "id": "L027",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "step_out",
-   "say": "You turn the lock. And you step out.",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "crank_radio",
+   "say": "You crank it until your arm burns.",
    "gap": 0.3
   },
   {
    "id": "L028",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "carpark_watch",
-   "say": "In the car park, two pickup trucks. Six men.",
-   "gap": 0.3
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "radio_news",
+   "say": "...a solar storm has burned out power stations across the country. Repairs could take months. Stay indoors. Help is not coming.",
+   "gap": 0.3,
+   "who": "radio"
   },
   {
    "id": "L029",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "wire_bat",
-   "say": "Their leader carries a baseball bat wrapped in barbed wire. They call him Wire.",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "nineteen_days",
+   "say": "Months. In a city full of guns.",
    "gap": 0.3
   },
   {
    "id": "L030",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "routine",
-   "say": "Out at noon. Back at dark. Every day.",
-   "gap": 0.3
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "youtube_memory",
+   "say": "You think of every survival video you ever fell asleep to. They all say the same thing first. Get away from people.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
    "id": "L031",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "vending",
-   "say": "Under a toppled vending machine, they missed four cereal bars.",
+   "day": "DAY 4: THE HALLWAY",
+   "chapter": "DAY 4: THE HALLWAY",
+   "shot": "walk_out",
+   "say": "So you're leaving the city. Quietly.",
    "gap": 0.3
   },
   {
    "id": "L032",
-   "day": "DAY 3: THE ROUTINE",
-   "chapter": "DAY 3: THE ROUTINE",
-   "shot": "cans_floss",
-   "say": "Cans on dental floss across the corridor. If anyone comes, you'll hear them.",
-   "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
-  },
-  {
-   "id": "L033",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "cage",
-   "say": "At noon, you find a cage behind the pharmacy, with a brand new padlock.",
+   "day": "DAY 5: THE PANTRY",
+   "chapter": "DAY 5: THE PANTRY",
+   "shot": "streets",
+   "say": "Every shop window is smashed. Car doors hang open.",
    "gap": 1.4,
    "card": [
-    "DAY 4",
-    "THE CAGE"
+    "DAY 5",
+    "THE PANTRY"
    ]
   },
   {
+   "id": "L033",
+   "day": "DAY 5: THE PANTRY",
+   "chapter": "DAY 5: THE PANTRY",
+   "shot": "dawn_sneak",
+   "say": "Move at dawn and dusk, when the light is grey and shapes are hard to see. Never on the main roads.",
+   "gap": 0.3,
+   "tag": "SURVIVAL TRICK",
+   "new_shot": true
+  },
+  {
    "id": "L034",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "extinguisher",
-   "say": "A fire extinguisher. Four hits, and the lock snaps.",
-   "gap": 0.3
+   "day": "DAY 5: THE PANTRY",
+   "chapter": "DAY 5: THE PANTRY",
+   "shot": "pantry",
+   "say": "In a looted house, the pantry still has rice, dried beans, and honey. Looters grab snacks. They skip food you have to cook.",
+   "gap": 0.3,
+   "tag": "SURVIVAL TRICK",
+   "new_shot": true
   },
   {
    "id": "L035",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "pills_found",
-   "say": "Bandages. Saline. And one box of antibiotics. Fourteen tablets.",
-   "gap": 0.3
+   "day": "DAY 5: THE PANTRY",
+   "chapter": "DAY 5: THE PANTRY",
+   "shot": "honey_wound",
+   "say": "And honey on a wound kills germs. It never goes bad.",
+   "gap": 0.3,
+   "tag": "SURVIVAL TRICK",
+   "new_shot": true
   },
   {
    "id": "L036",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "first_pill",
-   "say": "You swallow the first one dry, right there on the floor.",
-   "gap": 0.3
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
+   "shot": "dog_pack",
+   "say": "A pack of starving dogs blocks the road.",
+   "gap": 1.4,
+   "card": [
+    "DAY 6",
+    "FIRE"
+   ]
   },
   {
    "id": "L037",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "saline_clean",
-   "say": "Clean the wound with saline, not hand gel. Gel kills the skin that's trying to heal.",
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
+   "shot": "dont_run",
+   "say": "Don't run. Running makes you prey. Back away, and throw them food.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
    "id": "L038",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "engines_early",
-   "say": "Engines. Three o'clock. They're back early.",
-   "gap": 0.3
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
+   "shot": "battery",
+   "say": "No matches? A battery, and a gum wrapper cut thin in the middle.",
+   "gap": 0.3,
+   "tag": "SURVIVAL TRICK"
   },
   {
    "id": "L039",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "lock_in",
-   "say": "You turn your lock as boots hit the stairs.",
-   "gap": 0.3
-  },
-  {
-   "id": "L040",
-   "day": "DAY 4: THE CAGE",
-   "chapter": "DAY 4: THE CAGE",
-   "shot": "blood_trail",
-   "say": "Then you look down. Your wound is bleeding. A trail of blood leads... right to your door.",
-   "gap": 0.3
-  },
-  {
-   "id": "L041",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "cans_rattle",
-   "say": "At first light, the cans start rattling.",
-   "gap": 1.4,
-   "card": [
-    "DAY 5",
-    "HUNTED"
-   ]
-  },
-  {
-   "id": "L042",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "wire_door",
-   "say": "Somebody opened my cage. And they bled all the way up my stairs.",
-   "gap": 0.3,
-   "who": "wire"
-  },
-  {
-   "id": "L043",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "ledge_escape",
-   "say": "Tablets in your sock, you climb out onto the ledge. Four floors up.",
-   "gap": 0.3
-  },
-  {
-   "id": "L044",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "room_torn",
-   "say": "They tear your room apart. Then Wire finds your bracelet.",
-   "gap": 0.3
-  },
-  {
-   "id": "L045",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "wire_name",
-   "say": "Steff. Room fourteen. Those were my pills, Steff. I'll find you.",
-   "gap": 0.3,
-   "who": "wire"
-  },
-  {
-   "id": "L046",
-   "day": "DAY 5: HUNTED",
-   "chapter": "DAY 5: HUNTED",
-   "shot": "line_stops",
-   "say": "That night, for the first time, the red line hasn't moved.",
-   "gap": 0.3
-  },
-  {
-   "id": "L047",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "must_leave",
-   "say": "Wire knows your name. You can't stay.",
-   "gap": 1.4,
-   "card": [
-    "DAY 6",
-    "OUTSIDE"
-   ]
-  },
-  {
-   "id": "L048",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "lost_property",
-   "say": "Lost property gives you jeans, a flannel shirt, and boots.",
-   "gap": 0.3
-  },
-  {
-   "id": "L049",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "walk_out",
-   "say": "At sunrise, you walk out into a dead city.",
-   "gap": 0.3
-  },
-  {
-   "id": "L050",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "dog_pack",
-   "say": "A pack of starving dogs blocks the road.",
-   "gap": 0.3
-  },
-  {
-   "id": "L051",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "dont_run",
-   "say": "Don't run. Running makes you prey. Back away, and throw food behind them.",
-   "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
-  },
-  {
-   "id": "L052",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "no_lighter",
-   "say": "Night. No lighter. No matches.",
-   "gap": 0.3
-  },
-  {
-   "id": "L053",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "battery",
-   "say": "A remote battery, and a gum wrapper cut thin in the middle.",
-   "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
-  },
-  {
-   "id": "L054",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
    "shot": "wrapper_flame",
    "say": "Touch both ends. The middle glows... and catches fire.",
    "gap": 0.3
   },
   {
-   "id": "L055",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "gel_gauze",
-   "say": "Hand gel is mostly alcohol. On gauze, it burns like a torch.",
+   "id": "L040",
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
+   "shot": "bin_hide",
+   "say": "You keep it inside a steel bin, so nobody sees the glow.",
    "gap": 0.3
   },
   {
-   "id": "L056",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
+   "id": "L041",
+   "day": "DAY 6: FIRE",
+   "chapter": "DAY 6: FIRE",
    "shot": "boil_can",
-   "say": "Boil rainwater one full minute, and it's safe to drink.",
+   "say": "Boil water one full minute, and it's safe to drink.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
-   "id": "L057",
-   "day": "DAY 6: OUTSIDE",
-   "chapter": "DAY 6: OUTSIDE",
-   "shot": "ambulance",
-   "say": "You sleep in an ambulance, under a foil blanket.",
-   "gap": 0.3
-  },
-  {
-   "id": "L058",
-   "day": "DAY 7: THE SIGNAL",
-   "chapter": "DAY 7: THE SIGNAL",
-   "shot": "crank_again",
-   "say": "Morning. Through the static, a new voice.",
+   "id": "L042",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
+   "shot": "engines_close",
+   "say": "Noon. Engines. Coming your way.",
    "gap": 1.4,
    "card": [
     "DAY 7",
-    "THE SIGNAL"
+    "THE TRUCKS"
    ]
   },
   {
-   "id": "L059",
-   "day": "DAY 7: THE SIGNAL",
-   "chapter": "DAY 7: THE SIGNAL",
-   "shot": "ford_call",
-   "say": "This is Miller's Ford, across the river. We have a well, a doctor, and a wall.",
-   "gap": 0.3,
-   "who": "ford"
-  },
-  {
-   "id": "L060",
-   "day": "DAY 7: THE SIGNAL",
-   "chapter": "DAY 7: THE SIGNAL",
-   "shot": "doctor_word",
-   "say": "A doctor. For a leg that's still not right.",
-   "gap": 0.3
-  },
-  {
-   "id": "L061",
-   "day": "DAY 7: THE SIGNAL",
-   "chapter": "DAY 7: THE SIGNAL",
-   "shot": "walk_north",
-   "say": "No compass? At noon, your shadow points north.",
-   "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
-  },
-  {
-   "id": "L062",
-   "day": "DAY 7: THE SIGNAL",
-   "chapter": "DAY 7: THE SIGNAL",
-   "shot": "camper",
-   "say": "In a camper van, a can of hot dogs. Your first real meal in a week.",
-   "gap": 0.3
-  },
-  {
-   "id": "L063",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "cap_store",
-   "say": "In a looted sports shop, one blue baseball cap.",
-   "gap": 1.4,
-   "card": [
-    "DAY 8",
-    "THE CAP"
-   ]
-  },
-  {
-   "id": "L064",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "cap_on",
-   "say": "Pull it low, and you look like nobody.",
-   "gap": 0.3
-  },
-  {
-   "id": "L065",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "engines_close",
-   "say": "Noon. Engines.",
-   "gap": 0.3
-  },
-  {
-   "id": "L066",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "wire_shout",
-   "say": "Steff! I know you're out here, Steff!",
-   "gap": 0.3,
-   "who": "wire"
-  },
-  {
-   "id": "L067",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
+   "id": "L043",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
    "shot": "storm_drain",
    "say": "You drop into a storm drain. Waist-deep. Freezing.",
    "gap": 0.3
   },
   {
-   "id": "L068",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
+   "id": "L044",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
    "shot": "boots_over",
-   "say": "His boots stop on the grate above you. You hold your breath.",
+   "say": "Boots stop on the grate, right above your head.",
    "gap": 0.3
   },
   {
-   "id": "L069",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "trucks_fade",
-   "say": "The trucks move on.",
-   "gap": 0.3
-  },
-  {
-   "id": "L070",
-   "day": "DAY 8: THE CAP",
-   "chapter": "DAY 8: THE CAP",
-   "shot": "rain_catch",
-   "say": "That night it rains. A shower curtain funnels it into every bottle you have.",
+   "id": "L045",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
+   "shot": "truck_voice",
+   "say": "Fresh tracks. Somebody's walking out of the city.",
    "gap": 0.3,
-   "tag": "SURVIVAL TRICK"
+   "who": "raider",
+   "new_shot": true
   },
   {
-   "id": "L071",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
-   "shot": "river",
-   "say": "The river. Miller's Ford is on the other side.",
+   "id": "L046",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
+   "shot": "trucks_fade",
+   "say": "They search for an hour. Then they move on.",
+   "gap": 0.3
+  },
+  {
+   "id": "L047",
+   "day": "DAY 7: THE TRUCKS",
+   "chapter": "DAY 7: THE TRUCKS",
+   "shot": "line_stops",
+   "say": "That night, the red on your leg is back inside the pen line. The honey is working.",
+   "gap": 0.3
+  },
+  {
+   "id": "L048",
+   "day": "DAY 8: THE RAIN",
+   "chapter": "DAY 8: THE RAIN",
+   "shot": "rain_catch",
+   "say": "It rains. A shower curtain funnels it into every bottle you have.",
    "gap": 1.4,
+   "tag": "SURVIVAL TRICK",
    "card": [
-    "DAY 9",
-    "THE RAFT"
+    "DAY 8",
+    "THE RAIN"
    ]
   },
   {
-   "id": "L072",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
-   "shot": "checkpoint",
-   "say": "But Wire's men guard the bridge.",
-   "gap": 0.3
+   "id": "L049",
+   "day": "DAY 8: THE RAIN",
+   "chapter": "DAY 8: THE RAIN",
+   "shot": "ambulance",
+   "say": "You sleep in an ambulance, wrapped in a foil blanket. Foil keeps your body heat in.",
+   "gap": 0.3,
+   "tag": "SURVIVAL TRICK"
   },
   {
-   "id": "L073",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
-   "shot": "too_wide",
-   "say": "And on that leg, you can't swim it.",
-   "gap": 0.3
+   "id": "L050",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
+   "shot": "river",
+   "say": "The river is the edge of the city. And the only bridge has a checkpoint.",
+   "gap": 1.4,
+   "card": [
+    "DAY 9",
+    "THE RIVER"
+   ]
   },
   {
-   "id": "L074",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L051",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "jugs",
-   "say": "Empty jugs with the caps on tight float like balloons.",
+   "say": "Empty jugs with the caps screwed on float like balloons. Tie them under an old door.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
-   "id": "L075",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
-   "shot": "door_raft",
-   "say": "Tie them under an old door. That's a raft.",
-   "gap": 0.3
-  },
-  {
-   "id": "L076",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L052",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "current_trick",
-   "say": "Start upstream. Let the current carry you across.",
+   "say": "Start upstream, and let the current carry you across.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
-   "id": "L077",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L053",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "flashlight",
-   "say": "Halfway, a flashlight sweeps the water.",
+   "say": "Halfway, a flashlight sweeps the water. You lie flat.",
    "gap": 0.3
   },
   {
-   "id": "L078",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L054",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "raider_water",
    "say": "Something's in the water!",
    "gap": 0.3,
    "who": "raider"
   },
   {
-   "id": "L079",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L055",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "raider_dog",
-   "say": "It's driftwood, idiot. Go back to sleep.",
+   "say": "Driftwood. Go back to sleep.",
    "gap": 0.3,
    "who": "raider"
   },
   {
-   "id": "L080",
-   "day": "DAY 9: THE RAFT",
-   "chapter": "DAY 9: THE RAFT",
+   "id": "L056",
+   "day": "DAY 9: THE RIVER",
+   "chapter": "DAY 9: THE RIVER",
    "shot": "far_bank",
    "say": "On the far bank, wring out every piece of clothing. Wet clothes steal your heat.",
    "gap": 0.3,
    "tag": "SURVIVAL TRICK"
   },
   {
-   "id": "L081",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "apartment_stairs",
-   "say": "At dawn, from the top of an empty building...",
+   "id": "L057",
+   "day": "DAY 10: THE EDGE",
+   "chapter": "DAY 10: THE EDGE",
+   "shot": "edge_view",
+   "say": "At dawn, you reach the last houses. Behind you, the city. Ahead, forest, as far as you can see.",
    "gap": 1.4,
+   "new_shot": true,
    "card": [
     "DAY 10",
-    "THE FORD"
+    "THE EDGE"
    ]
   },
   {
-   "id": "L082",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "ford_window",
-   "say": "you see it. Miller's Ford. A concrete wall. A steel gate.",
-   "gap": 0.3
+   "id": "L058",
+   "day": "DAY 10: THE EDGE",
+   "chapter": "DAY 10: THE EDGE",
+   "shot": "woods_option",
+   "say": "In the woods, nobody has guns. But there are no shops either. Every meal, you find or catch yourself. And winter is coming.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
-   "id": "L083",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "gate_open",
-   "say": "Men with rifles check everyone in line. And everyone hands something over.",
-   "gap": 0.3
+   "id": "L059",
+   "day": "DAY 10: THE EDGE",
+   "chapter": "DAY 10: THE EDGE",
+   "shot": "city_option",
+   "say": "Back in the city, there are thousands of houses nobody has searched. Food. Medicine. And trucks full of men with rifles.",
+   "gap": 0.3,
+   "new_shot": true
   },
   {
-   "id": "L084",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "everything",
-   "say": "Go in, and they may take your radio. Your last tablets.",
-   "gap": 0.3
-  },
-  {
-   "id": "L085",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "wire_follow",
-   "say": "And if Wire follows you, you lead him to their gate.",
-   "gap": 0.3
-  },
-  {
-   "id": "L086",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
-   "shot": "alone_option",
-   "say": "Or you keep everything... and walk on. Alone.",
-   "gap": 0.3
-  },
-  {
-   "id": "L087",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
+   "id": "L060",
+   "day": "DAY 10: THE EDGE",
+   "chapter": "DAY 10: THE EDGE",
    "shot": "choice",
-   "say": "Do you go to Miller's Ford... or travel alone?",
+   "say": "Do you go into the woods... or go back and loot the city?",
    "gap": 0.3
   },
   {
-   "id": "L088",
-   "day": "DAY 10: THE FORD",
-   "chapter": "DAY 10: THE FORD",
+   "id": "L061",
+   "day": "DAY 10: THE EDGE",
+   "chapter": "DAY 10: THE EDGE",
    "shot": "end_card",
    "say": "Comment below. Part two follows your choice.",
    "gap": 0.3

@@ -1,50 +1,46 @@
-# Ten Days Dark, 5-minute cut: plan and beats
+# Ten Days Dark, 5-minute rewrite: plan and beats
 
-**Ask (timon, Nov 2):** turn the 10:18 video into about 5 minutes. Cut the boring parts, remove Biscuit
-completely, faster pace. The story: surviving a power outage alone, against raiders, hunger and his
-infection, with survival tricks.
+**Ask (timon, Nov 2, 18:17):** rewrite. Less time in the hospital, a bigger start, and we learn what
+happened. Open on a fever dream: Steff drifts in and out (visitor at the bed, panic, a nurse locks him in
+with food and water, red backup lights and gunshots, silence and fires). He gets his strength back, sees
+armed pickup patrols and fires in barrels, the TV is dead, puts on clothes and the blue cap, sneaks through
+the looted ward, remembers survival videos, and decides to sneak out of the city. Day 10 vote at the city
+edge: go into nature, or stay and loot the city. About 5 minutes. Alone, no Biscuit.
 
-## What changes
-- **Biscuit is gone.** No wolf shadow, no paw prints, no taming on Day 7, no dog in the drain, on the raft
-  or at the ending. (The street dog pack on Day 6 stays: it's a danger plus a trick, not Biscuit.)
-- **Three gaps Biscuit used to fill, fixed:**
-  - Day 1: the raider leaves because Steff coughs, his flashlight finds the ISOLATION sign, and he runs.
-    "The sign that trapped you just saved your life." (One new shot.)
-  - Day 5: no canteen crash. Steff just hides on the ledge until they leave.
-  - Day 9: the bridge guard says "It's driftwood", not "It's a dog".
-- **Survival tricks up front**, each with a small on-screen "SURVIVAL TRICK" tag (no numbers):
-  pen line on the infection, toilet-tank water, can alarm, saline not gel, don't run from dogs,
-  battery + gum-wrapper fire, boil water one minute, shadow points north, rain catch, jug raft,
-  use the current, wring out wet clothes.
-- **Cut for pace:** peanut-butter jar, clipboard, corridor watching, street descriptions, ambulance and
-  bin detail, most of the Day 10 lookout. Lines are shorter; most are one breath.
-- **Day titles:** Day 2 THE TRACKS (paw prints) becomes THE TANK; Day 7 THE SHADOW (Biscuit) becomes
-  THE SIGNAL.
-- Same look, sets and music (Kevin MacLeod, credit stays in the description). The 1080p render is
-  about half of v2's (~50 min).
+## Answers to "find a good reason"
+- **Why he keeps passing out:** an infected leg gives him a high fever, and a battery-powered painkiller
+  drip in his arm keeps dosing him. Day 2 he spots the drip and pulls it out; that's when he comes back.
+- **What happened:** a solar storm burned out power stations across the country. The radio says repairs
+  could take months. (Real thing: big solar storms can wreck transformers, and there's a day or two of
+  warning, which is how the visitor knew.)
+- **The visitor (the bigger twist):** under the visitor's chair is a bag with clothes, the blue cap and a
+  note: "Storm warning on the news. If the power goes, get out of the city. Don't wait for anyone. M."
+  Steff doesn't know anyone called M. Someone knew this was coming and came to warn *him*. That stays
+  open as the series mystery (who is M?), and it explains the cap and clothes.
 
 ## Beats
 | Day | What happens | Open question |
 |---|---|---|
-| Cold open | Only room not looted is yours; ISOLATION sign; red line on the leg | Will the infection kill you? |
-| 1 | Radio: day 19 of the blackout, no help. Pen-line trick. Fever. Raider at the door; cough + sign scare him off | Who else is out there? |
-| 2 | Red past the line. Toilet-tank water, one cracker | How long can you last? |
-| 3 | Drip-pole crutch, step out. Wire's routine: out at noon, back at dark. Can alarm | Where's medicine? |
-| 4 | Noon raid on Wire's cage: antibiotics. Saline trick. Back early. Blood trail to your door | Will they follow it? |
-| 5 | Wire breaks in, Steff on the ledge. Wire reads the bracelet: "I'll find you." Red line stops | Can you hide from someone who knows your name? |
-| 6 | Walk out. Dog pack (don't run). Battery fire, boil water | Where do you go? |
-| 7 | Radio: Miller's Ford has a doctor. Shadow points north. First real meal | Can you reach it? |
-| 8 | Blue cap. Wire's trucks; storm drain under his boots. Rain catch | Will he find you? |
-| 9 | Bridge guarded; jug raft; flashlight; "It's driftwood" | What is the Ford really like? |
-| 10 | The Ford: rifles, everyone hands something over. Go in (lose pills, maybe lead Wire there) or travel alone | **Vote** |
-
-Turn: Day 4-5. The medicine you stole was Wire's, and now he knows your name.
+| Cold open | Wake: stranger at the bed. Blink: stranger gone, panic, nurse locks him in. Lights out | Who was that? What's happening? |
+| 1 Red light | Red backup lights, room wrecked, food on the floor, gunshots. Fever, out again | What's out there? |
+| 2 The drip | Silence, fires. Finds the drip and the infected leg; pulls the needle. Crawls to food | Will he get strong enough? |
+| 3 The window | Stands. Pen-line trick. Armed pickups, fire barrels, dead TV. The bag and M's note | Who is M? |
+| 4 The hallway | Looted ward, wind-up radio: solar storm, months. Survival videos: get away from people | Can he get out? |
+| 5 The pantry | Sneak at dawn/dusk off main roads. Pantry food looters skip; honey on the wound | — |
+| 6 Fire | Dog pack (don't run). Battery + wrapper fire in a bin. Boil water | — |
+| 7 The trucks | Storm drain under the patrol's boots: "Somebody's walking out of the city." Leg improving | They know someone's leaving |
+| 8 The rain | Rain catch, foil blanket | — |
+| 9 The river | Bridge checkpoint. Jug raft, current trick, flashlight, "Driftwood" | — |
+| 10 The edge | Last houses. Woods: no guns, no shops, winter coming. City: unsearched houses, food, medicine, rifles | **Vote: INTO THE WOODS / LOOT THE CITY** |
 
 ## Checklist (story/storytelling-guide.md)
-Line 1 has the wrong thing (the only unlooted room), the sign shows by ~8 s. Days end on a "but"
-(blood trail, "I'll find you", bridge guarded). No banned words, no numbered rules, nothing borrowed.
-Both choices cost something. Word count follows the 5-minute target, not the Shorts count.
+Line 1 has the wrong thing (a stranger at your bed). Fever-dream cuts carry the first minute fast. Each day
+ends on a "but" (gunshots, the note, the patrol knows). No banned words, no numbered rules, nothing
+borrowed. Both choices cost something.
 
-## Length
-856 spoken words. At v2's narrator pace that is about 5:00 with day cards. With the new "Onyx
-dramatic" narrator (slower, more dramatic) it would run about 5:45-6:00 unless ~100 more words go.
+## Length and build
+791 spoken words: about 5:15-5:30 in the Onyx dramatic voice. Hospital part is cold open to Day 4
+(~2:40), told in quick fever-dream jumps.
+27 shots are new (visitor, panicking ward, nurse, red lights, drip, window view with armed trucks, the bag
+and note, radio in the ward, pantry, city edge with forest). The rest reuse v2 sets with Biscuit removed.
+That's real building work before stills: expect a day, not an hour.
