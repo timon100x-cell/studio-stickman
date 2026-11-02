@@ -1,0 +1,264 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Channel banner: dawn camp</title>
+<style>
+  @font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 800; src: url(../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-800-normal.woff2); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script type="module">
+// YouTube channel banner (2560x1440). Steff (blue cap) on a log by a campfire at dawn, Biscuit asleep by the fire,
+// tent + forest on the left, a lake and a dark, powerless city far off on the right.
+// Everything that matters sits inside YouTube's safe area: the centre 1546x423 (x 507-2053, y 508-931).
+// Options: ?text=1 adds the channel name + tagline; ?guides=1 draws the crop boxes.
+import { drawFigure, solve, STYLE } from './js/stick.js';
+import { drawDog } from './js/dog.js';
+await document.fonts.load('100px Anton'); await document.fonts.load('800 40px "JetBrains Mono"');
+const Q = new URLSearchParams(location.search);
+const c = document.getElementById('c'), g = c.getContext('2d');
+const W = 2560, H = 1440, HZ = 792; // horizon (far lake shore)
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const lin = (y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
+const rad = (x, y, r, stops) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
+const FIRE = [1452, 892];   // base of the flames
+const SUN = [1930, HZ];     // where the dawn glow comes from (behind the city)
+
+// ---------- sky ----------
+g.fillStyle = lin(0, HZ, [[0, '#070a1a'], [0.38, '#141a3a'], [0.62, '#2e2c55'], [0.8, '#6c4a6e'], [0.92, '#c67a70'], [1, '#f0b47c']]);
+g.fillRect(0, 0, W, HZ);
+g.fillStyle = rad(SUN[0], SUN[1], 1100, [[0, 'rgba(255,200,140,0.55)'], [0.35, 'rgba(240,140,110,0.22)'], [1, 'rgba(120,70,110,0)']]);
+g.fillRect(0, 0, W, HZ);
+// last stars, fading toward the dawn side
+for (let i = 0; i < 260; i++) {
+  const x = rnd() * W, y = rnd() * 560, a = (1 - y / 600) * (1 - Math.max(0, x - 1500) / 1400) * (0.35 + rnd() * 0.65);
+  if (a <= 0.03) continue;
+  g.fillStyle = `rgba(235,235,255,${a})`; g.beginPath(); g.arc(x, y, rnd() < 0.08 ? 2.4 : 1.3, 0, 7); g.fill();
+}
+// thin dawn clouds, lit from below
+function cloud(x, y, w, h, a) {
+  g.fillStyle = lin(y - h, y + h, [[0, `rgba(70,55,100,${a})`], [0.7, `rgba(205,120,120,${a})`], [1, `rgba(255,190,140,${a})`]]);
+  g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 7); g.fill();
+}
+for (const [x, y, w, h, a] of [[1900, 610, 380, 9, 0.55], [2250, 650, 300, 7, 0.5], [1650, 680, 260, 6, 0.4], [2420, 580, 260, 8, 0.45], [1450, 560, 300, 6, 0.25], [2050, 540, 220, 5, 0.3], [820, 470, 360, 7, 0.18]]) cloud(x, y, w, h, a);
+
+// ---------- far hills behind the lake (left/centre) ----------
+g.fillStyle = '#2a2c4c';
+g.beginPath(); g.moveTo(0, HZ);
+for (let x = 0; x <= 1700; x += 40) g.lineTo(x, HZ - 40 - 28 * Math.sin(x / 260) - 14 * Math.sin(x / 90 + 1) - Math.max(0, 1 - x / 1700) * 30);
+g.lineTo(1700, HZ); g.closePath(); g.fill();
+
+// ---------- the dark city (no power): two hazy layers of towers across the lake ----------
+function skyline(x0, x1, base, hMin, hMax, col, winCol, s) {
+  seed = s; let x = x0;
+  while (x < x1) {
+    const w = 26 + rnd() * 70, edge = Math.min(1, (x - x0) / 260, (x1 - x) / 260);
+    const h = (hMin + rnd() * (hMax - hMin)) * (0.35 + 0.65 * edge) * (rnd() < 0.12 ? 1.6 : 1);
+    g.fillStyle = col; g.fillRect(x, base - h, w, h + 2);
+    const kind = rnd();
+    if (kind < 0.2) { g.fillRect(x + w * 0.2, base - h - 14, w * 0.6, 14); }                       // stepped top
+    else if (kind < 0.32) { g.fillRect(x + w / 2 - 1.5, base - h - 46, 3, 46); }                     // antenna (no warning light: power's out)
+    else if (kind < 0.4) { g.beginPath(); g.moveTo(x, base - h); g.lineTo(x + w / 2, base - h - 24); g.lineTo(x + w, base - h); g.fill(); }
+    if (winCol) { g.fillStyle = winCol; for (let wy = base - h + 10; wy < base - 8; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) if (rnd() < 0.55) g.fillRect(wx, wy, 4, 5); g.fillStyle = col; }
+    x += w + (rnd() < 0.3 ? 4 + rnd() * 18 : 0);
+  }
+}
+skyline(1520, 2420, HZ, 40, 150, '#4d4060', null, 11);                      // farthest, in the haze
+skyline(1600, 2300, HZ, 60, 250, '#2b2540', 'rgba(20,16,30,0.55)', 23);     // nearer towers, dead windows
+// a smoke column from somewhere downtown
+for (let i = 0; i < 26; i++) { const t = i / 25, x = 2080 + t * 260 + Math.sin(t * 6) * 18, y = HZ - 150 - t * 330, r = 16 + t * 60;
+  g.fillStyle = `rgba(90,78,100,${0.32 * (1 - t * 0.8)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+// a dead power pylon on the far shore: the reason the city is dark
+function pylon(x, base, h) { g.strokeStyle = '#231f33'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(x - h * 0.16, base); g.lineTo(x - 4, base - h); g.lineTo(x + 4, base - h); g.lineTo(x + h * 0.16, base);
+  for (let k = 0.2; k < 0.95; k += 0.2) { g.moveTo(x - h * 0.16 * (1 - k), base - h * k); g.lineTo(x + h * 0.16 * (1 - k * 1.1), base - h * (k + 0.2)); }
+  g.moveTo(x - h * 0.28, base - h * 0.78); g.lineTo(x + h * 0.28, base - h * 0.78); g.moveTo(x - h * 0.2, base - h * 0.9); g.lineTo(x + h * 0.2, base - h * 0.9); g.stroke(); }
+pylon(1600, HZ + 2, 110); pylon(1470, HZ + 3, 80);
+g.strokeStyle = 'rgba(35,31,51,0.8)'; g.lineWidth = 1.5;
+for (const dy of [0.78, 0.9]) { g.beginPath(); g.moveTo(1470 - 22, HZ + 3 - 80 * dy); g.quadraticCurveTo(1535, HZ + 3 - 70 * dy, 1600 - 30, HZ + 2 - 110 * dy); g.moveTo(1600 + 30, HZ + 2 - 110 * dy); g.quadraticCurveTo(1650, HZ - 60, 1690, HZ - 30); g.stroke(); }
+// low haze along the far shore
+g.fillStyle = lin(HZ - 90, HZ + 4, [[0, 'rgba(220,150,140,0)'], [1, 'rgba(230,160,140,0.42)']]); g.fillRect(1100, HZ - 90, W - 1100, 94);
+
+// ---------- lake (right half): mirrors the sky, city and glow ----------
+const shore = x => 842 + Math.max(0, x - 1300) * 0.085 + 6 * Math.sin(x / 70); // near shoreline y
+g.save();
+g.beginPath(); g.moveTo(1100, HZ); g.lineTo(W, HZ); g.lineTo(W, shore(W)); for (let x = W; x >= 1100; x -= 20) g.lineTo(x, shore(x)); g.closePath(); g.clip();
+g.fillStyle = lin(HZ, 1000, [[0, '#d99a7c'], [0.12, '#8d5c74'], [0.5, '#3a3358'], [1, '#161a30']]); g.fillRect(1100, HZ, W - 1100, 300);
+g.save(); g.translate(0, 2 * HZ); g.scale(1, -1); g.globalAlpha = 0.45;      // city reflection
+skyline(1600, 2300, HZ, 60, 250, '#2b2540', null, 23); g.restore();
+g.fillStyle = lin(HZ, HZ + 120, [[0, 'rgba(255,215,160,0.0)'], [1, 'rgba(40,36,70,0.55)']]); g.fillRect(1100, HZ, W - 1100, 200);
+seed = 5;
+for (let i = 0; i < 140; i++) { // ripples: the glow path toward the sun, plus cool streaks
+  const y = HZ + 3 + Math.pow(rnd(), 1.6) * 160, nearSun = rnd() < 0.55;
+  const x = nearSun ? SUN[0] + (rnd() - 0.5) * (60 + (y - HZ) * 2.2) : 1150 + rnd() * 1400, w = 14 + rnd() * 60 * (1 + (y - HZ) / 80);
+  g.fillStyle = nearSun ? `rgba(255,205,150,${0.55 - (y - HZ) / 400})` : `rgba(190,170,210,${0.18})`; g.fillRect(x - w / 2, y, w, 1.6 + (y - HZ) / 60);
+}
+g.restore();
+// mist drifting over the water
+for (let i = 0; i < 9; i++) { const x = 1250 + i * 160, y = HZ + 12 + (i % 3) * 8;
+  g.fillStyle = rad(x, y, 220, [[0, 'rgba(225,190,200,0.16)'], [1, 'rgba(225,190,200,0)']]); g.save(); g.scale(1, 0.18); g.beginPath(); g.arc(x, y / 0.18, 220, 0, 7); g.restore(); g.fill(); }
+
+// ---------- forest (left): three layers of pines, darkest in front ----------
+function pine(x, base, h, col) {
+  const w = h * 0.36; g.fillStyle = col; g.beginPath(); g.moveTo(x, base - h);
+  const tiers = 5;
+  for (let i = 1; i <= tiers; i++) { const y = base - h + (h * 0.9) * i / tiers, ww = w * (0.3 + 0.7 * i / tiers); g.lineTo(x + ww, y); g.lineTo(x + ww * 0.45, y - h * 0.04); }
+  for (let i = tiers; i >= 1; i--) { const y = base - h + (h * 0.9) * i / tiers, ww = w * (0.3 + 0.7 * i / tiers); g.lineTo(x - ww * 0.45, y - h * 0.04); g.lineTo(x - ww, y); }
+  g.closePath(); g.fill(); g.fillRect(x - h * 0.02, base - h * 0.12, h * 0.04, h * 0.14);
+}
+const forestEdge = 1180; // trees thin out toward the log
+const fade = x => Math.max(0, Math.min(1, (forestEdge - x) / 500));
+seed = 3; for (let x = -40; x < forestEdge + 60; x += 34 + rnd() * 26) pine(x, HZ + 30, (150 + rnd() * 150) * (0.35 + 0.75 * fade(x)), '#232a42');
+seed = 4; for (let x = -60; x < forestEdge - 20; x += 46 + rnd() * 30) pine(x, HZ + 70, (210 + rnd() * 200) * (0.3 + 0.8 * fade(x)), '#161c2c');
+seed = 9; for (let x = -80; x < 700; x += 70 + rnd() * 50) pine(x, 960, (380 + rnd() * 260) * (0.4 + 0.7 * fade(x)), '#0c1019');
+g.fillStyle = lin(HZ - 40, HZ + 60, [[0, 'rgba(120,90,130,0)'], [1, 'rgba(120,90,130,0.22)']]); g.fillRect(0, HZ - 40, forestEdge + 120, 100); // ground mist in the trees
+
+// ---------- near ground (the camp) ----------
+g.fillStyle = lin(820, H, [[0, '#1c2324'], [0.15, '#181c1b'], [0.5, '#0e100f'], [1, '#050605']]);
+g.beginPath(); g.moveTo(0, 850); for (let x = 0; x <= 1100; x += 25) g.lineTo(x, 838 + 10 * Math.sin(x / 140)); for (let x = 1100; x <= W; x += 20) g.lineTo(x, shore(x)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+// wet edge + pebbles along the shore
+g.strokeStyle = 'rgba(220,170,150,0.35)'; g.lineWidth = 2; g.beginPath(); for (let x = 1260; x <= W; x += 20) g.lineTo(x, shore(x) - 1); g.stroke();
+seed = 12; for (let i = 0; i < 70; i++) { const x = 1300 + rnd() * 1260, y = shore(x) + 4 + rnd() * 26; g.fillStyle = `rgba(${60 + rnd() * 30},${58 + rnd() * 25},${66 + rnd() * 25},0.9)`; g.beginPath(); g.ellipse(x, y, 4 + rnd() * 9, 2.5 + rnd() * 4, 0, 0, 7); g.fill(); }
+// dark grass tufts
+function tuft(x, y, s, col) { g.strokeStyle = col; g.lineWidth = 2.2 * s; g.lineCap = 'round';
+  for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(x + k * 3 * s, y); g.quadraticCurveTo(x + k * 5 * s, y - 14 * s, x + k * 8 * s + (rnd() - 0.5) * 6, y - (20 + rnd() * 14) * s); g.stroke(); } }
+seed = 21; for (let i = 0; i < 60; i++) { const x = rnd() * 1300, y = 850 + rnd() * 120; tuft(x, y, 0.8 + rnd() * 0.6, '#222b22'); }
+
+// ---------- tent (left of Steff, in front of the forest) ----------
+function tent(x, base, w, h) {
+  const peak = [x + w * 0.42, base - h], L = [x, base], R = [x + w, base], back = [x + w * 0.12, base - h * 0.95];
+  g.lineJoin = 'round';
+  g.fillStyle = '#2d3a2c'; g.beginPath(); g.moveTo(back[0], back[1]); g.lineTo(peak[0], peak[1]); g.lineTo(L[0], L[1]); g.lineTo(x - w * 0.25, base - 4); g.closePath(); g.fill(); // shaded side running back
+  g.fillStyle = '#4c5e3a'; g.beginPath(); g.moveTo(peak[0], peak[1]); g.lineTo(R[0], R[1]); g.lineTo(L[0], L[1]); g.closePath(); g.fill(); // front, facing the fire
+  g.fillStyle = '#0b0d0c'; g.beginPath(); g.moveTo(peak[0], peak[1] + h * 0.22); g.lineTo(peak[0] + w * 0.17, base); g.lineTo(peak[0] - w * 0.13, base); g.closePath(); g.fill(); // open flap
+  g.fillStyle = '#5f7347'; g.beginPath(); g.moveTo(peak[0], peak[1] + h * 0.22); g.lineTo(peak[0] + w * 0.17, base); g.lineTo(peak[0] + w * 0.3, base); g.closePath(); g.fill(); // folded-back flap
+  g.strokeStyle = '#141814'; g.lineWidth = 4; g.beginPath(); g.moveTo(back[0], back[1]); g.lineTo(peak[0], peak[1]); g.lineTo(R[0], R[1]); g.moveTo(peak[0], peak[1]); g.lineTo(L[0], L[1]); g.stroke();
+  g.strokeStyle = 'rgba(190,190,170,0.45)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(peak[0], peak[1]); g.lineTo(R[0] + 70, base + 6); g.moveTo(back[0], back[1]); g.lineTo(x - w * 0.42, base + 2); g.stroke(); // guy lines
+  g.fillStyle = '#6b5a44'; g.fillRect(R[0] + 68, base - 2, 4, 12); g.fillRect(x - w * 0.42 - 2, base - 6, 4, 12);
+}
+tent(820, 878, 250, 175);
+
+// ---------- log, pack, walking stick ----------
+const S = 205, FX = 1250, GY = 900; // Steff: px per metre, origin (between feet) on the ground
+function log(x0, x1, cy, r) {
+  g.fillStyle = '#3d2a1c'; g.fillRect(x0, cy - r, x1 - x0, 2 * r);
+  g.fillStyle = lin(cy - r, cy + r, [[0, '#6a4a30'], [0.4, '#4a3322'], [1, '#22170f']]); g.fillRect(x0, cy - r, x1 - x0, 2 * r);
+  g.strokeStyle = 'rgba(20,12,8,0.6)'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x0 + 10 + k * 37, cy - r + 8 + (k % 2) * 10); g.lineTo(x0 + 60 + k * 37, cy - r + 10 + (k % 2) * 10); g.stroke(); }
+  g.fillStyle = '#b48a5c'; g.beginPath(); g.ellipse(x1, cy, r * 0.42, r, 0, 0, 7); g.fill();
+  g.strokeStyle = '#7d5a39'; g.lineWidth = 2.5; for (const k of [0.75, 0.5, 0.25]) { g.beginPath(); g.ellipse(x1, cy, r * 0.42 * k, r * k, 0, 0, 7); g.stroke(); }
+  g.strokeStyle = '#1b120b'; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x1, cy, r * 0.42, r, 0, 0, 7); g.stroke();
+  g.beginPath(); g.moveTo(x0, cy - r); g.lineTo(x1, cy - r); g.moveTo(x0, cy + r); g.lineTo(x1, cy + r); g.stroke();
+  g.beginPath(); g.moveTo(x0, cy - r); g.quadraticCurveTo(x0 - r * 0.4, cy, x0, cy + r); g.stroke();
+}
+// backpack leaning on the log's far end
+g.save(); g.translate(1118, GY - 6); g.rotate(-0.12);
+g.fillStyle = '#7a3b26'; g.strokeStyle = '#141418'; g.lineWidth = 4;
+g.beginPath(); g.roundRect(-40, -110, 80, 110, 18); g.fill(); g.stroke();
+g.fillStyle = '#5c2c1d'; g.beginPath(); g.roundRect(-30, -55, 60, 40, 8); g.fill(); g.stroke();
+g.fillStyle = '#4a5a6a'; g.beginPath(); g.roundRect(-44, -128, 88, 26, 12); g.fill(); g.stroke(); // rolled mat
+g.restore();
+log(1150, 1350, GY - 34, 34);
+// walking stick leaning on the log (the one from the film)
+g.strokeStyle = '#141418'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(1170, GY + 2); g.lineTo(1095, GY - 250); g.stroke();
+g.strokeStyle = '#8a6440'; g.lineWidth = 6; g.stroke();
+
+// ---------- Steff: blue cap, flannel, jeans, sitting side-on, mug in both hands, looking at the city ----------
+function steff() {
+  const hy = 0.5;
+  const pose = {
+    hip: [-0.02, hy], lean: 0.16, headTilt: -0.08, facing: 1,
+    kneeL: [0.4, hy + 0.04], kneeR: [0.36, hy + 0.01], footL: [0.48, 0.02], footR: [0.4, 0.02],
+    handL: [0.4, 0.86], handR: [0.36, 0.84], armBendL: -1, armBendR: -1, eyes: 'open', look: [1, 0.15],
+  };
+  const s = solve(pose);
+  g.save(); g.translate(FX, GY); g.scale(S, -S);
+  drawFigure(g, s, pose, STYLE.steffCap);
+  // tin mug held in both hands, with steam
+  const m = [0.43, 0.86];
+  g.fillStyle = '#5d7d93'; g.strokeStyle = '#141418'; g.lineWidth = 0.022;
+  g.beginPath(); g.rect(m[0] - 0.05, m[1] - 0.07, 0.1, 0.13); g.fill(); g.stroke();
+  g.fillStyle = '#e8eef2'; g.fillRect(m[0] - 0.05, m[1] + 0.045, 0.1, 0.012);
+  g.beginPath(); g.arc(m[0] + 0.07, m[1], 0.035, -1.3, 1.3); g.stroke();
+  g.strokeStyle = 'rgba(235,230,240,0.55)'; g.lineWidth = 0.014; g.lineCap = 'round';
+  for (const dx of [-0.02, 0.025]) { g.beginPath(); g.moveTo(m[0] + dx, m[1] + 0.09); g.bezierCurveTo(m[0] + dx + 0.04, m[1] + 0.15, m[0] + dx - 0.04, m[1] + 0.2, m[0] + dx + 0.01, m[1] + 0.27); g.stroke(); }
+  g.restore();
+}
+steff();
+
+// ---------- campfire ----------
+function fire(x, y) {
+  // ring of stones
+  seed = 31; for (let i = 0; i < 11; i++) { const a = Math.PI * (0.98 + i / 10 * 1.04) - Math.PI, sx = x + Math.cos(a) * 62, sy = y + 4 + Math.sin(a) * 15;
+    if (Math.sin(a) < -0.2) continue; // the back stones hide behind the flames anyway
+    g.fillStyle = `rgb(${70 + rnd() * 30},${66 + rnd() * 20},${72 + rnd() * 20})`; g.strokeStyle = '#141418'; g.lineWidth = 3;
+    g.beginPath(); g.ellipse(sx, sy, 15 + rnd() * 6, 10 + rnd() * 3, 0, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(255,170,90,0.35)'; g.beginPath(); g.ellipse(sx, sy - 4, 9, 4, 0, 0, 7); g.fill(); }
+  // crossed logs
+  for (const [a, b] of [[[-58, 4], [36, -26]], [[52, 6], [-30, -28]], [[-20, 10], [44, -8]]]) {
+    g.strokeStyle = '#141418'; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + a[0], y + a[1]); g.lineTo(x + b[0], y + b[1]); g.stroke();
+    g.strokeStyle = '#4a3020'; g.lineWidth = 13; g.stroke();
+    g.strokeStyle = 'rgba(255,120,40,0.7)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + a[0] * 0.4, y + a[1] * 0.4 - 4); g.lineTo(x + b[0] * 0.5, y + b[1] * 0.5 - 4); g.stroke();
+  }
+  // flames: three nested tongues per layer
+  function flame(cx, base, w, h, lean, col) { g.fillStyle = col; g.beginPath(); g.moveTo(cx - w, base);
+    g.bezierCurveTo(cx - w * 1.1, base - h * 0.45, cx - w * 0.2 + lean * 0.4, base - h * 0.6, cx + lean, base - h);
+    g.bezierCurveTo(cx + w * 0.3 + lean * 0.4, base - h * 0.55, cx + w * 1.15, base - h * 0.4, cx + w, base); g.closePath(); g.fill(); }
+  g.fillStyle = rad(x, y - 40, 120, [[0, 'rgba(255,170,60,0.55)'], [1, 'rgba(255,120,40,0)']]); g.fillRect(x - 130, y - 170, 260, 220);
+  for (const [dx, w, h, l] of [[-22, 26, 120, -10], [18, 28, 150, 14], [0, 40, 185, 6], [34, 18, 90, 10], [-38, 16, 80, -12]]) flame(x + dx, y - 6, w, h, l, '#e2471f');
+  for (const [dx, w, h, l] of [[-14, 18, 90, -6], [14, 20, 112, 10], [0, 26, 135, 4]]) flame(x + dx, y - 8, w, h, l, '#f7942c');
+  for (const [dx, w, h, l] of [[-4, 14, 70, -2], [8, 12, 60, 6]]) flame(x + dx, y - 10, w, h, l, '#ffd76a');
+  flame(x + 2, y - 12, 7, 34, 2, '#fff6d8');
+  // sparks drifting up and right
+  seed = 41; for (let i = 0; i < 26; i++) { const t = rnd(), sx = x + (rnd() - 0.4) * 60 + t * 80, sy = y - 150 - t * 260;
+    g.fillStyle = `rgba(255,${170 + rnd() * 70},90,${0.9 - t * 0.7})`; g.beginPath(); g.arc(sx, sy, 2 + rnd() * 2.5, 0, 7); g.fill(); }
+  // thin smoke drifting toward the lake
+  for (let i = 0; i < 20; i++) { const t = i / 19, sx = x + 10 + t * 230 + Math.sin(t * 5) * 20, sy = y - 210 - t * 260;
+    g.fillStyle = `rgba(150,140,160,${0.12 * (1 - t)})`; g.beginPath(); g.arc(sx, sy, 14 + t * 45, 0, 7); g.fill(); }
+}
+
+// ---------- Biscuit, asleep beside the fire, facing it ----------
+function biscuit() { g.save(); g.translate(1765, GY + 8); g.scale(205, -205); drawDog(g, { mode: 'lie', sleep: true, f: -1, collar: true, tornEar: true }); g.restore(); }
+biscuit();
+fire(...FIRE);
+
+// ---------- light: firelight on the camp, dawn rim from the right, cool shade elsewhere ----------
+g.save(); g.globalCompositeOperation = 'lighter';
+g.fillStyle = rad(FIRE[0], FIRE[1] - 70, 520, [[0, 'rgba(255,140,50,0.32)'], [0.45, 'rgba(255,110,40,0.12)'], [1, 'rgba(255,90,30,0)']]); g.fillRect(0, 0, W, H);
+g.restore();
+g.save(); g.globalCompositeOperation = 'multiply';
+g.fillStyle = rad(1300, 760, 1500, [[0, 'rgba(255,255,255,1)'], [0.55, 'rgba(210,205,225,1)'], [1, 'rgba(70,70,100,1)']]); g.fillRect(0, 0, W, H);
+g.restore();
+// a few close grass blades for depth (dark, out of the light)
+seed = 55; for (let i = 0; i < 26; i++) { const x = rnd() * W, y = 1010 + rnd() * 400; tuft(x, y, 1.6 + rnd() * 1.4, '#080a08'); }
+
+// ---------- optional text ----------
+if (Q.get('text') === '1') {
+  const tx = 850, ty = 618; // top-left of the safe area, clear of Steff's head
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '78px Anton'; g.lineJoin = 'round';
+  g.lineWidth = 16; g.strokeStyle = 'rgba(8,10,22,0.92)'; g.strokeText("STEFF'S STICKY EVENTS", tx, ty);
+  g.fillStyle = lin(ty - 80, ty, [[0, '#fff3d6'], [1, '#ffc47a']]); g.fillText("STEFF'S STICKY EVENTS", tx, ty);
+  g.font = '800 26px "JetBrains Mono"'; const tag = 'YOU DECIDE WHAT HAPPENS NEXT.';
+  const tw = g.measureText(tag).width; g.fillStyle = 'rgba(8,10,22,0.78)'; g.beginPath(); g.roundRect(tx - tw / 2 - 16, ty + 16, tw + 32, 42, 8); g.fill();
+  g.fillStyle = '#9fd0ff'; g.fillText(tag, tx, ty + 46);
+}
+if (Q.get('guides') === '1') {
+  const box = (x, y, w, h, col, label) => { g.setLineDash([18, 12]); g.strokeStyle = col; g.lineWidth = 5; g.strokeRect(x, y, w, h); g.setLineDash([]);
+    g.font = '800 26px "JetBrains Mono"'; g.textAlign = 'left'; g.fillStyle = col; g.fillText(label, x + 12, y + 32); };
+  box(0, 508, 2560, 423, '#ffffff', 'DESKTOP (2560x423)');
+  box(352, 508, 1855, 423, '#ffd23a', 'TABLET (1855x423)');
+  box(507, 508, 1546, 423, '#3ad1ff', 'PHONE / SAFE AREA (1546x423)');
+  box(4, 4, 2552, 1432, '#ff6a6a', 'TV (full image)');
+}
+window.ready = true;
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const cells = [];
 const modes = ['stand', 'walk', 'run', 'creep', 'sit', 'lie', 'swim'];
 for (const m of modes) for (const ph of (m === 'walk' || m === 'run' || m === 'creep' ? [0, 1.6, 3.1, 4.7] : [0])) cells.push({ mode: m, step: ph });
 cells.push({ mode: 'stand', growl: true, hackles: true }, { mode: 'stand', tongue: true, wag: 1 }, { mode: 'stand', f: -1, tongue: true }, { mode: 'walk', f: -1, step: 2 },
-  { mode: 'sit', tongue: true, f: -1 }, { mode: 'creep', growl: true, step: 1, dark: true }, { mode: 'stand', dark: true }, { mode: 'stand', head: 1, ears: 0.4 }, { mode: 'stand', plain: true, col: '#6a4e33' }, { mode: 'lie', f: -1 });
+  { mode: 'sit', tongue: true, f: -1 }, { mode: 'creep', growl: true, step: 1, dark: true }, { mode: 'stand', dark: true }, { mode: 'stand', head: 1, ears: 0.4 }, { mode: 'stand', plain: true, col: '#6a4e33' }, { mode: 'lie', f: -1 }, { mode: 'lie', sleep: true }, { mode: 'lie', sleep: true, f: -1 });
 const COLS = 6, W = 400, H = 330;
 cells.forEach((p, i) => {
   const x = (i % COLS) * W, y = Math.floor(i / COLS) * H;

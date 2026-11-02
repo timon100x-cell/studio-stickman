@@ -3,7 +3,7 @@
 // Every pose is built from one skeleton (joint angles + fixed bone lengths), so shapes cannot tear apart.
 //   p = { f: ±1, mode: 'stand'|'walk'|'run'|'creep'|'sit'|'lie'|'swim', step (gait phase, radians),
 //         growl, tongue, hackles, ears (0 up .. 1 flat back), tail (-1 low .. 1 high wag), wag (radians),
-//         head (-1 down .. 1 up), collar, tornEar (V notch in the near ear), dark (black silhouette with glowing eyes), col / saddle / light (colours) }
+//         head (-1 down .. 1 up), sleep (lie only: chin on paws, eyes shut), collar, tornEar (V notch in the near ear), dark (black silhouette with glowing eyes), col / saddle / light (colours) }
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -58,6 +58,7 @@ function skeleton(p) {
   if (mode === 'lie') {
     sk.withers = [0.24, 0.42]; sk.hip = [-0.34, 0.36]; sk.chest = [0.3, 0.12]; sk.rump = [-0.48, 0.24];
     sk.neck = [0.4, 0.56]; sk.head = [0.56, 0.6 + 0.05 * (p.head || 0)];
+    if (p.sleep) { sk.neck = [0.38, 0.44]; sk.head = [0.6, 0.21]; } // asleep: chin resting on the front paws
     sk.legsFar = []; sk.legsNear = [];
     sk.paws = [[[0.36, 0.1], [0.74, 0.05]], [[0.32, 0.08], [0.68, 0.03]]];
     sk.thigh = [-0.3, 0.2]; sk.hindPaw = [[-0.08, 0.04], [-0.02, 0.03]];
@@ -181,7 +182,7 @@ function drawHead(g, C, sk, p, dark) {
     const t = [MIX(N, Hd, 0.55)[0] + 0.05, MIX(N, Hd, 0.55)[1] - 0.15]; g.beginPath(); g.arc(t[0], t[1], 0.028, 0, TAU); strokeFill(g, C, C.tag, 0.012); }
   g.save(); g.translate(Hd[0], Hd[1]);
   const tilt = clamp((p.head || 0) * 0.25, -0.35, 0.35) + (sk.mode === 'creep' ? -0.25 : 0); g.rotate(tilt);
-  const earBack = clamp(p.growl ? 0.85 : (p.ears || 0), 0, 1);
+  const earBack = clamp(p.growl ? 0.85 : (p.ears ?? (p.sleep ? 0.35 : 0)), 0, 1);
   // ears: tall triangles, rotate back toward the neck when flattened
   for (const [dx, sc, far] of [[-0.06, 0.95, true], [0.0, 1, false]]) {
     g.save(); g.translate(dx, 0.06); g.rotate(earBack * 1.0);
@@ -212,6 +213,10 @@ function drawHead(g, C, sk, p, dark) {
   g.beginPath(); g.ellipse(0.262, -0.012, 0.025, 0.02, 0, 0, TAU); g.fillStyle = dark ? C.line : '#0b0908'; g.fill();
   // eye (with a tan brow mark) — glows yellow in the dark
   if (dark) { g.fillStyle = '#ffd23a'; g.beginPath(); g.ellipse(0.05, 0.02, 0.024, 0.013, -0.2, 0, TAU); g.fill(); }
+  else if (p.sleep) { // closed eye: a soft downward curve under the tan brow mark
+    g.fillStyle = C.light; g.beginPath(); g.ellipse(0.045, 0.045, 0.03, 0.014, -0.2, 0, TAU); g.fill();
+    g.beginPath(); g.arc(0.05, 0.03, 0.026, Math.PI * 1.2, Math.PI * 1.85); g.lineWidth = 0.012; g.strokeStyle = C.line; g.stroke();
+  }
   else {
     g.fillStyle = C.light; g.beginPath(); g.ellipse(0.045, 0.045, 0.03, 0.014, -0.2, 0, TAU); g.fill();
     g.fillStyle = '#3a2210'; g.beginPath(); g.ellipse(0.05, 0.015, 0.022, 0.018, 0, 0, TAU); g.fill();
