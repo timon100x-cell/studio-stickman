@@ -17,6 +17,7 @@
 <script type="module">
 // YouTube profile picture concepts (800x800, YouTube shows it as a circle, as small as 24 px).
 //   ?v=1 Campfire Steff   ?v=2 Steff & Biscuit   ?v=3 Day 10 survivor with the channel name round the edge
+//   ?v=4 Steff + Biscuit at the campfire (timon's Grok layout, redrawn in the banner style)
 // Ten Days Dark look: blue cap, stubble, red flannel (STYLE.steffCap).
 import { drawFigure, solve, STYLE } from './js/stick.js';
 import { drawDog } from './js/dog.js';
@@ -94,6 +95,81 @@ if (v === 3) {
   for (const ch of text) { const w = g.measureText(ch).width + 4; a += w / 2 / R; g.save(); g.translate(C + Math.cos(a) * R, C + Math.sin(a) * R); g.rotate(a + Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); a += w / 2 / R; }
   for (const sx of [-1, 1]) { const b = Math.PI / 2 + sx * 0.0; g.fillStyle = '#ffc94a'; } // (bottom of rim left plain)
   g.fillStyle = '#ffc94a'; for (const aa of [Math.PI / 2 - 0.5, Math.PI / 2, Math.PI / 2 + 0.5]) { g.beginPath(); g.arc(C + Math.cos(aa) * R, C + Math.sin(aa) * R, 7, 0, 7); g.fill(); }
+}
+
+if (v === 4) {
+  // From timon's Grok layout: Steff standing left, Biscuit sitting right, small campfire between them at the bottom,
+  // lake + dark city behind, all in the banner's look (dawn palette, flat outlined figures, firelight).
+  g.save(); g.translate(-48, -92); g.scale(1.12, 1.12); // zoom in a little so the pair fills the round crop
+  let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const HZ = 470;
+  g.fillStyle = lin(0, HZ, [[0, '#1d2348'], [0.45, '#4a3d6b'], [0.75, '#c67a70'], [1, '#f2b77c']]); g.fillRect(0, 0, W, HZ);
+  g.fillStyle = rad(560, HZ, 420, [[0, 'rgba(255,205,150,0.6)'], [1, 'rgba(255,160,120,0)']]); g.fillRect(0, 0, W, HZ);
+  for (let i = 0; i < 40; i++) { const x = rnd() * W, y = rnd() * 200; g.fillStyle = `rgba(235,235,255,${0.5 * (1 - y / 220)})`; g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); }
+  // dark city across the lake (no lights), centre-right
+  const city = (col, hmin, hmax, s0, win) => { seed = s0; for (let x = 190; x < 760;) { const w = 18 + rnd() * 34, e = Math.min(1, (x - 190) / 120, (760 - x) / 120), h = (hmin + rnd() * (hmax - hmin)) * (0.4 + 0.6 * e);
+    g.fillStyle = col; g.fillRect(x, HZ - h, w, h + 2); if (rnd() < 0.15) g.fillRect(x + w / 2 - 1, HZ - h - 22, 2, 22);
+    if (win) { g.fillStyle = win; for (let wy = HZ - h + 6; wy < HZ - 4; wy += 7) for (let wx = x + 3; wx < x + w - 4; wx += 6) if (rnd() < 0.5) g.fillRect(wx, wy, 2.5, 3); }
+    x += w + (rnd() < 0.3 ? 3 + rnd() * 8 : 0); } };
+  city('#584a6c', 25, 80, 11); city('#2f2844', 40, 150, 23, 'rgba(20,16,30,0.5)');
+  g.fillStyle = lin(HZ - 50, HZ, [[0, 'rgba(230,160,140,0)'], [1, 'rgba(230,160,140,0.45)']]); g.fillRect(0, HZ - 50, W, 52);
+  // low rocky shores left and right (low-poly feel: flat facets)
+  const rock = (pts, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.closePath(); g.fill(); };
+  rock([[0, 300], [70, 280], [120, 330], [170, 360], [215, HZ + 10], [0, HZ + 30]], '#2a2440'); rock([[0, 380], [90, 360], [160, 410], [190, HZ + 20], [0, HZ + 40]], '#1f1b33');
+  rock([[W, 320], [740, 300], [690, 360], [650, 410], [620, HZ + 10], [W, HZ + 30]], '#2a2440'); rock([[W, 400], [720, 390], [670, HZ + 20], [W, HZ + 40]], '#1f1b33');
+  // lake
+  g.fillStyle = lin(HZ, 620, [[0, '#d99a7c'], [0.15, '#8d5c74'], [1, '#2a2b4e']]); g.fillRect(0, HZ, W, 160);
+  seed = 5; for (let i = 0; i < 60; i++) { const y = HZ + 3 + Math.pow(rnd(), 1.5) * 120, x = 560 + (rnd() - 0.5) * (40 + (y - HZ) * 3), w = 8 + rnd() * 34;
+    g.fillStyle = `rgba(255,205,150,${0.5 - (y - HZ) / 300})`; g.fillRect(x - w / 2, y, w, 1.5 + (y - HZ) / 50); }
+  // ground
+  g.fillStyle = lin(600, W, [[0, '#26232f'], [1, '#100f14']]); g.beginPath(); g.moveTo(0, 600); g.quadraticCurveTo(400, 575, W, 605); g.lineTo(W, W); g.lineTo(0, W); g.closePath(); g.fill();
+  seed = 12; for (let i = 0; i < 22; i++) { const x = rnd() * W, y = 598 + rnd() * 18; g.fillStyle = '#3a3546'; g.beginPath(); g.ellipse(x, y, 5 + rnd() * 8, 3 + rnd() * 3, 0, 0, 7); g.fill(); }
+
+  // Steff standing, looking at us (cap bill to his right like the Grok image)
+  const S = 300, GY = 790, SX = 295;
+  const pose = { hip: [0, 0.93], lean: 0, headTilt: 0, facing: -0.55, footL: [-0.15, 0.02], footR: [0.15, 0.02], legBend: 1,
+    handL: [-0.26, 0.48], handR: [0.26, 0.48], armBendL: 1, armBendR: -1, eyes: 'open', look: [1, 0] };
+  const sp = solve(pose);
+  const st4 = { ...STYLE.steffCap, stubble: false, mark: 'none' }; // clean shaven, no hair: the cap is drawn on its own below
+  g.save(); g.translate(SX, GY); g.scale(S, -S); drawFigure(g, sp, pose, st4);
+  { // flannel collar up to the chin
+    const n = sp.neck, hb = sp.head[1] - 0.2, top = n[1] - 0.02;
+    g.beginPath(); g.moveTo(n[0] - 0.08, hb + 0.03); g.lineTo(n[0] + 0.08, hb + 0.03); g.lineTo(n[0], top - 0.12); g.closePath(); g.fillStyle = '#7d828c'; g.fill(); // grey t-shirt under the flannel
+    for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(n[0] + sx * 0.13, top); g.lineTo(n[0] + sx * 0.07, hb + 0.02); g.lineTo(n[0] + sx * 0.005, top - 0.11); g.closePath();
+      g.fillStyle = st4.shirt; g.fill(); g.lineWidth = 0.034; g.strokeStyle = st4.line; g.lineJoin = 'round'; g.stroke(); }
+  }
+  { // blue cap, same shapes as the film's 'bluecap' but with no hair poking out
+    const r = 0.21, f = pose.facing; g.save(); g.translate(sp.head[0], sp.head[1]);
+    g.strokeStyle = st4.line; g.lineWidth = 0.036;
+    g.beginPath(); g.arc(0, 0.05, r * 1.04, 0.05, Math.PI - 0.05); g.closePath(); g.fillStyle = '#1f5fbf'; g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(f * r * 1.1, 0.06, r * 0.65, 0.035, 0, 0, Math.PI * 2); g.fillStyle = '#17478f'; g.fill(); g.stroke();
+    g.beginPath(); g.arc(0, r * 1.04 + 0.05, 0.02, 0, 7); g.fillStyle = '#1f5fbf'; g.fill(); g.stroke();
+    g.restore();
+  }
+  g.restore();
+  // Biscuit sitting beside him, turned toward him
+  g.save(); g.translate(628, GY - 4); g.scale(225, -225); drawDog(g, { mode: 'sit', f: -1, collar: true, tornEar: true, head: 0.3 }); g.restore();
+
+  // small campfire between them, in front
+  const fx = 452, fy = 772, k = 0.55;
+  g.save(); g.translate(fx, fy); g.scale(k, k);
+  seed = 31; for (let i = 0; i < 9; i++) { const a = Math.PI * (i / 8), sx = Math.cos(a) * 62, sy = 4 + Math.sin(a) * 15;
+    g.fillStyle = `rgb(${70 + rnd() * 30},${66 + rnd() * 20},${72 + rnd() * 20})`; g.strokeStyle = '#141418'; g.lineWidth = 3; g.beginPath(); g.ellipse(sx, sy, 16, 10, 0, 0, 7); g.fill(); g.stroke(); }
+  for (const [a, b] of [[[-58, 4], [36, -26]], [[52, 6], [-30, -28]], [[-20, 10], [44, -8]]]) {
+    g.strokeStyle = '#141418'; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.strokeStyle = '#4a3020'; g.lineWidth = 13; g.stroke(); }
+  const flame = (cx, base, w, h, lean, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(cx - w, base);
+    g.bezierCurveTo(cx - w * 1.1, base - h * 0.45, cx - w * 0.2 + lean * 0.4, base - h * 0.6, cx + lean, base - h);
+    g.bezierCurveTo(cx + w * 0.3 + lean * 0.4, base - h * 0.55, cx + w * 1.15, base - h * 0.4, cx + w, base); g.closePath(); g.fill(); };
+  for (const [dx, w, h, l] of [[-22, 26, 120, -10], [18, 28, 150, 14], [0, 40, 185, 6], [34, 18, 90, 10], [-38, 16, 80, -12]]) flame(dx, -6, w, h, l, '#e2471f');
+  for (const [dx, w, h, l] of [[-14, 18, 90, -6], [14, 20, 112, 10], [0, 26, 135, 4]]) flame(dx, -8, w, h, l, '#f7942c');
+  for (const [dx, w, h, l] of [[-4, 14, 70, -2], [8, 12, 60, 6]]) flame(dx, -10, w, h, l, '#ffd76a');
+  flame(2, -12, 7, 34, 2, '#fff6d8');
+  seed = 41; for (let i = 0; i < 10; i++) { const t = rnd(); g.fillStyle = `rgba(255,${170 + rnd() * 70},90,${0.9 - t * 0.6})`; g.beginPath(); g.arc((rnd() - 0.5) * 50, -200 - t * 160, 3 + rnd() * 3, 0, 7); g.fill(); }
+  g.restore();
+  // firelight on both of them, cool shade at the edges
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(fx, fy - 60, 380, [[0, 'rgba(255,140,50,0.35)'], [0.5, 'rgba(255,110,40,0.12)'], [1, 'rgba(255,90,30,0)']]); g.fillRect(0, 0, W, W); g.restore();
+  g.restore();
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(C, C, 600, [[0, '#ffffff'], [0.6, '#e2deea'], [1, '#6a6a8c']]); g.fillRect(0, 0, W, W); g.restore();
 }
 window.ready = true;
 </script>
