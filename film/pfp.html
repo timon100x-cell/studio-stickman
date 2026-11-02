@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Channel avatar</title>
+<style>
+  @font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c" width="800" height="800"></canvas>
+<script type="module">
+// YouTube profile picture concepts (800x800, YouTube shows it as a circle, as small as 24 px).
+//   ?v=1 Campfire Steff   ?v=2 Steff & Biscuit   ?v=3 Day 10 survivor with the channel name round the edge
+// Ten Days Dark look: blue cap, stubble, red flannel (STYLE.steffCap).
+import { drawFigure, solve, STYLE } from './js/stick.js';
+import { drawDog } from './js/dog.js';
+await document.fonts.load('60px Anton');
+const v = +(new URLSearchParams(location.search).get('v') || 1);
+const c = document.getElementById('c'), g = c.getContext('2d');
+const W = 800, C = W / 2;
+const rad = (x, y, r, stops) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
+const lin = (y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
+
+// bust: a standing pose scaled up so the head fills the circle. hy = where the head centre lands (px)
+function bust(o) {
+  const S = o.S || 700, hy = o.hy || 330, hx = o.hx ?? C;
+  const pose = { hip: [0, 0.93], lean: o.lean || 0, headTilt: o.tilt || 0, facing: o.facing ?? 0,
+    footL: [-0.16, 0.02], footR: [0.16, 0.02], legBend: 1, handL: o.handL || [-0.3, 0.5], handR: o.handR || [0.3, 0.5],
+    armBendL: 1, armBendR: -1, eyes: o.eyes || 'open', look: o.look };
+  const s = solve(pose);
+  g.save(); g.translate(hx - s.head[0] * S, hy + s.head[1] * S); g.scale(S, -S);
+  drawFigure(g, s, pose, o.style || STYLE.steffCap);
+  if (o.collar) { // flannel collar up to the chin, so the neck doesn't read as a gap at this size
+    const st = o.style || STYLE.steffCap, n = s.neck, hb = s.head[1] - 0.2, top = n[1] - 0.02;
+    for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(n[0] + sx * 0.13, top); g.lineTo(n[0] + sx * 0.07, hb + 0.02); g.lineTo(n[0] + sx * 0.005, top - 0.11); g.closePath();
+      g.fillStyle = st.shirt; g.fill(); g.lineWidth = 0.034; g.strokeStyle = st.line; g.lineJoin = 'round'; g.stroke(); }
+  }
+  if (o.after) o.after(s, pose);
+  g.restore();
+  return s;
+}
+const stroke = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.stroke(); };
+
+if (v === 1) {
+  // Campfire Steff: bright dawn gold, firelight from below, a sliver of the dark city at the bottom edge
+  g.fillStyle = lin(0, W, [[0, '#f6d79a'], [0.55, '#eba76a'], [1, '#c4613f']]); g.fillRect(0, 0, W, W);
+  g.fillStyle = rad(C, 360, 330, [[0, 'rgba(255,245,220,0.75)'], [1, 'rgba(255,245,220,0)']]); g.fillRect(0, 0, W, W);
+  // dark city across the bottom (no lights)
+  let seed = 4; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  g.fillStyle = '#3a2a3e'; for (let x = 0; x < W;) { const w = 30 + rnd() * 50, h = 60 + rnd() * 130; g.fillRect(x, W - 120 - h, w, h + 130); x += w + 3; }
+  g.fillStyle = 'rgba(58,42,62,0.0)';
+  bust({ eyes: 'half', look: [0.9, 0], hy: 335, facing: 0.55, collar: true });
+  // fire glow on the chest
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(560, 860, 420, [[0, 'rgba(255,120,40,0.45)'], [1, 'rgba(255,120,40,0)']]); g.fillRect(0, 0, W, W); g.restore();
+  // sparks
+  seed = 9; for (let i = 0; i < 18; i++) { const x = 520 + rnd() * 230, y = 420 + rnd() * 330; g.fillStyle = `rgba(255,${190 + rnd() * 60},110,0.95)`; g.beginPath(); g.arc(x, y, 3 + rnd() * 4, 0, 7); g.fill(); }
+}
+
+if (v === 2) {
+  // Steff & Biscuit: cool dawn teal-to-peach, Biscuit's head leaning in on the right
+  g.fillStyle = lin(0, W, [[0, '#9fd3cf'], [0.6, '#f2c79a'], [1, '#e59a6c']]); g.fillRect(0, 0, W, W);
+  g.fillStyle = rad(330, 330, 320, [[0, 'rgba(255,250,235,0.65)'], [1, 'rgba(255,250,235,0)']]); g.fillRect(0, 0, W, W);
+  bust({ eyes: 'happy', facing: 0.55, look: [0.5, 0], hx: 310, hy: 330, S: 640, collar: true });
+  // Biscuit: big head and shoulders coming in from the right, looking at Steff
+  g.save(); g.translate(905, 905); g.scale(-560, -560); drawDog(g, { mode: 'sit', tongue: true, collar: true, tornEar: true, head: 0.6 }); g.restore();
+}
+
+if (v === 3) {
+  // Day 10 survivor: deep blue badge, Steff with pack straps, bandana, a plaster on the cheek; channel name round the rim
+  g.fillStyle = rad(C, 360, 520, [[0, '#4f86c9'], [0.6, '#22467c'], [1, '#0f2142']]); g.fillRect(0, 0, W, W);
+  const st = { ...STYLE.steffCap, bandana: true };
+  bust({ style: st, eyes: 'half', look: [0.4, 0], facing: 0.55, hy: 350, S: 620, after: s => {
+    // backpack straps over the shoulders
+    for (const sx of [-1, 1]) { const top = [s.sh[0] + sx * 0.08, s.sh[1] + 0.02], bot = [s.sh[0] + sx * 0.13, s.sh[1] - 0.5];
+      stroke([top, bot], 0.075, '#141418'); stroke([top, bot], 0.045, '#6e4a2a'); stroke([[bot[0] - 0.02, s.sh[1] - 0.25], [bot[0] + 0.02, s.sh[1] - 0.25]], 0.02, '#c9b27a'); }
+    // plaster on the cheek
+    g.save(); g.translate(s.head[0] - 0.11, s.head[1] - 0.08); g.rotate(0.5);
+    g.fillStyle = '#e9c08f'; g.strokeStyle = '#141418'; g.lineWidth = 0.012; g.beginPath(); g.roundRect(-0.05, -0.018, 0.1, 0.036, 0.015); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(120,80,40,0.5)'; g.fillRect(-0.015, -0.012, 0.03, 0.024); g.restore();
+  } });
+  // rim with the channel name
+  g.lineWidth = 92; g.strokeStyle = '#0b1220'; g.beginPath(); g.arc(C, C, C - 46, 0, 7); g.stroke();
+  g.lineWidth = 6; g.strokeStyle = '#ffc94a'; g.beginPath(); g.arc(C, C, C - 94, 0, 7); g.stroke();
+  const text = "STEFF'S STICKY EVENTS", R = C - 46;
+  g.font = '62px Anton'; g.fillStyle = '#ffc94a'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const total = [...text].reduce((a, ch) => a + g.measureText(ch).width, 0) + text.length * 4, span = total / R;
+  let a = -Math.PI / 2 - span / 2;
+  for (const ch of text) { const w = g.measureText(ch).width + 4; a += w / 2 / R; g.save(); g.translate(C + Math.cos(a) * R, C + Math.sin(a) * R); g.rotate(a + Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); a += w / 2 / R; }
+  for (const sx of [-1, 1]) { const b = Math.PI / 2 + sx * 0.0; g.fillStyle = '#ffc94a'; } // (bottom of rim left plain)
+  g.fillStyle = '#ffc94a'; for (const aa of [Math.PI / 2 - 0.5, Math.PI / 2, Math.PI / 2 + 0.5]) { g.beginPath(); g.arc(C + Math.cos(aa) * R, C + Math.sin(aa) * R, 7, 0, 7); g.fill(); }
+}
+window.ready = true;
+</script>
+</body>
+</html>
