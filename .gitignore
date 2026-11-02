@@ -1,5 +1,6 @@
 node_modules/
 .venv/
+.venv-cb/
 models/
 build/
 __pycache__/
