@@ -1,7 +1,7 @@
 {
  "_doc": "Sound design for THE LAST TRAIN Day 3 (STAY SILENT). Same refs as story/sound.json; reuses the Day 1 sound library.",
  "music": {
-  "file": "music/fright_night", "gain_db": -9.5, "fade_in": 1.5, "fade_out": 2.0, "duck_db": 3,
+  "file": "music/fright_night", "gain_db": -8, "fade_in": 1.5, "fade_out": 2.0, "duck_db": 3,
   "dips": [
    { "at": { "line": "L13" }, "pre": 0.3, "dur": 4.5, "depth_db": -14 },
    { "at": { "line": "L17" }, "pre": 0.3, "dur": 3.0, "depth_db": -12 },
