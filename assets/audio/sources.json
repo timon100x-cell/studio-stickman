@@ -311,6 +311,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/677/677.wav"
  },
+ "sfx/explosion_far": {
+  "file": "explosion_far.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2758,
+  "title": "Explosive impact from afar",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2758/2758.wav"
+ },
  "sfx/fire": {
   "file": "fire.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -543,6 +551,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/565/565.wav"
  },
+ "sfx/running": {
+  "file": "running.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1236,
+  "title": "Man running in the forest",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1236/1236.wav"
+ },
  "sfx/running_footsteps": {
   "file": "running_footsteps.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -550,6 +566,14 @@
   "title": "Footsteps in a tunnel loop",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "sfx/screams": {
+  "file": "screams.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 351,
+  "title": "Trailer screaming people annihilation",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/351/351.wav"
  },
  "sfx/seat_creak": {
   "file": "seat_creak.wav",
@@ -590,6 +614,22 @@
   "title": "Train station depart ambience",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1639/1639.wav"
+ },
+ "sfx/tank": {
+  "file": "tank.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2756,
+  "title": "Very old war tank",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2756/2756.wav"
+ },
+ "sfx/tank_engine": {
+  "file": "tank_engine.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2753,
+  "title": "Tank engine working",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2753/2753.wav"
  },
  "sfx/tension_riser": {
   "file": "tension_riser.wav",
@@ -662,5 +702,11 @@
   "title": "Winter wind loop",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1175/1175.wav"
+ },
+ "sfx/gunfire_far": {
+  "file": "gunfire_far.wav",
+  "type": "sfx",
+  "title": "Distant gunfire bursts",
+  "licence": "made locally with tools (numpy noise bursts), no third-party audio"
  }
 }

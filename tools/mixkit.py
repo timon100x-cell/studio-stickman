@@ -72,6 +72,9 @@ def main(argv):
         for name, s in wanted.items():
             if name.startswith("_"):
                 continue
+            if s.get("local"):  # made by a local script, nothing to download
+                print(f"{name:32s} (local: run {s['local']})")
+                continue
             try:
                 get(s["id"], name, s.get("title", ""), music=s.get("type", "sfx") == "music")
             except Exception as e:  # keep going; report at the end
