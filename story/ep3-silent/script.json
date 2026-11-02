@@ -1,7 +1,8 @@
 {
  "title": "THE LAST TRAIN",
  "episode": 3,
- "branch": "Day 2 vote = STAY SILENT",
+ "part_label": "PART",
+ "branch": "Part 2 vote = STAY SILENT",
  "voice": "am_onyx",
  "speed": 1.2,
  "choice": [
@@ -11,104 +12,132 @@
  "lines": [
   {
    "id": "L01",
-   "shot": "pen_finish",
-   "clock": "12:05",
-   "say": "You stayed silent. So he finished writing her name.",
+   "shot": "list_mine",
+   "clock": "12:04",
+   "say": "Your name is on a list of people who never get off this train.",
    "keys": [
-    "silent",
-    "name"
+    "list",
+    "never"
    ],
-   "gap": 0.292
+   "gap": 0.3
   },
   {
    "id": "L02",
-   "shot": "vote_callback",
-   "clock": "12:05",
-   "say": "Most of you said nothing. Neither did you.",
+   "shot": "insp_asks",
+   "clock": "12:04",
+   "say": "The inspector holding it asks who you are.",
    "keys": [
-    "nothing"
+    "inspector",
+    "who"
    ],
-   "gap": 0.233
+   "gap": 0.25
   },
   {
    "id": "L03",
+   "shot": "rule4",
+   "clock": "12:04",
+   "say": "But the train has rules. Rule four. Never say your name.",
+   "keys": [
+    "rules",
+    "name"
+   ],
+   "rule": [
+    4,
+    "NEVER SAY YOUR NAME"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L04",
+   "shot": "woman_says",
+   "clock": "12:04",
+   "say": "So the woman beside you said it for you.",
+   "keys": [
+    "woman",
+    "for"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L05",
+   "shot": "writing",
+   "clock": "12:05",
+   "say": "Then he started writing her name under yours.",
+   "keys": [
+    "her",
+    "name"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L06",
+   "shot": "vote_callback",
+   "clock": "12:05",
+   "say": "Most of you said stay silent. So you did.",
+   "keys": [
+    "silent"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L07",
    "shot": "cross_out",
    "clock": "12:05",
-   "say": "Then he draws a red line through yours.",
+   "say": "He finishes her name. And draws a red line through yours.",
    "keys": [
     "red",
     "yours"
    ],
-   "gap": 0.333
-  },
-  {
-   "id": "L04",
-   "shot": "woman_smile",
-   "clock": "12:06",
-   "say": "You look at her. She isn't afraid. She's smiling.",
-   "keys": [
-    "smiling"
-   ],
-   "gap": 0.333
-  },
-  {
-   "id": "L05",
-   "shot": "ticket_tear",
-   "clock": "12:06",
-   "say": "The inspector tears a ticket from his book,",
-   "keys": [
-    "ticket"
-   ],
-   "gap": 0.233
-  },
-  {
-   "id": "L06",
-   "shot": "ticket_lap",
-   "clock": "12:06",
-   "say": "and drops it in your lap. One way. Home.",
-   "keys": [
-    "home"
-   ],
-   "gap": 0.333
-  },
-  {
-   "id": "L07",
-   "shot": "phone_map",
-   "clock": "12:07",
-   "say": "Your phone buzzes. The next station has a name now.",
-   "keys": [
-    "name",
-    "now"
-   ],
-   "gap": 0.233
+   "gap": 0.35
   },
   {
    "id": "L08",
-   "shot": "intercom",
-   "clock": "12:07",
-   "say": "The intercom crackles.",
+   "shot": "swap",
+   "clock": "12:05",
+   "say": "You're off the list. She's on it.",
    "keys": [
-    "intercom"
+    "off",
+    "on"
    ],
-   "gap": 0.333
+   "gap": 0.4
   },
   {
    "id": "L09",
-   "shot": "intercom_text",
-   "clock": "12:07",
-   "say": "Passengers not on the list, prepare to leave.",
+   "shot": "woman_smile",
+   "clock": "12:06",
+   "say": "She isn't afraid. She's smiling.",
    "keys": [
-    "list",
-    "leave"
+    "smiling"
    ],
-   "ticker": "PASSENGERS NOT ON THE LIST, PREPARE TO LEAVE.",
-   "gap": 0.233
+   "gap": 0.3
   },
   {
    "id": "L10",
+   "shot": "ticket_lap",
+   "clock": "12:06",
+   "say": "He drops a ticket in your lap. One way. Home.",
+   "keys": [
+    "ticket",
+    "home"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L11",
+   "shot": "phone_map",
+   "clock": "12:07",
+   "say": "Your phone buzzes. The next stop is yours.",
+   "keys": [
+    "next",
+    "yours"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "L12",
    "shot": "rule6",
-   "clock": "12:08",
-   "say": "Rule number six. If you're not on the list, you get off.",
+   "clock": "12:07",
+   "say": "Rule six. If you're not on the list, you get off.",
    "keys": [
     "six",
     "off"
@@ -117,70 +146,63 @@
     6,
     "NOT ON THE LIST? GET OFF"
    ],
-   "gap": 0.417
-  },
-  {
-   "id": "L11",
-   "shot": "inspector_leaves",
-   "clock": "12:08",
-   "say": "He walks back down the aisle. But he leaves his clipboard on the seat.",
-   "keys": [
-    "clipboard"
-   ],
-   "gap": 0.333
-  },
-  {
-   "id": "L12",
-   "shot": "clipboard_read",
-   "clock": "12:08",
-   "say": "Now you can read the name he wrote.",
-   "keys": [
-    "read"
-   ],
-   "gap": 0.5
+   "gap": 0.35
   },
   {
    "id": "L13",
-   "shot": "clipboard_name",
-   "clock": "12:09",
-   "say": "You know that name.",
+   "shot": "inspector_leaves",
+   "clock": "12:08",
+   "say": "But why would a stranger take your place?",
    "keys": [
-    "know"
+    "stranger",
+    "place"
    ],
-   "gap": 0.5
+   "gap": 0.4
   },
   {
    "id": "L14",
-   "shot": "gravestone",
-   "clock": "12:09",
-   "say": "You've only ever seen it carved in stone.",
+   "shot": "clipboard_read",
+   "clock": "12:08",
+   "say": "You look closer at the name he wrote.",
    "keys": [
-    "stone"
+    "closer",
+    "name"
    ],
-   "gap": 0.5
+   "gap": 0.4
   },
   {
    "id": "L15",
-   "shot": "gravestone_close",
+   "shot": "clipboard_name",
    "clock": "12:09",
-   "say": "On your mother's grave.",
+   "say": "You've seen it once before.",
    "keys": [
-    "grave"
+    "once"
    ],
-   "gap": 0.75
+   "gap": 0.45
   },
   {
    "id": "L16",
+   "shot": "gravestone",
+   "clock": "12:09",
+   "say": "Carved on your mother's grave.",
+   "keys": [
+    "mother's",
+    "grave"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L17",
    "shot": "woman_hand_cold",
    "clock": "12:09",
    "say": "She squeezes your hand. Her fingers are ice cold.",
    "keys": [
     "cold"
    ],
-   "gap": 0.417
+   "gap": 0.4
   },
   {
-   "id": "L17",
+   "id": "L18",
    "shot": "woman_whisper",
    "clock": "12:10",
    "who": "woman",
@@ -189,31 +211,31 @@
     "ticket",
     "back"
    ],
-   "gap": 0.5
-  },
-  {
-   "id": "L18",
-   "shot": "doors_home",
-   "clock": "12:10",
-   "say": "The train stops. The doors open onto your home station.",
-   "keys": [
-    "home"
-   ],
-   "gap": 0.417
+   "gap": 0.45
   },
   {
    "id": "L19",
-   "shot": "third_line",
+   "shot": "doors_home",
    "clock": "12:10",
-   "say": "On the list, under her name, a new empty line appears.",
+   "say": "The train stops. The doors open. Home is right there.",
    "keys": [
-    "empty",
-    "line"
+    "home"
    ],
-   "gap": 0.583
+   "gap": 0.4
   },
   {
    "id": "L20",
+   "shot": "third_line",
+   "clock": "12:10",
+   "say": "On the list, under her name, is one empty line. Stay, and it's yours.",
+   "keys": [
+    "empty",
+    "yours"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L21",
    "shot": "choice",
    "clock": "12:10",
    "say": "Do you take the ticket?",
@@ -223,15 +245,15 @@
    "gap": 0.5
   },
   {
-   "id": "L21",
+   "id": "L22",
    "shot": "endcard",
    "clock": "12:10",
-   "say": "Comment below. Follow for day four.",
+   "say": "Comment below. Follow for part four.",
    "keys": [
     "comment",
     "4"
    ],
-   "caption": "Comment below. Follow for day 4.",
+   "caption": "Comment below. Follow for part 4.",
    "gap": 0.75
   }
  ]

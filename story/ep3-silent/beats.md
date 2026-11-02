@@ -1,56 +1,58 @@
-# THE LAST TRAIN, Day 3: "The Name" (STAY SILENT version)
+# THE LAST TRAIN, Part 3: "The Name" (STAY SILENT), v2: works on its own
 
-Picks up from the STAY ON Day 2 (`story/ep2-stayon/`): she said your name for you, every
-light turned red, and the inspector started writing *her* name under yours. The vote said
-**STAY SILENT**. About 65 s at 1.2x, 170 words. Same train car set as Day 2.
+**Why v2:** timon said v1 didn't make sense and a new viewer couldn't follow it without Part 2.
+And the whole story is one night, so the episodes are now **Part 1, 2, 3...**, not days.
 
-**Voices:** narrator = "Onyx dramatic"; the woman whispers "Take the ticket, Steff. Don't look back." (cast `woman`, Nicole). The inspector doesn't speak this time.
+v2 spends the first ~17 s setting up everything a new viewer needs, in plain cause and effect:
+the list (people on it never get off), the inspector, rule 4, the woman saying your name, and
+the vote. Then the new story starts. About 65 s, 188 words, narrator "Onyx dramatic".
 
-**Turn (one sentence):** the name he wrote under yours is the one on your mother's grave,
-so the woman who has been protecting you is your mother, and she just took your place.
+**The logic, in one line each (so nothing is left to guess):**
+- The inspector's list = people who can never get off the train. Your name was on it.
+- Rule 4 says never say your name, so you couldn't answer him. She said it for you.
+- He then wrote *her* name. You stayed silent, so she took your place on the list.
+- Off the list, rule 6 says you must get off. He gives you a ticket home.
+- Why would a stranger do that? Because she isn't one: her name is on your mother's grave.
+- If you stay with her, there's an empty line on the list waiting for you.
+
+**Turn (one sentence):** the stranger who took your place on the list is your dead mother.
 
 | t | Beat | Open question | Shot |
 |---|------|---------------|------|
-| 0-3 s | **Hook:** "You stayed silent. So he finished writing her name." | What happens to her now? | First frame: pen insert, the last stroke of her name |
-| 3-6 s | Vote callback: "Most of you said nothing. Neither did you." | | Close on Steff, eyes down |
-| 6-10 s | **Therefore** he draws a red line through *your* name | Are you free? | List insert: red line through STEFF |
-| 10-13 s | **But** she isn't afraid. She's smiling | Why is she happy? | Close on her face |
-| 13-19 s | **Therefore** he tears off a ticket and drops it in your lap: ONE WAY · HOME | | Ticket book, then the ticket on your lap |
-| 19-23 s | Your phone: the next station has a name now (it was "???" on Day 2) | Is it really home? | Phone map: HOME |
-| 23-27 s | The intercom: "Passengers not on the list, prepare to leave." | | Intercom macro, LED ticker |
-| 27-32 s | **Rule 6: If you're not on the list, you get off** | | Rule sticker |
-| 32-37 s | **But** he walks off and leaves his clipboard on the seat | Why leave it? | Wide: inspector down the aisle, clipboard on the seat |
-| 37-42 s | Now you can read the name he wrote (on Day 2 it was a scribble) | Whose is it? | List insert, name readable |
-| 42-49 s | **Turn:** you know that name. You've only seen it carved in stone. On your mother's grave | | Gravestone flash (memory), slow push to the carved name |
-| 49-53 s | She squeezes your hand. Her fingers are ice cold | | Two hands, close |
-| 53-57 s | She whispers: "Take the ticket, Steff. Don't look back." | | Her face, close, red rim light |
-| 57-61 s | **Therefore** the train stops, the doors open onto your home station | | Doors open, warm platform light |
-| 61-63 s | **But** on the list, under her name, a new empty line appears | Who is it for? | List insert: a blank line, waiting |
-| 63-65 s | **DO YOU TAKE THE TICKET?** TAKE IT / TEAR IT UP. Comment below, follow for Day 4 | | Choice, end card |
+| 0-4 s | **Hook:** "Your name is on a list of people who never get off this train." | Why? | Clipboard: crossed-out names, STEFF |
+| 4-7 s | The inspector holding it asks who you are | | Inspector leaning in over you |
+| 7-11 s | **But** Rule 4: never say your name | You can't answer | Rule sticker |
+| 11-14 s | **Therefore** the woman beside you said it for you | Who is she? | Her face, close |
+| 14-17 s | Then he started writing *her* name under yours | | Pen writing a new name |
+| 17-20 s | Vote callback: "Most of you said stay silent. So you did." | | Close on Steff, eyes down |
+| 20-24 s | **Therefore** he finishes her name and crosses out yours | | Red line through STEFF |
+| 24-26 s | You're off the list. She's on it | | You and her, side by side |
+| 26-28 s | **But** she isn't afraid. She's smiling | Why? | Her face, smiling eyes |
+| 28-31 s | A ticket in your lap: ONE WAY · HOME | | Ticket close-up |
+| 31-34 s | Your phone: the next stop is yours | | Phone map: HOME |
+| 34-37 s | Rule 6: not on the list? Get off | | Rule sticker |
+| 37-40 s | **But** why would a stranger take your place? | (asked out loud) | Inspector walks off, leaves the clipboard |
+| 40-47 s | **Turn:** you look closer at her name. You've seen it once before, carved on your mother's grave | | Clipboard: MARIE, then the gravestone |
+| 47-50 s | She squeezes your hand. Ice cold | | Two hands |
+| 50-53 s | She whispers: "Take the ticket, Steff. Don't look back." | | Her face, close |
+| 53-57 s | **Therefore** the train stops, the doors open: home is right there | | Doors open on the HOME sign |
+| 57-61 s | **But** under her name there's one empty line. Stay, and it's yours | | Blank line on the list |
+| 61-65 s | **DO YOU TAKE THE TICKET?** TAKE IT / TEAR IT UP. Follow for part 4 | | Choice, end card |
 
-**Rules so far:** 1 Windows, 2 Seat, 3 Lights out, 4 Never say your name, 5 Always answer the staff,
-**6 If you're not on the list, you get off**.
-
-**What it sets up:** TAKE IT = you go home and leave your mother on the train (Day 4 could open
-with the train pulling away, her face in the window). TEAR IT UP = you stay without a ticket and
-you're not on the list, so you break rule 6, and the empty line is waiting for your name.
-Fits the series outline: Day 4 "the train comes back / you see yourself in your old seat", Day 5
-"she has been riding for years".
-
-**Open detail for you:** the clipboard and gravestone show a readable first name. I'd use
-**MARIE**; it's never spoken, so it can be anything you like.
+**On screen:** "PART 3" instead of "DAY 3" (top-left and end card), "FOLLOW FOR PART 4".
 
 ## Storytelling checklist
-1. Turn in one sentence, in the last third? **Yes**, 42-49 s of 65.
-2. First line wrong? **Yes:** her name is now on the list that keeps people on the train. First frame: the pen finishing it.
-3. First wrong detail by ~8 s? **Yes:** he crosses out *your* name (~7 s), then she smiles about it (~10 s).
+1. Turn in one sentence, in the last third? **Yes**, 40-47 s of 65 (starts just before the last third, lands in it).
+2. First line wrong? **Yes:** a list of people who never get off. First frame: the list with your name.
+3. First wrong detail by ~8 s? **Yes**, at 0 s.
 4. "And then"? **No**, joined with but/therefore (marked above).
-5. Open question at every point? **Yes**, see the column.
-6. Did you act? **Yes:** you stayed silent (the vote), you read the list, and the ticket is yours to take. She wants you off the train; the inspector wants one name on his list, and he has it.
-7. Escalation? **Odd** (she smiles as she's written in) → **impossible** (her name is on your mother's grave) → **active** (her cold hand, and a new empty line appears for someone).
+5. Open question at every point? **Yes**, and the big one is asked out loud at 37 s.
+6. Did you act? **Yes:** you stayed silent (the vote) and you read the list; the ticket is yours to take. She wants you safe, he wants a name on his list.
+7. Escalation? **Odd** (she smiles as she's written in) → **impossible** (her name is on your mother's grave) → **active** (a line waits for you).
 8. Vouching? **None.**
 9. Banned words? **None.**
-10. Turn gets the most lines in a row? **Yes**, L12-L17 (six lines). Long/short rhythm: L14 (8 words) then L15 (4).
-11. Both choices cost? **Yes:** take it = leave your mother behind for good; tear it up = break rule 6 with an empty line waiting for you. Last image before the question: the blank line.
-12. Length? 170 words at 1.2x, about 65 s.
+10. Turn gets the most lines in a row? **Yes**, L14-L18. Short lines after long ones (L15 after L14).
+11. Both choices cost? **Yes:** take it = leave your mother on the train; tear it up = your name goes on the empty line. Last image: the empty line.
+12. Length? 188 words, about 65 s with Onyx dramatic (v1 was 170 words = 59 s).
 13. Borrowed from MrBallen? **No.**
+14. **New viewer test:** with no earlier parts, do they know where they are, what the danger is, and what the choice costs? **Yes**: lines 1-5 set it up, line 8 says the swap plainly, line 20 states the cost.
