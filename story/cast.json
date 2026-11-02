@@ -1,5 +1,60 @@
 {
   "_doc": "Standard voice per character, used by tools/voice.py for any script line with \"who\": \"<name>\". Lines without \"who\" use the script's narrator voice. fx is an ffmpeg filter chain applied to the raw 24 kHz Kokoro take. Samples timon picked on 2026-10-30: /mnt/project-files/farm-series/voice-samples/.",
-  "grandpa": { "voice": "am_santa", "speed": 0.88, "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,vibrato=f=5:d=0.08", "note": "funny old hillbilly; write his lines in dialect (y'all, ain't, I'll be)" },
-  "dutch":   { "voice": "am_puck",  "speed": 0.92, "fx": "asetrate=24000*0.97,aresample=24000,atempo=1.03", "note": "the mule, reggae-style; write his lines in light patois (ya mon, dat, dere)" }
+  "grandpa": {
+    "voice": "am_santa",
+    "speed": 0.88,
+    "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,vibrato=f=5:d=0.08",
+    "note": "funny old hillbilly; write his lines in dialect (y'all, ain't, I'll be)"
+  },
+  "dutch": {
+    "voice": "am_puck",
+    "speed": 0.92,
+    "fx": "asetrate=24000*0.97,aresample=24000,atempo=1.03",
+    "note": "the mule, reggae-style; write his lines in light patois (ya mon, dat, dere)"
+  },
+  "beeper": {
+    "voice": "am_puck",
+    "speed": 1.0,
+    "fx": "asetrate=24000*1.3,aresample=24000,atempo=0.7692,aphaser=type=t:speed=2:decay=0.4",
+    "note": "Beeper the crow (The Broadcast); sample A picked by timon 2026-10-31"
+  },
+  "radio": {
+    "voice": "am_eric",
+    "speed": 0.9,
+    "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,highpass=f=380,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=2,alimiter=limit=0.9",
+    "note": "the emergency broadcast / the infected guard (The Broadcast); sample C picked by timon 2026-10-31"
+  },
+  "girl": {
+    "voice": "af_bella",
+    "speed": 1.05,
+    "fx": "asetrate=24000*1.12,aresample=24000,atempo=0.8929,highpass=f=380,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=2,alimiter=limit=0.9",
+    "note": "girl on the radio (The Broadcast); sample B picked by timon 2026-10-31"
+  },
+  "ama": {
+    "voice": "af_sarah",
+    "speed": 1.0,
+    "_note": "Ten Days Dark: Nurse Ama (provisional, samples at the shots gate)"
+  },
+  "raider": {
+    "voice": "am_adam",
+    "speed": 1.0,
+    "_note": "Ten Days Dark: Wire's men (provisional)"
+  },
+  "survivor": {
+    "voice": "am_michael",
+    "speed": 0.95,
+    "_note": "Ten Days Dark: crossbow man (provisional)"
+  },
+  "wire": {
+    "voice": "am_fenrir",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.9,aresample=24000,atempo=1.111",
+    "_note": "Ten Days Dark: Wire, raider boss (provisional, samples at the shots gate)"
+  },
+  "ford": {
+    "voice": "am_michael",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.94,aresample=24000,atempo=1.0638,highpass=f=380,lowpass=f=3000,acompressor=threshold=-20dB:ratio=6,volume=2,alimiter=limit=0.9",
+    "_note": "Ten Days Dark: Miller's Ford settlement broadcast, heard through the radio (provisional)"
+  }
 }

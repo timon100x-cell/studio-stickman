@@ -1,0 +1,833 @@
+{
+ "_doc": "Sound design for TEN DAYS DARK (long-form). Refs into build/timeline.json; see story/sound.json for the format.",
+ "title": "TEN DAYS DARK",
+ "episode": 1,
+ "music": {
+  "_doc": "Mood playlist (Kevin MacLeod, incompetech.com, CC BY 4.0; credit in the video description). Gaps = no music.",
+  "gain_db": -12,
+  "fade_in": 2.0,
+  "fade_out": 3.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "line": "L009"
+    },
+    "pre": 0.8,
+    "dur": 0.2,
+    "depth_db": -30
+   },
+   {
+    "at": {
+     "line": "L026"
+    },
+    "pre": 0.6,
+    "dur": 0.2,
+    "depth_db": -24
+   },
+   {
+    "at": {
+     "line": "L100"
+    },
+    "pre": 0.8,
+    "dur": 0.2,
+    "depth_db": -28
+   },
+   {
+    "at": {
+     "word": [
+      "L138",
+      "or"
+     ]
+    },
+    "pre": 0.6,
+    "dur": 0.15,
+    "depth_db": -20
+   }
+  ],
+  "tracks": [
+   {
+    "file": "music/long_note_four",
+    "from": {
+     "t": 0
+    },
+    "to": {
+     "cut": "L010"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L010"
+    },
+    "to": {
+     "cut": "L018"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L023"
+    },
+    "to": {
+     "cut": "L030"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lightless_dawn",
+    "from": {
+     "cut": "L030"
+    },
+    "to": {
+     "cut": "L050"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/the_descent",
+    "from": {
+     "cut": "L050"
+    },
+    "to": {
+     "cut": "L062"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L062"
+    },
+    "to": {
+     "cut": "L073"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/heartbreaking",
+    "from": {
+     "cut": "L073"
+    },
+    "to": {
+     "cut": "L074"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/long_road_ahead_b",
+    "from": {
+     "cut": "L074"
+    },
+    "to": {
+     "cut": "L078"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L080"
+    },
+    "to": {
+     "cut": "L088"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L088"
+    },
+    "to": {
+     "cut": "L090"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/morning",
+    "from": {
+     "cut": "L090"
+    },
+    "to": {
+     "cut": "L097"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/comfortable_mystery",
+    "from": {
+     "cut": "L097"
+    },
+    "to": {
+     "cut": "L100"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/dreamer",
+    "from": {
+     "cut": "L100"
+    },
+    "to": {
+     "cut": "L107"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/gathering_darkness",
+    "from": {
+     "cut": "L107"
+    },
+    "to": {
+     "cut": "L114"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/bittersweet",
+    "from": {
+     "cut": "L114"
+    },
+    "to": {
+     "cut": "L115"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/stay_the_course",
+    "from": {
+     "cut": "L115"
+    },
+    "to": {
+     "cut": "L122"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/darkest_child",
+    "from": {
+     "cut": "L122"
+    },
+    "to": {
+     "cut": "L127"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/healing",
+    "from": {
+     "cut": "L127"
+    },
+    "to": {
+     "cut": "L129"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lasting_hope",
+    "from": {
+     "cut": "L129"
+    },
+    "to": {
+     "cut": "L136"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/despair_and_triumph",
+    "from": {
+     "cut": "L136"
+    },
+    "to": {
+     "end": true
+    },
+    "xfade": 2.5
+   }
+  ]
+ },
+ "beds": [
+  {
+   "file": "sfx/room_tone",
+   "gain_db": -28,
+   "from": {
+    "cut": "L001"
+   },
+   "to": {
+    "cut": "L023"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/heartbeat",
+   "gain_db": -30,
+   "from": {
+    "cut": "L005"
+   },
+   "to": {
+    "cut": "L009"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/radio_static",
+   "gain_db": -32,
+   "from": {
+    "cut": "L015"
+   },
+   "to": {
+    "cut": "L018"
+   },
+   "fade": 0.4,
+   "fx": "highpass=f=380,lowpass=f=3000"
+  },
+  {
+   "file": "sfx/room_tone",
+   "gain_db": -30,
+   "from": {
+    "cut": "L023"
+   },
+   "to": {
+    "cut": "L030"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -34,
+   "from": {
+    "cut": "L023"
+   },
+   "to": {
+    "cut": "L030"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/room_tone",
+   "gain_db": -28,
+   "from": {
+    "cut": "L030"
+   },
+   "to": {
+    "cut": "L065"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -26,
+   "from": {
+    "cut": "L065"
+   },
+   "to": {
+    "cut": "L074"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/room_tone",
+   "gain_db": -28,
+   "from": {
+    "cut": "L074"
+   },
+   "to": {
+    "cut": "L076"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -28,
+   "from": {
+    "cut": "L076"
+   },
+   "to": {
+    "cut": "L080"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/birds_morning",
+   "gain_db": -30,
+   "from": {
+    "cut": "L076"
+   },
+   "to": {
+    "cut": "L078"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -32,
+   "from": {
+    "cut": "L080"
+   },
+   "to": {
+    "cut": "L090"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/fire",
+   "gain_db": -24,
+   "from": {
+    "cut": "L083"
+   },
+   "to": {
+    "cut": "L088"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/birds_morning",
+   "gain_db": -30,
+   "from": {
+    "cut": "L090"
+   },
+   "to": {
+    "cut": "L094"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/radio_static",
+   "gain_db": -32,
+   "from": {
+    "cut": "L090"
+   },
+   "to": {
+    "cut": "L093"
+   },
+   "fade": 0.4,
+   "fx": "highpass=f=380,lowpass=f=3000"
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -28,
+   "from": {
+    "cut": "L094"
+   },
+   "to": {
+    "cut": "L109"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/river",
+   "gain_db": -28,
+   "from": {
+    "cut": "L109"
+   },
+   "to": {
+    "cut": "L114"
+   },
+   "fade": 0.4,
+   "fx": "lowpass=f=900"
+  },
+  {
+   "file": "sfx/rain",
+   "gain_db": -20,
+   "from": {
+    "cut": "L114"
+   },
+   "to": {
+    "cut": "L115"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/river",
+   "gain_db": -22,
+   "from": {
+    "cut": "L115"
+   },
+   "to": {
+    "cut": "L129"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -34,
+   "from": {
+    "cut": "L115"
+   },
+   "to": {
+    "cut": "L129"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/fire",
+   "gain_db": -28,
+   "from": {
+    "cut": "L116"
+   },
+   "to": {
+    "cut": "L117"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/room_tone",
+   "gain_db": -28,
+   "from": {
+    "cut": "L129"
+   },
+   "to": {
+    "cut": "L130"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -28,
+   "from": {
+    "cut": "L130"
+   },
+   "to": {
+    "cut": "L139"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/crowd",
+   "gain_db": -40,
+   "from": {
+    "cut": "L131"
+   },
+   "to": {
+    "cut": "L134"
+   },
+   "fade": 0.4,
+   "fx": "lowpass=f=900,aecho=0.7:0.6:60|110:0.35|0.2"
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "line": "L007"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "cut": "L009"
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "line": "L011"
+   },
+   "gain_db": -14,
+   "offset": 2.5
+  },
+  {
+   "sfx": "sfx/radio_click",
+   "at": {
+    "cut": "L015"
+   },
+   "gain_db": -12,
+   "offset": 0.8
+  },
+  {
+   "sfx": "sfx/slam_hit",
+   "at": {
+    "line": "L018"
+   },
+   "gain_db": -14,
+   "offset": 1.6
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "cut": "L022"
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "line": "L023"
+   },
+   "gain_db": -12,
+   "offset": 2.5,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/door_slam",
+   "at": {
+    "word": [
+     "L025",
+     "Once"
+    ]
+   },
+   "gain_db": -10,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/door_slam",
+   "at": {
+    "word": [
+     "L025",
+     "Twice"
+    ]
+   },
+   "gain_db": -9,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/dog_growl",
+   "at": {
+    "line": "L026"
+   },
+   "gain_db": -10,
+   "offset": 1.5,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/dog_growl",
+   "at": {
+    "line": "L027"
+   },
+   "gain_db": -12,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/footsteps",
+   "at": {
+    "line": "L028"
+   },
+   "gain_db": -18,
+   "offset": 0.4
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "line": "L041"
+   },
+   "gain_db": -14,
+   "offset": 0.6
+  },
+  {
+   "sfx": "sfx/truck",
+   "at": {
+    "line": "L044"
+   },
+   "gain_db": -24,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L054"
+   },
+   "gain_db": -10,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L054"
+   },
+   "gain_db": -10,
+   "offset": 3.0
+  },
+  {
+   "sfx": "sfx/truck_start",
+   "at": {
+    "line": "L058"
+   },
+   "gain_db": -16,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "line": "L060"
+   },
+   "gain_db": -12,
+   "offset": 0.6
+  },
+  {
+   "sfx": "sfx/footsteps",
+   "at": {
+    "line": "L060"
+   },
+   "gain_db": -16,
+   "offset": 1.5
+  },
+  {
+   "sfx": "sfx/door_slam",
+   "at": {
+    "line": "L064"
+   },
+   "gain_db": -8,
+   "offset": 1.3,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/door_slam",
+   "at": {
+    "line": "L064"
+   },
+   "gain_db": -8,
+   "offset": 2.3,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/glass",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -10,
+   "offset": 1.2,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/dog_bark",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -12,
+   "offset": 2.5,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "cut": "L071"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/dog_pack",
+   "at": {
+    "line": "L078"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/fire_whoosh",
+   "at": {
+    "line": "L083"
+   },
+   "gain_db": -12,
+   "offset": 3.0
+  },
+  {
+   "sfx": "sfx/radio_burst",
+   "at": {
+    "cut": "L091"
+   },
+   "gain_db": -14,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "cut": "L100"
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/truck",
+   "at": {
+    "line": "L107"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/truck",
+   "at": {
+    "line": "L108"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/dog_growl",
+   "at": {
+    "line": "L110"
+   },
+   "gain_db": -12,
+   "offset": 0.8
+  },
+  {
+   "sfx": "sfx/footsteps",
+   "at": {
+    "line": "L112"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/thunder",
+   "at": {
+    "line": "L114"
+   },
+   "gain_db": -18,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/splash",
+   "at": {
+    "line": "L121"
+   },
+   "gain_db": -12,
+   "offset": 0.5
+  },
+  {
+   "sfx": "sfx/splash",
+   "at": {
+    "line": "L123"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "line": "L124"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/metal_door",
+   "at": {
+    "line": "L132"
+   },
+   "gain_db": -14,
+   "offset": 0.3,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/gate_latch",
+   "at": {
+    "line": "L132"
+   },
+   "gain_db": -16,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/dog_growl",
+   "at": {
+    "line": "L136"
+   },
+   "gain_db": -16,
+   "offset": 3.0
+  },
+  {
+   "sfx": "sfx/end_hit",
+   "at": {
+    "cut": "L138"
+   },
+   "gain_db": -10
+  }
+ ]
+}

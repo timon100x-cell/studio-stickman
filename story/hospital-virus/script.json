@@ -1,0 +1,989 @@
+{
+ "title": "THE BROADCAST",
+ "format": "long-form 16:9",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "SAVE THE KIDS",
+  "SAVE YOURSELF"
+ ],
+ "lines": [
+  {
+   "id": "L001",
+   "day": "COLD OPEN",
+   "shot": "crow_chest",
+   "say": "Imagine you wake up in a deserted hospital... and there's a crow standing on your chest.",
+   "keys": [
+    "crow",
+    "chest"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L002",
+   "day": "COLD OPEN",
+   "shot": "crow_tilt",
+   "say": "It tilts its head. And says your name.",
+   "keys": [
+    "name"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L003",
+   "day": "COLD OPEN",
+   "shot": "crow_steff",
+   "say": "Steff.",
+   "who": "beeper",
+   "keys": [],
+   "gap": 0.3
+  },
+  {
+   "id": "L004",
+   "day": "COLD OPEN",
+   "shot": "window_city",
+   "say": "Outside the window, the city is silent. No cars. No people. Just birds.",
+   "keys": [
+    "silent",
+    "birds"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L005",
+   "day": "COLD OPEN",
+   "shot": "radio_bed",
+   "say": "On the table by your bed, an old radio is playing.",
+   "keys": [
+    "radio"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L006",
+   "day": "COLD OPEN",
+   "shot": "broadcast_1",
+   "say": "This is an emergency broadcast. Day one of ten. The last evacuation leaves Holloway Stadium on day ten, at noon. Come alone.",
+   "who": "radio",
+   "keys": [
+    "one",
+    "ten",
+    "evacuation",
+    "stadium",
+    "alone"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L007",
+   "day": "COLD OPEN",
+   "shot": "promise",
+   "say": "Ten days to reach the stadium. And right now, you can't even stand.",
+   "keys": [
+    "stadium",
+    "stand"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L008",
+   "day": "COLD OPEN",
+   "shot": "title_card",
+   "say": "The Broadcast.",
+   "keys": [
+    "broadcast"
+   ],
+   "gap": 0.6
+  },
+  {
+   "id": "L009",
+   "day": "DAY 1: THE CROW",
+   "shot": "place_card",
+   "say": "Saint Hilda's Hospital. Ward Seven.",
+   "caption": "Saint Hilda's Hospital. Ward 7.",
+   "keys": [
+    "7"
+   ],
+   "chapter": "DAY 1: THE CROW",
+   "gap": 1.8,
+   "card": [
+    "DAY 1",
+    "THE CROW"
+   ]
+  },
+  {
+   "id": "L010",
+   "day": "DAY 1: THE CROW",
+   "shot": "drip_date",
+   "say": "The drip bag in your arm is dated six weeks ago. You've been in a coma.",
+   "keys": [
+    "weeks",
+    "coma"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L011",
+   "day": "DAY 1: THE CROW",
+   "shot": "legs_fail",
+   "say": "Your legs are thin as sticks. You try to stand, and the floor comes up to meet you.",
+   "keys": [
+    "sticks",
+    "floor"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L012",
+   "day": "DAY 1: THE CROW",
+   "shot": "crow_beeps",
+   "say": "The crow hops onto the heart monitor and copies it perfectly. Beep. Beep. Beep.",
+   "keys": [
+    "beep",
+    "beep"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L013",
+   "day": "DAY 1: THE CROW",
+   "shot": "name_beeper",
+   "say": "So you call him Beeper. He knows about ten words. Your name. Water. And quiet.",
+   "keys": [
+    "beeper",
+    "quiet"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L014",
+   "day": "DAY 1: THE CROW",
+   "shot": "carpark_line",
+   "say": "At sunset, from the window, you see people in the car park. Walking in a perfect line.",
+   "keys": [
+    "car",
+    "park",
+    "line"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L015",
+   "day": "DAY 1: THE CROW",
+   "shot": "not_people",
+   "say": "Grey skin. Hospital gowns. Not one of them is stumbling.",
+   "keys": [
+    "stumbling"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L016",
+   "day": "DAY 1: THE CROW",
+   "shot": "beeper_quiet",
+   "say": "Quiet. Quiet.",
+   "who": "beeper",
+   "keys": [
+    "quiet"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L017",
+   "day": "DAY 2: THE GUARD",
+   "shot": "water_problem",
+   "say": "First problem. Water. You crawl to the vending machine at the end of the ward.",
+   "keys": [
+    "water"
+   ],
+   "chapter": "DAY 2: THE GUARD",
+   "gap": 1.8,
+   "card": [
+    "DAY 2",
+    "THE GUARD"
+   ]
+  },
+  {
+   "id": "L018",
+   "day": "DAY 2: THE GUARD",
+   "shot": "footsteps",
+   "say": "Then footsteps. Slow and even.",
+   "keys": [
+    "footsteps",
+    "even"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L019",
+   "day": "DAY 2: THE GUARD",
+   "shot": "guard_corridor",
+   "say": "A security guard walks down the corridor. Grey skin. Eyes like milk.",
+   "keys": [
+    "security",
+    "guard",
+    "milk"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L020",
+   "day": "DAY 2: THE GUARD",
+   "shot": "guard_tries",
+   "say": "He tries every door handle. One by one.",
+   "keys": [
+    "door",
+    "handle",
+    "one"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L021",
+   "day": "DAY 2: THE GUARD",
+   "shot": "laundry_cart",
+   "say": "You slide into a laundry cart and pull a sheet over your head.",
+   "keys": [
+    "laundry"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L022",
+   "day": "DAY 2: THE GUARD",
+   "shot": "guard_chair",
+   "say": "He stops at the room next to yours. Checks under the bed. Then props the door open with a chair.",
+   "keys": [
+    "bed",
+    "chair"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L023",
+   "day": "DAY 2: THE GUARD",
+   "shot": "guard_marks",
+   "say": "He's marking the rooms he's already checked.",
+   "keys": [
+    "marking",
+    "checked"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L024",
+   "day": "DAY 2: THE GUARD",
+   "shot": "cart_dark",
+   "say": "You stay in the cart until dark.",
+   "keys": [
+    "dark"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L025",
+   "day": "DAY 2: THE GUARD",
+   "shot": "beeper_clever",
+   "say": "Clever men.",
+   "who": "beeper",
+   "keys": [
+    "men"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L026",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "frame_stand",
+   "say": "With a walking frame, you can stand now. For about a minute.",
+   "keys": [
+    "stand",
+    "minute"
+   ],
+   "chapter": "DAY 3: THE ANIMALS",
+   "gap": 1.8,
+   "card": [
+    "DAY 3",
+    "THE ANIMALS"
+   ]
+  },
+  {
+   "id": "L027",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "deer_street",
+   "say": "From the window you watch a deer walk down the middle of the main road.",
+   "keys": [
+    "deer"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L028",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "pigeons_ledge",
+   "say": "On the ledge, two pigeons are arguing. Mine. No, mine.",
+   "keys": [
+    "arguing",
+    "mine"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L029",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "fox_morning",
+   "say": "A fox trots past the bus stop and says, quite clearly... Morning.",
+   "keys": [
+    "fox",
+    "morning"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L030",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "animals_fine",
+   "say": "The virus took the people. The animals are fine. Some of them are talking.",
+   "keys": [
+    "people",
+    "fine",
+    "talking"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L031",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "beeper_words",
+   "say": "Beeper has learned three new words today. So have they.",
+   "keys": [
+    "words",
+    "they"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L032",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "why_stay",
+   "say": "You ask Beeper why he stays with you. He thinks about it for a long time.",
+   "keys": [],
+   "gap": 0.3
+  },
+  {
+   "id": "L033",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "beeper_warm",
+   "say": "You. Warm.",
+   "who": "beeper",
+   "keys": [
+    "warm"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L034",
+   "day": "DAY 3: THE ANIMALS",
+   "shot": "radio_d3",
+   "say": "Day three of ten. Come alone.",
+   "who": "radio",
+   "keys": [
+    "three",
+    "alone"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L035",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "food_problem",
+   "say": "Second problem. Food. You haven't eaten in six weeks.",
+   "keys": [
+    "food",
+    "weeks"
+   ],
+   "chapter": "DAY 4: THE SANDWICH",
+   "gap": 1.8,
+   "card": [
+    "DAY 4",
+    "THE SANDWICH"
+   ]
+  },
+  {
+   "id": "L036",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "sandwich_tray",
+   "say": "In the corridor, on a tray, there's a sandwich. Fresh bread. Cheese.",
+   "keys": [
+    "sandwich",
+    "cheese"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L037",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "reach",
+   "say": "You reach for it.",
+   "keys": [],
+   "gap": 0.3
+  },
+  {
+   "id": "L038",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "beeper_no",
+   "say": "No!",
+   "who": "beeper",
+   "keys": [
+    "no"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L039",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "door_slam",
+   "say": "Behind you, every door on the ward slams shut at once.",
+   "keys": [
+    "slams",
+    "shut"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L040",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "trap",
+   "say": "It was bait. They know you're here.",
+   "keys": [
+    "bait",
+    "know"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L041",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "glass_tap",
+   "say": "Something on the other side of the ward door taps the glass. Twice. Like it's saying hello.",
+   "keys": [
+    "taps",
+    "twice",
+    "hello"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L042",
+   "day": "DAY 4: THE SANDWICH",
+   "shot": "crawl_away",
+   "say": "You get out through a window onto the fire escape. You leave your frame behind.",
+   "keys": [
+    "window",
+    "frame"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L043",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "walk_alone",
+   "say": "By day five, you can walk on your own. Slowly.",
+   "keys": [
+    "slowly"
+   ],
+   "chapter": "DAY 5: THE LIGHTS",
+   "gap": 1.8,
+   "card": [
+    "DAY 5",
+    "THE LIGHTS"
+   ]
+  },
+  {
+   "id": "L044",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "roof_climb",
+   "say": "You climb to the roof. Across the city, the stadium is lit up like a birthday cake.",
+   "keys": [
+    "roof",
+    "stadium",
+    "birthday",
+    "cake"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L045",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "helicopter",
+   "say": "On the pitch there's a helicopter. Real people waving torches.",
+   "keys": [
+    "helicopter",
+    "waving",
+    "torches"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L046",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "beeper_bad",
+   "say": "Bad. Bad place.",
+   "who": "beeper",
+   "keys": [
+    "place"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L047",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "you_ignore",
+   "say": "You tell him he's just a bird.",
+   "keys": [
+    "bird"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L048",
+   "day": "DAY 5: THE LIGHTS",
+   "shot": "sulk",
+   "say": "He sulks on the curtain rail for an hour. Then he sits on your shoulder anyway.",
+   "keys": [
+    "shoulder"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L049",
+   "day": "DAY 6: THE GIRL",
+   "shot": "radio_crackle",
+   "say": "That night, the radio crackles between broadcasts.",
+   "keys": [
+    "crackles"
+   ],
+   "chapter": "DAY 6: THE GIRL",
+   "gap": 1.8,
+   "card": [
+    "DAY 6",
+    "THE GIRL"
+   ]
+  },
+  {
+   "id": "L050",
+   "day": "DAY 6: THE GIRL",
+   "shot": "girl_voice",
+   "say": "Hello? Is anybody out there? Me and my little brother are walking to the stadium. Is it safe?",
+   "who": "girl",
+   "keys": [
+    "brother",
+    "stadium",
+    "safe"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L051",
+   "day": "DAY 6: THE GIRL",
+   "shot": "girl_counting",
+   "say": "She sounds about twelve. She's counting her steps out loud to stay brave.",
+   "keys": [
+    "twelve",
+    "steps",
+    "brave"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L052",
+   "day": "DAY 6: THE GIRL",
+   "shot": "girl_gone",
+   "say": "Then static.",
+   "keys": [
+    "static"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L053",
+   "day": "DAY 6: THE GIRL",
+   "shot": "guards_leave",
+   "say": "In the morning, the hospital is empty. Every one of them has walked out.",
+   "keys": [
+    "empty",
+    "out"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L054",
+   "day": "DAY 6: THE GIRL",
+   "shot": "toward_stadium",
+   "say": "All in a line. All toward the stadium.",
+   "keys": [
+    "line",
+    "stadium"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L055",
+   "day": "DAY 7: THE VOICE",
+   "shot": "radio_room",
+   "say": "You need to answer that girl. The hospital has its own radio room, on the top floor.",
+   "keys": [
+    "radio",
+    "room"
+   ],
+   "chapter": "DAY 7: THE VOICE",
+   "gap": 1.8,
+   "card": [
+    "DAY 7",
+    "THE VOICE"
+   ]
+  },
+  {
+   "id": "L056",
+   "day": "DAY 7: THE VOICE",
+   "shot": "warm_mic",
+   "say": "The microphone is still warm. The chair is still turning.",
+   "keys": [
+    "warm",
+    "turning"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L057",
+   "day": "DAY 7: THE VOICE",
+   "shot": "paper_desk",
+   "say": "On the desk, a sheet of paper. The broadcast, written out in big shaky letters.",
+   "keys": [
+    "broadcast",
+    "letters"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L058",
+   "day": "DAY 7: THE VOICE",
+   "shot": "practice",
+   "say": "Over and over. Come. Come. Alone.",
+   "keys": [
+    "over",
+    "alone"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L059",
+   "day": "DAY 7: THE VOICE",
+   "shot": "someone_learning",
+   "say": "Someone has been learning to talk.",
+   "keys": [
+    "learning",
+    "talk"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L060",
+   "day": "DAY 7: THE VOICE",
+   "shot": "behind_you",
+   "say": "Behind you, the floor creaks.",
+   "keys": [
+    "floor",
+    "creaks"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L061",
+   "day": "DAY 7: THE VOICE",
+   "shot": "guard_door",
+   "say": "The security guard is in the doorway.",
+   "keys": [
+    "doorway"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L062",
+   "day": "DAY 7: THE VOICE",
+   "shot": "guard_speaks",
+   "say": "He opens his mouth... and the voice from the radio comes out.",
+   "keys": [
+    "mouth",
+    "radio"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L063",
+   "day": "DAY 7: THE VOICE",
+   "shot": "guard_speaks",
+   "say": "Day seven of ten.",
+   "who": "radio",
+   "keys": [
+    "seven",
+    "ten"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "L064",
+   "day": "DAY 7: THE VOICE",
+   "shot": "not_rescue",
+   "say": "There is no rescue. There's a stadium full of them. Waiting for survivors.",
+   "keys": [
+    "rescue",
+    "stadium",
+    "them",
+    "survivors"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L065",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "run",
+   "say": "You run. He's faster than he looks.",
+   "keys": [
+    "run"
+   ],
+   "chapter": "DAY 8: THE FIRE ESCAPE",
+   "gap": 1.8,
+   "card": [
+    "DAY 8",
+    "THE FIRE ESCAPE"
+   ]
+  },
+  {
+   "id": "L066",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "beeper_face",
+   "say": "Beeper flies straight at his face. You hear a crack.",
+   "keys": [
+    "face",
+    "crack"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L067",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "fire_escape",
+   "say": "You make it to the fire escape. Beeper doesn't follow.",
+   "keys": [
+    "fire",
+    "escape",
+    "follow"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L068",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "stairwell_call",
+   "say": "Above you, the guard calls down the stairwell in the radio voice. Come alone. Come alone.",
+   "keys": [
+    "alone",
+    "alone"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L069",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "beeper_wing",
+   "say": "You find him at the bottom of the stairs, one wing bent the wrong way.",
+   "keys": [
+    "wing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L070",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "beeper_hurt",
+   "say": "Hurts. Steff. Hurts.",
+   "who": "beeper",
+   "keys": [
+    "steff"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L071",
+   "day": "DAY 8: THE FIRE ESCAPE",
+   "shot": "splint",
+   "say": "You splint it with a lolly stick and tape. He doesn't say anything else all night.",
+   "keys": [
+    "lolly",
+    "stick",
+    "night"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L072",
+   "day": "DAY 9: THE WARNING",
+   "shot": "cable_cut",
+   "say": "You try to warn the girl over the radio. The cable has been cut.",
+   "keys": [
+    "cable",
+    "cut"
+   ],
+   "chapter": "DAY 9: THE WARNING",
+   "gap": 1.8,
+   "card": [
+    "DAY 9",
+    "THE WARNING"
+   ]
+  },
+  {
+   "id": "L073",
+   "day": "DAY 9: THE WARNING",
+   "shot": "they_knew",
+   "say": "They knew you'd try.",
+   "keys": [
+    "try"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L074",
+   "day": "DAY 9: THE WARNING",
+   "shot": "mirrors",
+   "say": "So you drag every mirror from the bathrooms up to the roof, to flash a signal at the stadium.",
+   "keys": [
+    "mirror"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L075",
+   "day": "DAY 9: THE WARNING",
+   "shot": "clouds",
+   "say": "But the sun stays behind the clouds all day. Nothing.",
+   "keys": [
+    "clouds",
+    "nothing"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L076",
+   "day": "DAY 9: THE WARNING",
+   "shot": "beeper_try",
+   "say": "Try. Steff. Try.",
+   "who": "beeper",
+   "keys": [
+    "try"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L077",
+   "day": "DAY 9: THE WARNING",
+   "shot": "girl_again",
+   "say": "Then her voice, one last time.",
+   "keys": [
+    "last",
+    "time"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L078",
+   "day": "DAY 9: THE WARNING",
+   "shot": "girl_again",
+   "say": "We're nearly there. We can see the lights!",
+   "who": "girl",
+   "keys": [
+    "nearly",
+    "lights"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "L079",
+   "day": "DAY 10: NOON",
+   "shot": "roof_noon",
+   "say": "Day ten. Noon. From the roof, you can see two small figures walking toward the stadium gate.",
+   "keys": [
+    "noon",
+    "figures",
+    "gate"
+   ],
+   "chapter": "DAY 10: NOON",
+   "gap": 1.8,
+   "card": [
+    "DAY 10",
+    "NOON"
+   ]
+  },
+  {
+   "id": "L080",
+   "day": "DAY 10: NOON",
+   "shot": "north_road",
+   "say": "And on the other side of the city, the north road. Empty. For the first time in weeks, nobody is guarding it.",
+   "keys": [
+    "road",
+    "weeks",
+    "guarding"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L081",
+   "day": "DAY 10: NOON",
+   "shot": "beeper_live",
+   "say": "Go. Woods. Live.",
+   "who": "beeper",
+   "keys": [
+    "live"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L082",
+   "day": "DAY 10: NOON",
+   "shot": "stadium_far",
+   "say": "The stadium is two miles away. You can barely run a hundred metres.",
+   "keys": [
+    "miles",
+    "run",
+    "hundred",
+    "metres"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L083",
+   "day": "DAY 10: NOON",
+   "shot": "choice",
+   "say": "Do you run to the stadium and save those kids... or take the north road and save yourself?",
+   "keys": [
+    "kids",
+    "yourself"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L084",
+   "day": "DAY 10: NOON",
+   "shot": "end_card",
+   "say": "Comment below. Part two follows your choice.",
+   "caption": "Comment below. Part 2 follows your choice.",
+   "keys": [
+    "2",
+    "your",
+    "choice"
+   ],
+   "gap": 0.7
+  }
+ ],
+ "episode": 1
+}
