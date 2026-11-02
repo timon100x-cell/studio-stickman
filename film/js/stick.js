@@ -141,6 +141,20 @@ export function drawFigure(ctx, s, p, st) {
     ctx.strokeStyle = '#2f3132'; ctx.lineWidth = 0.055; path([st0, tip]);
     const m = [a[0] + ux * 0.18, a[1] + uy * 0.18]; ctx.strokeStyle = st.line; ctx.lineWidth = 0.05; path([m, [m[0] + uy * 0.13, m[1] - ux * 0.13]]);
   }
+  if (p.ext) { // fire extinguisher gripped in both hands, pointing away from the shoulders
+    const m = lerp2(s.hL, s.hR, 0.5), dx = m[0] - s.sh[0], dy = m[1] - s.sh[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const a = [m[0] - ux * 0.12, m[1] - uy * 0.12], b = [m[0] + ux * 0.36, m[1] + uy * 0.36];
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.15; path([a, b]); ctx.strokeStyle = '#c4231a'; ctx.lineWidth = 0.12; path([a, b]);
+    ctx.strokeStyle = '#f4f1e8'; ctx.lineWidth = 0.03; path([lerp2(a, b, 0.45), lerp2(a, b, 0.62)]);
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.05; path([a, [a[0] - ux * 0.07, a[1] - uy * 0.07]]);
+  }
+  if (p.handRadio) { // the orange wind-up radio held in front of the chest, crank on the side
+    const m = lerp2(s.hL, s.hR, 0.5), f = p.facing || 1;
+    ctx.beginPath(); ctx.roundRect(m[0] - 0.17, m[1] - 0.06, 0.34, 0.2, 0.03); ctx.fillStyle = '#c7651e'; ctx.fill(); ctx.lineWidth = OUT; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.fillStyle = '#e8dcae'; ctx.fillRect(m[0] + 0.0, m[1] + 0.06, 0.12, 0.05); ctx.fillStyle = '#2b2a26'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(m[0] - 0.1 + i * 0.04, m[1] + 0.02, 0.012, 0, 7); ctx.fill(); }
+    const ca = p.crankA || 0; ctx.strokeStyle = st.line; ctx.lineWidth = 0.025; path([[m[0] + 0.17 * f, m[1] + 0.04], [m[0] + 0.17 * f + Math.cos(ca) * 0.09, m[1] + 0.04 + Math.sin(ca) * 0.09]]);
+    ctx.lineWidth = 0.012; path([[m[0] - 0.12, m[1] + 0.14], [m[0] - 0.2, m[1] + 0.32]]);
+  }
   if (p.stick) {
     const h = s.hR, g = [h[0] + 0.06 * (p.facing || 1), 0.0];
     ctx.strokeStyle = st.line; ctx.lineWidth = 0.05; path([[h[0], h[1] + 0.12], g]);
@@ -266,6 +280,11 @@ export function drawFigure(ctx, s, p, st) {
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();
     ctx.fillStyle = '#26262b'; ctx.fill();
+  }
+  if (p.biteBox) { // a small medicine box held in the teeth
+    const f = p.facing || 0, bx = hx + f * 0.2, by = hy - 0.1;
+    ctx.beginPath(); ctx.rect(bx - 0.1, by - 0.06, 0.2, 0.12); ctx.fillStyle = '#f4f4f0'; ctx.fill(); ctx.lineWidth = OUT; ctx.strokeStyle = st.line; ctx.stroke();
+    ctx.fillStyle = '#1d6fa8'; ctx.fillRect(bx - 0.095, by + 0.02, 0.19, 0.035);
   }
 }
 
