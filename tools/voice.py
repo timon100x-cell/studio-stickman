@@ -15,6 +15,7 @@ A line can set its own pause with "gap": seconds, and its speaker with "who": "<
 import difflib
 import subprocess
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -189,6 +190,8 @@ def main():
 
     # Chatterbox lines are spoken up front in one batch (the model loads once), then picked up below.
     cb_lines = [ln for ln in script["lines"] if speaker(ln).get("engine") == "chatterbox"]
+    if os.environ.get("CB_REUSE"):  # keep takes already in build/takes (delete a cb_<id>.wav to re-speak just that line)
+        cb_lines = [ln for ln in cb_lines if not (TAKES / f"cb_{ln['id']}.wav").exists()]
     if cb_lines:
         chatterbox(cb_lines, speaker, seed_bump=0)
 
