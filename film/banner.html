@@ -30,7 +30,7 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
 const lin = (y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
 const rad = (x, y, r, stops) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); stops.forEach(([k, col]) => gr.addColorStop(k, col)); return gr; };
 const FIRE = [1452, 892];   // base of the flames
-const SUN = [1930, HZ];     // where the dawn glow comes from (behind the city)
+const SUN = [2050, HZ];     // where the dawn glow comes from (behind the city)
 
 // ---------- sky ----------
 g.fillStyle = lin(0, HZ, [[0, '#070a1a'], [0.38, '#141a3a'], [0.62, '#2e2c55'], [0.8, '#6c4a6e'], [0.92, '#c67a70'], [1, '#f0b47c']]);
@@ -71,10 +71,10 @@ function skyline(x0, x1, base, hMin, hMax, col, winCol, s) {
     x += w + (rnd() < 0.3 ? 4 + rnd() * 18 : 0);
   }
 }
-skyline(1520, 2420, HZ, 40, 150, '#4d4060', null, 11);                      // farthest, in the haze
-skyline(1600, 2300, HZ, 60, 250, '#2b2540', 'rgba(20,16,30,0.55)', 23);     // nearer towers, dead windows
+skyline(1700, 2900, HZ, 50, 170, '#4d4060', null, 11);                      // farthest, in the haze
+skyline(1780, 2900, HZ, 70, 270, '#2b2540', 'rgba(20,16,30,0.55)', 23);     // nearer towers, dead windows
 // a smoke column from somewhere downtown
-for (let i = 0; i < 26; i++) { const t = i / 25, x = 2080 + t * 260 + Math.sin(t * 6) * 18, y = HZ - 150 - t * 330, r = 16 + t * 60;
+for (let i = 0; i < 26; i++) { const t = i / 25, x = 2230 + t * 220 + Math.sin(t * 6) * 18, y = HZ - 150 - t * 330, r = 16 + t * 60;
   g.fillStyle = `rgba(90,78,100,${0.32 * (1 - t * 0.8)})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
 // a dead power pylon on the far shore: the reason the city is dark
 function pylon(x, base, h) { g.strokeStyle = '#231f33'; g.lineWidth = 3;
@@ -93,7 +93,7 @@ g.save();
 g.beginPath(); g.moveTo(1100, HZ); g.lineTo(W, HZ); g.lineTo(W, shore(W)); for (let x = W; x >= 1100; x -= 20) g.lineTo(x, shore(x)); g.closePath(); g.clip();
 g.fillStyle = lin(HZ, 1000, [[0, '#d99a7c'], [0.12, '#8d5c74'], [0.5, '#3a3358'], [1, '#161a30']]); g.fillRect(1100, HZ, W - 1100, 300);
 g.save(); g.translate(0, 2 * HZ); g.scale(1, -1); g.globalAlpha = 0.45;      // city reflection
-skyline(1600, 2300, HZ, 60, 250, '#2b2540', null, 23); g.restore();
+skyline(1780, 2900, HZ, 70, 270, '#2b2540', null, 23); g.restore();
 g.fillStyle = lin(HZ, HZ + 120, [[0, 'rgba(255,215,160,0.0)'], [1, 'rgba(40,36,70,0.55)']]); g.fillRect(1100, HZ, W - 1100, 200);
 seed = 5;
 for (let i = 0; i < 140; i++) { // ripples: the glow path toward the sun, plus cool streaks
@@ -149,26 +149,37 @@ tent(820, 878, 250, 175);
 // ---------- log, pack, walking stick ----------
 const S = 205, FX = 1250, GY = 900; // Steff: px per metre, origin (between feet) on the ground
 function log(x0, x1, cy, r) {
-  g.fillStyle = '#3d2a1c'; g.fillRect(x0, cy - r, x1 - x0, 2 * r);
-  g.fillStyle = lin(cy - r, cy + r, [[0, '#6a4a30'], [0.4, '#4a3322'], [1, '#22170f']]); g.fillRect(x0, cy - r, x1 - x0, 2 * r);
-  g.strokeStyle = 'rgba(20,12,8,0.6)'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x0 + 10 + k * 37, cy - r + 8 + (k % 2) * 10); g.lineTo(x0 + 60 + k * 37, cy - r + 10 + (k % 2) * 10); g.stroke(); }
-  g.fillStyle = '#b48a5c'; g.beginPath(); g.ellipse(x1, cy, r * 0.42, r, 0, 0, 7); g.fill();
-  g.strokeStyle = '#7d5a39'; g.lineWidth = 2.5; for (const k of [0.75, 0.5, 0.25]) { g.beginPath(); g.ellipse(x1, cy, r * 0.42 * k, r * k, 0, 0, 7); g.stroke(); }
-  g.strokeStyle = '#1b120b'; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x1, cy, r * 0.42, r, 0, 0, 7); g.stroke();
-  g.beginPath(); g.moveTo(x0, cy - r); g.lineTo(x1, cy - r); g.moveTo(x0, cy + r); g.lineTo(x1, cy + r); g.stroke();
-  g.beginPath(); g.moveTo(x0, cy - r); g.quadraticCurveTo(x0 - r * 0.4, cy, x0, cy + r); g.stroke();
+  // a fallen log lying left-right: rounded bark body, a sawn end facing us on the left, a broken branch stub
+  g.lineJoin = 'round';
+  const body = () => { g.beginPath(); g.moveTo(x0, cy - r); g.lineTo(x1 - r * 0.3, cy - r * 0.96); g.quadraticCurveTo(x1 + r * 0.35, cy, x1 - r * 0.3, cy + r * 0.96); g.lineTo(x0, cy + r); g.closePath(); };
+  body(); g.fillStyle = lin(cy - r, cy + r, [[0, '#8a6342'], [0.3, '#6b4a30'], [0.75, '#3e2a1b'], [1, '#22170f']]); g.fill();
+  g.save(); body(); g.clip();
+  g.strokeStyle = 'rgba(25,15,8,0.55)'; g.lineWidth = 3; g.lineCap = 'round';           // bark grooves
+  for (let k = 0; k < 9; k++) { const y = cy - r * 0.8 + k * r * 0.2, o = (k * 53) % 40;
+    g.beginPath(); g.moveTo(x0 + 20 + o, y); g.lineTo(x0 + 90 + o, y + 2); g.moveTo(x0 + 130 + o, y + 1); g.lineTo(x0 + 220 + o, y - 1); g.stroke(); }
+  g.fillStyle = 'rgba(255,170,90,0.28)'; g.fillRect(x0, cy - r, x1 - x0 + r, r * 0.35); // firelight along the top
+  g.restore();
+  body(); g.strokeStyle = '#1b120b'; g.lineWidth = 4; g.stroke();
+  // branch stub on top
+  g.beginPath(); g.moveTo(x0 + 120, cy - r + 4); g.lineTo(x0 + 104, cy - r - 30); g.lineTo(x0 + 124, cy - r - 34); g.lineTo(x0 + 146, cy - r + 4); g.closePath();
+  g.fillStyle = '#6b4a30'; g.fill(); g.stroke();
+  g.fillStyle = '#c99d6a'; g.beginPath(); g.ellipse(x0 + 114, cy - r - 32, 11, 4, 0.15, 0, 7); g.fill(); g.stroke();
+  // sawn end: pale wood with rings
+  g.fillStyle = '#c99d6a'; g.beginPath(); g.ellipse(x0, cy, r * 0.45, r, 0, 0, 7); g.fill();
+  g.strokeStyle = '#8f6a43'; g.lineWidth = 2.5; for (const k of [0.75, 0.5, 0.25]) { g.beginPath(); g.ellipse(x0 + 1, cy, r * 0.45 * k, r * k, 0, 0, 7); g.stroke(); }
+  g.strokeStyle = '#1b120b'; g.lineWidth = 4; g.beginPath(); g.ellipse(x0, cy, r * 0.45, r, 0, 0, 7); g.stroke();
 }
-// backpack leaning on the log's far end
-g.save(); g.translate(1118, GY - 6); g.rotate(-0.12);
+// backpack on the ground just left of the log
+g.save(); g.translate(1000, GY - 4); g.rotate(-0.1);
 g.fillStyle = '#7a3b26'; g.strokeStyle = '#141418'; g.lineWidth = 4;
-g.beginPath(); g.roundRect(-40, -110, 80, 110, 18); g.fill(); g.stroke();
-g.fillStyle = '#5c2c1d'; g.beginPath(); g.roundRect(-30, -55, 60, 40, 8); g.fill(); g.stroke();
-g.fillStyle = '#4a5a6a'; g.beginPath(); g.roundRect(-44, -128, 88, 26, 12); g.fill(); g.stroke(); // rolled mat
+g.beginPath(); g.roundRect(-38, -104, 76, 104, 18); g.fill(); g.stroke();
+g.fillStyle = '#5c2c1d'; g.beginPath(); g.roundRect(-28, -52, 56, 38, 8); g.fill(); g.stroke();
+g.fillStyle = '#4a5a6a'; g.beginPath(); g.roundRect(-42, -122, 84, 26, 12); g.fill(); g.stroke(); // rolled mat
 g.restore();
-log(1150, 1350, GY - 34, 34);
-// walking stick leaning on the log (the one from the film)
-g.strokeStyle = '#141418'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(1170, GY + 2); g.lineTo(1095, GY - 250); g.stroke();
+// walking stick leaning against the log (the one from the film)
+g.strokeStyle = '#141418'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(1112, GY + 4); g.lineTo(1070, GY - 250); g.stroke();
 g.strokeStyle = '#8a6440'; g.lineWidth = 6; g.stroke();
+log(1062, 1345, GY - 40, 40);
 
 // ---------- Steff: blue cap, flannel, jeans, sitting side-on, mug in both hands, looking at the city ----------
 function steff() {
