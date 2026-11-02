@@ -201,9 +201,9 @@ def check_script(rep, script_path, film, cast_path):
     if s.get("episode", 1) == 1:
         rep.check(A, "first line starts 'Imagine you'", [] if first.startswith("imagine you") else [first], warn=True)
     else:  # Day 2+ opens on yesterday's vote result ("You stayed by the fire.")
-        rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if first.startswith("you ") else [first], warn=True)
+        rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if re.match(r"(you|your|you're) ", first) else [first], warn=True)
     end = lines[-1].get("say", "")
-    rep.check(A, "end card ritual 'Comment below. Follow for day N.'", [] if re.match(r"Comment below\. Follow for day \w+\.", end) else [end], warn=True)
+    rep.check(A, "end card ritual 'Comment below. Follow for day/part N.'", [] if re.match(r"Comment below\. Follow for (day|part) \w+\.", end) else [end], warn=True)
     return s
 
 

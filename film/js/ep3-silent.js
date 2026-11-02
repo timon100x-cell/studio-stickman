@@ -1,4 +1,4 @@
-// THE LAST TRAIN, Day 3 ("The Name", STAY SILENT version). window.seek(t) draws frame t, a pure function of time.
+// THE LAST TRAIN, Part 3 ("The Name", STAY SILENT version). window.seek(t) draws frame t, a pure function of time.
 // Same car as Day 2 (world.js). Picks up at 12:05 in the red light: he finishes writing her name and crosses out yours,
 // leaves a ticket home and his clipboard; the name is the one on your mother's grave; the train stops at your home station.
 import * as THREE from 'three';
@@ -106,9 +106,9 @@ const T_END = TL.duration;
 const L = byShot;
 const T_CROSS = wordT(L.cross_out, 'red');                 // the red line goes through your name
 const T_CALM = wordT(L.cross_out, 'yours') + 0.2;          // ...and the red lights go back to normal
-const T_TEAR = wordT(L.ticket_tear, 'tears');
+const T_TEAR = L.ticket_lap.start - 1.0;
 const T_DROP = wordT(L.ticket_lap, 'drops');
-const T_WALK0 = wordT(L.inspector_leaves, 'walks'), T_WALK1 = T_WALK0 + 3.2;
+const T_WALK0 = L.rule6.end - 0.5, T_WALK1 = T_WALK0 + 4.0; // he turns and walks off as rule 6 ends
 const T_STOP = wordT(L.doors_home, 'stops') + 0.4, T_BRAKE = T_STOP - 4.5;
 const T_DOORS0 = wordT(L.doors_home, 'doors'), T_DOORS1 = T_DOORS0 + 1.2;
 const T_LINE = wordT(L.third_line, 'empty');               // the blank line fades in
@@ -139,7 +139,7 @@ function applyLights(t) {
   W.runLight.intensity = 0;
   // tunnel, then the home station slides in on the door side
   const d = distAt(t), rem = D_STOP - d, atStation = rem < 34;
-  W.platform.position.x = rem + 0.9; // stop with the HOME sign framed in the doorway
+  W.platform.position.x = rem + 1.8; // stop with the HOME sign framed in the doorway
   W.platform.visible = atStation;
   W.tunnelSide[-1].visible = !atStation;
   W.runway.visible = false;
@@ -157,7 +157,7 @@ function applyLights(t) {
   W.platLights.forEach(p => (p.intensity = 0));
   W.platLampMeshes.forEach(m => (m.material.emissiveIntensity = 0));
   if (atStation) { // warm, steady light: it looks like home
-    W.platLights.forEach(p => { p.position.x = p.userData.x0 + rem + 0.9; p.color.set('#ffc98a'); p.intensity = 9; });
+    W.platLights.forEach(p => { p.position.x = p.userData.x0 + rem + 1.8; p.color.set('#ffc98a'); p.intensity = 9; });
     W.platLampMeshes.forEach(m => { m.material.emissive.set('#ffd29a'); m.material.emissiveIntensity = 3.5; });
   }
   const door = t < T_DOORS0 ? 0 : eio((t - T_DOORS0) / (T_DOORS1 - T_DOORS0));
@@ -224,7 +224,30 @@ function placeClipSeat(t) { // after he's gone, his clipboard lies on the seat
 
 // ---------- shots ----------
 const SHOTS = {
-  pen_finish(s) { return { insert: 'write', u: 0.55 + 0.45 * s.u }; },
+  list_mine(s) { return { insert: 'mine', u: s.u }; },
+  insp_asks(s) {
+    setCam(lv([-3.6, 1.45, -1.0], [-3.75, 1.42, -0.9], s.u), [-5.15, 1.15, 0.45], 56, s.t, 0.006);
+    placeInsp(s.t, { lean: 0.2 * eio(s.u / 0.6) });
+    placeYou(s.t, { eyes: 'wide', look: [-0.4, 0.4] });
+    placeWoman(s.t, { look: [-0.7, 0.2] });
+  },
+  rule4(s) {
+    setCam(lv([-4.4, 1.25, -0.75], [-4.6, 1.2, -0.55], s.u), [-5.3, 1.05, 0.86], 56, s.t, 0.01);
+    placeInsp(s.t, { lean: 0.15 });
+    placeYou(s.t, { eyes: 'wide', look: [0, -0.4] });
+    placeWoman(s.t, { look: [-0.6, 0] });
+    return { rule: true };
+  },
+  woman_says(s) {
+    setCam(lv([-4.72, 1.33, -0.6], [-4.74, 1.34, -0.4], s.u), [-4.75, 1.3, 0.86], 44, s.t, 0.003);
+    placeWoman(s.t, { look: [0, 0.3], eyes: 'wide', handOn: true }, true);
+  },
+  writing(s) { return { insert: 'write', u: s.u }; },
+  swap(s) {
+    setCam(lv([-5.1, 1.35, -0.85], [-5.12, 1.33, -0.7], s.u), [-5.12, 1.05, 0.86], 50, s.t, 0.004);
+    placeYou(s.t, { eyes: 'wide', look: [0.6, 0] });
+    placeWoman(s.t, { look: [-0.6, 0], handOn: true });
+  },
   vote_callback(s) {
     setCam(lv([-5.5, 1.4, -0.75], [-5.5, 1.38, -0.55], s.u), [-5.5, 1.3, 0.86], 40, s.t, 0.004);
     placeYou(s.t, { eyes: 'wide', look: [0, -1] }, true);
@@ -261,7 +284,7 @@ const SHOTS = {
     return { rule: true };
   },
   inspector_leaves(s) { // from your seat, down the aisle: he walks away; the clipboard stays on the seat
-    const tc = wordT(s.line, 'leaves') - 0.1;
+    const tc = s.line.start + 0.55 * (s.line.end - s.line.start);
     if (s.t >= tc) { // ...cut to the clipboard, lying on the seat next to her
       const k = clamp((s.t - tc) / 2.5);
       setCam(lv([-3.55, 1.25, 0.05], [-3.6, 1.12, 0.15], k), [-4.0, 0.5, 1.0], 48, s.t, 0.004);
@@ -272,7 +295,7 @@ const SHOTS = {
   },
   clipboard_read(s) { return { insert: 'read', u: s.u }; },
   clipboard_name(s) { return { insert: 'name', u: s.u }; },
-  gravestone(s) { return { grave: 'wide', u: s.u }; },
+  gravestone(s) { return s.u < 0.45 ? { grave: 'wide', u: s.u / 0.45 } : { grave: 'close', u: (s.u - 0.45) / 0.55 }; },
   gravestone_close(s) { return { grave: 'close', u: s.u }; },
   woman_hand_cold(s) {
     setCam(lv([-5.1, 1.05, -0.75], [-5.12, 1.02, -0.62], s.u), [-5.12, 0.8, 0.86], 56, s.t, 0.004);
@@ -285,7 +308,7 @@ const SHOTS = {
     placeWoman(s.t, { look: [-0.5, 0.2], eyes: 'open', handOn: true, headTilt: -0.12 }, true);
   },
   doors_home(s) { // across the aisle: the doors open on a warm, bright platform
-    setCam(lv([0.9, 1.3, 0.75], [1.25, 1.28, 0.55], s.u), [2.6, 1.15, -2.2], 52, s.t, 0.006);
+    setCam(lv([1.1, 1.3, 0.65], [1.25, 1.28, 0.55], eout(s.u / 0.5)), [2.6, 1.15, -2.2], 52, s.t, 0.006);
     placeClipSeat(s.t);
   },
   third_line(s) { return { insert: 'blank', u: s.u }; },
@@ -314,7 +337,7 @@ function clipboardInsert(c, mode, u, t) {
   c.fillStyle = 'rgba(4,5,8,0.82)'; c.fillRect(0, 0, OUT_W, OUT_H);
   const ly = -250 + (NAMES.length - 1) * 108, ny = ly + 108;
   // framing: the full list, or pushed in on the last names
-  const zoom = { write: 1.1 + 0.04 * u, cross: 1.04 + 0.04 * u, read: 1.0 + 0.12 * eio(u), name: 1.75 + 0.25 * u, blank: 1.25 + 0.15 * u }[mode];
+  const zoom = { mine: 1.0 + 0.06 * u, write: 1.1 + 0.04 * u, cross: 1.04 + 0.04 * u, read: 1.0 + 0.12 * eio(u), name: 1.75 + 0.25 * u, blank: 1.25 + 0.15 * u }[mode];
   const fy = { name: ny - 30, blank: ny + 40, read: (ny - 30) * eio(u) }[mode] || 0;
   c.translate(OUT_W / 2 + noise(t, 0.8, 9) * 6, 880 + noise(t, 0.7, 8) * 6); c.rotate(-0.03); c.scale(zoom, zoom); c.translate(0, -fy);
   c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 50;
@@ -331,13 +354,14 @@ function clipboardInsert(c, mode, u, t) {
     const y = -250 + i * 108, last = i === NAMES.length - 1;
     c.fillStyle = last ? '#141418' : '#3d3e44';
     c.fillText(n, -290, y);
-    let k = last ? (mode === 'write' ? 0 : mode === 'cross' ? clamp((t - T_CROSS) / 0.5) : 1) : 1;
+    let k = last ? (mode === 'write' || mode === 'mine' ? 0 : mode === 'cross' ? clamp((t - T_CROSS) / 0.5) : 1) : 1;
     if (k > 0) { const w = c.measureText(n).width + 12; c.strokeStyle = '#c3261d'; c.lineWidth = 9; c.beginPath(); c.moveTo(-300, y - 22 + (i % 2) * 6); c.lineTo(-300 + (w + 10) * k, y - 22 + (i % 2) * 6 + (-4 + (i % 2) * -8) * k); c.stroke(); }
     if (last && mode === 'cross' && k > 0 && k < 1) pen(c, -300 + (c.measureText(n).width + 22) * k, y - 24);
   });
   // her name, under yours
   c.strokeStyle = '#1a2a6c'; c.fillStyle = '#1a2a6c'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
-  if (mode === 'write' || mode === 'cross') { // still a scribble from where you sit
+  if (mode === 'mine') { /* nothing written under your name yet */ }
+  else if (mode === 'write' || mode === 'cross') { // still a scribble from where you sit
     const pts = scribble(ny), k = mode === 'write' ? clamp((u - 0.1) / 0.8) : 1, n = Math.floor(pts.length * k);
     c.beginPath(); pts.slice(0, Math.max(1, n)).forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
     if (mode === 'write') pen(c, ...pts[Math.max(0, n - 1)]);
@@ -457,8 +481,8 @@ function seek(t) {
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, OUT_W, OUT_H);
     O.phoneMap(ctx, (t - shot.start) / (shot.end - shot.start), t, sh, ['HOME', 'Arriving 12:10 AM']);
   }
-  if (shot.name === 'endcard') { O.endCard(ctx, (t - shot.start) / (shot.end - shot.start), TL.title, TL.episode || 3, '12:10 AM'); return; }
-  O.hud(ctx, TL.episode || 3, clockOf(line.clock), 'LINE 4 · NORTHBOUND');
+  if (shot.name === 'endcard') { O.endCard(ctx, (t - shot.start) / (shot.end - shot.start), TL.title, TL.episode || 3, '12:10 AM', 'PART'); return; }
+  O.hud(ctx, TL.episode || 3, clockOf(line.clock), 'LINE 4 · NORTHBOUND', 'PART');
   if (opt.rule && line.rule) O.ruleSticker(ctx, line.rule[0], line.rule[1], (t - line.start + 0.1) / 1.2);
   if (opt.choice) O.choice(ctx, (t - choiceStart) / 3, t, ['DO YOU TAKE', 'THE TICKET?'], TL.choice || ['TAKE IT', 'TEAR IT UP']);
   else O.caption(ctx, line, t, opt.insert || opt.grave ? 1700 : opt.capY || 1330);

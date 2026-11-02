@@ -6,14 +6,14 @@ const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (
 
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
-export function hud(ctx, day, clock, line) {
+export function hud(ctx, day, clock, line, label = 'DAY') {
   const [hm, ap = 'PM'] = clock.split(' ');
   const [hh, mm] = hm.split(':');
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10;
   ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(66, 84, 8, 0, 7); ctx.fill();
   ctx.font = '700 26px "JetBrains Mono"'; ctx.textBaseline = 'middle';
-  ctx.fillText(`DAY ${day}`, 84, 85);
+  ctx.fillText(`${label} ${day}`, 84, 85);
   ctx.fillStyle = '#fff'; ctx.font = '800 76px "JetBrains Mono"'; ctx.textBaseline = 'alphabetic';
   const txt = `${+hh}:${mm}`;
   ctx.fillText(txt, 56, 172);
@@ -210,16 +210,16 @@ export function choice(ctx, u, t, q = ['DO YOU', 'GET OFF?'], opts = ['GET OFF',
   }
 }
 
-export function endCard(ctx, u, title, day = 1, stamp = '11:59 PM') {
+export function endCard(ctx, u, title, day = 1, stamp = '11:59 PM', label = 'DAY') {
   ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.textAlign = 'center';
   ctx.globalAlpha = ease(u / 0.15);
   ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 34px "JetBrains Mono"';
   ctx.fillText(title.split('').join(' '), W / 2, 780);
-  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText(`DAY ${day}`, W / 2, 1050);
+  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText(`${label} ${day}`, W / 2, 1050);
   ctx.fillStyle = RED; ctx.font = '700 40px "JetBrains Mono"'; ctx.fillText(stamp, W / 2, 1130);
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; rr(ctx, W / 2 - 230, 1200, 460, 84, 42); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText(`FOLLOW FOR DAY ${day + 1}`, W / 2, 1254);
+  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText(`FOLLOW FOR ${label} ${day + 1}`, W / 2, 1254);
   ctx.restore();
 }
 
