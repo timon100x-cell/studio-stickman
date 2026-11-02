@@ -1,98 +1,100 @@
-# Ten Days Dark, 5-minute rewrite: script
+# Ten Days Dark, 5-minute version: script (v3)
 
-61 lines, 791 words, about 5:15-5:30 in the Onyx dramatic voice. (TRICK) = small SURVIVAL TRICK label on screen. NEW = shot that needs building.
+63 lines, 788 words, about 5:15-5:30 in the Onyx dramatic voice. (TRICK) = small SURVIVAL TRICK label on screen.
 
 
 **COLD OPEN**
 
-- Imagine you open your eyes in a hospital bed... and a stranger is sitting right next to you.  _[visitor_blink NEW]_
+- Imagine you open your eyes in a hospital bed... and Rose, your girlfriend, is holding your hand.  _[rose_bed NEW]_
 - You blink.  _[blink_black NEW]_
-- The stranger is gone. People are running past your door. Somebody is screaming.  _[panic_ward NEW]_
-- NURSE: We can't move you. I'm so sorry. There's food and water on the table. I'm locking the door.  _[nurse_bed NEW]_
-- Then the lights go out. And so do you.  _[lights_out NEW]_
+- She's gone. People are running past your door. Somebody is screaming.  _[panic_ward NEW]_
+- NURSE: We can't move you. I'm so sorry. There's food and water here. I'm locking the door.  _[nurse_bed NEW]_
+- Then every light goes out. And so do you.  _[lights_out NEW]_
 - Ten Days Dark.  _[title_card]_
 
 **DAY 1: RED LIGHT**
 
-- You wake up again. Only the red emergency lights are on.  _[red_lights NEW]_
-- The table is knocked over. Food is scattered across the floor. The door is still locked.  _[room_mess NEW]_
-- Outside, people are yelling. Then gunshots. Close.  _[gunshots NEW]_
-- Your skin is burning. The room tilts... and you're gone again.  _[fever_spin]_
+- You wake again. Only the red emergency lights are on. A generator, deep in the basement.  _[red_lights NEW]_
+- The table is knocked over. Food on the floor. The door is still locked.  _[room_mess NEW]_
+- Outside, heavy engines. Then gunfire, in long bursts.  _[gunshots NEW]_
+- Your head is splitting. Your leg is on fire. And you're gone again.  _[fever_spin]_
 
-**DAY 2: THE DRIP**
+**DAY 2: THE FEVER**
 
-- The next time you wake, it's silent. Orange light flickers on the ceiling. Fires, outside.  _[silent_dark NEW]_
-- You sit up. Your head pounds. The room spins.  _[sit_up NEW]_
-- Then you see why you keep passing out. A painkiller drip in your arm, still running on its battery.  _[drip_reveal NEW]_
-- And under the bandage on your leg, the skin is hot and red. Infection. That's the fever.  _[leg_reveal]_
-- You pull out the needle, and press on the spot for a full minute, so it doesn't bleed. (TRICK)  _[pull_drip NEW]_
-- You crawl to the food on the floor. Water. Crackers. You eat... and black out again.  _[crawl_food NEW]_
-
-**DAY 3: THE WINDOW**
-
-- This time, your head is clear. Your legs are stiff as wood. But they hold.  _[stand_up NEW]_
+- Next time, it's silent. Orange light flickers on the ceiling.  _[silent_dark NEW]_
+- Under the bandage, your leg is hot and red. Infection. That's the fever pulling you under.  _[leg_reveal]_
 - Draw a pen line around the red, and write the time. If it crosses the line, it's spreading. (TRICK)  _[pen_trick]_
-- At the window, you see the city. Fires burning in barrels. Pickup trucks crawling the streets, with men standing in the back. Holding rifles.  _[window_trucks NEW]_
-- You try the TV. Nothing. Not one light in the whole city.  _[tv_dead NEW]_
-- Then, under the visitor's chair, you find a bag. Clothes. A blue baseball cap. And a note.  _[visitor_bag NEW]_
-- "Storm warning on the news. If the power goes, get out of the city. Don't wait for anyone. M."  _[note NEW]_
-- You don't know anyone called M. But someone knew this was coming. You pull the cap on.  _[cap_on]_
+- You crawl to the food. Water. Crackers. Slowly, or it comes back up.  _[crawl_food NEW]_
+- You need to call Rose. But your phone won't turn on. Not low battery. Dead.  _[phone_dead NEW]_
+- Rose. She was here. Wasn't she?  _[rose_real NEW]_
 
-**DAY 4: THE HALLWAY**
+**DAY 3: THE SOLDIERS**
 
-- You turn the lock, and step out.  _[step_out]_
-- The ward is torn apart. Beds on their sides. Every drawer emptied.  _[door_window]_
-- People left in a hurry. A shoe. A half-packed suitcase. And under a bed, a wind-up radio.  _[left_hurry NEW]_
-- You crank it until your arm burns.  _[crank_radio]_
-- RADIO: ...a solar storm has burned out power stations across the country. Repairs could take months. Stay indoors. Help is not coming.  _[radio_news]_
-- Months. In a city full of guns.  _[nineteen_days]_
-- You think of every survival video you ever fell asleep to. They all say the same thing first. Get away from people.  _[youtube_memory NEW]_
-- So you're leaving the city. Quietly.  _[walk_out]_
+- This time, you stand. Stiff as wood. But you stand.  _[stand_up NEW]_
+- At the window, the city is burning. Not one light anywhere.  _[window_city NEW]_
+- Every car has stopped dead in the street. Phones. Cars. Everything with a chip in it, fried at once. This isn't a blackout. It's an attack.  _[cars_dead NEW]_
+- Tanks roll down the avenue. Soldiers in green uniforms. No flags. No badges. Nothing to say who they are.  _[tanks NEW]_
+- Sandbag bunkers on the corners. Squads going house to house, checking every room.  _[bunkers NEW]_
+- And one squad is walking into the hospital.  _[soldiers_hospital NEW]_
+- You're four floors up. That gives you minutes.  _[four_floors NEW]_
+- Under the chair, the bag Rose brought you. Jeans. A hoodie. Your blue cap.  _[rose_bag NEW]_
+- You're still pulling your boots on when you hear theirs, on the main stairs. Doors kicked open, one by one.  _[boots_stairs NEW]_
+- You take the back stairs. Down. One step at a time, on that leg.  _[back_stairs NEW]_
+- Out through the loading dock... into the dark.  _[loading_dock NEW]_
+- Your house is in the suburbs, on the far side of the city. If Rose is anywhere, she's there.  _[home_goal NEW]_
 
-**DAY 5: THE PANTRY**
+**DAY 4: NIGHT ONLY**
 
-- Every shop window is smashed. Car doors hang open.  _[streets]_
-- Move at dawn and dusk, when the light is grey and shapes are hard to see. Never on the main roads. (TRICK)  _[dawn_sneak NEW]_
-- In a looted house, the pantry still has rice, dried beans, and honey. Looters grab snacks. They skip food you have to cook. (TRICK)  _[pantry NEW]_
-- And honey on a wound kills germs. It never goes bad. (TRICK)  _[honey_wound NEW]_
+- In daylight, they'd see you a mile away. So you only move at night.  _[day_hide NEW]_
+- In the dark, look slightly beside what you want to see. The edge of your eye sees better at night. (TRICK)  _[night_eyes NEW]_
+- When a searchlight sweeps, freeze. Eyes catch movement, not shapes. (TRICK)  _[freeze NEW]_
+- They spray an X on every house they've searched. That's where you sleep. They won't search it twice. (TRICK)  _[x_doors NEW]_
+- Every house has clean water in the toilet tank. The tank. Not the bowl. (TRICK)  _[toilet_tank]_
 
-**DAY 6: FIRE**
+**DAY 5: THE BASE**
 
-- A pack of starving dogs blocks the road.  _[dog_pack]_
-- Don't run. Running makes you prey. Back away, and throw them food. (TRICK)  _[dont_run]_
-- No matches? A battery, and a gum wrapper cut thin in the middle. (TRICK)  _[battery]_
-- Touch both ends. The middle glows... and catches fire.  _[wrapper_flame]_
-- You keep it inside a steel bin, so nobody sees the glow.  _[bin_hide]_
-- Boil water one full minute, and it's safe to drink. (TRICK)  _[boil_can]_
+- In the city park, they've built a base. Fences. Bunkers. Tanks.  _[base_park NEW]_
+- Trucks full of people drive in. You watch for an hour. Nobody comes out.  _[trucks_people NEW]_
+- In a pantry, a jar of honey. On a wound, honey kills germs. Your leg needs it. (TRICK)  _[honey_wound NEW]_
 
-**DAY 7: THE TRUCKS**
+**DAY 6: THE DRAIN**
 
-- Noon. Engines. Coming your way.  _[engines_close]_
+- Then, the rumble of a tank, coming down your street.  _[engines_close]_
 - You drop into a storm drain. Waist-deep. Freezing.  _[storm_drain]_
 - Boots stop on the grate, right above your head.  _[boots_over]_
-- PATROL MAN: Fresh tracks. Somebody's walking out of the city.  _[truck_voice NEW]_
-- They search for an hour. Then they move on.  _[trucks_fade]_
-- That night, the red on your leg is back inside the pen line. The honey is working.  _[line_stops]_
+- Voices. A language you don't know.  _[soldier_voice NEW]_
+- A flashlight shines down through the bars. You don't breathe.  _[flashlight_grate NEW]_
+- Then they move on.  _[trucks_fade]_
 
-**DAY 8: THE RAIN**
+**DAY 7: THE RIVER**
 
-- It rains. A shower curtain funnels it into every bottle you have. (TRICK)  _[rain_catch]_
-- You sleep in an ambulance, wrapped in a foil blanket. Foil keeps your body heat in. (TRICK)  _[ambulance]_
-
-**DAY 9: THE RIVER**
-
-- The river is the edge of the city. And the only bridge has a checkpoint.  _[river]_
+- The river cuts the city in half. Every bridge has a bunker.  _[river]_
 - Empty jugs with the caps screwed on float like balloons. Tie them under an old door. (TRICK)  _[jugs]_
 - Start upstream, and let the current carry you across. (TRICK)  _[current_trick]_
-- Halfway, a flashlight sweeps the water. You lie flat.  _[flashlight]_
-- PATROL MAN: Something's in the water!  _[raider_water]_
-- PATROL MAN: Driftwood. Go back to sleep.  _[raider_dog]_
+- Halfway, a searchlight sweeps the water. You lie flat. It moves on.  _[flashlight]_
 - On the far bank, wring out every piece of clothing. Wet clothes steal your heat. (TRICK)  _[far_bank]_
 
-**DAY 10: THE EDGE**
+**DAY 8: THE SUBURBS**
 
-- At dawn, you reach the last houses. Behind you, the city. Ahead, forest, as far as you can see.  _[edge_view NEW]_
-- In the woods, nobody has guns. But there are no shops either. Every meal, you find or catch yourself. And winter is coming.  _[woods_option NEW]_
-- Back in the city, there are thousands of houses nobody has searched. Food. Medicine. And trucks full of men with rifles.  _[city_option NEW]_
-- Do you go into the woods... or go back and loot the city?  _[choice]_
+- The suburbs. Burned-out cars. Front doors hanging open.  _[suburbs NEW]_
+- Your leg. The red is back inside the pen line. The honey is working.  _[line_stops]_
+- It rains. A shower curtain funnels it into every bottle you have. (TRICK)  _[rain_catch]_
+
+**DAY 9: HOME**
+
+- Just before sunrise, you see your street. Your house.  _[house_reach NEW]_
+- There's a green X on your front door. They've been here.  _[door_x NEW]_
+- Inside, it's empty. You say her name. Nothing.  _[house_empty NEW]_
+- On the kitchen table, a note. Her handwriting.  _[note_rose NEW]_
+- ROSE (her note, in her voice): Steff. They're taking people from every street. I'm going to Dad's cabin at the lake, through the forest. Come find me. I love you.  _[note_text NEW]_
+- You can't move in daylight. So you wait, in your own house, for the dark.  _[stay_day]_
+
+**DAY 10: THE CHOICE**
+
+- But in the hallway, her backpack is still by the door. Packed. And her bike is still in the garage.  _[garage NEW]_
+- Her note says Day 6. The X on your door says Day 7.  _[x_date NEW]_
+- So did she get out before they came... or did they take her?  _[doubt NEW]_
+- The cabin is two nights through the forest. If she's there, she's waiting for you.  _[cabin_option NEW]_
+- If they took her, she's behind the fences in the park. Where nobody comes out.  _[base_option NEW]_
+- Do you search the forest... or go into the base?  _[choice]_
 - Comment below. Part two follows your choice.  _[end_card]_

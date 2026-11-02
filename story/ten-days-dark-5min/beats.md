@@ -1,46 +1,53 @@
-# Ten Days Dark, 5-minute rewrite: plan and beats
+# Ten Days Dark, 5-minute version: plan and beats (v3)
 
-**Ask (timon, Nov 2, 18:17):** rewrite. Less time in the hospital, a bigger start, and we learn what
-happened. Open on a fever dream: Steff drifts in and out (visitor at the bed, panic, a nurse locks him in
-with food and water, red backup lights and gunshots, silence and fires). He gets his strength back, sees
-armed pickup patrols and fires in barrels, the TV is dead, puts on clothes and the blue cap, sneaks through
-the looted ward, remembers survival videos, and decides to sneak out of the city. Day 10 vote at the city
-edge: go into nature, or stay and loot the city. About 5 minutes. Alone, no Biscuit.
+**Backstory (timon, Nov 2, 19:26):** a coordinated attack on America. EMPs knocked out power and every
+electronic device. An army in green uniforms with no flag or emblem has taken over: tanks, armoured
+vehicles, sandbag bunkers and checkpoints, a quick-build base, house-to-house searches. (Background, never
+said on screen: it's Russia. On screen we keep it vague.) Steff's girlfriend is **Rose**; she was the
+person at his bed in the fever dream. He crosses the city by night to reach their house in the suburbs.
+Days 9-10: the house is empty except for her note. About 5 minutes. Alone, no Biscuit.
 
-## Answers to "find a good reason"
-- **Why he keeps passing out:** an infected leg gives him a high fever, and a battery-powered painkiller
-  drip in his arm keeps dosing him. Day 2 he spots the drip and pulls it out; that's when he comes back.
-- **What happened:** a solar storm burned out power stations across the country. The radio says repairs
-  could take months. (Real thing: big solar storms can wreck transformers, and there's a day or two of
-  warning, which is how the visitor knew.)
-- **The visitor (the bigger twist):** under the visitor's chair is a bag with clothes, the blue cap and a
-  note: "Storm warning on the news. If the power goes, get out of the city. Don't wait for anyone. M."
-  Steff doesn't know anyone called M. Someone knew this was coming and came to warn *him*. That stays
-  open as the series mystery (who is M?), and it explains the cap and clothes.
+## Why he keeps passing out
+An infected leg gives him a high fever, so he drifts in and out for two days. The pen-line trick shows the
+infection spreading; honey (Day 5) gets it back inside the line by Day 8.
+
+## How he works out what happened
+No radio needed: his phone is dead (not flat), every car stopped dead in the street. "Everything with a chip
+in it, fried at once. This isn't a blackout. It's an attack." Then he sees the soldiers with no flags.
+The red emergency lights are a basement generator (a basement shields it).
+
+## Rose's note and the ending (my suggestion)
+- Day 9, the house: green X on the door (searched). Note on the table: "They're taking people from every
+  street. I'm going to Dad's cabin at the lake, through the forest. Come find me. I love you."
+- Day 10, the doubt: her packed backpack is still by the door and her bike is still in the garage. Her note
+  says Day 6; the X on the door says Day 7. Did she get out before they came, or did they take her?
+- The base was planted on Day 5: trucks full of people drive in, nobody comes out.
+- **Vote: SEARCH THE FOREST** (the cabin, two nights through the woods; if she's there she's waiting) **or
+  GO INTO THE BASE** (if they took her, she's behind those fences). Both cost: pick wrong and he either
+  leaves her behind or walks into the base for nothing.
 
 ## Beats
 | Day | What happens | Open question |
 |---|---|---|
-| Cold open | Wake: stranger at the bed. Blink: stranger gone, panic, nurse locks him in. Lights out | Who was that? What's happening? |
-| 1 Red light | Red backup lights, room wrecked, food on the floor, gunshots. Fever, out again | What's out there? |
-| 2 The drip | Silence, fires. Finds the drip and the infected leg; pulls the needle. Crawls to food | Will he get strong enough? |
-| 3 The window | Stands. Pen-line trick. Armed pickups, fire barrels, dead TV. The bag and M's note | Who is M? |
-| 4 The hallway | Looted ward, wind-up radio: solar storm, months. Survival videos: get away from people | Can he get out? |
-| 5 The pantry | Sneak at dawn/dusk off main roads. Pantry food looters skip; honey on the wound | — |
-| 6 Fire | Dog pack (don't run). Battery + wrapper fire in a bin. Boil water | — |
-| 7 The trucks | Storm drain under the patrol's boots: "Somebody's walking out of the city." Leg improving | They know someone's leaving |
-| 8 The rain | Rain catch, foil blanket | — |
-| 9 The river | Bridge checkpoint. Jug raft, current trick, flashlight, "Driftwood" | — |
-| 10 The edge | Last houses. Woods: no guns, no shops, winter coming. City: unsearched houses, food, medicine, rifles | **Vote: INTO THE WOODS / LOOT THE CITY** |
+| Cold open | Rose holding his hand. Blink: she's gone, panic, nurse locks him in. Lights out | What happened? Where's Rose? |
+| 1 Red light | Red emergency lights, room wrecked, heavy engines and gunfire. Out again | Who's shooting? |
+| 2 The fever | Silence, fires. Infected leg, pen-line trick, food. Phone dead. "Was Rose real?" | Where is she? |
+| 3 The soldiers | Window: burning city, dead cars = EMP attack. Tanks, green soldiers, no flags, bunkers. A squad enters the hospital, he's 4 floors up. Rose's bag: clothes, blue cap. Back stairs, loading dock | Can he reach home? |
+| 4 Night only | Night-vision trick, freeze in searchlights, sleep in X-marked houses, toilet-tank water | — |
+| 5 The base | Base in the park; trucks of people go in, nobody comes out. Honey on the wound | Is Rose in there? |
+| 6 The drain | Tank in the street, storm drain, flashlight through the grate, foreign voices | — |
+| 7 The river | Bridges have bunkers. Jug raft, current trick, searchlight, wring out clothes | — |
+| 8 The suburbs | Leg healing. Rain catch | — |
+| 9 Home | Green X on the door. Empty house. Rose's note: Dad's cabin in the forest | — |
+| 10 The choice | Backpack and bike still here, X dated after the note. Forest or base | **Vote** |
 
 ## Checklist (story/storytelling-guide.md)
-Line 1 has the wrong thing (a stranger at your bed). Fever-dream cuts carry the first minute fast. Each day
-ends on a "but" (gunshots, the note, the patrol knows). No banned words, no numbered rules, nothing
-borrowed. Both choices cost something.
+Line 1 is a hook (wake up, she's there; blink, she's gone). Each day ends on a "but". The turn (Day 10:
+her things are still here) sits in the last third and gets the most lines in a row. No banned words, no
+numbered rules, nothing borrowed. Both choices cost something.
 
 ## Length and build
-791 spoken words: about 5:15-5:30 in the Onyx dramatic voice. Hospital part is cold open to Day 4
-(~2:40), told in quick fever-dream jumps.
-27 shots are new (visitor, panicking ward, nurse, red lights, drip, window view with armed trucks, the bag
-and note, radio in the ward, pantry, city edge with forest). The rest reuse v2 sets with Biscuit removed.
-That's real building work before stills: expect a day, not an hour.
+788 words: about 5:15-5:30 in the Onyx dramatic voice. 44 of 63 shots are new (Rose, hospital panic,
+burning city with tanks and soldiers, bunkers, base, suburbs and the house). The green army, tanks and
+bunkers are new models. The river and storm drain sets come from v2. Building all of it takes a
+day or more before stills. New voice needed: Rose (samples at the stills gate).
