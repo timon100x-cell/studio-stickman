@@ -136,7 +136,15 @@ function face(kind, [lx, ly]) {
     calm: ['M -58 -24 Q -40 -30 -20 -26', 'M 58 -24 Q 40 -30 20 -26'],
   }[kind];
   for (const d of brow) f.append(el('path', { d, fill: 'none', stroke: INK, 'stroke-width': 6, 'stroke-linecap': 'round' }));
-  return f; // no mouth, ever (character rule)
+  // mouth (timon, Nov 2: the long-form Steff has a mouth; the Shorts stickman still has none)
+  const mouth = {
+    worried: el('path', { d: 'M -22 66 Q -12 56 -2 62 Q 10 68 22 58', fill: 'none', stroke: INK, 'stroke-width': 5.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+    wide: el('ellipse', { cx: 0, cy: 64, rx: 11, ry: 15, fill: '#4a2420', stroke: INK, 'stroke-width': 5 }),
+    shut: el('path', { d: 'M -14 64 L 14 64', fill: 'none', stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round' }),
+    calm: el('path', { d: 'M -18 60 Q 0 72 18 60', fill: 'none', stroke: INK, 'stroke-width': 5.5, 'stroke-linecap': 'round' }),
+  }[kind];
+  f.append(mouth);
+  return f;
 }
 
 function hair() {
@@ -188,10 +196,11 @@ function armsShape(kind) {
   for (const side of [-1, 1]) {
     const sx = side * 112, sy = 150;
     if (kind === 'clutch') {
-      const ex = side * 185, ey = 300, hx = side * 152, hy = -36;
-      a.append(limb(`M ${sx} ${sy} Q ${side * 175} ${sy + 60} ${ex} ${ey} Q ${side * 150} ${ey - 120} ${hx} ${hy + 40}`));
-      a.append(sleeve(`M ${sx} ${sy} L ${side * 140} ${sy + 50}`));
-      a.append(hand(hx, hy, side * 10, -side));
+      // elbows out to the sides at chest height, forearms angled up to the temples (like the reference)
+      const ex = side * 228, ey = 215, hx = side * 156, hy = -30;
+      a.append(limb(`M ${ex} ${ey} L ${side * 168} ${hy + 50}`, 40));
+      a.append(sleeve(`M ${sx} ${sy} L ${ex} ${ey}`));
+      a.append(hand(hx, hy, side * 12, -side));
     } else if (kind === 'point') {
       a.append(limb(side < 0 ? `M ${sx} ${sy} Q -150 260 -128 330` : `M ${sx} ${sy} Q 200 140 280 70`));
       a.append(sleeve(`M ${sx} ${sy} L ${side * 135} ${sy + 40}`));
