@@ -1681,8 +1681,202 @@ function peepFrame() {
   ctx.fillStyle = 'rgba(180,210,220,0.08)'; ctx.fillRect(OUT_W / 2 - 420, 90, 840, 900);
   ctx.restore();
 }
+// ---------- THUMBNAILS (?thumb=1): Day 1 vs Day 10 split, "POWER OUTAGE" title. t picks the option (1, 2, 3) ----------
+const THUMB = q.get('thumb');
+const thumbFill = new THREE.PointLight('#ffffff', 0, 9, 1.3); scene.add(thumbFill);
+const thumbRim = new THREE.PointLight('#ff3b2a', 0, 7, 1.3); scene.add(thumbRim);
+const ROOF = 58, RCX = 40, RCZ = 60; // a tall tower's roof (thumbnail only), high above the dead city
+const roofGrp = new THREE.Group(); river.add(roofGrp); roofGrp.visible = false;
+{
+  const cc = std('#7d7f7c', { roughness: 0.95 }), W2 = (w, h, d, x, y, z, m = cc) => box(w, h, d, m, ...Q(RCX + x, ROOF + y, RCZ + z), roofGrp);
+  building(RCX, RCZ, 16, 16, ROOF - 0.3, 3, false, roofGrp);
+  W2(16.4, 0.4, 16.4, 0, -0.2, 0); // roof slab
+  W2(16.4, 0.8, 0.3, 0, 0.4, -8.1); W2(0.3, 0.8, 16.4, -8.1, 0.4, 0); W2(0.3, 0.8, 16.4, 8.1, 0.4, 0); // parapet
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 2.2, 20), std('#6b5a48', { roughness: 0.8 })); tank.position.set(...Q(RCX - 4.6, ROOF + 2.6, RCZ - 5)); tank.castShadow = true; roofGrp.add(tank);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.2, 0.6, 20), std('#4d4136')); cone.position.set(...Q(RCX - 4.6, ROOF + 4.0, RCZ - 5)); roofGrp.add(cone);
+  for (const [dx, dz] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) W2(0.12, 1.5, 0.12, -4.6 + dx, 0.75, -5 + dz, M.metal);
+  W2(1.6, 1.0, 1.2, 4.2, 0.5, -4.5, std('#a3a6a2', { metalness: 0.4, roughness: 0.5 }));
+  W2(0.06, 4, 0.06, 5.5, 2, -6.5, M.metal); W2(1.0, 0.05, 0.05, 5.5, 3.6, -6.5, M.metal);
+  // the skyline: towers in front of the camera (toward -z), every window dark
+  const r = rng(77);
+  for (let i = 0; i < 46; i++) {
+    const a = -1.25 + 2.5 * r(), d = 75 + r() * 170, x = RCX + Math.sin(a) * d, z = RCZ - Math.cos(a) * d;
+    const h = 25 + r() * 80 * (1 - Math.abs(a) / 2.5);
+    building(x, z, 12 + r() * 16, 12 + r() * 16, h, Math.floor(r() * 5), true, roofGrp);
+  }
+}
+const CAMH = { 1: 1.43, 2: 0.85, 3: 1.3 }; // camera height per option: where the figures sit under the title
+function skyTex(stops, stars) { // gradient sky behind the skyline (thumbnail only)
+  return canvasTex(64, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(([k, c]) => gr.addColorStop(k, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    if (stars) { const r = rng(4); g.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 60; i++) g.fillRect(r() * w, r() * h * 0.45, 0.6, 0.6); }
+  });
+}
+const SKY = {
+  1: { tex: skyTex([[0, '#1c1838'], [0.38, '#6a2f5c'], [0.52, '#e0605a'], [0.6, '#ffb45a'], [1, '#ffb45a']]), fog: '#e88a5a', mood: 'dusk' },
+  2: { tex: skyTex([[0, '#03050c'], [0.45, '#0e1a36'], [0.6, '#24345e'], [1, '#24345e']], true), fog: '#1c2a4c', mood: 'night' },
+  3: { tex: skyTex([[0, '#4a5f86'], [0.45, '#b9a6b8'], [0.58, '#ffd2a4'], [1, '#ffd2a4']]), fog: '#e4bfa4', mood: 'dawn' },
+};
+// rendered scene -> its own canvas
+function snap(fn) {
+  FIGS.forEach(f => { f.hide(); f.mesh.scale.setScalar(1); }); SPRITES.forEach(s => s.hide());
+  resetState(); thumbFill.intensity = 0; thumbRim.intensity = 0; roofGrp.visible = false;
+  const o = fn() || {};
+  applyState(1);
+  if (o.after) o.after();
+  lens.uniforms.frame.value = 7; lens.uniforms.tint.value.set(1, 1, 1);
+  composer.render();
+  const c = document.createElement('canvas'); c.width = OUT_W; c.height = OUT_H;
+  c.getContext('2d').drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+  return c;
+}
+// Day 1: hospital gown, centre of Room 14, close to the camera, panic
+function day1(v) {
+  return snap(() => {
+    ST.mood = v === 2 ? 'night' : 'morning'; ST.lamp = 0; ST.pole = true;
+    const at = [-0.6, 0, -0.6], hc = CAMH[v];
+    setCam([-0.6, hc, 2.45], [-0.6, hc, -3.4], 52, 0, 0);
+    ME = steffG;
+    steffG.set({ ...stand({ facing: 0, eyes: 'wide', look: [0, 0] }), handL: [-0.27, 1.8], handR: [0.27, 1.8], armBendL: 1, armBendR: -1, brows: 'panic', sweat: true, redLine: 0.6 }, at, camera, true);
+    return { after() {
+      thumbFill.color.set(v === 2 ? '#bcd0ff' : '#e9f2ff'); thumbFill.intensity = v === 2 ? 6 : 4; thumbFill.position.set(-0.6, 1.9, 1.6);
+      thumbRim.intensity = v === 2 ? 6 : 0; thumbRim.position.set(0.8, 2.4, -2.2);
+      if (v === 2) wardLamp.intensity = 0;
+      M.panel.emissiveIntensity = 0; // ceiling light is dead: the power is out
+    } };
+  });
+}
+// Day 10: dressed, blue cap, backpack, Biscuit at his side, on a rooftop above the dead city, determined
+function day10(v) {
+  return snap(() => {
+    ST.set = 'river'; ST.mood = SKY[v].mood;
+    ST.sunDir = v === 2 ? [-0.4, 1, -0.5] : [0.3, 0.22, -1]; ST.sunAt = Q(RCX, ROOF, RCZ);
+    const sx = { 1: 0.05, 2: -0.35, 3: 0.45 }[v], dx = { 1: -0.75, 2: 0.6, 3: -0.4 }[v], df = { 1: 1, 2: -1, 3: 1 }[v];
+    const at = Q(RCX + sx, ROOF, RCZ), dp = Q(RCX + dx, ROOF, RCZ + 0.1), hc = CAMH[v];
+    setCam(Q(RCX, ROOF + hc, RCZ + 3.05), Q(RCX, ROOF + hc, RCZ - 20), 52, 0, 0);
+    ME = steffC;
+    steffC.set({ ...stand({ facing: 0, eyes: 'open', look: [0, 0] }), handL: [-0.3, 0.5], handR: [0.3, 0.5], brows: 'determined', backpack: '#6b4a2c' }, at, camera, true);
+    if (v === 2) dogAt({ mode: 'stand', f: -1, head: 0.5, ears: 0, tail: 0.3 }, dp, 0.8);
+    else dogAt({ mode: 'sit', f: df, head: 0.6, ears: 0, tongue: false }, dp, 0.78);
+    return { after() {
+      roofGrp.visible = true;
+      scene.background = SKY[v].tex; scene.fog.color.set(SKY[v].fog); scene.fog.near = 60; scene.fog.far = v === 2 ? 320 : 380;
+      thumbFill.color.set(v === 2 ? '#c8d6ff' : '#ffe2c8'); thumbFill.intensity = v === 2 ? 10 : 5; thumbFill.position.set(...Q(RCX, ROOF + 1.9, RCZ + 2.2));
+    } };
+  });
+}
+// --- title: "POWER OUTAGE" in yellow lightning letters ---
+function boltPath(g, x0, y0, x1, y1, disp, r, iters = 6) { // jagged midpoint-displaced line, with side branches
+  const pts = [[x0, y0], [x1, y1]];
+  for (let d = disp, it = 0; it < iters; it++, d *= 0.55) {
+    for (let i = pts.length - 1; i > 0; i--) {
+      const a = pts[i - 1], b = pts[i], nx = -(b[1] - a[1]), ny = b[0] - a[0], L = Math.hypot(nx, ny) || 1, k = (r() - 0.5) * 2 * d;
+      pts.splice(i, 0, [(a[0] + b[0]) / 2 + nx / L * k, (a[1] + b[1]) / 2 + ny / L * k]);
+    }
+  }
+  g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p);
+  return pts;
+}
+function zap(g, x0, y0, x1, y1, disp, seed, w = 6, col = '#fff36a') {
+  const r = rng(seed);
+  g.save(); g.lineJoin = 'miter'; g.lineCap = 'round';
+  const pts = boltPath(g, x0, y0, x1, y1, disp, r);
+  g.shadowColor = col; g.shadowBlur = 30; g.strokeStyle = col; g.lineWidth = w; g.stroke();
+  g.shadowBlur = 0; g.strokeStyle = '#ffffff'; g.lineWidth = w * 0.4; g.stroke();
+  for (let i = 0; i < 3; i++) { // branches
+    const p = pts[Math.floor(pts.length * (0.25 + 0.5 * r()))], a = Math.atan2(y1 - y0, x1 - x0) + (r() - 0.5) * 1.6, L = Math.hypot(x1 - x0, y1 - y0) * (0.15 + 0.2 * r());
+    boltPath(g, p[0], p[1], p[0] + Math.cos(a) * L, p[1] + Math.sin(a) * L, disp * 0.4, r);
+    g.shadowColor = col; g.shadowBlur = 18; g.strokeStyle = col; g.lineWidth = w * 0.5; g.stroke();
+    g.shadowBlur = 0; g.strokeStyle = '#fff'; g.lineWidth = w * 0.2; g.stroke();
+  }
+  g.restore();
+}
+function boltIcon(g, x, y, s, rot = 0) { // classic lightning bolt glyph
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  g.beginPath(); g.moveTo(0.15, -1); g.lineTo(-0.55, 0.12); g.lineTo(-0.05, 0.12); g.lineTo(-0.3, 1); g.lineTo(0.55, -0.2); g.lineTo(0.05, -0.2); g.lineTo(0.35, -1); g.closePath();
+  g.shadowColor = '#ffd400'; g.shadowBlur = 40 / s; g.fillStyle = '#ffe23a'; g.fill(); g.shadowBlur = 0;
+  g.lineJoin = 'miter'; g.lineWidth = 0.12; g.strokeStyle = '#0c0c0e'; g.stroke();
+  g.restore();
+}
+function title(g, lines, cx, cy, size, seed) {
+  const c = document.createElement('canvas'); c.width = OUT_W; c.height = OUT_H; const t = c.getContext('2d');
+  t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.font = `${size}px Anton`; t.lineJoin = 'miter'; t.miterLimit = 3;
+  const lh = size * 0.98, y0 = cy - (lines.length - 1) * lh / 2 + size * 0.36;
+  const each = fn => lines.forEach((s, i) => { t.save(); t.translate(cx, y0 + i * lh); t.transform(1, 0, -0.18, 1, 0, 0); fn(s); t.restore(); });
+  // letters: yellow-to-orange fill, cut by dark lightning cracks, white-hot sparks along the cracks
+  const L = document.createElement('canvas'); L.width = OUT_W; L.height = OUT_H; const l = L.getContext('2d');
+  l.textAlign = 'center'; l.font = t.font;
+  const grad = l.createLinearGradient(0, -size * 0.74, 0, 0);
+  grad.addColorStop(0, '#fffbd0'); grad.addColorStop(0.3, '#ffe41a'); grad.addColorStop(0.7, '#ffc400'); grad.addColorStop(1, '#ff7a00');
+  lines.forEach((s, i) => { l.save(); l.translate(cx, y0 + i * lh); l.transform(1, 0, -0.18, 1, 0, 0); l.fillStyle = grad; l.fillText(s, 0, 0); l.restore(); });
+  l.globalCompositeOperation = 'source-atop';
+  const r = rng(seed);
+  lines.forEach((s, i) => { // a horizontal crack through each line + a few short ones
+    const w = l.measureText(s).width, y = y0 + i * lh - size * 0.36;
+    l.lineJoin = 'miter';
+    for (let j = 0; j < 2; j++) {
+      const ya = y + (j ? 0.18 : -0.12) * size, yb = y + (j ? -0.2 : 0.16) * size;
+      boltPath(l, cx - w * 0.6, ya, cx + w * 0.6, yb, size * 0.5, r, 3);
+      l.strokeStyle = '#2a0e00'; l.lineWidth = size * (j ? 0.03 : 0.045); l.stroke(); l.strokeStyle = 'rgba(255,255,240,0.95)'; l.lineWidth = size * 0.012; l.stroke();
+    }
+
+  });
+  // stack: glow, dark red rim, black outline, letters
+  t.shadowColor = 'rgba(255,200,0,0.85)'; t.shadowBlur = size * 0.35;
+  each(s => { t.strokeStyle = '#5a0800'; t.lineWidth = size * 0.26; t.strokeText(s, 0, 0); });
+  t.shadowBlur = 0;
+  each(s => { t.strokeStyle = '#000'; t.lineWidth = size * 0.15; t.strokeText(s, 0, size * 0.05); t.strokeText(s, 0, 0); });
+  t.drawImage(L, 0, 0);
+  g.drawImage(c, 0, 0);
+  // electric arcs crackling off the letters
+  lines.forEach((s, i) => {
+    t.font = `${size}px Anton`; const w = t.measureText(s).width, y = y0 + i * lh - size * 0.4;
+    zap(g, cx - w / 2 - size * 0.05, y - size * 0.2, cx - w / 2 - size * 0.55, y - size * 0.55 + r() * size * 0.3, size * 0.12, seed + i * 3, size * 0.03);
+    zap(g, cx + w / 2 + size * 0.05, y + size * 0.1, cx + w / 2 + size * 0.6, y + size * 0.35 - r() * size * 0.3, size * 0.12, seed + i * 3 + 1, size * 0.03);
+  });
+}
+function dayTag(g, text, x, y, size, col = '#fff', align = 'center') {
+  g.save(); g.font = `${size}px Anton`; g.textAlign = align; g.lineJoin = 'round';
+  g.translate(x, y); g.transform(1, 0, -0.12, 1, 0, 0);
+  g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 18; g.strokeStyle = '#000'; g.lineWidth = size * 0.2; g.strokeText(text, 0, 0);
+  g.shadowBlur = 0; g.fillStyle = col; g.fillText(text, 0, 0); g.restore();
+}
+function shade(g, y0, y1, a0, a1) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, `rgba(0,0,0,${a0})`); gr.addColorStop(1, `rgba(0,0,0,${a1})`); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), OUT_W, Math.abs(y1 - y0)); }
+function seam(pts) { const r = rng(5); const out = [pts[0]]; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]]; for (let k = 1; k <= 6; k++) out.push([a[0] + (b[0] - a[0]) * k / 6 + (k < 6 ? (r() - 0.5) * 70 : 0), a[1] + (b[1] - a[1]) * k / 6]); } return out; }
+function splitDraw(g, A, B, edge) { // edge: polyline from top to bottom; A on the left of it, B on the right
+  g.save(); g.beginPath(); g.moveTo(0, 0); edge.forEach(p => g.lineTo(...p)); g.lineTo(0, OUT_H); g.closePath(); g.clip(); g.drawImage(A, -OUT_W / 4, 0); g.restore();
+  g.save(); g.beginPath(); g.moveTo(OUT_W, 0); edge.forEach(p => g.lineTo(...p)); g.lineTo(OUT_W, OUT_H); g.closePath(); g.clip(); g.drawImage(B, OUT_W / 4, 0); g.restore();
+  g.save(); g.beginPath(); edge.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.lineJoin = 'miter';
+  g.strokeStyle = '#000'; g.lineWidth = 26; g.stroke();
+  g.shadowColor = '#ffd400'; g.shadowBlur = 40; g.strokeStyle = '#ffe23a'; g.lineWidth = 14; g.stroke();
+  g.shadowBlur = 0; g.strokeStyle = '#fffbe0'; g.lineWidth = 5; g.stroke(); g.restore();
+}
+function drawThumb(t) {
+  const v = Math.round(t) || 1;
+  const A = day1(v), B = day10(v);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, OUT_W, OUT_H);
+  if (v === 1) { // straight split with a lightning seam, title across the top
+    splitDraw(ctx, A, B, seam([[960, -10], [990, 360], [930, 720], [960, 1090]]));
+    shade(ctx, 0, 380, 0.75, 0); shade(ctx, OUT_H, OUT_H - 220, 0.7, 0);
+    title(ctx, ['POWER OUTAGE'], OUT_W / 2, 175, 230, 11);
+    dayTag(ctx, 'DAY 1', 60, 1035, 125, '#fff', 'left'); dayTag(ctx, 'DAY 10', OUT_W - 60, 1035, 125, '#ffe23a', 'right');
+  } else if (v === 2) { // diagonal split, title along the bottom
+    splitDraw(ctx, A, B, seam([[1180, -10], [1060, 360], [860, 720], [740, 1090]]));
+    shade(ctx, OUT_H - 420, OUT_H, 0, 0.85); shade(ctx, 0, 200, 0.6, 0);
+    title(ctx, ['POWER OUTAGE'], OUT_W / 2, 905, 240, 23);
+    dayTag(ctx, 'DAY 1', 60, 150, 140, '#fff', 'left'); dayTag(ctx, 'DAY 10', OUT_W - 60, 150, 140, '#ffe23a', 'right');
+  } else { // split, title stacked big in the middle over the seam, bolts either side
+    splitDraw(ctx, A, B, seam([[960, -10], [940, 540], [960, 1090]]));
+    shade(ctx, OUT_H, OUT_H - 260, 0.75, 0);
+    ctx.save(); const rg = ctx.createRadialGradient(960, 520, 50, 960, 520, 560); rg.addColorStop(0, 'rgba(0,0,0,0.55)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, OUT_W, OUT_H); ctx.restore();
+    title(ctx, ['POWER', 'OUTAGE'], OUT_W / 2, 440, 205, 37);
+    dayTag(ctx, 'DAY 1', 60, 1035, 125, '#fff', 'left'); dayTag(ctx, 'DAY 10', OUT_W - 60, 1035, 125, '#ffe23a', 'right');
+  }
+}
+
 // ---------- frame ----------
 function seek(t) {
+  if (THUMB) return drawThumb(t);
   t = clamp(t, 0, T_END - 1e-3);
   const shot = SHOTLIST.findLast(s => t >= s.start);
   const line = lineAt(t);

@@ -92,6 +92,14 @@ export function drawFigure(ctx, s, p, st) {
       path([[x0, y0], [x0 + i * 0.02, s.head[1] - 0.2], [x0 + i * 0.028, s.neck[1] - 0.24]]);
     }
   }
+  if (p.backpack) { // backpack behind the body (seen from the front: top and sides peek out), straps drawn over the shirt below
+    const ln = s.neck, hp = s.hip;
+    ctx.beginPath(); ctx.roundRect(ln[0] - 0.23, hp[1] + 0.08, 0.46, ln[1] - hp[1] + 0.12, 0.08);
+    ctx.fillStyle = p.backpack; ctx.fill(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+    // rolled sleeping mat strapped across the top, poking out both sides behind the head
+    ctx.beginPath(); ctx.roundRect(ln[0] - 0.34, ln[1] + 0.07, 0.68, 0.13, 0.065); ctx.fillStyle = '#3d6b8a'; ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 0.012; for (const sx of [-0.2, 0.2]) { ctx.beginPath(); ctx.moveTo(ln[0] + sx, ln[1] + 0.07); ctx.lineTo(ln[0] + sx, ln[1] + 0.2); ctx.stroke(); }
+  }
   ctx.strokeStyle = st.line; ctx.lineWidth = LIMB + 2 * OUT; limbs.forEach(path);
   ctx.strokeStyle = st.body; ctx.lineWidth = LIMB; limbs.forEach(path);
   if (st.pants) { // trouser legs over the leg strokes, down to just above the feet
@@ -125,6 +133,14 @@ export function drawFigure(ctx, s, p, st) {
       for (let i = -3; i <= 3; i++) { path([[ln[0] + i * 0.09, ln[1] + 0.1], [hp[0] + i * 0.09, hp[1] - 0.2]]); path([[hp[0] - 0.4, hp[1] + i * 0.1 + 0.25], [hp[0] + 0.4, hp[1] + i * 0.1 + 0.25]]); }
       ctx.restore(); }
     shirtPath(); ctx.lineWidth = OUT * 1.2; ctx.strokeStyle = st.line; ctx.stroke();
+  }
+  if (p.backpack) { // shoulder straps
+    const ln = s.neck, hp = s.hip;
+    for (const sx of [-1, 1]) {
+      const a = [ln[0] + sx * 0.1, ln[1] - 0.02], b = [hp[0] + sx * 0.13, hp[1] + 0.12];
+      ctx.strokeStyle = st.line; ctx.lineWidth = 0.06; path([a, b]);
+      ctx.strokeStyle = '#c9a66b'; ctx.lineWidth = 0.035; path([a, b]);
+    }
   }
   // props held in the right hand: p.bat (barbed-wire bat), p.stick (crutch / broom handle, ground to hand)
   if (p.bat) {
@@ -172,6 +188,21 @@ export function drawFigure(ctx, s, p, st) {
   if (p.eyes === 'wide') { // tiny pupils' glint
     ctx.fillStyle = st.body;
     for (const dx of [-sep, sep]) { ctx.beginPath(); ctx.arc(ex + dx + 0.01, ey + 0.012, 0.008, 0, 7); ctx.fill(); }
+  }
+  if (p.brows) { // eyebrows (thumbnails): 'panic' = inner ends raised, 'determined' = inner ends pulled down
+    ctx.strokeStyle = st.line; ctx.lineWidth = 0.026;
+    const up = p.brows === 'panic' ? 1 : -1;
+    for (const dx of [-sep, sep]) {
+      const inner = dx < 0 ? 1 : -1, bx = ex + dx, by = ey + (p.brows === 'panic' ? 0.068 : 0.055);
+      path([[bx - inner * 0.04, by - up * 0.01], [bx + inner * 0.035, by + up * 0.022]]);
+    }
+  }
+  if (p.sweat) { // sweat drops beside the head
+    for (const [ox, oy, k] of [[r * 1.05, 0.06, 1], [-r * 1.12, 0.0, 0.8], [r * 1.25, -0.06, 0.65]]) {
+      const x = hx + ox, y = hy + oy, d = 0.032 * k;
+      ctx.beginPath(); ctx.moveTo(x, y + d * 1.9); ctx.quadraticCurveTo(x + d, y, x, y - d); ctx.quadraticCurveTo(x - d, y, x, y + d * 1.9); ctx.closePath();
+      ctx.fillStyle = '#bfe6ff'; ctx.fill(); ctx.lineWidth = 0.009; ctx.strokeStyle = st.line; ctx.stroke();
+    }
   }
   if (st.stubble) { // unshaven: stipple on the lower face
     ctx.fillStyle = 'rgba(40,36,32,0.4)';
