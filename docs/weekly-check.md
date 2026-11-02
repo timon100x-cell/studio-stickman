@@ -15,7 +15,7 @@ checks (a few seconds, no models). The report is printed and saved to `build/har
 What it checks, in plain words:
 - **script**: the script file is readable, every line has a shot the film knows, speakers are in the cast,
   captions say the same words as the voice, the clock never runs backwards, ~160-175 words, no banned words,
-  "Imagine you..." opener, the end card ritual, and that the line ids/words the film page hard-codes exist.
+  "Imagine you..." opener on Day 1 (later days open on the vote result, "You ..."), the end card ritual, and that the line ids/words the film page hard-codes exist.
 - **sound**: every sound cue points at a real line/word, every sound has a Mixkit id and a licence record.
 - **repo**: no passwords/tokens/keys committed, build output and downloads stay out of git.
 - **voice** (`--full`): every line is heard back cleanly by the word-timing step, total 55-75 s.
