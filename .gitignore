@@ -5,3 +5,4 @@ build/
 __pycache__/
 assets/audio/*
 !assets/audio/sources.json
+build-longform/
