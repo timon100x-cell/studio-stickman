@@ -3,8 +3,8 @@
  "title": "TEN DAYS DARK",
  "episode": 1,
  "music": {
-  "file": "music/tension_drone",
-  "gain_db": -14,
+  "_doc": "Mood playlist (Kevin MacLeod, incompetech.com, CC BY 4.0; credit in the video description). Gaps = no music.",
+  "gain_db": -12,
   "fade_in": 2.0,
   "fade_out": 3.0,
   "duck_db": 3,
@@ -43,6 +43,208 @@
     "pre": 0.6,
     "dur": 0.15,
     "depth_db": -20
+   }
+  ],
+  "tracks": [
+   {
+    "file": "music/long_note_four",
+    "from": {
+     "t": 0
+    },
+    "to": {
+     "cut": "L010"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L010"
+    },
+    "to": {
+     "cut": "L018"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L023"
+    },
+    "to": {
+     "cut": "L030"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lightless_dawn",
+    "from": {
+     "cut": "L030"
+    },
+    "to": {
+     "cut": "L050"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/the_descent",
+    "from": {
+     "cut": "L050"
+    },
+    "to": {
+     "cut": "L062"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L062"
+    },
+    "to": {
+     "cut": "L073"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/heartbreaking",
+    "from": {
+     "cut": "L073"
+    },
+    "to": {
+     "cut": "L074"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/long_road_ahead_b",
+    "from": {
+     "cut": "L074"
+    },
+    "to": {
+     "cut": "L078"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L080"
+    },
+    "to": {
+     "cut": "L088"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L088"
+    },
+    "to": {
+     "cut": "L090"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/morning",
+    "from": {
+     "cut": "L090"
+    },
+    "to": {
+     "cut": "L097"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/comfortable_mystery",
+    "from": {
+     "cut": "L097"
+    },
+    "to": {
+     "cut": "L100"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/dreamer",
+    "from": {
+     "cut": "L100"
+    },
+    "to": {
+     "cut": "L107"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/gathering_darkness",
+    "from": {
+     "cut": "L107"
+    },
+    "to": {
+     "cut": "L114"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/bittersweet",
+    "from": {
+     "cut": "L114"
+    },
+    "to": {
+     "cut": "L115"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/stay_the_course",
+    "from": {
+     "cut": "L115"
+    },
+    "to": {
+     "cut": "L122"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/darkest_child",
+    "from": {
+     "cut": "L122"
+    },
+    "to": {
+     "cut": "L127"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/healing",
+    "from": {
+     "cut": "L127"
+    },
+    "to": {
+     "cut": "L129"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lasting_hope",
+    "from": {
+     "cut": "L129"
+    },
+    "to": {
+     "cut": "L136"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/despair_and_triumph",
+    "from": {
+     "cut": "L136"
+    },
+    "to": {
+     "end": true
+    },
+    "xfade": 2.5
    }
   ]
  },

@@ -1,4 +1,140 @@
 {
+ "music/bittersweet": {
+  "artist": "Kevin MacLeod",
+  "file": "bittersweet.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Bittersweet\" Kevin MacLeod (incompetech.com)",
+  "title": "Bittersweet",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bittersweet.mp3"
+ },
+ "music/clean_soul": {
+  "artist": "Kevin MacLeod",
+  "file": "clean_soul.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Clean Soul\" Kevin MacLeod (incompetech.com)",
+  "title": "Clean Soul",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3"
+ },
+ "music/comfortable_mystery": {
+  "artist": "Kevin MacLeod",
+  "file": "comfortable_mystery.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Comfortable Mystery\" Kevin MacLeod (incompetech.com)",
+  "title": "Comfortable Mystery",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3"
+ },
+ "music/darkest_child": {
+  "artist": "Kevin MacLeod",
+  "file": "darkest_child.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Darkest Child\" Kevin MacLeod (incompetech.com)",
+  "title": "Darkest Child",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3"
+ },
+ "music/despair_and_triumph": {
+  "artist": "Kevin MacLeod",
+  "file": "despair_and_triumph.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Despair and Triumph\" Kevin MacLeod (incompetech.com)",
+  "title": "Despair and Triumph",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Despair%20and%20Triumph.mp3"
+ },
+ "music/dreamer": {
+  "artist": "Kevin MacLeod",
+  "file": "dreamer.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Dreamer\" Kevin MacLeod (incompetech.com)",
+  "title": "Dreamer",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamer.mp3"
+ },
+ "music/gathering_darkness": {
+  "artist": "Kevin MacLeod",
+  "file": "gathering_darkness.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Gathering Darkness\" Kevin MacLeod (incompetech.com)",
+  "title": "Gathering Darkness",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3"
+ },
+ "music/healing": {
+  "artist": "Kevin MacLeod",
+  "file": "healing.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Healing\" Kevin MacLeod (incompetech.com)",
+  "title": "Healing",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Healing.mp3"
+ },
+ "music/heartbreaking": {
+  "artist": "Kevin MacLeod",
+  "file": "heartbreaking.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Heartbreaking\" Kevin MacLeod (incompetech.com)",
+  "title": "Heartbreaking",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3"
+ },
+ "music/lasting_hope": {
+  "artist": "Kevin MacLeod",
+  "file": "lasting_hope.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Lasting Hope\" Kevin MacLeod (incompetech.com)",
+  "title": "Lasting Hope",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lasting%20Hope.mp3"
+ },
+ "music/lightless_dawn": {
+  "artist": "Kevin MacLeod",
+  "file": "lightless_dawn.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Lightless Dawn\" Kevin MacLeod (incompetech.com)",
+  "title": "Lightless Dawn",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lightless%20Dawn.mp3"
+ },
+ "music/long_note_four": {
+  "artist": "Kevin MacLeod",
+  "file": "long_note_four.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Long Note Four\" Kevin MacLeod (incompetech.com)",
+  "title": "Long Note Four",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Four.mp3"
+ },
+ "music/long_road_ahead_b": {
+  "artist": "Kevin MacLeod",
+  "file": "long_road_ahead_b.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Long Road Ahead B\" Kevin MacLeod (incompetech.com)",
+  "title": "Long Road Ahead B",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Road%20Ahead%20B.mp3"
+ },
+ "music/morning": {
+  "artist": "Kevin MacLeod",
+  "file": "morning.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Morning\" Kevin MacLeod (incompetech.com)",
+  "title": "Morning",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3"
+ },
+ "music/night_vigil": {
+  "artist": "Kevin MacLeod",
+  "file": "night_vigil.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Night Vigil\" Kevin MacLeod (incompetech.com)",
+  "title": "Night Vigil",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20Vigil.mp3"
+ },
+ "music/ossuary_6_air": {
+  "artist": "Kevin MacLeod",
+  "file": "ossuary_6_air.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Ossuary 6 - Air\" Kevin MacLeod (incompetech.com)",
+  "title": "Ossuary 6 - Air",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3"
+ },
+ "music/stay_the_course": {
+  "artist": "Kevin MacLeod",
+  "file": "stay_the_course.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Stay the Course\" Kevin MacLeod (incompetech.com)",
+  "title": "Stay the Course",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Stay%20the%20Course.mp3"
+ },
  "music/tension_drone": {
   "file": "tension_drone.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -6,6 +142,22 @@
   "title": "Dark cinematic room tone",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/3081/3081.wav"
+ },
+ "music/the_descent": {
+  "artist": "Kevin MacLeod",
+  "file": "the_descent.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"The Descent\" Kevin MacLeod (incompetech.com)",
+  "title": "The Descent",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Descent.mp3"
+ },
+ "music/unseen_horrors": {
+  "artist": "Kevin MacLeod",
+  "file": "unseen_horrors.mp3",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); credit: \"Unseen Horrors\" Kevin MacLeod (incompetech.com)",
+  "title": "Unseen Horrors",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Unseen%20Horrors.mp3"
  },
  "sfx/bag_drop_soft": {
   "file": "bag_drop_soft.wav",

@@ -169,8 +169,24 @@ def main():
     # ---- music: looped bed, ducked under the voice, with dips ----
     music = np.zeros((N, 2), np.float32)
     m = snd.get("music")
-    if m and (clip := load(m["file"], m.get("fx"))) is not None:
-        place(music, clip, 0, db(m.get("gain_db", -13)), length=tl["duration"], loop=True, fade=0.05)
+    if m and "tracks" in m:
+        # a playlist: each track plays from one ref to another, levelled to the same loudness, crossfaded
+        # {"file", "from", "to", "start" (seconds into the track), "trim_db", "xfade"}
+        for tr in m["tracks"]:
+            clip = load(tr["file"], tr.get("fx"))
+            if clip is None:
+                continue
+            s0 = int(tr.get("start", 0) * SR)
+            clip = clip[s0:]
+            body = clip[: min(len(clip), 60 * SR)]
+            level = db(-20 - rms_db(body.mean(axis=1)))  # level every track to -20 dBFS RMS first
+            xf = tr.get("xfade", 2.0)
+            t0, t1 = at(tr["from"]) - xf / 2, at(tr["to"]) + xf / 2
+            place(music, clip, t0, level * db(m.get("gain_db", -13) + tr.get("trim_db", 0)),
+                  length=t1 - t0, loop=True, fade=xf)
+    if m and ("tracks" in m or (clip := load(m["file"], m.get("fx"))) is not None):
+        if "tracks" not in m:
+            place(music, clip, 0, db(m.get("gain_db", -13)), length=tl["duration"], loop=True, fade=0.05)
         fi, fo = int(m.get("fade_in", 1) * SR), int(m.get("fade_out", 2) * SR)
         music[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]
         music[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None]
