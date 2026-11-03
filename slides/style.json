@@ -1,0 +1,8 @@
+{
+ "_about": "Fixed text added to every image prompt so every shot has the same look and the same Steff. Edit here, not per shot.",
+ "style": "Vertical-video cartoon frame. Flat 2D hand-drawn cartoon characters with bold black outlines, cut out and standing in a bright, detailed, colourful 3D video-game style environment (stylised game-engine render, chunky shapes, sunny saturated light, soft shadows, rich textures). Clean composition, character large in frame, one clear action. No text, no letters, no captions, no logos, no watermark.",
+ "steff": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin black stick arms and legs, white mitten hands. Same character in every image.",
+ "steff_gown": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair, no hat, a light-blue hospital gown with a small cross pattern, thin black stick legs with a white bandage on the left shin, white mitten hands. Same character in every image.",
+ "others": "Other people use the same cartoon style: round white heads, bold outlines, stick limbs, simple clothes. Villains can be dark silhouettes.",
+ "sizes": {"short": "1080x1920 (9:16 vertical)", "long": "1920x1080 (16:9)"}
+}
