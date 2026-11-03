@@ -1,6 +1,7 @@
 // Long-form 2D renderer. Separate from the Shorts renderer (tools/render.mjs): own pages (longform/film/),
 // own output folder (build-longform/). Flat SVG, no WebGL, so frames are quick.
 //   node longform/render.mjs stills --film longform/film/style-test.html 0 4.5   -> build-longform/stills/*.png
+//   add --size 1080x1920 for a vertical (Shorts) page, --name board-3 to prefix the file names
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -28,7 +29,8 @@ function serve() {
 
 const srv = await serve();
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const [VW, VH] = (opt('size') || '1920x1080').split('x').map(Number); // --size 1080x1920 for a vertical Shorts frame
+const page = await browser.newPage({ viewport: { width: VW, height: VH } });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
 await page.goto(`http://127.0.0.1:${srv.address().port}/${FILM}`);
@@ -38,7 +40,7 @@ if (mode === 'stills') {
   const times = rest.filter((a, i) => !a.startsWith('--') && !(rest[i - 1] || '').startsWith('--')).map(Number);
   for (const t of times.length ? times : [0]) {
     await page.evaluate(t => window.renderFrame(t), t);
-    const f = path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`);
+    const f = path.join(dir, `${opt('name') ? opt('name') + '-' : ''}t${t.toFixed(2).padStart(6, '0')}.png`);
     await page.screenshot({ path: f });
     console.log('wrote', path.relative(ROOT, f));
   }

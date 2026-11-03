@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Flat 2D style board</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="stage"></svg>
+<script type="module">
+// Ten sample images of Steff in the flat 2D style (?n=1..10). Images 9 and 10 are vertical Shorts frames.
+import { el, g, poly, rect, defs, steff, silhouette, room, skyline, bed, title, caption, zigzag, rng, INK } from './js/flat.js';
+const n = +(new URLSearchParams(location.search).get('n') || 1);
+const tall = n >= 9, W = tall ? 1080 : 1920, H = tall ? 1920 : 1080;
+const svg = document.getElementById('stage');
+svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+defs(svg);
+const add = (...k) => svg.append(...k);
+const RED = ['#c41f1f', '#a51818', '#8c1414', '#6e0f0f'];
+
+const scenes = {
+  // 1. Day 1: wakes in the locked isolation room (hospital gown, bandaged leg)
+  1() {
+    add(room(W, H, RED), bed(150, 640, 1.25, ['#e0302a', '#b82020', '#8f1717', '#5c0c0c']));
+    add(poly([[1180, 300], [1340, 300], [1340, 420], [1180, 420]], '#e9c9c9', { 'stroke-width': 8 }));
+    add(title('ISOLATION', 1260, 460, 30, '#ff3b3b'));
+    add(steff({ x: 900, y: 330, s: 1.15, outfit: 'gown', pose: 'clutch', face: { eyes: 'tired', mouth: 'frown', brows: 'worried' } }));
+    add(title('DAY 1', 400, 200, 170));
+  },
+  // 2. The pen trick: drawing a line around the infection
+  2() {
+    add(el('rect', { width: W, height: H, fill: '#2c8a7e' }), el('rect', { y: 760, width: W, height: 320, fill: '#1f6b62' }));
+    add(poly([[0, 760], [W, 760], [W, 790], [0, 790]], '#185850', { stroke: 'none' }));
+    // big close-up leg across the frame
+    add(el('path', { d: 'M -40 820 L 1500 760', stroke: INK, 'stroke-width': 150, 'stroke-linecap': 'round' }), el('path', { d: 'M -40 820 L 1500 760', stroke: '#fff', 'stroke-width': 130, 'stroke-linecap': 'round' }));
+    add(el('ellipse', { cx: 1000, cy: 780, rx: 200, ry: 56, fill: '#ff8a7a', stroke: INK, 'stroke-width': 6 }));
+    add(el('path', { d: 'M 1000 780 Q 860 760 700 800 Q 600 800 520 790', fill: 'none', stroke: '#e0201c', 'stroke-width': 12, 'stroke-linecap': 'round' }));
+    add(el('ellipse', { cx: 980, cy: 782, rx: 260, ry: 70, fill: 'none', stroke: INK, 'stroke-width': 7, 'stroke-dasharray': '22 12' }));
+    add(title('9:40 PM', 1160, 700, 46, '#fff'));
+    add(el('path', { d: 'M 1960 120 L 1420 520', stroke: INK, 'stroke-width': 24, 'stroke-linecap': 'round' }));
+    add(g({ transform: 'translate(1330 600) rotate(35)' }, [
+      rect(-14, -170, 28, 190, '#2552b8', { rx: 10, 'stroke-width': 8 }), poly([[-14, 20], [14, 20], [0, 60]], '#fff', { 'stroke-width': 7 }),
+      el('path', { d: 'M -56 -150 Q -70 -90 -40 -60 Q 10 -40 40 -70 Q 60 -110 40 -150 Z', fill: '#fff', stroke: INK, 'stroke-width': 8, 'stroke-linejoin': 'round' })]));
+    add(title('DAY 1', 300, 180, 150));
+    add(caption('IF IT CROSSES THE LINE, IT\'S WINNING', W / 2, 1010, 64, 'WINNING'));
+  },
+  // 3. Wire at the door: barbed-wire bat silhouette in the door window
+  3() {
+    add(room(W, H, ['#3b2a6e', '#2c1f55', '#221846', '#150e30'], { door: false }));
+    add(rect(560, 120, 800, 960, '#6b5aa8', { 'stroke-width': 12 }));
+    add(rect(760, 220, 400, 300, '#f2e7a8', { 'stroke-width': 12 }));
+    add(g({ 'clip-path': 'url(#win)' }, []));
+    const clip = el('clipPath', { id: 'win' }, [el('rect', { x: 760, y: 220, width: 400, height: 300 })]); svg.querySelector('defs').append(clip);
+    add(g({ 'clip-path': 'url(#win)' }, [silhouette(960, 300, 1.1, { bat: true })]));
+    add(el('circle', { cx: 1270, cy: 640, r: 28, fill: '#c9b84a', stroke: INK, 'stroke-width': 8 }));
+    add(el('path', { d: 'M 900 800 L 940 760 L 920 720 L 960 680', fill: 'none', stroke: INK, 'stroke-width': 6 }));
+    add(steff({ x: 300, y: 470, s: 1.15, outfit: 'gown', pose: 'crouch', face: { eyes: 'wide', mouth: 'open', look: 30, sweat: true } }));
+    add(caption('"NOBODY LOCKS AN EMPTY ROOM."', W / 2, 1020, 66, null));
+  },
+  // 4. The ledge: four floors up, outside the hospital window
+  4() {
+    add(el('rect', { width: W, height: H, fill: '#ff9f2e' }), skyline(W, 900, '#e0721c', 4, 200, 600));
+    add(rect(-20, 0, 1100, 1200, '#d8d2c6', { 'stroke-width': 10 }));
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) add(rect(80 + c * 330, 60 + r * 360, 220, 220, c === 1 && r === 1 ? '#3a3a46' : '#7fa7c9', { 'stroke-width': 9 }));
+    add(rect(-20, 830, 1140, 46, '#bdb5a6', { 'stroke-width': 10 }));
+    add(steff({ x: 560, y: 260, s: .95, outfit: 'gown', pose: 'ledge', face: { eyes: 'shut', mouth: 'grit', brows: 'worried', sweat: true } }));
+    add(title('4 FLOORS UP', 1500, 260, 120, '#fff'));
+  },
+  // 5. Battery + gum wrapper fire trick
+  5() {
+    add(el('rect', { width: W, height: H, fill: '#1b2440' }), skyline(W, 720, '#121a30', 7, 200, 520));
+    add(el('rect', { y: 720, width: W, height: 360, fill: '#2a3352' }));
+    add(el('circle', { cx: 1240, cy: 600, r: 420, fill: '#ff9a2e', opacity: .18 }), el('circle', { cx: 1240, cy: 600, r: 240, fill: '#ffb23e', opacity: .22 }));
+    add(steff({ x: 1000, y: 360, s: 1.2, outfit: 'flannel', pose: { sh: [[-62, 150], [62, 150]], el: [[-40, 260], [150, 240]], ha: [[150, 300], [240, 280]], hip: [[-34, 330], [34, 330]], kn: [[-80, 330], [110, 330]], ft: [[-90, 450], [120, 450]] }, face: { eyes: 'focus', mouth: 'small', look: 34, brows: 'down' } }));
+    // battery + wrapper in his hands
+    add(g({ transform: 'translate(1240 680) rotate(-10) scale(1.4)' }, [
+      rect(-30, -70, 60, 140, '#222', { rx: 10, 'stroke-width': 7 }), rect(-30, -70, 60, 40, '#e8b21c', { rx: 10, 'stroke-width': 7 }),
+      el('path', { d: 'M -40 -78 Q 0 -150 40 -78', fill: 'none', stroke: '#cfd6dd', 'stroke-width': 14 }),
+      el('path', { d: 'M -14 -130 Q 0 -200 14 -130 Q 30 -170 0 -230 Q -30 -170 -14 -130 Z', fill: 'url(#fire)', stroke: INK, 'stroke-width': 6 }),
+    ]));
+    add(title('NO LIGHTER?', 400, 170, 110, '#fff'), title('NO PROBLEM.', 400, 300, 110, '#ffd21f'));
+  },
+  // 6. Storm drain: Wire's boots on the grate above
+  6() {
+    add(el('rect', { width: W, height: H, fill: '#163e3a' }));
+    add(el('rect', { y: 0, width: W, height: 260, fill: '#0c2724' }));
+    for (let x = 560; x < 1400; x += 70) add(rect(x, 230, 40, 70, '#5d6b6a', { 'stroke-width': 7 }));
+    add(rect(540, 210, 880, 30, '#5d6b6a', { 'stroke-width': 7 }));
+    add(g({ transform: 'translate(850 214)' }, [poly([[-60, -120], [10, -120], [10, -10], [60, 0], [60, 20], [-60, 20]], '#3a2a1c', { 'stroke-width': 7 }), poly([[100, -120], [170, -120], [170, -10], [220, 0], [220, 20], [100, 20]], '#3a2a1c', { 'stroke-width': 7 })]));
+    add(el('rect', { y: 800, width: W, height: 280, fill: '#2b6e66' }), el('path', { d: 'M 0 800 Q 120 780 240 800 T 480 800 T 720 800 T 960 800 T 1200 800 T 1440 800 T 1680 800 T 1920 800', fill: 'none', stroke: '#8fd6cc', 'stroke-width': 8 }));
+    add(steff({ x: 960, y: 520, s: 1.25, outfit: 'flannel', pose: 'hold', face: { eyes: 'wide', mouth: 'line', look: 0, sweat: true }, hideLegs: true }));
+    add(el('rect', { y: 800, width: W, height: 280, fill: '#2b6e66', opacity: .85 }));
+    add(caption('DON\'T. BREATHE.', W / 2, 1010, 80, 'BREATHE'));
+  },
+  // 7. Jug raft across the river at night, flashlight sweep
+  7() {
+    add(el('rect', { width: W, height: H, fill: '#20195a' }), skyline(W, 520, '#140f3c', 3, 120, 380));
+    add(poly([[1300, 300], [1920, 300], [1920, 360], [1300, 360]], '#3c3480', { 'stroke-width': 8 }));
+    add(silhouette(1700, 170, .4, { flashlight: null }));
+    add(el('path', { d: 'M 1690 230 L 700 640 L 980 760 Z', fill: 'url(#beam)', opacity: .55 }));
+    add(el('rect', { y: 520, width: W, height: 560, fill: '#2a3c8c' }));
+    for (let i = 0; i < 9; i++) add(el('path', { d: `M ${i * 230 - 40} ${600 + (i % 3) * 140} q 40 -18 80 0`, fill: 'none', stroke: '#6c86e0', 'stroke-width': 7, 'stroke-linecap': 'round' }));
+    // raft: door on jugs
+    const jug = (x, c) => rect(x, 760, 100, 70, c, { rx: 22, 'stroke-width': 7 });
+    add(jug(560, '#f4f4f4'), jug(680, '#e8d64a'), jug(800, '#7cc4ff'), jug(920, '#f4f4f4'), jug(1040, '#e8d64a'));
+    add(poly([[520, 720], [1190, 720], [1190, 770], [520, 770]], '#8a5a2e', { 'stroke-width': 8 }));
+    add(steff({ x: 860, y: 330, s: .95, outfit: 'flannel', pose: 'paddle', face: { eyes: 'focus', mouth: 'grit', look: -24 } }));
+    add(el('path', { d: 'M 980 500 L 1200 860', stroke: INK, 'stroke-width': 18, 'stroke-linecap': 'round' }), el('path', { d: 'M 980 500 L 1200 860', stroke: '#b98a4e', 'stroke-width': 9, 'stroke-linecap': 'round' }));
+    add(el('rect', { y: 800, width: W, height: 280, fill: '#2a3c8c', opacity: .7 }));
+    add(title('DAY 9', 300, 180, 150, '#fff'));
+  },
+  // 8. Day 1 vs Day 10 thumbnail, drawn by the code (no image generator)
+  8() {
+    add(room(W / 2 + 40, H, RED, { door: false }), bed(80, 640, .95, ['#e0302a', '#b82020', '#8f1717', '#5c0c0c']));
+    add(steff({ x: 560, y: 430, s: .95, outfit: 'gown', pose: 'clutch', face: { eyes: 'tired', mouth: 'frown', brows: 'worried' } }));
+    const right = g({ transform: `translate(${W / 2} 0)` }, [el('rect', { width: W / 2, height: H, fill: '#4a2590' }), skyline(W / 2, 760, '#26135a', 5, 200, 560)]);
+    add(right);
+    add(silhouette(1080, 820, .55), silhouette(1240, 900, .5));
+    add(el('path', { d: 'M 1090 860 L 1400 640 L 1480 760 Z', fill: 'url(#beam)', opacity: .7 }));
+    add(poly([[1380, 720], [1960, 720], [1960, 1100], [1380, 1100]], '#7a7a86', { 'stroke-width': 10 }));
+    add(poly([[1380, 720], [1960, 720], [1960, 760], [1380, 760]], '#9a9aa6', { 'stroke-width': 10 }));
+    add(steff({ x: 1650, y: 330, s: .95, outfit: 'flannel', pose: 'crouch', face: { eyes: 'tired', mouth: 'line', look: -30 } }));
+    add(zigzag(W / 2, H + 40));
+    add(title('DAY 1', 480, 190, 170), title('DAY 10', 1440, 190, 170, '#ff2a2a'));
+  },
+  // 9. Shorts (vertical): The Last Train, Steff alone in the carriage at night
+  9() {
+    add(el('rect', { width: W, height: H, fill: '#0f5a4f' }));
+    add(poly([[0, 1260], [W, 1260], [W, H], [0, H]], '#0a3f37', { stroke: 'none' }));
+    for (let i = 0; i < 2; i++) { add(rect(80 + i * 500, 420, 420, 360, '#0b1b2e', { rx: 26, 'stroke-width': 12 })); add(el('circle', { cx: 230 + i * 500, cy: 520, r: 6, fill: '#ffe680' }), el('circle', { cx: 400 + i * 500, cy: 640, r: 4, fill: '#ffe680' })); }
+    add(rect(40, 1000, 1000, 120, '#1c7a6c', { rx: 20, 'stroke-width': 10 }), rect(40, 860, 1000, 160, '#1c7a6c', { rx: 20, 'stroke-width': 10 }));
+    for (const x of [140, 940]) add(el('path', { d: `M ${x} 160 L ${x} 400`, stroke: '#c8d3d0', 'stroke-width': 14 }), el('circle', { cx: x, cy: 420, r: 26, fill: 'none', stroke: '#c8d3d0', 'stroke-width': 10 }));
+    add(steff({ x: 540, y: 760, s: 1.25, outfit: 'flannel', pose: 'sit', pack: false, face: { eyes: 'wide', mouth: 'small', look: 34, sweat: true } }));
+    add(rect(0, 0, W, 120, '#08332d', { stroke: 'none' }));
+    add(title('THE LAST TRAIN', W / 2, 270, 120, '#ffd21f'));
+    add(caption('NOBODY ELSE GOT ON.', W / 2, 1560, 78, 'NOBODY'));
+  },
+  // 10. Shorts (vertical): the vote end card
+  10() {
+    add(el('rect', { width: W, height: H / 2, fill: '#1f6ad6' }), el('rect', { y: H / 2, width: W, height: H / 2, fill: '#d42424' }));
+    add(steff({ x: 540, y: 600, s: 1.2, outfit: 'flannel', pose: 'clutch', face: { eyes: 'wide', mouth: 'open', brows: 'worried', sweat: true } }));
+    add(el('path', { d: `M 0 ${H / 2} L ${W} ${H / 2}`, stroke: '#ffc21a', 'stroke-width': 16 }));
+    add(title('WHAT DO YOU DO?', W / 2, 260, 100, '#fff'));
+    add(rect(140, 1240, 800, 170, '#fff', { rx: 30, 'stroke-width': 12 }), title('STAY SILENT', W / 2, 1356, 96, '#1f6ad6', { 'stroke-width': 0 }));
+    add(rect(140, 1470, 800, 170, '#fff', { rx: 30, 'stroke-width': 12 }), title('ANSWER', W / 2, 1586, 96, '#d42424'));
+    add(caption('COMMENT BELOW', W / 2, 1800, 70, 'COMMENT'));
+  },
+};
+scenes[n]();
+window.renderFrame = () => {};
+window.filmReady = true;
+</script></body></html>
