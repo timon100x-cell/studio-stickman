@@ -119,6 +119,8 @@ def main():
     ap.add_argument("--fake-timing", action="store_true")
     ap.add_argument("--from", dest="t_from", type=float, default=0.0)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
+    ap.add_argument("--captions", choices=["gsap", "plain"], default="gsap",
+                    help="gsap = animated pop-in captions (slides/captions.html); plain = the old fixed captions")
     a = ap.parse_args()
 
     ep = (ROOT / a.episode).resolve()
@@ -157,14 +159,27 @@ def main():
         print(f"{s:7.2f}-{e:7.2f}  {shot}  {'(MISSING)' if shot in missing else img.name}", flush=True)
 
     (work / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in parts))
-    captions(tl, work / "caps.ass", size, t0)
     out = out_dir / f"{a.format}.mp4"
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt")]
+    if a.captions == "gsap":
+        (work / "timeline.json").write_text(json.dumps(tl))
+        subprocess.run(["node", str(ROOT / "slides/captions.mjs"), "--timeline", str(work / "timeline.json"),
+                        "--size", f"{size[0]}x{size[1]}", "--from", str(t0), "--to", str(t1),
+                        "--out", str(work / "caps.mov")], check=True)
+        cmd += ["-i", str(work / "caps.mov")]
+        picture = ["-filter_complex", "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto[v]", "-map", "[v]"]
+        audio_idx = 2
+    else:
+        captions(tl, work / "caps.ass", size, t0)
+        picture = ["-vf", f"subtitles={work / 'caps.ass'}"]
+        audio_idx = 1
     audio = Path(a.audio)
     use_audio = audio.exists() and not a.fake_timing
     if use_audio:
         cmd += ["-ss", str(t0), "-t", str(t1 - t0), "-i", str(audio)]
-    cmd += ["-vf", f"subtitles={work / 'caps.ass'}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+        if a.captions == "gsap":
+            picture += ["-map", f"{audio_idx}:a"]
+    cmd += picture + ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
     cmd += (["-c:a", "aac", "-b:a", "192k", "-shortest"] if use_audio else ["-an"])
     subprocess.run(cmd + [str(out)], check=True)
     print(f"wrote {out.relative_to(ROOT)}  ({len(cuts)} shots, {t1 - t0:.1f}s{', no audio' if not use_audio else ''})")

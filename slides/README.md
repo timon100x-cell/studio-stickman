@@ -15,6 +15,9 @@ captions in the middle, and the narration. No 3D rendering, no character animati
 - `--format short` = 1080x1920 Shorts, `--format long` = 1920x1080 long-form. Same tools, separate output files.
 - Same Steff in every image: the fixed description lives in `slides/style.json`. Shots only say what happens.
 - A shot without an image renders as a grey "MISSING IMAGE" card, so gaps are obvious.
+- Captions are animated with GSAP (`slides/captions.html`, drawn by `slides/captions.mjs`): each word pops in
+  with a small bounce, yellow key words get an extra punch and wobble, long words shrink to fit. About 50 s extra
+  for a 30 s Short. `--captions plain` gives the old fixed captions. `slides/captions.html?demo=1` previews it in a browser.
 - `render.py --fake-timing` makes a picture test without the voice; `--from/--to` renders part of it.
 - The old 3D pipeline (`film/`, `tools/render.mjs`) and the code-drawn 2D tests (`longform/`) are untouched.
 
