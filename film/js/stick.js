@@ -94,7 +94,7 @@ export function drawFigure(ctx, s, p, st) {
   const sep = f ? 0.06 : 0.075;
   ctx.fillStyle = st.eyeColor || st.line;
   ctx.strokeStyle = st.eyeColor || st.line;
-  for (const dx of [-sep, sep]) {
+  for (const dx of p.eyes === 'back' ? [] : [-sep, sep]) { // 'back': seen from behind, no eyes
     if (p.eyes === 'closed') { ctx.lineWidth = 0.016; path([[ex + dx - 0.03, ey - 0.005], [ex + dx + 0.03, ey - 0.005]]); }
     else if (p.eyes === 'happy') { ctx.lineWidth = 0.018; ctx.beginPath(); ctx.arc(ex + dx, ey - 0.018, 0.028, 0.35, Math.PI - 0.35); ctx.stroke(); }
     else if (p.eyes === 'half') { // heavy-lidded: dot with a flat lid across the top

@@ -1,0 +1,35 @@
+{
+ "_doc": "Sound design for THE LAST TRAIN Part 4 (TAKE IT: Don't Look Back). Reuses the Part 1-3 sound library. Platform: station ambience + idling train; street: night wind. Her footsteps are the heels track; they stop when you stop.",
+ "music": {
+  "file": "music/fright_night", "gain_db": -7, "fade_in": 1.5, "fade_out": 2.0, "duck_db": 3,
+  "dips": [
+   { "at": { "line": "L10" }, "pre": 0.2, "dur": 3.0, "depth_db": -12 },
+   { "at": { "line": "L12" }, "pre": 0.3, "dur": 3.0, "depth_db": -12 },
+   { "at": { "line": "L15" }, "pre": 0.3, "dur": 3.5, "depth_db": -10 },
+   { "at": { "line": "L19" }, "pre": 0.6, "dur": 0.1, "depth_db": -30 }
+  ]
+ },
+ "beds": [
+  { "file": "music/tension_drone", "gain_db": -24, "from": { "t": 0 }, "to": { "end": true }, "fade": 1.5 },
+  { "file": "sfx/empty_station_wind", "gain_db": -26, "from": { "t": 0 }, "to": { "cut": "L02" }, "fade": 0.6 },
+  { "file": "sfx/station_ambience", "gain_db": -24, "from": { "cut": "L05" }, "to": { "cut": "L08" }, "fade": 0.8 },
+  { "file": "sfx/empty_station_wind", "gain_db": -24, "from": { "cut": "L08" }, "to": { "end": true }, "fade": 1.0 }
+ ],
+ "cues": [
+  { "sfx": "sfx/heels_footsteps",   "at": { "t": 0 }, "gain_db": -18, "until": { "cut": "L02" } },
+  { "sfx": "sfx/reveal_hit",        "at": { "cut": "L03" }, "offset": -0.05, "gain_db": -11 },
+  { "sfx": "sfx/door_open_hiss",    "at": { "cut": "L05" }, "gain_db": -14 },
+  { "sfx": "sfx/rule_hit",          "at": { "word": ["L06", "seven"] }, "offset": -0.1, "gain_db": -9 },
+  { "sfx": "sfx/door_close",        "at": { "word": ["L07", "close"] }, "gain_db": -11 },
+  { "sfx": "sfx/train_rumble_loop", "at": { "word": ["L07", "train"] }, "gain_db": -24, "until": { "cut": "L08" } },
+  { "sfx": "sfx/heels_footsteps",   "at": { "line": "L09" }, "gain_db": -15, "until": { "word": ["L09", "stop"] } },
+  { "sfx": "sfx/phone_buzz",        "at": { "cut": "L10" }, "gain_db": -9 },
+  { "sfx": "sfx/phone_buzz",        "at": { "cut": "L10" }, "offset": 1.1, "gain_db": -10 },
+  { "sfx": "sfx/heartbeat",         "at": { "line": "L11" }, "offset": 0.4, "gain_db": -13, "until": { "line": "L14" } },
+  { "sfx": "sfx/tension_riser",     "at": { "line": "L14" }, "gain_db": -16, "until": { "cut": "L15" } },
+  { "sfx": "sfx/reveal_hit",        "at": { "cut": "L15" }, "offset": -0.05, "gain_db": -8 },
+  { "sfx": "sfx/fluorescent_flicker","at": { "cut": "L16" }, "gain_db": -16 },
+  { "sfx": "sfx/heartbeat",         "at": { "line": "L19" }, "offset": -0.4, "gain_db": -12, "until": { "word": ["L20", "follow"] } },
+  { "sfx": "sfx/end_hit",           "at": { "word": ["L20", "follow"] }, "offset": -0.1, "gain_db": -10 }
+ ]
+}
