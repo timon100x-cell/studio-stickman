@@ -47,6 +47,12 @@ def norm_tokens(word):
     return nt(word)
 
 
+def rel(p):
+    """Path for the report: relative to the repo when inside it, else as given (no crash on outside folders)."""
+    p = Path(p)
+    return p.relative_to(ROOT) if p.is_relative_to(ROOT) else p
+
+
 def bare(w):
     return re.sub(r"[^\w:']", "", w).lower()
 
@@ -228,7 +234,7 @@ def check_sound(rep, ep, script, sources_log):
     A = "sound"
     sp, srcp = ep / "sound.json", ep / "sound_sources.json"
     if not sp.exists():
-        rep.fail(A, "episode has sound.json", f"no {sp.relative_to(ROOT)}")
+        rep.fail(A, "episode has sound.json", f"no {rel(sp)}")
         return
     try:
         snd = json.loads(sp.read_text())
@@ -520,7 +526,7 @@ def main():
         redteam(rep, ep, film)
 
     icon = {"PASS": "ok  ", "WARN": "WARN", "FAIL": "FAIL"}
-    lines = [f"# Harness report: {ep.relative_to(ROOT)}  ({time.strftime('%Y-%m-%d %H:%M')}, {time.time() - t0:.0f} s)", ""]
+    lines = [f"# Harness report: {rel(ep)}  ({time.strftime('%Y-%m-%d %H:%M')}, {time.time() - t0:.0f} s)", ""]
     area = None
     for ar, st, name, det in rep.rows:
         if ar != area:
