@@ -152,6 +152,14 @@ MrBallen holds the payoff to the very end. Our "payoff" is the choice, so:
 12. 160-175 words? Read aloud at 150 wpm: does it land in ~65 s?
 13. Nothing borrowed from a MrBallen story (cases, names, plots, his intro line).
 
+**Tool pass** (installed tools, see `.claude/skills/README.md`; this guide wins where they disagree):
+
+14. `python3 -I tools/slopcheck.py story/<episode>/script.json` scores 60+; fix or explain every flag.
+15. `humanizer` skill on the spoken lines: rewrite any line it flags as AI-sounding, keep the meaning.
+16. `beta-reader-panel` skill on the script: where does a viewer get bored or lost? Fix the first such spot.
+17. Series episodes: check against the earlier days' scripts with `series-continuity` / `continuity-editor`
+    (no broken facts, every promise from earlier days still open or paid off).
+
 ---
 
 ## Sources (accessed 2026-10-30)
