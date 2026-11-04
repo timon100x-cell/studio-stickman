@@ -25,3 +25,10 @@ captions in the middle, and the narration. No 3D rendering, no character animati
 Needs `XAI_API_KEY` in the cloud environment (Project settings > Cloud environment > gear > Network secrets
 or environment variables). Never paste the key in chat. The host `api.x.ai` needs the owner's OK
 (project rule for new sites). `--dry-run` prints the prompts without a key.
+
+## Free local generator (ComfyUI)
+`slides/comfy_imagegen.py` makes the same images on our own machine with ComfyUI + Stable Diffusion XL
+(commercial use allowed), no key needed. Install once with `bash slides/comfy_setup.sh` (~10 GB), start it with
+`bash slides/comfy_setup.sh --run`, then `python3 -I slides/comfy_imagegen.py --episode story/<ep>`.
+No graphics card here: about 7 minutes per image at 6 steps. First test (Nov 4): cartoon look OK, but Steff
+does not stay the same from shot to shot, so treat it as a backup until that is solved.
