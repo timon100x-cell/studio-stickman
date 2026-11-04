@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>2D style test</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="stage" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script type="module">
+// Style test: Steff panicking on a rooftop at sunset (matches the style reference image).
+// window.renderFrame(t) draws the picture at time t (seconds); slow push-in + layers drift for depth.
+import { el, g, defs, steff, sunsetSky, skyline, rooftop, vent } from './js/kit2d.js';
+const W = 1920, H = 1080, svg = document.getElementById('stage');
+defs(svg);
+const sky = sunsetSky(W + 400, H, 800), far = skyline(W + 400, 760, { seed: 11, color: '#4a3f55', minH: 140, maxH: 460, litRate: .06 }),
+  near = skyline(W + 400, 820, { seed: 5, color: '#2e2a38', minH: 120, maxH: 360, litRate: .16 }),
+  roof = g({}, [rooftop(W + 400, H + 200, 780), vent(1700, 820, .9)]);
+const L = { sky: g({}, [sky]), far: g({}, [far]), near: g({}, [near]), roof: g({}, [roof]), steff: g({}) };
+const world = g({}, Object.values(L));
+svg.append(world, el('rect', { width: W, height: H, fill: 'url(#vignette)' }));
+window.renderFrame = (t) => {
+  const zoom = 1 + t * 0.012;           // slow push-in
+  world.setAttribute('transform', `translate(${W / 2} ${H * .6}) scale(${zoom}) translate(${-W / 2} ${-H * .6})`);
+  L.sky.setAttribute('transform', `translate(${-200 - t * 3} 0)`);
+  L.far.setAttribute('transform', `translate(${-200 - t * 6} 0)`);
+  L.near.setAttribute('transform', `translate(${-200 - t * 10} 0)`);
+  L.roof.setAttribute('transform', `translate(-200 0)`);
+  const bob = Math.sin(t * 2.2) * 4;    // panicked breathing
+  L.steff.replaceChildren(steff({ x: W / 2, y: 560 + bob, s: 1.45, arms: 'clutch', eyes: 'worried', sweat: true, look: [0, 2] }));
+};
+const q = new URLSearchParams(location.search);
+window.renderFrame(+(q.get('t') || 0));
+window.filmReady = true;
+</script></body></html>

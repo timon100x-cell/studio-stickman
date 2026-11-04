@@ -1,0 +1,9 @@
+{
+ "_about": "Six test shots for the first real generator run (same scenes as the code-drawn placeholders).",
+ "01-day1-corridor": {"outfit": "gown", "scene": "Steff stands in a long wrecked hospital corridor lit deep red by emergency lamps, papers and broken boards on the floor, an overturned bed, hands pressed to the sides of his head, eyes wide, sweating."},
+ "02-pen-line-trick": {"outfit": "gown", "scene": "Close-up of Steff's leg on a hospital bed: a swollen red wound with a thin red line creeping up, a black pen drawing a dotted circle around it, Steff's white mitten hand holding the pen, teal-green hospital light."},
+ "03-wire-at-the-door": {"outfit": "gown", "scene": "Steff crouches inside a dim purple-lit hospital room, staring at the door; through the small door window a dark silhouette of a man holding a bat wrapped in barbed wire looks in."},
+ "04-ledge-4-floors-up": {"outfit": "gown", "scene": "Steff presses his back against the outside wall of a hospital, standing on a narrow ledge four floors up at golden sunset, a big city skyline behind, eyes squeezed shut, teeth gritted."},
+ "05-battery-fire-trick": {"outfit": "flannel", "scene": "Night on a city street, Steff sits on a curb holding a battery with a thin gum-wrapper strip across its ends that has just burst into a small flame, warm orange glow on his face, dark city behind."},
+ "07-jug-raft-day9": {"outfit": "flannel", "scene": "Night river in a big city, Steff kneels on a raft made from an old wooden door tied on top of empty plastic jugs, paddling with a broom handle, a flashlight beam sweeping the water from a bridge behind him."}
+}

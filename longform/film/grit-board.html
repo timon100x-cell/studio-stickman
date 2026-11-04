@@ -1,0 +1,154 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Grit 2D style board</title>
+<style>html,body{margin:0;background:#111;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="stage"></svg>
+<script type="module">
+// Ten sample images in the gritty hand-inked style (?n=1..10). 9 and 10 are vertical Shorts frames.
+import { el, g, rng, defs, steff, silhouette, corridor, cracks, lamp, hospitalBed, cityNight, waterTower, parapet, title, caption, lightning, finish, post, poly, shape, INK } from './js/grit.js';
+const n = +(new URLSearchParams(location.search).get('n') || 1);
+const tall = n >= 9, W = tall ? 1080 : 1920, H = tall ? 1920 : 1080;
+const svg = document.getElementById('stage');
+svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+defs(svg, W, H);
+const add = (...k) => svg.append(...k.filter(Boolean));
+const RED = '#ff3a2e', PURPLE = '#6c55d8', TEAL = '#3fb8a8', ORANGE = '#ff9a3a', NIGHT = '#5b6fe0', GREEN = '#7fd0a0';
+const sky = (c1, c2) => { const id = 'sk' + c1.slice(1); const gr = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }); gr.innerHTML = `<stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/>`; svg.querySelector('defs').append(gr); return el('rect', { width: W, height: H, fill: `url(#${id})` }); };
+
+const scenes = {
+  // 1. Day 1: the wrecked hospital corridor, all red
+  1() {
+    add(corridor(W, H, { vx: 1120, vy: 470, seed: 3 }), lamp(330, 170, 1.1), hospitalBed(40, 640, 1.05));
+    add(finish(W, H, RED, { grime: .6 }));
+    add(steff({ x: 560, y: 330, s: 1.05, outfit: 'gown', pose: 'clutch', face: { eyes: 'scared', mouth: 'scream', sweat: true } }));
+    add(post(W, H, RED));
+    add(title('DAY 1', 1240, 220, 200));
+  },
+  // 2. The pen trick, close-up on the leg (teal = the body / infection)
+  2() {
+    add(el('rect', { width: W, height: H, fill: '#cfd8d0' }), poly([[0, 640], [W, 600], [W, H], [0, H]], '#9aa79c', 4), cracks(W, 600, 5, 6));
+    add(finish(W, H, TEAL, { grime: .5 }));
+    add(g({ filter: 'url(#wobble)' }, [
+      el('path', { d: 'M -60 820 L 1520 740', stroke: INK, 'stroke-width': 190, 'stroke-linecap': 'round' }),
+      el('path', { d: 'M -60 820 L 1520 740', stroke: '#ece7dd', 'stroke-width': 174, 'stroke-linecap': 'round' }),
+      el('path', { d: 'M -60 860 L 1520 790', stroke: '#c9c1b2', 'stroke-width': 60, 'stroke-linecap': 'round', opacity: .8 }),
+      el('ellipse', { cx: 980, cy: 770, rx: 210, ry: 64, fill: '#e98a78', stroke: '#8a2a20', 'stroke-width': 4 }),
+      el('ellipse', { cx: 990, cy: 770, rx: 110, ry: 34, fill: '#d0503e' }),
+      el('path', { d: 'M 880 776 Q 700 760 560 800 Q 470 812 380 800', fill: 'none', stroke: '#c3221a', 'stroke-width': 10, 'stroke-linecap': 'round' }),
+      el('ellipse', { cx: 970, cy: 772, rx: 270, ry: 82, fill: 'none', stroke: INK, 'stroke-width': 7, 'stroke-dasharray': '24 12' }),
+    ]));
+    add(g({ transform: 'translate(1300 600) rotate(32)', filter: 'url(#wobble)' }, [
+      el('rect', { x: -14, y: -200, width: 28, height: 220, rx: 10, fill: '#2a55b8', stroke: INK, 'stroke-width': 7 }), poly([[-14, 20], [14, 20], [0, 62]], '#ece7dd', 6),
+      shape('M -60 -170 Q -78 -100 -44 -64 Q 10 -40 44 -74 Q 66 -120 44 -170 Z', '#ece7dd', 7), el('path', { d: 'M -60 -170 L -80 -400 L 60 -400 L 44 -170 Z', fill: '#93b6d6', stroke: INK, 'stroke-width': 7 })]));
+    add(title('9:40 PM', 1180, 660, 48, '#fff'));
+    add(post(W, H, TEAL));
+    add(caption("IF IT CROSSES THE LINE, IT'S WINNING", W / 2, 1010, 64, 'WINNING'));
+  },
+  // 3. Wire at the door window (purple)
+  3() {
+    add(corridor(W, H, { vx: 300, vy: 470, seed: 9 }));
+    add(g({ filter: 'url(#wobble)' }, [poly([[700, 80], [1500, 80], [1500, 1100], [700, 1100]], '#7c6a5c', 7), poly([[860, 200], [1340, 200], [1340, 560], [860, 560]], '#f0e2a0', 8)]));
+    const clip = el('clipPath', { id: 'win' }, [el('rect', { x: 860, y: 200, width: 480, height: 360 })]); svg.querySelector('defs').append(clip);
+    add(g({ 'clip-path': 'url(#win)' }, [el('rect', { x: 860, y: 200, width: 480, height: 360, fill: '#f6e9b0' }), silhouette(1100, 290, 1.2, { bat: true })]));
+    add(el('circle', { cx: 1410, cy: 700, r: 30, fill: '#b9a24a', stroke: INK, 'stroke-width': 7 }), cracks(800, 1080, 4, 5));
+    add(finish(W, H, PURPLE, { grime: .6 }));
+    add(steff({ x: 330, y: 460, s: 1.2, outfit: 'gown', pose: 'crouch', face: { eyes: 'scared', mouth: 'open', look: 34, sweat: true } }));
+    add(post(W, H, PURPLE));
+    add(caption('"NOBODY LOCKS AN EMPTY ROOM."', W / 2, 1030, 66));
+  },
+  // 4. The ledge, four floors up, at sunset (orange)
+  4() {
+    add(sky('#ffcf7a', '#e05a2a'), cityNight(W, 1000, 6, { rows: 2, lit: '#ffe9a8' }));
+    add(g({ filter: 'url(#wobble)' }, [poly([[-20, -20], [1150, -20], [1150, 1100], [-20, 1100]], '#c8bba8', 7)]));
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) add(g({ filter: 'url(#wobble)' }, [poly([[80 + c * 340, 40 + r * 380], [310 + c * 340, 40 + r * 380], [310 + c * 340, 280 + r * 380], [80 + c * 340, 280 + r * 380]], c === 1 && r === 1 ? '#2a2420' : '#7f97a8', 7)]));
+    add(cracks(1150, 1080, 12, 8));
+    add(g({ filter: 'url(#wobble)' }, [poly([[-20, 820], [1190, 820], [1190, 870], [-20, 870]], '#a8998a', 7)]));
+    add(finish(W, H, ORANGE, { grime: .45 }));
+    add(steff({ x: 560, y: 240, s: .95, outfit: 'gown', pose: 'ledge', face: { eyes: 'shut', mouth: 'grit', sweat: true } }));
+    add(post(W, H, ORANGE));
+    add(title('4 FLOORS UP', 1530, 230, 112));
+  },
+  // 5. Battery + gum wrapper fire (night, warm glow)
+  5() {
+    add(sky('#2a2f5a', '#141630'), cityNight(W, 760, 7, { rows: 2 }), g({ filter: 'url(#wobble)' }, [poly([[0, 760], [W, 740], [W, H], [0, H]], '#3a3a48', 6)]), cracks(W, 300, 3, 4));
+    add(el('circle', { cx: 1250, cy: 600, r: 520, fill: 'url(#fireglow)' }));
+    add(g({ transform: 'translate(1250 690) rotate(-10) scale(1.5)', filter: 'url(#wobble)' }, [
+      el('rect', { x: -30, y: -70, width: 60, height: 140, rx: 10, fill: '#222', stroke: INK, 'stroke-width': 7 }), el('rect', { x: -30, y: -70, width: 60, height: 40, rx: 10, fill: '#d9a21a', stroke: INK, 'stroke-width': 7 }),
+      el('path', { d: 'M -40 -78 Q 0 -150 40 -78', fill: 'none', stroke: '#cfd6dd', 'stroke-width': 14 }),
+      el('path', { d: 'M -16 -128 Q 0 -210 16 -128 Q 34 -175 0 -245 Q -34 -175 -16 -128 Z', fill: 'url(#fire)', stroke: INK, 'stroke-width': 5 })]));
+    add(finish(W, H, null, { grime: .5 }));
+    add(steff({ x: 1000, y: 360, s: 1.2, outfit: 'flannel', pose: { sh: [[-62, 150], [62, 150]], el: [[-40, 260], [150, 240]], ha: [[150, 300], [240, 280]], hip: [[-34, 330], [34, 330]], kn: [[-80, 330], [110, 330]], ft: [[-90, 450], [120, 450]] }, face: { eyes: 'focus', mouth: 'line', look: 36 } }));
+    add(post(W, H, null));
+    add(title('NO LIGHTER?', 430, 170, 110), title('NO PROBLEM.', 430, 300, 110, '#ffd21f'));
+  },
+  // 6. Storm drain: boots on the grate
+  6() {
+    add(el('rect', { width: W, height: H, fill: '#4c5a56' }), cracks(W, 800, 14, 10));
+    add(el('rect', { width: W, height: 250, fill: '#20282a' }));
+    add(g({ filter: 'url(#wobble)' }, [poly([[520, 200], [1440, 200], [1440, 240], [520, 240]], '#6d7470', 6)]));
+    for (let x = 540; x < 1420; x += 66) add(g({ filter: 'url(#wobble)' }, [poly([[x, 236], [x + 36, 236], [x + 36, 300], [x, 300]], '#6d7470', 5)]));
+    add(el('rect', { x: 520, y: 0, width: 920, height: 200, fill: '#c9c0a8', opacity: .35 }));
+    add(g({ transform: 'translate(840 200)', filter: 'url(#wobble)' }, [shape('M -60 -150 L 10 -150 L 10 -14 L 66 0 L 66 22 L -60 22 Z', '#4a3020', 6), shape('M 110 -150 L 180 -150 L 180 -14 L 236 0 L 236 22 L 110 22 Z', '#4a3020', 6)]));
+    add(finish(W, H, GREEN, { grime: .6 }));
+    add(steff({ x: 960, y: 500, s: 1.25, outfit: 'flannel', pose: 'hold', face: { eyes: 'scared', mouth: 'line', sweat: true }, hideLegs: true }));
+    add(el('rect', { y: 800, width: W, height: 280, fill: '#2e4a44', opacity: .9 }), el('path', { d: 'M 0 800 Q 120 784 240 800 T 480 800 T 720 800 T 960 800 T 1200 800 T 1440 800 T 1680 800 T 1920 800', fill: 'none', stroke: '#a8d8cc', 'stroke-width': 6 }));
+    add(post(W, H, GREEN));
+    add(caption("DON'T. BREATHE.", W / 2, 1020, 80, 'BREATHE'));
+  },
+  // 7. Jug raft across the river at night
+  7() {
+    add(sky('#3a2f78', '#1a163a'), cityNight(W, 560, 3, { rows: 3 }));
+    add(g({ filter: 'url(#wobble)' }, [poly([[1260, 300], [1960, 300], [1960, 350], [1260, 350]], '#3a3460', 6)]), silhouette(1700, 180, .38));
+    add(el('path', { d: 'M 1690 240 L 640 660 L 960 790 Z', fill: 'url(#beam)', opacity: .5 }));
+    add(el('rect', { y: 560, width: W, height: 520, fill: '#283a7a' }));
+    const r = rng(4); for (let i = 0; i < 26; i++) add(el('path', { d: `M ${r() * W} ${600 + r() * 460} q 30 -12 60 0`, fill: 'none', stroke: '#7a90e0', 'stroke-width': 4, opacity: .7 }));
+    const jug = (x, c) => g({ filter: 'url(#wobble)' }, [shape(`M ${x} 770 q 0 -20 20 -20 h 60 q 20 0 20 20 v 40 q 0 20 -20 20 h -60 q -20 0 -20 -20 Z`, c, 6)]);
+    add(jug(560, '#efefe6'), jug(680, '#e2cf4a'), jug(800, '#9cc8ea'), jug(920, '#efefe6'), jug(1040, '#e2cf4a'));
+    add(g({ filter: 'url(#wobble)' }, [poly([[520, 720], [1190, 720], [1190, 772], [520, 772]], '#7a5030', 6), el('path', { d: 'M 540 745 L 1170 745', stroke: '#4a2e1a', 'stroke-width': 3 })]));
+    add(finish(W, H, NIGHT, { grime: .5 }));
+    add(steff({ x: 860, y: 330, s: .95, outfit: 'flannel', pose: 'paddle', face: { eyes: 'focus', mouth: 'grit', look: -26 } }));
+    add(g({ filter: 'url(#wobble)' }, [el('path', { d: 'M 980 500 L 1200 860', stroke: INK, 'stroke-width': 18, 'stroke-linecap': 'round' }), el('path', { d: 'M 980 500 L 1200 860', stroke: '#a87a44', 'stroke-width': 9, 'stroke-linecap': 'round' })]));
+    add(el('rect', { y: 800, width: W, height: 280, fill: '#283a7a', opacity: .65 }));
+    add(post(W, H, NIGHT));
+    add(title('DAY 9', 300, 180, 150));
+  },
+  // 8. Day 1 vs Day 10 thumbnail
+  8() {
+    const left = g({}, [corridor(W / 2 + 40, H, { vx: 640, vy: 470, seed: 3 }), lamp(160, 170, .9), hospitalBed(-40, 650, .9)]);
+    left.append(finish(W / 2 + 40, H, RED, { grime: .6 }), steff({ x: 460, y: 360, s: .95, outfit: 'gown', pose: 'clutch', face: { eyes: 'scared', mouth: 'scream', sweat: true } }), post(W / 2 + 40, H, RED, { grain: 0, vig: .5 }));
+    const right = g({ transform: `translate(${W / 2} 0)` }, [sky('#3b2a78', '#1a1438'), cityNight(W / 2, 760, 5, { rows: 3 }), waterTower(820, 380, .9)]);
+    right.append(g({ filter: 'url(#wobble)' }, [poly([[0, 760], [420, 760], [420, H], [0, H]], '#241f3a', 5)]));
+    for (const [x, y, a] of [[130, 940, -40], [260, 860, -30], [150, 1030, -20]]) right.append(silhouette(x, y, .3), el('path', { d: `M ${x + 10} ${y + 40} l 200 ${a * 5} l 40 ${100 - a} Z`, fill: 'url(#beam)', opacity: .7 }));
+    right.append(parapet(380, 740, 620, 400), finish(W / 2, H, PURPLE, { grime: .55 }), steff({ x: 640, y: 330, s: .9, outfit: 'flannel', pose: 'crouch', face: { eyes: 'worried', mouth: 'open', look: -36, sweat: true } }), post(W / 2, H, PURPLE, { grain: 0, vig: .5 }));
+    add(left, right, lightning(W / 2, H), post(W, H, null, { vig: .4 }));
+    add(title('DAY 1', 470, 200, 190), title('DAY 10', 1440, 200, 190, '#ff3b30'));
+  },
+  // 9. Shorts: The Last Train carriage at night
+  9() {
+    add(el('rect', { width: W, height: H, fill: '#9fb0a8' }), poly([[0, 1240], [W, 1240], [W, H], [0, H]], '#5d6a62', 5), cracks(W, 1200, 21, 6));
+    for (let i = 0; i < 2; i++) { add(g({ filter: 'url(#wobble)' }, [shape(`M ${80 + i * 500} 440 h 420 v 360 h -420 Z`, '#0b1420', 10)])); }
+    add(g({ filter: 'url(#wobble)' }, [shape('M 40 860 h 1000 v 160 h -1000 Z', '#3e7a6a', 9), shape('M 40 1020 h 1000 v 110 h -1000 Z', '#2e5e52', 9)]));
+    for (const x of [140, 940]) add(g({ filter: 'url(#wobble)' }, [el('path', { d: `M ${x} 140 L ${x} 380`, stroke: '#4a504c', 'stroke-width': 12 }), el('circle', { cx: x, cy: 400, r: 26, fill: 'none', stroke: '#4a504c', 'stroke-width': 9 })]));
+    add(lamp(540, 80, .8, '#fff'));
+    add(finish(W, H, TEAL, { grime: .55 }));
+    add(steff({ x: 540, y: 760, s: 1.25, outfit: 'flannel', pose: 'sit', pack: false, face: { eyes: 'scared', mouth: 'frown', look: 36, sweat: true } }));
+    add(post(W, H, TEAL));
+    add(title('THE LAST TRAIN', W / 2, 290, 116, '#ffd21f'));
+    add(caption('NOBODY ELSE GOT ON.', W / 2, 1580, 78, 'NOBODY'));
+  },
+  // 10. Shorts: the vote end card
+  10() {
+    add(g({}, [corridor(W, H / 2, { vx: 540, vy: 420, seed: 6 }), finish(W, H / 2, NIGHT, { vig: .5 })]));
+    add(g({ transform: `translate(0 ${H / 2})` }, [corridor(W, H / 2, { vx: 540, vy: 420, seed: 8 }), finish(W, H / 2, RED, { vig: .5 })]));
+    add(steff({ x: 540, y: 580, s: 1.1, outfit: 'flannel', pose: 'clutch', face: { eyes: 'scared', mouth: 'scream', sweat: true } }));
+    add(g({ transform: `translate(0 ${H / 2}) rotate(-90)` }, [lightning(0, W)]), post(W, H, null, { vig: .6 }));
+    add(title('WHAT DO YOU DO?', W / 2, 250, 100));
+    add(g({ filter: 'url(#wobble)' }, [shape('M 140 1260 h 800 v 170 h -800 Z', '#f4efe2', 10), shape('M 140 1490 h 800 v 170 h -800 Z', '#f4efe2', 10)]));
+    add(title('STAY SILENT', W / 2, 1378, 92, '#2350c0'), title('ANSWER', W / 2, 1608, 92, '#d42424'));
+    add(caption('COMMENT BELOW', W / 2, 1820, 70, 'COMMENT'));
+  },
+};
+scenes[n]();
+window.renderFrame = () => {};
+window.filmReady = true;
+</script></body></html>

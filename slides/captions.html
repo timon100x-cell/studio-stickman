@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Animated word captions (GSAP). Rendered frame by frame on a transparent background by
+     slides/captions.mjs, then laid over the video by slides/render.py. Not meant to be opened by hand,
+     but ?demo=1 plays a built-in sample so the motion can be eyeballed in a browser. -->
+<style>
+  @font-face { font-family: Cap; font-weight: 900; src: url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2) format("woff2"); }
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  .grp { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: .42em;
+         font: 900 var(--fs)/1 Cap, sans-serif; text-transform: uppercase; letter-spacing: .01em;
+         opacity: 0; will-change: transform; }
+  .w { display: inline-block; color: #fff; position: relative;
+       -webkit-text-stroke: calc(var(--fs) * .16) #000; paint-order: stroke fill;
+       text-shadow: 0 calc(var(--fs) * .07) 0 rgba(0,0,0,.55); }
+  .w.key { color: #ffd21f; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+// window.CAP = { timeline, width, height, t0 } is set by captions.mjs before build() runs.
+const strip = s => s.replace(/\W/g, '');
+
+// Same grouping as the old captions: 1 word at a time, a short word (<= 3 letters) pairs with the next.
+function groups(tl, t0) {
+  const out = [];
+  for (const ln of tl.lines) {
+    const ws = ln.words;
+    let i = 0;
+    while (i < ws.length) {
+      const n = strip(ws[i].text).length <= 3 && i + 1 < ws.length ? 2 : 1;
+      const g = ws.slice(i, i + n);
+      i += n;
+      const start = g[0].start - t0;
+      const end = (i < ws.length ? ws[i].start : g[g.length - 1].end + 0.25) - t0;
+      out.push({ words: g, start, end, last: i >= ws.length });
+    }
+  }
+  return out;
+}
+
+async function build() {
+  const { timeline, width, height, t0 = 0 } = window.CAP;
+  const portrait = width < height;
+  const fs = portrait ? 128 : 104;
+  await document.fonts.load(`900 ${fs}px Cap`);  // measure with the real font
+  const stage = document.getElementById('stage');
+  stage.style.setProperty('--fs', fs + 'px');
+  const y = Math.round(height * (portrait ? 0.62 : 0.78)) - fs / 2;
+  const master = gsap.timeline({ paused: true });
+  const active = [];  // time ranges where something moves (all other frames are copies)
+
+  groups(timeline, t0).forEach((g, k) => {
+    const el = document.createElement('div');
+    el.className = 'grp';
+    el.style.top = y + 'px';
+    for (const w of g.words) {
+      const s = document.createElement('span');
+      s.className = 'w' + (w.key ? ' key' : '');
+      s.textContent = w.text.replace(/^["“]|[.,!?;:"”]+$/g, '');
+      el.appendChild(s);
+    }
+    stage.appendChild(el);
+    // shrink long groups so they keep a margin (the key-word punch grows them a little more)
+    const wide = [...el.children].reduce((a, s) => a + s.getBoundingClientRect().width, 0) + fs * 0.42 * (el.children.length - 1);
+    if (wide > width * 0.84) {
+      const f = Math.floor(fs * width * 0.84 / wide);
+      el.style.setProperty('--fs', f + 'px');
+      el.style.top = (y + (fs - f) / 2) + 'px';
+    }
+    const keys = el.querySelectorAll('.key');
+    const tilt = k % 2 ? -2 : 2;
+
+    // pop in: scale up from small with a little overshoot, slight rise
+    master.fromTo(el, { opacity: 0, scale: 0.55, y: 26, rotation: tilt },
+      { opacity: 1, scale: 1, y: 0, rotation: 0, duration: 0.2, ease: 'back.out(2.6)' }, g.start);
+    active.push([g.start, g.start + 0.2]);
+    // key words: a second punch and a wobble right after they land
+    if (keys.length) {
+      master.fromTo(keys, { scale: 1 }, { scale: 1.16, duration: 0.11, ease: 'power2.out', yoyo: true, repeat: 1 }, g.start + 0.16);
+      master.fromTo(keys, { rotation: 0 }, { keyframes: [{ rotation: -5 }, { rotation: 4 }, { rotation: 0 }], duration: 0.3, ease: 'sine.inOut' }, g.start + 0.16);
+      active.push([g.start + 0.16, g.start + 0.46]);
+    }
+    // out: quick shrink just before the next group (a softer fade at the end of a line)
+    const outDur = g.last ? 0.14 : 0.06;
+    master.to(el, { opacity: 0, scale: g.last ? 0.92 : 0.96, duration: outDur, ease: 'power1.in' }, Math.max(g.start + 0.2, g.end - outDur));
+    active.push([g.end - outDur, g.end]);
+  });
+
+  window.CAPS = {
+    duration: master.duration(),
+    seek(t) { master.seek(t, false); },
+    // frames outside every moving range look the same as the frame before: the renderer reuses them
+    moving(t) { return active.some(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6); },
+  };
+  return true;
+}
+
+if (new URLSearchParams(location.search).get('demo')) {
+  document.body.style.background = '#3a6f9e';
+  const words = 'IMAGINE you wake up and EVERY door is open except YOURS'.split(' ');
+  let t = 0.3;
+  window.CAP = { width: innerWidth, height: innerHeight, timeline: { lines: [{ words: words.map(w => {
+    const o = { text: w.toLowerCase(), key: w === w.toUpperCase() && w.length > 3, start: t, end: t + 0.35 }; t += 0.45; return o; }) }] } };
+  build().then(() => { const t0 = performance.now(); (function f() { CAPS.seek(((performance.now() - t0) / 1000) % (t + 1)); requestAnimationFrame(f); })(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "title": "SLIDES TEST",
+ "format": "test only: checks the image-per-shot renderer with placeholder pictures",
+ "lines": [
+  {"id": "T01", "shot": "01-day1-corridor", "say": "Imagine you wake up in a hospital, and every door is open except yours.", "keys": ["yours"]},
+  {"id": "T02", "shot": "02-pen-line-trick", "say": "You draw a line around the red. If it crosses the line, it's winning.", "keys": ["winning"]},
+  {"id": "T03", "shot": "03-wire-at-the-door", "say": "Then someone tries your handle. Nobody locks an empty room.", "keys": ["empty"]},
+  {"id": "T04", "shot": "04-ledge-4-floors-up", "say": "So you climb out of the window. Four floors up.", "keys": ["four"]},
+  {"id": "T05", "shot": "05-battery-fire-trick", "say": "No lighter. A battery and a gum wrapper will do.", "keys": ["battery"]},
+  {"id": "T06", "shot": "07-jug-raft-day9", "say": "And on day nine, you cross the river on a raft made of empty jugs.", "keys": ["jugs"]}
+ ]
+}
