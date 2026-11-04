@@ -32,3 +32,10 @@ or environment variables). Never paste the key in chat. The host `api.x.ai` need
 `bash slides/comfy_setup.sh --run`, then `python3 -I slides/comfy_imagegen.py --episode story/<ep>`.
 No graphics card here: about 7 minutes per image at 6 steps. First test (Nov 4): cartoon look OK, but Steff
 does not stay the same from shot to shot, so treat it as a backup until that is solved.
+
+## Grok app hand-off (no API key, no extra cost)
+The owner's Grok subscription is separate from the paid xAI API, so by default the images are made by hand:
+`python3 -I slides/grok_handoff.py prompts --episode story/<ep>` writes a numbered prompt list
+(build/slides/<ep>/grok-prompts.md). The owner makes each image in Grok with the Steff reference image attached
+and uploads them in order; `python3 -I slides/grok_handoff.py import --episode story/<ep> FILE...` files them
+under the right shot names for render.py.
