@@ -3,7 +3,7 @@
 **Vote callback:** Part 3 asked "Do you take the ticket?" (TAKE IT / TEAR IT UP). This part follows **TAKE IT**:
 you get off the train. If the real vote went the other way, only L05 and the second half need rewriting.
 
-About 65 s, 196 words, narrator "Onyx dramatic", her lines in the woman voice (Nicole). One night, so **PART 4** on screen.
+About 65 s, 193 words, narrator "Onyx dramatic", her lines in the woman voice (Nicole). One night, so **PART 4** on screen.
 
 **The logic, in one line each (so a new viewer can follow):**
 - The train has a list. Anyone on it never gets off. Your name was on it.
@@ -52,7 +52,7 @@ About 65 s, 196 words, narrator "Onyx dramatic", her lines in the woman voice (N
 9. Banned words (creepy, scary, terrifying, eerie, suddenly)? **None.**
 10. Turn gets the most lines in a row? **Yes**, L14-L18 (five). Short lines after long ones (L10 after L09, L19 after L18).
 11. Both choices cost? **Yes:** look back = the empty line is yours; go inside = leave her outside forever, and someone is already in your kitchen. Last image before the question: her hand at your shoulder, the pen on the line.
-12. Length? 196 words. Part 3 v2 was 188 words = 63.2 s, so about 65 s.
+12. Length? 193 words. Part 3 v2 was 188 words = 63.2 s, so about 65 s.
 13. Borrowed from MrBallen? **No.** ("Don't look back" is an old folk-tale motif, not anyone's story.)
 14. **New viewer test:** L02-L06 say where you were, what the list does, who she is and the rule; L18 states the cost plainly. **Yes.**
 15. **Hook in the first 2 s:** "Your mother is buried across town" lands in about 2 s, with the second shadow on screen from frame 1.
