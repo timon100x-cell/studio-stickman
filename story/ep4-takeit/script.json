@@ -181,12 +181,12 @@
   },
   {
    "id": "L16",
-   "shot": "train_street",
+   "shot": "inspector_streetlight",
    "clock": "12:23",
-   "say": "Behind her, the train. Parked in your street. No tracks.",
+   "say": "Behind her, under a streetlight, stands the inspector.",
    "keys": [
-    "train",
-    "tracks"
+    "streetlight",
+    "inspector"
    ],
    "gap": 0.45
   },
@@ -194,9 +194,9 @@
    "id": "L17",
    "shot": "inspector_pen",
    "clock": "12:24",
-   "say": "The inspector waits in its doorway, pen on the last empty line.",
+   "say": "He followed you both. His pen is on the last empty line.",
    "keys": [
-    "inspector",
+    "followed",
     "empty"
    ],
    "gap": 0.5
