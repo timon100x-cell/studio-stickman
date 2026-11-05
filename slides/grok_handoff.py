@@ -20,9 +20,10 @@ from imagegen import prompt_for  # noqa: E402
 MAGIC = {b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"RIFF": ".webp"}
 
 
-def shot_list(ep):
+def shot_list(ep, fmt="short"):
     shots = json.loads((ep / "shots.json").read_text())
-    look = shots.get("_look")  # one look for the whole episode, e.g. "gritty"
+    # one look for the whole episode, e.g. "gritty"; long-form defaults to the docu look (owner, Nov 5)
+    look = shots.get("_look") or ("docu" if fmt == "long" else None)
     # "card" entries are drawn in code (slides/cards.html), so they need no image
     return [(k, {"look": look, **v} if look else v) for k, v in shots.items()
             if not k.startswith("_") and "card" not in v]
@@ -38,7 +39,7 @@ def main():
     a = ap.parse_args()
     ep = (ROOT / a.episode).resolve()
     out = ROOT / "build/slides" / ep.name
-    shots = shot_list(ep)
+    shots = shot_list(ep, a.format)
     style = json.loads((ROOT / "slides/style.json").read_text())
 
     if a.mode == "prompts":

@@ -52,7 +52,8 @@ Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google D
   `tower` (building diagram with markers), `count` (crowd heads per day), and black `day` cards ("DAY 3", ~1.5-2 s, silent).
 - **Sound:** steady low drone bed, effects that match the picture (sirens), and silence under the DAY cards.
 
-How to use it: put `"_edit": "docu"` and `"_look": "docu"` in shots.json. A shots.json entry with `"card": ...` is drawn,
+How to use it: `--format long` uses the docu edit and the docu look by default (or set `"_edit"`/`"_look"` in shots.json).
+Owner, Nov 5: same concept and art style family, NOT an exact copy; own story and characters, a darker mood is fine. A shots.json entry with `"card": ...` is drawn,
 not generated. A script line with `"day": "DAY 3"` gets the black card in a 2 s pause before it (tools/voice.py leaves the pause).
 `"cuts": [[word_index, "shot"]]` on a line switches image mid-line (one image per sentence).
 Test: `story/test-docu` (the approved zombie first-hour Short re-cut 16:9 in this edit).

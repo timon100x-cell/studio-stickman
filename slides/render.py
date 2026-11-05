@@ -12,7 +12,7 @@ Usage:
 Two edits:
   shorts (default): slow zoom/pan on every image + GSAP word captions.
   docu: the long-form look from the owner's reference video (Nov 5): images do NOT move, hard cuts, no captions,
-        plus code-drawn cards. Set it per episode with "_edit": "docu" in shots.json.
+        plus code-drawn cards. DEFAULT for --format long; override per episode with "_edit" in shots.json.
 Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|day" is drawn in code
 instead of needing an image. A script line with "day": "DAY 3" gets a black DAY card in the pause before it
 (tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
@@ -187,7 +187,8 @@ def main():
                     help="gsap = animated pop-in captions (slides/captions.html); plain = the old fixed captions; "
                          "none = no captions (default for the docu edit)")
     ap.add_argument("--edit", choices=["shorts", "docu"], default=None,
-                    help="shorts = zoom/pan + captions; docu = still images, hard cuts, no captions (default: shots.json _edit)")
+                    help="shorts = zoom/pan + captions; docu = still images, hard cuts, no captions "
+                         "(default: shots.json _edit, else docu for --format long and shorts for --format short)")
     a = ap.parse_args()
 
     ep = (ROOT / a.episode).resolve()
@@ -202,7 +203,8 @@ def main():
     script = json.loads((ep / "script.json").read_text())
     shots_file = ep / "shots.json"
     shots = json.loads(shots_file.read_text()) if shots_file.exists() else {}
-    edit = a.edit or shots.get("_edit", "shorts")
+    # long-form defaults to the docu edit (owner, Nov 5); Shorts keep zoom/pan + captions
+    edit = a.edit or shots.get("_edit") or ("docu" if a.format == "long" else "shorts")
     caps = a.captions or ("none" if edit == "docu" else "gsap")
     tl = fake_timeline(script) if a.fake_timing else json.loads(Path(a.timeline).read_text())
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]

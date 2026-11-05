@@ -62,7 +62,8 @@ def main():
         if name.startswith("_") or (want and name not in want):
             continue
         dest = out / f"{name}.jpg"
-        p = prompt_for(style, {"look": shots["_look"], **shot} if shots.get("_look") else shot, a.format)
+        look = shots.get("_look") or ("docu" if a.format == "long" else None)  # long-form default look (Nov 5)
+        p = prompt_for(style, {"look": look, **shot} if look else shot, a.format)
         if a.dry_run:
             print(f"--- {name}\n{p}\n")
             continue
