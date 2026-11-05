@@ -1,35 +1,38 @@
 # Zombie Outbreak: 30 Days to Build the Ultimate Survival Farm
 
-Long-form, 16:9 docu edit. About 8.5 minutes (1334 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic.
+Long-form, 16:9 docu edit. About 9.5 minutes (1496 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic. Family: wife Claire, Noah (5), Ivy (3).
 Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE are the farm from above, the same picture each time with more built. **BOY** is a character voice.
 
 - On day thirty, nothing can get onto your farm. A wall of logs. A tower. Traps in the trees.  _[BIRD'S-EYE]_
-- On day one, you have an open gate, a field of cows, and a hunting rifle with eleven bullets.  _[BIRD'S-EYE]_
+- On day one, you have an open gate, a hunting rifle with eleven bullets, and a family to keep alive.  _[BIRD'S-EYE]_
+- Your wife, Claire. Noah, who is five. And Ivy, who is three.  _[family_porch]_
 - And your cows have stopped eating. All of them are staring at the treeline.  _[cows_stare]_
 
 ## DAY 1
 
 - The radio says it started in the city, two days ago. People who get bitten don't stay dead.  _[kitchen_radio]_
 - Then the radio says nothing at all. And the lights go out.  _[radio_close]_
+- Ivy asks why the radio stopped. Claire tells her it's sleeping.  _[kids_table]_
 - You drive to the end of your road, swing the gate shut, and wrap it with chain.  _[gate_chain]_
-- Rifle, eleven bullets. Canned food, about two weeks. Water, whatever is in the well.  _[CARD]_
+- Rifle, eleven bullets. Canned food, two weeks for four people. Water, whatever is in the well.  _[CARD]_
 - But the well pump runs on electricity. Without power, it's just a hole in the ground.  _[well_pump]_
 - A dairy cow drinks up to fifty gallons of water a day. You have nine cows.  _[CARD]_
 - So you dig your grandfather's old hand pump out of the barn, and bolt it onto the well.  _[barn_handpump]_
-- By sunset your arms are shaking. But the water comes up cold and clear.  _[pump_water]_
+- By sunset your arms are shaking. But the water comes up cold and clear, and Noah drinks it straight from the bucket.  _[pump_water]_
 
 ## DAY 2
 
-- On day two, you turn the lawn behind the house into a garden.  _[garden_dig]_
+- On day two, Claire turns the lawn behind the house into a garden, with Noah digging next to her.  _[garden_dig]_
 - Potatoes and beans from the cellar, and three packets of radish seed from the kitchen drawer.  _[seed_close]_
 - Radishes are the fastest food you can grow. About twenty five days from seed to plate.  _[CARD]_
-- Your twelve hens lay almost one egg each a day. You count them every evening.  _[chickens]_
+- Twelve hens lay almost one egg each a day. Counting them every evening becomes Ivy's job.  _[chickens]_
 - And you bring the cows in from the far field, because the far field touches the woods.  _[cows_barn]_
 
 ## DAY 3
 
 - On day three, someone walks up your road.  _[road_figure]_
 - He walks wrong. One shoe. His head hangs to the side like it's too heavy.  _[figure_close]_
+- Claire pulls the kids away from the window.  _[claire_window]_
 - You raise the rifle. Then you lower it.  _[steff_rifle]_
 - A rifle shot can be heard more than a mile away. Every one of them for a mile would know where you are.  _[CARD]_
 - So you wait at the gate with a pitchfork, and you do it quietly.  _[pitchfork]_
@@ -47,15 +50,16 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 ## DAY 5
 
 - On day five, they come out of the trees while you're cutting. Four of them, drawn by the noise.  _[treeline_shapes]_
-- You leave the saw running and get the tractor between you and them.  _[tractor_run]_
+- You leave the saw running and get the tractor between you and them. At the house, Claire is already pushing the kids into the cellar.  _[tractor_run]_
 - Two shots. Two down. Nine bullets left.  _[rifle_fire]_
 - The other two you finish by hand, with your back against the tractor wheel.  _[pitchfork_two]_
 - Five days in. A gate, a garden, and thirty meters of wall.  _[BIRD'S-EYE]_
-- That evening, you count the hens. Eleven.  _[chickens_count]_
+- That evening, Ivy counts the hens twice. Eleven, she says. One is hiding.  _[chickens_count]_
 
 ## DAY 6
 
 - On day six, you drive into town for the one thing the farm can't grow. Weapons.  _[pickup_road]_
+- You leave the rifle with Claire. You take a hammer.  _[rifle_handover]_
 - Main Street is empty. Car doors hang open. A shoe in the middle of the road.  _[town_street]_
 - The gun shop is stripped bare. But in the back of the sporting goods store, under a fallen shelf, you find a crossbow.  _[pawn_shop]_
 - A crossbow fires a bolt at three hundred feet per second, almost without a sound. And you can pick up the bolt and shoot it again.  _[CARD]_
@@ -67,7 +71,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 
 - On day eight, you build your alarm. Fishing line around the whole treeline, hung with empty cans.  _[cans_line]_
 - Anything walking through the woods will rattle them before it reaches your wall.  _[cans_close]_
-- That night, there are ten hens.  _[hens_ten]_
+- That night, Ivy comes in crying. Ten hens.  _[hens_ten]_
 - No blood. No feathers. The coop door is latched from the outside.  _[coop_feathers]_
 
 ## DAY 10
@@ -80,7 +84,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - On day eleven, at two in the morning, the cans start to rattle.  _[cans_rattle]_
 - Then all of them.  _[cans_rattle_more]_
 - They're coming for the gap where the wall isn't finished yet.  _[gap_wall]_
-- You stand in the gap with the crossbow and a flashlight taped to it.  _[crossbow_night]_
+- You stand in the gap with the crossbow. Behind you, Claire holds the flashlight with both hands so it won't shake.  _[crossbow_night]_
 - Twelve of them.  _[CARD]_
 - It takes until sunrise. Ten bolts, used again and again. Two bullets.  _[fight_gap]_
 - When it's over, one of your cows is lying in the mud by the barn.  _[dead_cow]_
@@ -117,14 +121,17 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - Two hundred of them, moving together, slow, heading south.  _[CARD]_
 - You blow out every candle on the farm.  _[lights_out]_
 - On a dark night, a single candle can be seen from more than a mile away.  _[CARD]_
-- It takes them six hours to pass. You don't sleep. Neither do the cows.  _[herd_pass]_
+- Halfway through the night, Ivy wakes up and starts to cry.  _[ivy_cry]_
+- Claire holds her and sings into her hair, so quietly you can barely hear it. Out on the highway, the herd keeps walking.  _[claire_sing]_
+- It takes them six hours to pass. Nobody sleeps.  _[herd_pass]_
 
 ## DAY 22
 
 - On day twenty two, from the tower, you see him. A boy at the edge of the trees.  _[tower_binocs]_
 - Maybe twelve. Bone thin. Holding one of your hens under his arm.  _[boy_hen]_
 - He sees you see him. He runs.  _[boy_run]_
-- You had the rifle up. You didn't fire. You don't know if that was right.  _[steff_lowers]_
+- You had the rifle up. You didn't fire.  _[steff_lowers]_
+- That night, Noah asks if the boy is a bad guy. You don't know what to tell him.  _[noah_ask]_
 
 ## DAY 25
 
@@ -134,7 +141,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 
 ## DAY 27
 
-- On day twenty seven, you pull the first radishes. They're small and bitter, and they're the best thing you've ever eaten.  _[radish_pull]_
+- On day twenty seven, you pull the first radishes. They're small and bitter, and Noah eats four of them without stopping.  _[radish_pull]_
 - Water. Food. A wall. Power. A tower. Traps. Your farm is the safest place for fifty miles.  _[BIRD'S-EYE]_
 
 ## DAY 28
@@ -142,6 +149,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - And on day twenty eight, every can in the woods rattles at once.  _[cans_all]_
 - The herd from the highway has turned around.  _[tower_night]_
 - Over a hundred of them. Coming out of the trees on every side.  _[CARD]_
+- Claire takes the kids down into the cellar and locks it from inside.  _[cellar_family]_
 - They hit the wall. The logs groan. Hands come through the gaps.  _[wall_hands]_
 - You shoot until your fingers can't pull the string anymore.  _[crossbow_tower]_
 - But the wall holds. By sunrise, it's quiet.  _[wall_holds]_
@@ -155,8 +163,9 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - **BOY:** Please. My mom's hurt. They're right behind us.  _[boy_line]_
 - Behind them, a mile out, a second herd is following their trail.  _[tower_far]_
 - His mother's arm is wrapped in a bandage, soaked dark. She says it's barbed wire.  _[mom_arm]_
-- You have two bullets, a farm that finally works, and your hand on the chain.  _[steff_gate_hand]_
-- Open the gate, and you let in whatever is under that bandage. Keep it shut, and you watch a boy die at your wall.  _[choice_split]_
+- At the window, Noah watches the boy. Dad, he says. He's just a kid.  _[noah_window]_
+- You have two bullets, a farm that finally works, a family behind you, and your hand on the chain.  _[steff_gate_hand]_
+- Open the gate, and whatever is under that bandage is inside the wall with your children. Keep it shut, and your son watches a boy die at your gate.  _[choice_split]_
 - Do you open the gate, or keep it shut? Comment below.  _[choice_card]_
 
 **Vote:** OPEN THE GATE / KEEP IT SHUT

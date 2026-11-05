@@ -2,7 +2,7 @@
 
 timon's idea (Nov 5): a zombie outbreak, 30 days on a farm, one upgrade a day until it's the ultimate place to survive,
 a bird's-eye view every few days to show progress, and zombie days in between.
-Long-form 16:9, docu edit (one still per sentence, hard cuts, no captions, cream info cards, black DAY cards). About 8.5 minutes.
+Long-form 16:9, docu edit (one still per sentence, hard cuts, no captions, cream info cards, black DAY cards). About 9.5 minutes. Steff has a wife (Claire) and two kids (Noah 5, Ivy 3) on the farm: every upgrade is to keep them alive.
 Narrator Onyx dramatic, second person, present tense, a survival fact with a number in most days.
 
 **The turn (one sentence):** the watcher who has been stealing hens and cutting your alarm lines is a starving boy,
@@ -31,7 +31,7 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 | 28 | **Big attack:** 100+ hit the wall on every side; the wall holds; 2 bullets left. The herd was drawn by someone running through the woods | Count card |
 | 30 | **Cliffhanger:** the boy at the gate with bolt cutters (pays off Day 3) and his mother, arm in a soaked bandage ("barbed wire"); a second herd a mile behind them | |
 
-**Vote:** OPEN THE GATE (let in whatever is under that bandage) / KEEP IT SHUT (watch a boy die at your wall).
+**Vote:** OPEN THE GATE (whatever is under that bandage is inside the wall with your children) / KEEP IT SHUT (your son watches a boy die at your gate).
 
 ## Running threads
 - **The watcher:** Day 3 cut chain, Day 7-8 hens 12 → 11 → 10 with the coop latched from outside, Day 15 cut alarm line + small
@@ -43,6 +43,9 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 - **You (Steff):** farmer, darker docu look: stubble, tired eyes, flannel, blue cap; dirtier and thinner each week.
 - **The boy (about 12):** bone thin, sneakers, bolt cutters. One line at the end ("boy" voice, picked at the shots gate).
 - **His mother:** arm bandaged, can barely stand. No lines.
+- **Claire (wife):** practical and steady; runs the garden, guards the house with the rifle on Day 6, holds the light on Day 11, hushes Ivy while the herd passes on Day 20, takes the kids to the cellar in attacks.
+- **Noah (5):** digs in the garden, drinks from the first bucket, asks if the boy is a bad guy, and on Day 30 says "He's just a kid."
+- **Ivy (3):** counts the hens every evening, which is how the missing hens are noticed; cries on the herd night.
 - Nine cows, twelve hens.
 
 ## Sets (same-room reuse in Grok)
