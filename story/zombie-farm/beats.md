@@ -18,7 +18,7 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 | 5 | **Zombie day:** 4 come out of the woods at the saw (9 bullets left). **Bird's-eye #1** | |
 | 6 | Scavenging in town: gun shop stripped, crossbow found, feed/fuel/fishing line | Crossbow: 300 ft/s, silent, reusable bolts |
 | 8 | Alarm traps: cans on fishing line round the treeline. A hen goes missing again | |
-| 10 | **Bird's-eye #2**: half the wall. Wall chart: behind schedule | |
+| 10 | **Bird's-eye #2**: a third of the wall (300 of 900 logs). Wall chart: behind schedule | |
 | 11 | **Zombie night:** 12 at the unfinished gap; crossbow + 2 bullets; a cow lost (7 bullets left) | Count card |
 | 13 | Power: 4 solar panels from the school roof; freezer runs | 1 panel ≈ 1 kWh a day, enough for a freezer |
 | 15 | Alarm line cut with a knife, small sneaker print: someone is watching | |

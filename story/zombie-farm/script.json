@@ -7,7 +7,7 @@
   "OPEN THE GATE",
   "KEEP IT SHUT"
  ],
- "words": 1711,
+ "words": 1714,
  "lines": [
   {
    "id": "L001",
@@ -349,15 +349,15 @@
   {
    "id": "L056",
    "shot": "aerial_d10",
-   "say": "Day ten. Half the wall is standing.",
-   "caption": "Day ten. Half the wall is standing.",
+   "say": "Day ten. A third of the wall is standing.",
+   "caption": "Day ten. A third of the wall is standing.",
    "day": "DAY 10"
   },
   {
    "id": "L057",
    "shot": "card_wallchart",
-   "say": "You're behind. Even with two of you, it's forty logs a day, and your hands bleed through the gloves.",
-   "caption": "You're behind. Even with two of you, it's forty logs a day, and your hands bleed through the gloves."
+   "say": "You're behind. The attack and the trip to town cost you two days, and your hands bleed through the gloves.",
+   "caption": "You're behind. The attack and the trip to town cost you two days, and your hands bleed through the gloves."
   },
   {
    "id": "L058",

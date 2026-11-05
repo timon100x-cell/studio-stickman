@@ -36,5 +36,11 @@
     "speed": 1.0,
     "fx": "asetrate=24000*1.12,aresample=24000,atempo=0.893",
     "note": "little girl at the door (first-hour test): af_bella pitched up 1.12, same as the Broadcast girl without the radio filter"
+  },
+  "boy": {
+    "voice": "af_bella",
+    "speed": 1.0,
+    "fx": "asetrate=24000*0.96,aresample=24000,atempo=1.0417",
+    "note": "thin 12-year-old boy at the gate (zombie farm long-form): af_bella pitched slightly down; sample at the shots gate"
   }
 }

@@ -210,6 +210,13 @@ def main():
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]
 
     cuts = shot_cuts(tl, t0, t1)
+    # a shot with "bars" (bird's-eye progress views) becomes a "bars" card: its picture with the progress panel on top
+    for k, (s, shot, e) in enumerate(cuts):
+        entry = shots.get(shot) if isinstance(shot, str) else None
+        if isinstance(entry, dict) and "bars" in entry and "card" not in entry:
+            img = find_image(images, shot)
+            cuts[k] = (s, {"card": "bars", "img": str(img.resolve()) if img else "", "bars": entry["bars"],
+                           "title": entry.get("bars_title", ""), "text": shot}, e)
     # a shot is a code card if it is a card spec itself (DAY cards) or its shots.json entry has "card"
     specs = {}
     for _, shot, _ in cuts:

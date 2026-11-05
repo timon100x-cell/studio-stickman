@@ -1,7 +1,7 @@
 # Zombie Outbreak: 30 Days to Build the Ultimate Survival Farm
 
-Long-form, 16:9 docu edit. About 11 minutes (1711 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic. Family: wife Claire, Noah (5), Ivy (3); from Day 3 brother Owen and his wife Beth.
-Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE are the farm from above, the same picture each time with more built. **BOY** is a character voice.
+Long-form, 16:9 docu edit. About 11 minutes (1714 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic. Family: wife Claire, Noah (5), Ivy (3); from Day 3 brother Owen and his wife Beth.
+Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE are the farm from above, the same picture each time with more built, with DEFENSE / WATER / ENERGY / FOOD bars drawn on top. **BOY** is a character voice.
 
 - On day thirty, nothing can get onto your farm. A wall of logs. A tower. Traps in the trees.  _[BIRD'S-EYE]_
 - On day one, you have an open gate, a hunting rifle with eleven bullets, and a family to keep alive.  _[BIRD'S-EYE]_
@@ -82,8 +82,8 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 
 ## DAY 10
 
-- Day ten. Half the wall is standing.  _[BIRD'S-EYE]_
-- You're behind. Even with two of you, it's forty logs a day, and your hands bleed through the gloves.  _[CARD]_
+- Day ten. A third of the wall is standing.  _[BIRD'S-EYE]_
+- You're behind. The attack and the trip to town cost you two days, and your hands bleed through the gloves.  _[CARD]_
 
 ## DAY 11
 
@@ -179,6 +179,6 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - At the window, Noah watches the boy. Dad, he says. He's just a kid.  _[noah_window]_
 - You have two bullets, a farm that finally works, a family behind you, and your hand on the chain.  _[steff_gate_hand]_
 - Open the gate, and whatever is under that bandage is inside the wall with your children. Keep it shut, and your son watches a boy die at your gate.  _[choice_split]_
-- Do you open the gate, or keep it shut? Comment below.  _[choice_card]_
+- Do you open the gate, or keep it shut? Comment below.  _[CARD]_
 
 **Vote:** OPEN THE GATE / KEEP IT SHUT
