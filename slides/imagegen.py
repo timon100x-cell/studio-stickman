@@ -23,6 +23,9 @@ API = "https://api.x.ai/v1/images/generations"
 
 
 def prompt_for(style, shot, fmt):
+    look = shot.get("look")  # e.g. "gritty": swaps in style.json looks.<name> (style, steff, others)
+    if look:
+        style = {**style, **style["looks"][look]}
     who = style["steff_gown"] if shot.get("outfit") == "gown" else style["steff"]
     framing = "Vertical 9:16 frame." if fmt == "short" else "Wide 16:9 frame."
     return f"{framing} {style['style']} {who} {style['others']} Scene: {shot['scene']}"
@@ -59,7 +62,7 @@ def main():
         if name.startswith("_") or (want and name not in want):
             continue
         dest = out / f"{name}.jpg"
-        p = prompt_for(style, shot, a.format)
+        p = prompt_for(style, {"look": shots["_look"], **shot} if shots.get("_look") else shot, a.format)
         if a.dry_run:
             print(f"--- {name}\n{p}\n")
             continue

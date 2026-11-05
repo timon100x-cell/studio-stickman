@@ -4,5 +4,16 @@
  "steff": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin black stick arms and legs, white mitten hands. Same character in every image.",
  "steff_gown": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair, no hat, a light-blue hospital gown with a small cross pattern, thin black stick legs with a white bandage on the left shin, white mitten hands. Same character in every image.",
  "others": "Other people use the same cartoon style: round white heads, bold outlines, stick limbs, simple clothes. Villains can be dark silhouettes.",
- "sizes": {"short": "1080x1920 (9:16 vertical)", "long": "1920x1080 (16:9)"}
+ "sizes": {
+  "short": "1080x1920 (9:16 vertical)",
+  "long": "1920x1080 (16:9)"
+ },
+ "looks": {
+  "gritty": {
+   "_about": "timon's pick 2026-11-05 for the long-form test Shorts: matches /mnt/project-files/style-2d/style-reference-gritty-day1-day10.png",
+   "style": "Gritty horror comic illustration, hand-inked bold black outlines with scratchy ink hatching, dirty textured painted backgrounds full of grime, cracks, debris and stains, moody dramatic lighting (deep red emergency light, cold purple night, harsh flashlight beams), high contrast, cinematic composition, character large in frame, one clear action. No text, no letters, no captions, no logos, no watermark.",
+   "steff": "Steff: a cartoon man with a big round off-white head, huge round frightened eyes with small black pupils, raised worried eyebrows, an expressive mouth, light stubble dots on his cheeks, sweat drops, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin stick-like legs, white cartoon hands. Same character in every image.",
+   "others": "Other people are drawn in the same inked horror-comic style with round heads and big expressive eyes. Infected people have grey-green blotchy skin, torn dirty clothes and blank white eyes, shown without gore."
+  }
+ }
 }

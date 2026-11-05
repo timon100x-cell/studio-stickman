@@ -22,7 +22,8 @@ MAGIC = {b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"RIFF": ".webp"}
 
 def shot_list(ep):
     shots = json.loads((ep / "shots.json").read_text())
-    return [(k, v) for k, v in shots.items() if not k.startswith("_")]
+    look = shots.get("_look")  # one look for the whole episode, e.g. "gritty"
+    return [(k, {"look": look, **v} if look else v) for k, v in shots.items() if not k.startswith("_")]
 
 
 def main():

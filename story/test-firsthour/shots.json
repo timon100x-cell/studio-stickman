@@ -1,16 +1,43 @@
 {
  "_about": "Zombie Outbreak: The First Hour (test Short). One image per shot, in script order. Setting: Steff's small third-floor city apartment at dusk. Infected people: same cartoon style, grey-green skin, torn clothes, blank white eyes, no gore.",
- "clock_0000": {"scene": "Steff stands in his small city apartment living room at dusk, staring wide-eyed at a big digital wall clock showing 00:00 in glowing red numbers; through the window behind him the city skyline has orange smoke rising and a helicopter in the sky."},
- "phone_alert": {"scene": "Close-up of Steff holding his phone up to his face in both mitten hands, the phone screen glowing bright red with a big warning triangle, red light on his shocked face, his apartment kitchen behind him."},
- "car_alarms": {"scene": "View down from a third-floor apartment window onto a city street at dusk: parked cars with flashing orange hazard lights, one car crashed into a lamp post, small cartoon people running in every direction, smoke in the distance."},
- "bathtub": {"scene": "Steff in a small bright bathroom, kneeling by a white bathtub that is half full, turning the tap on full with water gushing out, a determined look on his face, a few plastic bottles already filled lined up on the floor."},
- "tap_dies": {"scene": "Close-up of a chrome bathroom tap with only a last drip falling from it into a full bathtub of water, Steff's face in the background looking relieved and worried at the same time."},
- "stairwell": {"scene": "Inside a dim apartment building stairwell, seen from a door's peephole angle: a panicked cartoon man running down the stairs, and behind him a grey-green infected person in torn clothes scrambling after him on all fours, flickering yellow ceiling light."},
- "fridge_door": {"scene": "Steff straining with all his weight to drag a tall white refrigerator across the kitchen floor toward his apartment's front door, scrape marks on the floor, chain lock on the door, sweat drops flying."},
- "soft_knock": {"scene": "Steff frozen with his back pressed against the fridge that blocks his front door, eyes huge, one mitten hand over his mouth, looking toward the door, a small shadow visible in the gap under the door, warm hallway light leaking in."},
- "peephole": {"scene": "Fisheye peephole view of an apartment hallway: a little cartoon girl with pigtails and a yellow raincoat standing alone, hugging a brown teddy bear, looking up at the door with teary eyes, a red stain on her sleeve, dim flickering hallway lights."},
- "arm_close": {"scene": "Close-up through the peephole circle of the little girl's arm holding the teddy bear, a torn yellow sleeve with a small red scratch mark, the girl's worried face half visible, deliberately unclear whether it is a bite or a cut."},
- "hall_mom": {"scene": "Fisheye peephole view of the long apartment hallway: the little girl with the teddy bear in front, and far behind her at the end of the hall a grey-green infected woman in a torn dress slowly standing up from the floor, blank white eyes, her head tilted, the girl not noticing."},
- "clock_0024": {"scene": "Steff's apartment in deep shadow, the big digital wall clock now showing 00:24 in glowing red, Steff a dark silhouette by the blocked door with his hand reaching toward the door handle, hesitating."},
- "choice": {"scene": "Split moment: Steff with his mitten hand on the door's chain lock, looking back over his shoulder straight at the viewer with an anxious face, the door slightly lit by hallway light through the peephole, red clock glow on the wall."}
+ "_look": "gritty",
+ "clock_0000": {
+  "scene": "Steff stands in his cluttered small city apartment at dusk, staring wide-eyed at a big digital wall clock glowing red; through the grimy window behind him the city skyline burns with orange smoke and a helicopter searchlight."
+ },
+ "phone_alert": {
+  "scene": "Close-up of Steff holding his phone up to his face in both mitten hands, the phone screen glowing bright red with a big warning triangle, red light on his shocked face, his apartment kitchen behind him."
+ },
+ "car_alarms": {
+  "scene": "View down from a third-floor apartment window onto a city street at dusk: parked cars with flashing orange hazard lights, one car crashed into a lamp post, small cartoon people running in every direction, smoke in the distance."
+ },
+ "bathtub": {
+  "scene": "Steff in a small grimy bathroom with cracked tiles, kneeling by an old bathtub that is half full, turning the tap on full with water gushing out, sweat on his face, a few filled plastic bottles lined up on the dirty floor, flickering bare bulb."
+ },
+ "tap_dies": {
+  "scene": "Close-up of a chrome bathroom tap with only a last drip falling from it into a full bathtub of water, Steff's face in the background looking relieved and worried at the same time."
+ },
+ "stairwell": {
+  "scene": "Inside a dim apartment building stairwell, seen from a door's peephole angle: a panicked cartoon man running down the stairs, and behind him a grey-green infected person in torn clothes scrambling after him on all fours, flickering yellow ceiling light."
+ },
+ "fridge_door": {
+  "scene": "Steff straining with all his weight to drag a tall white refrigerator across the kitchen floor toward his apartment's front door, scrape marks on the floor, chain lock on the door, sweat drops flying."
+ },
+ "soft_knock": {
+  "scene": "Steff frozen with his back pressed against the fridge that blocks his front door, eyes huge, one mitten hand over his mouth, looking toward the door, a small shadow visible in the gap under the door, warm hallway light leaking in."
+ },
+ "peephole": {
+  "scene": "Fisheye peephole view of an apartment hallway: a little cartoon girl with pigtails and a yellow raincoat standing alone, hugging a brown teddy bear, looking up at the door with teary eyes, a red stain on her sleeve, dim flickering hallway lights."
+ },
+ "arm_close": {
+  "scene": "Close-up through the peephole circle of the little girl's arm holding the teddy bear, a torn yellow sleeve with a small red scratch mark, the girl's worried face half visible, deliberately unclear whether it is a bite or a cut."
+ },
+ "hall_mom": {
+  "scene": "Fisheye peephole view of the long apartment hallway: the little girl with the teddy bear in front, and far behind her at the end of the hall a grey-green infected woman in a torn dress slowly standing up from the floor, blank white eyes, her head tilted, the girl not noticing."
+ },
+ "clock_0024": {
+  "scene": "Steff's apartment in deep shadow, the big digital wall clock now showing 00:24 in glowing red, Steff a dark silhouette by the blocked door with his hand reaching toward the door handle, hesitating."
+ },
+ "choice": {
+  "scene": "Split moment: Steff with his mitten hand on the door's chain lock, looking back over his shoulder straight at the viewer with an anxious face, the door slightly lit by hallway light through the peephole, red clock glow on the wall."
+ }
 }
