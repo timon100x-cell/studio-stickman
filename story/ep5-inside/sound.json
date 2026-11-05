@@ -2,7 +2,7 @@
  "_doc": "Sound design for THE LAST TRAIN Part 5 (GO INSIDE: The Night She Left). Street recap: night wind + heels; inside: knocking stops at the lock, then a quiet kitchen (wall clock ticking, old radio). Reuses the Part 1-4 library plus door/lock/clock/radio sounds.",
  "music": {
   "file": "music/fright_night",
-  "gain_db": -7,
+  "gain_db": -6.5,
   "fade_in": 1.5,
   "fade_out": 2.0,
   "duck_db": 3,
