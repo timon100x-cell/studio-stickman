@@ -1,0 +1,133 @@
+{
+ "title": "THEY'RE CHECKING EVERY HOUSE: 30 DAYS IN MY ATTIC",
+ "episode": 1,
+ "format": "short: vertical test clip for a long-form idea",
+ "narrator": "Onyx dramatic",
+ "voice": "am_onyx",
+ "speed": 1.1,
+ "choice": [
+  "WRITE BACK",
+  "STAY HIDDEN"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "street_search",
+   "say": "Every morning at six, the soldiers search one more house on your street. Tomorrow, it's yours.",
+   "caption": "Every morning at six, the soldiers search one more house on your street. Tomorrow, it's yours.",
+   "keys": [
+    "six",
+    "yours"
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "no_flags",
+   "say": "The power died ten days ago. Then the tanks came. No flags on their uniforms. No words you understand.",
+   "caption": "The power died ten days ago. Then the tanks came. No flags on their uniforms. No words you understand.",
+   "keys": [
+    "flags"
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "fridge_note",
+   "say": "Your girlfriend Rose is gone. Her note is still on the fridge: Hide. I'll find you.",
+   "caption": "Your girlfriend Rose is gone. Her note is still on the fridge: Hide. I'll find you.",
+   "keys": [
+    "Hide"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "attic_prep",
+   "say": "So you hide. Attic hatch, ladder pulled up behind you, four bottles of water, one bucket.",
+   "caption": "So you hide. Attic hatch, ladder pulled up behind you, four bottles of water, one bucket.",
+   "keys": [
+    "hide"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "boots_stairs",
+   "say": "At six, boots on the stairs. Doors. Drawers. Someone laughs in your kitchen.",
+   "caption": "At six, boots on the stairs. Doors. Drawers. Someone laughs in your kitchen.",
+   "keys": [
+    "laughs"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "beam_hand",
+   "say": "A flashlight beam comes up through a crack in the boards. It stops on your hand.",
+   "caption": "A flashlight beam comes up through a crack in the boards. It stops on your hand.",
+   "keys": [
+    "hand"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "no_breath",
+   "say": "You don't breathe.",
+   "caption": "You don't breathe.",
+   "keys": [
+    "breathe"
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "boots_stop",
+   "say": "The boots stop right under the hatch. Then they walk away.",
+   "caption": "The boots stop right under the hatch. Then they walk away.",
+   "keys": [
+    "away"
+   ]
+  },
+  {
+   "id": "L09",
+   "shot": "move_in",
+   "say": "But they don't leave. Three soldiers move into your house. One of them sleeps in your bed.",
+   "caption": "But they don't leave. Three soldiers move into your house. One of them sleeps in your bed.",
+   "keys": [
+    "bed"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "note_crack",
+   "say": "That night, a folded note slides up through the crack. Written in English.",
+   "caption": "That night, a folded note slides up through the crack. Written in English.",
+   "keys": [
+    "English"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "note_text",
+   "say": "It says: I know you are up there. I know where Rose is.",
+   "caption": "It says: I know you are up there. I know where Rose is.",
+   "keys": [
+    "Rose"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "day1_card",
+   "say": "Day one. Twenty-nine to go.",
+   "caption": "Day one. Twenty-nine to go.",
+   "keys": [
+    "one"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "choice",
+   "say": "Do you write back, or stay hidden? Comment below. Follow for day 2.",
+   "caption": "Do you write back, or stay hidden? Comment below. Follow for day 2.",
+   "keys": [
+    "write",
+    "hidden"
+   ]
+  }
+ ]
+}

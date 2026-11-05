@@ -1,0 +1,145 @@
+{
+ "title": "NUCLEAR WINTER: 30 DAYS IN MY NEIGHBOUR'S BUNKER",
+ "episode": 1,
+ "format": "short: vertical test clip for a long-form idea",
+ "narrator": "Onyx dramatic",
+ "voice": "am_onyx",
+ "speed": 1.1,
+ "choice": [
+  "OPEN IT",
+  "KEEP THE PROMISE"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "hatch_sirens",
+   "say": "The sirens give you eleven minutes. The only bunker on your street belongs to the man who hates you.",
+   "caption": "The sirens give you eleven minutes. The only bunker on your street belongs to the man who hates you.",
+   "keys": [
+    "eleven",
+    "hates"
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "hale_fence",
+   "say": "Mister Hale. Two years ago you backed your truck through his fence. He never said a word to you again.",
+   "caption": "Mister Hale. Two years ago you backed your truck through his fence. He never said a word to you again.",
+   "keys": [
+    "fence"
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "bang_hatch",
+   "say": "You run across his lawn and bang on the steel hatch. Nothing.",
+   "caption": "You run across his lawn and bang on the steel hatch. Nothing.",
+   "keys": [
+    "nothing"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "white_sky",
+   "say": "Behind you, the sky in the east goes white. No sound yet. The sound comes later.",
+   "caption": "Behind you, the sky in the east goes white. No sound yet. The sound comes later.",
+   "keys": [
+    "white",
+    "later"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "shotgun_crack",
+   "say": "The hatch opens a crack. A shotgun barrel. Then his eyes.",
+   "caption": "The hatch opens a crack. A shotgun barrel. Then his eyes.",
+   "keys": [
+    "eyes"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "hale_rule",
+   "who": "hale",
+   "say": "One rule. You never touch the second door.",
+   "caption": "One rule. You never touch the second door.",
+   "keys": [
+    "second"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "steff_nods",
+   "say": "You nod. Right now you'd promise him anything.",
+   "caption": "You nod. Right now you'd promise him anything.",
+   "keys": [
+    "anything"
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "hatch_slam",
+   "say": "The hatch slams. The ground shakes. Dust rains from the ceiling.",
+   "caption": "The hatch slams. The ground shakes. Dust rains from the ceiling.",
+   "keys": [
+    "shakes"
+   ]
+  },
+  {
+   "id": "L09",
+   "shot": "cans_count",
+   "say": "Hale counts the cans out loud. Sixty days of food. Packed for two people.",
+   "caption": "Hale counts the cans out loud. Sixty days of food. Packed for two people.",
+   "keys": [
+    "two"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "photo_wall",
+   "say": "But Hale has lived alone for nine years. Everyone on the street knows it.",
+   "caption": "But Hale has lived alone for nine years. Everyone on the street knows it.",
+   "keys": [
+    "alone"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "second_door",
+   "say": "That night you hear it. Three slow knocks. From behind the second door.",
+   "caption": "That night you hear it. Three slow knocks. From behind the second door.",
+   "keys": [
+    "three",
+    "second"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "radio_up",
+   "say": "Hale doesn't look up. He just turns the radio louder.",
+   "caption": "Hale doesn't look up. He just turns the radio louder.",
+   "keys": [
+    "louder"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "day1_card",
+   "say": "Day one. Twenty-nine to go.",
+   "caption": "Day one. Twenty-nine to go.",
+   "keys": [
+    "one"
+   ]
+  },
+  {
+   "id": "L14",
+   "shot": "choice",
+   "say": "Do you open the second door, or keep your promise? Comment below. Follow for day 2.",
+   "caption": "Do you open the second door, or keep your promise? Comment below. Follow for day 2.",
+   "keys": [
+    "open",
+    "promise"
+   ]
+  }
+ ]
+}
