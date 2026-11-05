@@ -32,8 +32,9 @@
     "note": "Nina, teenage ride operator (Ferris wheel test). Voice to be sampled at the shots gate."
   },
   "girl": {
-    "voice": "af_emma",
+    "voice": "af_bella",
     "speed": 1.0,
-    "note": "little girl at the door (first-hour test). Voice to be sampled at the shots gate."
+    "fx": "asetrate=24000*1.12,aresample=24000,atempo=0.893",
+    "note": "little girl at the door (first-hour test): af_bella pitched up 1.12, same as the Broadcast girl without the radio filter"
   }
 }
