@@ -194,7 +194,7 @@
   "scene": "Steff with his back against the huge tractor wheel, pitchfork in his hands, one infected stickman lunging around the wheel at him. Close, dramatic, no gore."
  },
  "aerial_d5": {
-  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day five: the gate is closed with a chain, a planted vegetable garden behind the house, a SHORT stretch of new vertical-log wall next to the gate (about one tenth of a circle), a pile of cut logs and a green tractor at the forest edge, a few stumps. Cows now in the barn paddock.",
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day five: the gate is closed with a chain, a planted vegetable garden behind the house, a SHORT stretch of new palisade wall next to the gate (about one tenth of a circle), a pile of cut logs and a green tractor at the forest edge, a few stumps. Cows now in the barn paddock. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
   "same_as": "aerial_d1",
   "bars_title": "DAY 5",
   "bars": [
@@ -261,7 +261,7 @@
   "scene": "The chicken coop at dusk: the coop door shut with its outside latch closed; clean straw, no feathers, no blood. Steff crouches, examining the latch with a flashlight."
  },
  "aerial_d10": {
-  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day ten: the vertical-log wall now runs ONE THIRD of the way around the house, barn, well and garden, with a wide gap still open; a line of tiny tin cans on string runs through the edge of the forest; the pickup truck in the yard.",
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day ten: the palisade wall now runs ONE THIRD of the way around the house, barn, well and garden, with a wide gap still open; a line of tiny tin cans on string runs through the edge of the forest; the pickup truck in the yard. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
   "same_as": "aerial_d5",
   "bars_title": "DAY 10",
   "bars": [
@@ -318,10 +318,10 @@
   "scene": "Night, wide view of the forest edge: the whole line of tin cans jerking and swinging, many shapes in the trees."
  },
  "gap_wall": {
-  "scene": "Night: the unfinished log wall with a wide gap, infected stickmen shambling out of the forest toward the gap. Seen from inside the farmyard."
+  "scene": "Night: the unfinished palisade wall with a wide gap, infected stickmen shambling out of the forest toward the gap. Seen from inside the farmyard. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "crossbow_night": {
-  "scene": "Night at the gap in the log wall: Steff aims the crossbow out into the dark; behind him Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) holds a flashlight with both hands, its beam lighting grey-green faces."
+  "scene": "Night at the gap in the palisade wall: Steff aims the crossbow out into the dark; behind him Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) holds a flashlight with both hands, its beam lighting grey-green faces. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "card_count11": {
   "card": "count",
@@ -334,7 +334,7 @@
   ]
  },
  "fight_gap": {
-  "scene": "Night, the gap in the log wall: Steff with the crossbow and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) with an axe, side by side, holding back infected stickmen. Dramatic flashlight light, no gore."
+  "scene": "Night, the gap in the palisade wall: Steff with the crossbow and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) with an axe, side by side, holding back infected stickmen. Dramatic flashlight light, no gore. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "dead_cow": {
   "scene": "Dawn, the muddy farmyard by the barn: one black-and-white cow lying still in the mud, Steff standing over it, exhausted. Mist."
@@ -382,7 +382,7 @@
   "scene": "Over-the-shoulder from the silo lookout: Steff with binoculars looking out over miles of hills, forest and a far highway under a big sky."
  },
  "aerial_d19": {
-  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day nineteen: the vertical-log wall is now a COMPLETE closed circle around the house, barn, well, garden and coop; a wooden lookout platform on top of the silo; four solar panels on the barn roof; tin-can lines in the forest.",
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day nineteen: the palisade wall is now a COMPLETE closed circle around the house, barn, well, garden and coop; a wooden lookout platform on top of the silo; four solar panels on the barn roof; tin-can lines in the forest. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
   "same_as": "aerial_d10",
   "bars_title": "DAY 19",
   "bars": [
@@ -405,7 +405,7 @@
   ]
  },
  "steff_wall_hand": {
-  "scene": "Inside the finished log wall, golden evening light: Steff walks along it, one hand trailing over the logs."
+  "scene": "Inside the finished palisade wall, golden evening light: Steff walks along it, one hand trailing over the tree trunks. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "highway_herd": {
   "scene": "View from the silo lookout at dusk: on a far highway, a huge slow herd of infected stickmen walking in one direction, filling the road."
@@ -462,7 +462,7 @@
   "same_as": "living_room_beds"
  },
  "cabin_build": {
-  "scene": "Inside the log wall next to the red barn: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) build a small log cabin from leftover logs, the walls half up."
+  "scene": "Inside the palisade wall next to the red barn: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) build a small log cabin from leftover logs, the walls half up. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "card_cabin": {
   "card": "fact",
@@ -489,7 +489,7 @@
   "scene": "The full green vegetable garden: Steff pulls a small red radish from the soil; Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) next to him eating radishes, Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) holding a bunch."
  },
  "aerial_d27": {
-  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day twenty-seven: the complete log wall, the silo lookout, solar panels, PLUS a new small log cabin next to the barn inside the wall, six blue rain barrels along the barn, and a lush green vegetable garden.",
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day twenty-seven: the complete palisade wall, the silo lookout, solar panels, PLUS a new small log cabin next to the barn inside the wall, six blue rain barrels along the barn, and a lush green vegetable garden. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
   "same_as": "aerial_d19",
   "bars_title": "DAY 27",
   "bars": [
@@ -512,7 +512,7 @@
   ]
  },
  "aerial_d30": {
-  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day thirty at dawn: the same finished fortified farm (complete log wall, silo lookout, solar panels, cabin, blue rain barrels, green garden), cool early morning light and a little mist in the forest.",
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day thirty at dawn: the same finished fortified farm (complete palisade wall, silo lookout, solar panels, cabin, blue rain barrels, green garden), cool early morning light and a little mist in the forest. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
   "same_as": "aerial_d27",
   "bars_title": "DAY 30",
   "bars": [
@@ -538,7 +538,7 @@
   "scene": "Night: the whole forest edge, every line of tin cans shaking at once, countless shapes in the trees."
  },
  "tower_night": {
-  "scene": "Night, from the silo lookout: the huge herd of infected stickmen pouring out of the forest toward the log wall, moonlit."
+  "scene": "Night, from the silo lookout: the huge herd of infected stickmen pouring out of the forest toward the palisade wall, moonlit. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "card_count28": {
   "card": "count",
@@ -558,13 +558,13 @@
   "scene": "A stone farmhouse cellar lit by a lantern: Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) and Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) hold Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) and Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) at the bottom of the steps, the cellar door shut above them."
  },
  "wall_hands": {
-  "scene": "Night, inside the log wall: grey-green hands pushing through the gaps between the logs, the logs bending inward."
+  "scene": "Night, inside the palisade wall: grey-green hands pushing through the gaps between the tree trunks, the tree trunks bending inward. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "crossbow_tower": {
   "scene": "Night, the silo lookout: Steff shooting the crossbow downward, Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) beside him handing him bolts, the herd below."
  },
  "wall_holds": {
-  "scene": "Dawn: the log wall still standing, scratched and dented, mist, silence. Steff and Owen asleep against the silo railing."
+  "scene": "Dawn: the palisade wall still standing, scratched and dented, mist, silence. Steff and Owen asleep against the silo railing. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
  },
  "steff_count_bullets": {
   "scene": "Close-up of Steff's open white hand holding just two bullets, the rifle beside him."
