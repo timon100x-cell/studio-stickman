@@ -6,18 +6,18 @@
  "voice": "am_onyx",
  "speed": 1.2,
  "choice": [
-  "GET ON",
-  "STAY HOME"
+  "STOP HER",
+  "LET HER GO"
  ],
  "lines": [
   {
    "id": "L01",
-   "shot": "locked_door",
+   "shot": "mother_kitchen",
    "clock": "12:25",
-   "say": "You locked your dead mother out of your house.",
+   "say": "You locked your dead mother out. Now she's in your kitchen.",
    "keys": [
-    "locked",
-    "mother"
+    "mother",
+    "kitchen"
    ],
    "gap": 0.35
   },
@@ -104,65 +104,67 @@
   },
   {
    "id": "L09",
-   "shot": "train_backyard",
+   "shot": "old_kitchen",
    "clock": "12:26",
-   "say": "The light is coming from the train, parked in your backyard.",
+   "say": "The wallpaper is yellow, like when you were six.",
    "keys": [
-    "train",
-    "backyard"
+    "yellow",
+    "six"
    ],
    "gap": 0.4
   },
   {
    "id": "L10",
-   "shot": "her_window",
+   "shot": "radio_date",
    "clock": "12:26",
-   "say": "In the window seat sits your mother. She never got off.",
+   "say": "The radio gives the date: the night she died.",
    "keys": [
-    "mother",
-    "never"
+    "radio",
+    "died"
    ],
-   "gap": 0.4
+   "gap": 0.5
   },
   {
    "id": "L11",
-   "shot": "who_knocked",
+   "shot": "boy_table",
    "clock": "12:26",
-   "say": "So who was knocking?",
+   "say": "A little boy sits at the table, drawing a train. It's you.",
    "keys": [
-    "knocking"
+    "train",
+    "you"
    ],
-   "gap": 0.55
+   "gap": 0.45
   },
   {
    "id": "L12",
-   "shot": "fridge_photo",
-   "clock": "12:27",
-   "say": "The photo on your fridge: you and her, age six.",
+   "shot": "mother_coat",
+   "clock": "12:26",
+   "say": "Your mother is putting her coat on.",
    "keys": [
-    "photo",
-    "six"
+    "mother",
+    "coat"
    ],
    "gap": 0.35
   },
   {
    "id": "L13",
-   "shot": "photo_seats",
+   "shot": "ticket",
    "clock": "12:27",
-   "say": "Now you notice the seats. It was taken on this train.",
+   "say": "She picks up a ticket. Last train, tonight.",
    "keys": [
-    "seats",
-    "train"
+    "ticket",
+    "tonight"
    ],
    "gap": 0.4
   },
   {
    "id": "L14",
-   "shot": "photo_date",
+   "shot": "ticket_name",
    "clock": "12:27",
-   "say": "The night she died.",
+   "say": "The ticket has your name on it.",
    "keys": [
-    "died"
+    "your",
+    "name"
    ],
    "gap": 0.5
   },
@@ -170,61 +172,61 @@
    "id": "L15",
    "shot": "took_place",
    "clock": "12:27",
-   "say": "She took your place once before. Tonight, she did it again.",
+   "say": "This is the night she took your place.",
    "keys": [
-    "once",
-    "again"
+    "night",
+    "place"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L16",
+   "shot": "she_sees",
+   "clock": "12:27",
+   "say": "She kisses the boy, then looks right at you.",
+   "keys": [
+    "kisses",
+    "you"
    ],
    "gap": 0.45
   },
   {
-   "id": "L16",
-   "shot": "inspector_pen",
-   "clock": "12:28",
-   "say": "The inspector steps off, pen over her name, pointing at you.",
-   "keys": [
-    "pen",
-    "you"
-   ],
-   "gap": 0.4
-  },
-  {
    "id": "L17",
-   "shot": "intercom_last",
-   "clock": "12:28",
-   "say": "Last call. We leave with one of you.",
+   "shot": "clock",
+   "clock": "12:27",
+   "say": "The clock says eleven forty-seven. Her train leaves at midnight.",
    "keys": [
-    "call",
-    "one"
+    "clock",
+    "midnight"
    ],
    "gap": 0.45,
-   "ticker": "LAST CALL. WE LEAVE WITH ONE OF YOU."
+   "caption": "The clock says 11:47. Her train leaves at midnight."
   },
   {
    "id": "L18",
    "shot": "stakes",
-   "clock": "12:28",
-   "say": "If you get on, she goes free, but you never get off. If you stay, she rides forever.",
+   "clock": "12:27",
+   "say": "If you stop her, she lives, and the train takes you. If you let her go, you lose her twice.",
    "keys": [
-    "free",
-    "forever"
+    "takes",
+    "twice"
    ],
    "gap": 0.5
   },
   {
    "id": "L19",
    "shot": "choice",
-   "clock": "12:28",
-   "say": "Do you get back on the train?",
+   "clock": "12:27",
+   "say": "Do you stop her?",
    "keys": [
-    "back"
+    "stop"
    ],
    "gap": 0.5
   },
   {
    "id": "L20",
    "shot": "endcard",
-   "clock": "12:28",
+   "clock": "12:27",
    "say": "Comment below. Follow for part six. The final part.",
    "keys": [
     "comment",
