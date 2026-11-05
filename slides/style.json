@@ -14,6 +14,12 @@
    "style": "Gritty horror comic illustration, hand-inked bold black outlines with scratchy ink hatching, dirty textured painted backgrounds full of grime, cracks, debris and stains, moody dramatic lighting (deep red emergency light, cold purple night, harsh flashlight beams), high contrast, cinematic composition, character large in frame, one clear action. No text, no letters, no captions, no logos, no watermark.",
    "steff": "Steff: a cartoon man with a big round off-white head, huge round frightened eyes with small black pupils, raised worried eyebrows, an expressive mouth, light stubble dots on his cheeks, sweat drops, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin stick-like legs, white cartoon hands. Same character in every image.",
    "others": "Other people are drawn in the same inked horror-comic style with round heads and big expressive eyes. Infected people have grey-green blotchy skin, torn dirty clothes and blank white eyes, shown without gore."
+  },
+  "ricks_bg": {
+   "_about": "timon 2026-11-05: Ricks Clips look, but the owner makes EMPTY backgrounds in Grok and Steff/Hale are drawn and animated by code on top (slides puppet layer).",
+   "style": "Background plate for a cartoon. Bright, detailed, colourful 3D video-game style environment (stylised game-engine render, chunky shapes, saturated light, soft shadows, rich textures). EMPTY SCENE: no people, no characters, no animals, no hands. Keep the lower-middle third of the frame clear and open as a stage (floor or ground visible), camera at chest height. No text, no letters, no captions, no logos, no watermark.",
+   "steff": "",
+   "others": ""
   }
  }
 }

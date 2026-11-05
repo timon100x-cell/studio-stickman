@@ -13,8 +13,8 @@
   {
    "id": "L01",
    "shot": "clock_0000",
-   "say": "When the outbreak starts, you get one hour. What you do in that hour decides if you live.",
-   "caption": "When the outbreak starts, you get one hour. What you do in that hour decides if you live.",
+   "say": "When the outbreak starts, you get one hour. It's eleven forty-seven. What you do next decides if you live.",
+   "caption": "When the outbreak starts, you get one hour. It's eleven forty-seven. What you do next decides if you live.",
    "keys": [
     "hour",
     "live"
@@ -115,10 +115,10 @@
   {
    "id": "L12",
    "shot": "hall_mom",
-   "say": "Then, at the end of the hall, behind her, her mom stands up.",
-   "caption": "Then, at the end of the hall, behind her, her mom stands up.",
+   "say": "Then, at the end of the hall, behind her, her mom starts crawling toward her.",
+   "caption": "Then, at the end of the hall, behind her, her mom starts crawling toward her.",
    "keys": [
-    "stands"
+    "crawling"
    ]
   },
   {
