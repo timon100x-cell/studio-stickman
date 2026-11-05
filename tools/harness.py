@@ -207,9 +207,9 @@ def check_script(rep, script_path, film, cast_path):
     if s.get("episode", 1) == 1:
         rep.check(A, "first line starts 'Imagine you'", [] if first.startswith("imagine you") else [first], warn=True)
     else:  # Day 2+ opens on yesterday's vote result ("You stayed by the fire.")
-        rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if first.startswith("you ") else [first], warn=True)
+        rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if re.match(r"(you|your|you're) ", first) else [first], warn=True)
     end = lines[-1].get("say", "")
-    rep.check(A, "end card ritual 'Comment below. Follow for day N.'", [] if re.match(r"Comment below\. Follow for day \w+\.", end) else [end], warn=True)
+    rep.check(A, "end card ritual 'Comment below. Follow for day/part N.'", [] if re.match(r"Comment below\. Follow for (day|part) \w+\.", end) else [end], warn=True)
     return s
 
 
@@ -329,6 +329,12 @@ def full(rep, ep, film, clip, skip_voice=False):
     if not (ROOT / "models/kokoro-v1.0.onnx").exists():
         rep.fail(A, "voice models present", "no models/kokoro-v1.0.onnx (see README Run)")
         return
+    narr = json.loads((ROOT / "story/cast.json").read_text()).get("narrator", {})
+    if narr.get("engine") == "chatterbox":
+        miss = [p for p in (".venv-cb/bin/python", narr.get("ref", "?")) if not (ROOT / p).exists()]
+        rep.check(A, "Chatterbox narrator ready (.venv-cb + reference clip)", miss)
+        if miss:
+            return
     if skip_voice and (ROOT / "build/timeline.json").exists():
         rep.warn(A, "voice step", "skipped (--skip-voice), reusing build/timeline.json")
     else:

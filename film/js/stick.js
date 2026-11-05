@@ -51,10 +51,14 @@ export const STYLE = {
   you: { body: '#efe7d4', line: '#141418', mark: 'beanie' },
   woman: { body: '#d7d5d0', line: '#141418', mark: 'hair' },
   shadow: { body: '#3a3d46', line: '#050506', mark: 'beanie', eyeColor: '#f4f1e8' },
+  // pure black figure, no hat, no eyes: nobody can tell who it is yet
+  silhouette: { body: '#050506', line: '#050506', mark: 'none' },
   // farm-series Steff: same yellow, as a wide-brim straw hat, plus a red bandana
   farmer: { body: '#efe7d4', line: '#141418', mark: 'strawhat', bandana: true },
   // Wade, Steff's cousin (The Elk Hunt): blaze-orange hunter's cap
   wade: { body: '#e3dccb', line: '#141418', mark: 'cap' },
+  // the station attendant (The Last Train, Day 2): grey stickman in a dark peaked cap
+  attendant: { body: '#a3a5a8', line: '#141418', mark: 'cap', cap: '#262a35', bill: '#15171e' },
 };
 
 const LIMB = 0.062, OUT = 0.03;
@@ -90,7 +94,7 @@ export function drawFigure(ctx, s, p, st) {
   const sep = f ? 0.06 : 0.075;
   ctx.fillStyle = st.eyeColor || st.line;
   ctx.strokeStyle = st.eyeColor || st.line;
-  for (const dx of [-sep, sep]) {
+  for (const dx of p.eyes === 'back' ? [] : [-sep, sep]) { // 'back': seen from behind, no eyes
     if (p.eyes === 'closed') { ctx.lineWidth = 0.016; path([[ex + dx - 0.03, ey - 0.005], [ex + dx + 0.03, ey - 0.005]]); }
     else if (p.eyes === 'happy') { ctx.lineWidth = 0.018; ctx.beginPath(); ctx.arc(ex + dx, ey - 0.018, 0.028, 0.35, Math.PI - 0.35); ctx.stroke(); }
     else if (p.eyes === 'half') { // heavy-lidded: dot with a flat lid across the top
@@ -146,12 +150,12 @@ export function drawFigure(ctx, s, p, st) {
     ctx.save(); ctx.translate(hx, hy); ctx.rotate(-tilt);
     ctx.lineWidth = OUT * 1.4; ctx.strokeStyle = st.line;
     ctx.beginPath(); ctx.arc(0, 0.04, r * 1.03, 0.05, Math.PI - 0.05); ctx.closePath();
-    ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = st.cap || '#ff8c1a'; ctx.fill(); ctx.stroke();
     ctx.beginPath();
     if (f) ctx.ellipse(f * r * 1.05, 0.055, r * 0.62, 0.035, 0, 0, Math.PI * 2);
     else ctx.ellipse(0, 0.035, r * 0.95, 0.04, 0, 0, Math.PI * 2);
-    ctx.fillStyle = '#e8670c'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = '#ff8c1a'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = st.bill || '#e8670c'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r * 1.03 + 0.035, 0.022, 0, 7); ctx.fillStyle = st.cap || '#ff8c1a'; ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();

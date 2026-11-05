@@ -2,8 +2,8 @@
   "_doc": "Sound design for THE LAST TRAIN. Times are refs into build/timeline.json: {line:ID} = line start, {cut:ID} = the picture cut (line start - 0.1), {word:[ID, prefix]} = that word's start, {t:sec}, {end:true}. 'offset' shifts any ref. Files live in assets/audio/<file>.{wav,mp3,ogg,flac}; missing files are skipped with a warning.",
 
   "music": {
-    "file": "music/tension_drone",
-    "gain_db": -13,
+    "file": "music/fright_night",
+    "gain_db": -10,
     "fade_in": 1.5,
     "fade_out": 2.0,
     "duck_db": 3,
@@ -17,6 +17,7 @@
   "voice_fx": { "L05": "intercom" },
 
   "beds": [
+    { "file": "music/tension_drone", "gain_db": -24, "from": { "t": 0 }, "to": { "end": true }, "fade": 1.5 },
     { "file": "sfx/train_rumble_loop", "gain_db": -21, "from": { "t": 0 }, "to": { "cut": "L10" }, "fade": 0.3 },
     { "file": "sfx/station_ambience", "gain_db": -26, "from": { "cut": "L10" }, "to": { "cut": "L12" }, "fade": 0.2 },
     { "file": "sfx/train_rumble_loop", "gain_db": -21, "from": { "cut": "L12" }, "to": { "cut": "L23" }, "fade": 1.5 },

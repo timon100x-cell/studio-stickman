@@ -1,0 +1,260 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 3,
+ "part_label": "PART",
+ "branch": "Part 2 vote = STAY SILENT",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "TAKE IT",
+  "TEAR IT UP"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "list_mine",
+   "clock": "12:04",
+   "say": "Your name is on a list of people who never get off this train.",
+   "keys": [
+    "list",
+    "never"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L02",
+   "shot": "insp_asks",
+   "clock": "12:04",
+   "say": "The inspector holding it asks who you are.",
+   "keys": [
+    "inspector",
+    "who"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "L03",
+   "shot": "rule4",
+   "clock": "12:04",
+   "say": "But the train has rules. Rule four. Never say your name.",
+   "keys": [
+    "rules",
+    "name"
+   ],
+   "rule": [
+    4,
+    "NEVER SAY YOUR NAME"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L04",
+   "shot": "woman_says",
+   "clock": "12:04",
+   "say": "So the woman beside you said it for you.",
+   "keys": [
+    "woman",
+    "for"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L05",
+   "shot": "writing",
+   "clock": "12:05",
+   "say": "Then he started writing her name under yours.",
+   "keys": [
+    "her",
+    "name"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L06",
+   "shot": "vote_callback",
+   "clock": "12:05",
+   "say": "Most of you said stay silent. So you did.",
+   "keys": [
+    "silent"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L07",
+   "shot": "cross_out",
+   "clock": "12:05",
+   "say": "He finishes her name. And draws a red line through yours.",
+   "keys": [
+    "red",
+    "yours"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L08",
+   "shot": "swap",
+   "clock": "12:05",
+   "say": "You're off the list. She's on it.",
+   "keys": [
+    "off",
+    "on"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L09",
+   "shot": "woman_smile",
+   "clock": "12:06",
+   "say": "She isn't afraid. She's smiling.",
+   "keys": [
+    "smiling"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L10",
+   "shot": "ticket_lap",
+   "clock": "12:06",
+   "say": "He drops a ticket in your lap. One way. Home.",
+   "keys": [
+    "ticket",
+    "home"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L11",
+   "shot": "phone_map",
+   "clock": "12:07",
+   "say": "Your phone buzzes. The next stop is yours.",
+   "keys": [
+    "next",
+    "yours"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "L12",
+   "shot": "rule6",
+   "clock": "12:07",
+   "say": "Rule six. If you're not on the list, you get off.",
+   "keys": [
+    "six",
+    "off"
+   ],
+   "rule": [
+    6,
+    "NOT ON THE LIST? GET OFF"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L13",
+   "shot": "inspector_leaves",
+   "clock": "12:08",
+   "say": "But why would a stranger take your place?",
+   "keys": [
+    "stranger",
+    "place"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L14",
+   "shot": "clipboard_read",
+   "clock": "12:08",
+   "say": "You look closer at the name he wrote.",
+   "keys": [
+    "closer",
+    "name"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L15",
+   "shot": "clipboard_name",
+   "clock": "12:09",
+   "say": "You've seen it once before.",
+   "keys": [
+    "once"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L16",
+   "shot": "gravestone",
+   "clock": "12:09",
+   "say": "Carved on your mother's grave.",
+   "keys": [
+    "mother's",
+    "grave"
+   ],
+   "gap": 0.7
+  },
+  {
+   "id": "L17",
+   "shot": "woman_hand_cold",
+   "clock": "12:09",
+   "say": "She squeezes your hand. Her fingers are ice cold.",
+   "keys": [
+    "cold"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L18",
+   "shot": "woman_whisper",
+   "clock": "12:10",
+   "who": "woman",
+   "say": "Take the ticket, Steff. Don't look back.",
+   "keys": [
+    "ticket",
+    "back"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L19",
+   "shot": "doors_home",
+   "clock": "12:10",
+   "say": "The train stops. The doors open. Home is right there.",
+   "keys": [
+    "home"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L20",
+   "shot": "third_line",
+   "clock": "12:10",
+   "say": "On the list, under her name, is one empty line. Stay, and it's yours.",
+   "keys": [
+    "empty",
+    "yours"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L21",
+   "shot": "choice",
+   "clock": "12:10",
+   "say": "Do you take the ticket?",
+   "keys": [
+    "take"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L22",
+   "shot": "endcard",
+   "clock": "12:10",
+   "say": "Comment below. Follow for part four.",
+   "keys": [
+    "comment",
+    "4"
+   ],
+   "caption": "Comment below. Follow for part 4.",
+   "gap": 0.75
+  }
+ ]
+}

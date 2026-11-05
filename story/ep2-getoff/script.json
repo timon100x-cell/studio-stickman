@@ -1,0 +1,283 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 2,
+ "branch": "Day 1 vote = GET OFF",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "ANSWER",
+  "STAY SILENT"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "woman_window",
+   "clock": "11:59",
+   "say": "You got off. She didn't.",
+   "keys": [
+    "off",
+    "didn't"
+   ],
+   "gap": 0.292
+  },
+  {
+   "id": "L02",
+   "shot": "platform_feet",
+   "clock": "11:59",
+   "say": "Most of you said get off. So you did.",
+   "keys": [
+    "get",
+    "off"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L03",
+   "shot": "woman_wave",
+   "clock": "11:59",
+   "say": "As the doors close, she waves at you. Like she knows you.",
+   "keys": [
+    "waves",
+    "knows"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L04",
+   "shot": "bag_left",
+   "clock": "11:59",
+   "say": "Your bag is still on the train, where it fell.",
+   "keys": [
+    "bag",
+    "fell"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L05",
+   "shot": "train_leaves",
+   "clock": "12:00",
+   "say": "Midnight. The train is gone.",
+   "keys": [
+    "gone"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L06",
+   "shot": "blank_sign",
+   "clock": "12:00",
+   "say": "The station sign is blank.",
+   "keys": [
+    "blank"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L07",
+   "shot": "speaker",
+   "clock": "12:01",
+   "say": "A speaker crackles. The driver's voice.",
+   "keys": [
+    "voice"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L08",
+   "shot": "speaker_text",
+   "clock": "12:01",
+   "say": "Welcome. The rules still apply.",
+   "keys": [
+    "rules"
+   ],
+   "ticker": "WELCOME. THE RULES STILL APPLY.",
+   "gap": 0.233
+  },
+  {
+   "id": "L09",
+   "shot": "rule4",
+   "clock": "12:01",
+   "say": "Rule number four. Never say your name out loud.",
+   "keys": [
+    "four",
+    "name"
+   ],
+   "rule": [
+    4,
+    "NEVER SAY YOUR NAME"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L10",
+   "shot": "tunnel_steps",
+   "clock": "12:02",
+   "say": "Then footsteps, coming out of the tunnel.",
+   "keys": [
+    "footsteps"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L11",
+   "shot": "attendant_walk",
+   "clock": "12:02",
+   "say": "An attendant with a clipboard.",
+   "keys": [
+    "clipboard"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L12",
+   "shot": "clipboard",
+   "clock": "12:03",
+   "say": "Every name on it is crossed out.",
+   "keys": [
+    "crossed"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L13",
+   "shot": "clipboard_thumb",
+   "clock": "12:03",
+   "say": "Except one. His thumb is over it.",
+   "keys": [
+    "one",
+    "thumb"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L14",
+   "shot": "who_are_you",
+   "clock": "12:03",
+   "say": "He leans in. Who are you?",
+   "keys": [
+    "who"
+   ],
+   "gap": 0.375
+  },
+  {
+   "id": "L15",
+   "shot": "eyes_close",
+   "clock": "12:03",
+   "say": "You say nothing.",
+   "keys": [
+    "nothing"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L16",
+   "shot": "rule5",
+   "clock": "12:04",
+   "say": "Rule number five. Always answer the staff.",
+   "keys": [
+    "five",
+    "staff"
+   ],
+   "rule": [
+    5,
+    "ALWAYS ANSWER THE STAFF"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L17",
+   "shot": "point",
+   "clock": "12:04",
+   "say": "So you point at the name under his thumb.",
+   "keys": [
+    "point"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L18",
+   "shot": "thumb_moves",
+   "clock": "12:04",
+   "say": "He lifts it. It's yours.",
+   "keys": [
+    "yours"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L19",
+   "shot": "pen_uncap",
+   "clock": "12:05",
+   "say": "He uncaps a pen.",
+   "keys": [
+    "pen"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L20",
+   "shot": "says_name",
+   "clock": "12:05",
+   "say": "And before he crosses it out, he reads it out loud.",
+   "keys": [
+    "loud"
+   ],
+   "gap": 0.333
+  },
+  {
+   "id": "L21",
+   "shot": "red_lights",
+   "clock": "12:05",
+   "say": "Every light on the platform turns red.",
+   "keys": [
+    "red"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L22",
+   "shot": "ticket_office",
+   "clock": "12:06",
+   "say": "A voice from the ticket office calls your name.",
+   "keys": [
+    "ticket",
+    "name"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L23",
+   "shot": "push_window",
+   "clock": "12:06",
+   "say": "It's her voice. And it waits.",
+   "keys": [
+    "her",
+    "waits"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L24",
+   "shot": "choice",
+   "clock": "12:06",
+   "say": "Do you answer?",
+   "keys": [
+    "answer"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L25",
+   "shot": "endcard",
+   "clock": "12:06",
+   "say": "Comment below. Follow for day three.",
+   "caption": "Comment below. Follow for day 3.",
+   "keys": [
+    "comment",
+    "3"
+   ],
+   "gap": 0.75
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 4,
+ "part_label": "PART",
+ "branch": "Part 3 vote = TAKE IT (you leave the train)",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "LOOK BACK",
+  "GO INSIDE"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "street_shadow",
+   "clock": "12:11",
+   "say": "Your mother is buried across town. Tonight, she's walking right behind you.",
+   "keys": [
+    "buried",
+    "behind"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L02",
+   "shot": "list_recap",
+   "clock": "12:11",
+   "say": "An hour ago, your name was on a train's list. Anyone on it never gets off.",
+   "keys": [
+    "list",
+    "never"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L03",
+   "shot": "grave_recap",
+   "clock": "12:11",
+   "say": "A stranger took your place. Her name is on your mother's grave.",
+   "keys": [
+    "stranger",
+    "grave"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L04",
+   "shot": "ticket_whisper",
+   "clock": "12:11",
+   "say": "She gave you a ticket home, and whispered: don't look back.",
+   "keys": [
+    "ticket",
+    "back"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L05",
+   "shot": "vote_callback",
+   "clock": "12:11",
+   "say": "Most of you said take the ticket. So you got off.",
+   "keys": [
+    "ticket",
+    "off"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L06",
+   "shot": "rule7",
+   "clock": "12:11",
+   "say": "Rule seven, on the platform wall. Off the train? Never look back.",
+   "keys": [
+    "seven",
+    "back"
+   ],
+   "rule": [
+    7,
+    "OFF THE TRAIN? NEVER LOOK BACK"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L07",
+   "shot": "doors_close",
+   "clock": "12:11",
+   "say": "The doors close. But the train doesn't leave.",
+   "keys": [
+    "close",
+    "leave"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L08",
+   "shot": "kitchen_light",
+   "clock": "12:18",
+   "say": "Your street is dark. Except your kitchen light. You live alone.",
+   "keys": [
+    "kitchen",
+    "alone"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L09",
+   "shot": "footsteps",
+   "clock": "12:20",
+   "say": "Footsteps behind you. They stop when you stop.",
+   "keys": [
+    "footsteps",
+    "stop"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L10",
+   "shot": "phone_mom",
+   "clock": "12:21",
+   "say": "Your phone buzzes. Mom.",
+   "keys": [
+    "mom"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L11",
+   "shot": "phone_answer",
+   "clock": "12:21",
+   "say": "You answer. Her voice isn't in the phone. It's behind you.",
+   "keys": [
+    "voice",
+    "behind"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L12",
+   "shot": "voice_behind",
+   "clock": "12:21",
+   "who": "woman",
+   "say": "Steff. Turn around. I got off too.",
+   "keys": [
+    "around",
+    "too"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L13",
+   "shot": "hesitate",
+   "clock": "12:22",
+   "say": "But she told you never to look back.",
+   "keys": [
+    "never",
+    "back"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L14",
+   "shot": "door_glass",
+   "clock": "12:23",
+   "say": "In your front door's glass, you can see behind you.",
+   "keys": [
+    "glass",
+    "behind"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L15",
+   "shot": "reflection_mom",
+   "clock": "12:23",
+   "say": "She's there. Her hand, reaching for your shoulder.",
+   "keys": [
+    "there",
+    "shoulder"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L16",
+   "shot": "inspector_streetlight",
+   "clock": "12:23",
+   "say": "Behind her, under a streetlight, stands the inspector.",
+   "keys": [
+    "streetlight",
+    "inspector"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L17",
+   "shot": "inspector_pen",
+   "clock": "12:24",
+   "say": "He followed you both. His pen is on the last empty line.",
+   "keys": [
+    "followed",
+    "empty"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L18",
+   "shot": "stakes",
+   "clock": "12:24",
+   "say": "Look back, and that line is yours. Go inside, and she's out here forever.",
+   "keys": [
+    "yours",
+    "forever"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L19",
+   "shot": "choice",
+   "clock": "12:24",
+   "say": "Do you look back?",
+   "keys": [
+    "look"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L20",
+   "shot": "endcard",
+   "clock": "12:24",
+   "say": "Comment below. Follow for part five.",
+   "keys": [
+    "comment",
+    "5"
+   ],
+   "caption": "Comment below. Follow for part 5.",
+   "gap": 0.75
+  }
+ ]
+}

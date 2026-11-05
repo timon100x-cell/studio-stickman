@@ -77,7 +77,7 @@ const ctx = out.getContext('2d');
 // ---------- world ----------
 await Promise.all(['900 40px Montserrat', '800 40px Montserrat', '700 40px Montserrat', '600 40px Montserrat', '40px Anton', '800 40px "JetBrains Mono"', '700 40px "JetBrains Mono"', '500 40px "JetBrains Mono"'].map(f => document.fonts.load(f)));
 const W = buildWorld(scene);
-const you = new Figure(STYLE.you), woman = new Figure(STYLE.woman), runner = new Figure(STYLE.shadow), double = new Figure(STYLE.you);
+const you = new Figure(STYLE.you), woman = new Figure(STYLE.woman), runner = new Figure(STYLE.silhouette), double = new Figure(STYLE.you);
 for (const f of [you, woman, runner, double]) scene.add(f.mesh);
 
 const YOU = [-5.5, 0, 0.86], NEXT = [-4.75, 0, 0.86];
@@ -245,8 +245,9 @@ const SHOTS = {
   },
   window_pace(s) {
     setCam([-5.45, 1.3, 0.72], [-4.1, 1.25, -1.4], 52, s.t, 0.03);
-    W.runLight.position.set(-4.0, 1.6, -1.75);
-    W.runLight.intensity = 2.5 + 3 * Math.max(0, Math.sin(distAt(s.t) / 6 * Math.PI * 2));
+    // backlight the tunnel wall behind the runner so he reads as a pure black silhouette
+    W.runLight.position.set(-4.0, 1.3, -2.25);
+    W.runLight.intensity = 4 + 3 * Math.max(0, Math.sin(distAt(s.t) / 6 * Math.PI * 2));
     runner.set(run(s.t * 13, sgn(screenSide([-4.0, 0, -2.05], [1, 0]))), [-4.0 + noise(s.t, 0.6) * 0.15, -0.38, -2.05], camera);
     return { fisheye: 0.12 };
   },
@@ -341,6 +342,15 @@ const SHOTS = {
     double.set(stand({ look: [0, 0] }), [DOOR_X - 0.25, 0, -4.3], camera);
     return { doors: eio(s.tl / 1.2) };
   },
+  thumb(s) { // ?thumb=1: thumbnail, you on the bench, the black runner in the window behind you
+    setCam([-5.0, 0.95, -1.2], [-5.1, 1.2, 0.86], 74, 0, 0);
+    W.bag.position.set(...BAG_SEAT);
+    const side = sgn(screenSide(YOU, [1, 0]));
+    you.set(sit({ eyes: 'wide', look: [side, 0.1], headTilt: -side * 0.1 }), YOU, camera, true);
+    runner.set(stand({ look: [0, 0] }), [-4.3, -0.25, 2.05], camera);
+    W.runLight.position.set(-4.3, 1.3, 2.25); W.runLight.intensity = 7;
+    return { tint: 1 };
+  },
   choice(s) {
     setCam(lv([DOOR_X, 1.4, 0.7], [DOOR_X, 1.35, 0.1], eout(s.u)), [DOOR_X, 1.2, -3], 56, s.t, 0.006);
     double.set(stand({ look: [0, 0] }), [DOOR_X - 0.25, 0, -4.3], camera);
@@ -367,6 +377,16 @@ function seek(t) {
   // defaults: bag is wherever time says it is; doors closed
   placeBag(t);
   let opt = {};
+  if (q.get('thumb')) {
+    renderer.toneMappingExposure = 1.1;
+    applyLights(0, camera); const o = SHOTS.thumb({ t: 0, tl: 0, u: 0 }); applyLights(0, camera, true);
+    drawLed(W, 'LINE 4', 104);
+    lens.uniforms.frame.value = 1; lens.uniforms.fisheye.value = 0; lens.uniforms.tint.value.set(1, 1, 1);
+    composer.render();
+    ctx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+    O.thumbTitle(ctx, q.get('day') || '1', q.get('title') || TL.title);
+    return;
+  }
   if (shot.name !== 'endcard') {
     const s = shot.name === 'choice'
       ? { t, tl: t - choiceStart, u: (t - choiceStart) / (T_END - choiceStart - 2), line }

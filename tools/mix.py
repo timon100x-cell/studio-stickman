@@ -137,10 +137,13 @@ def main():
     build = ROOT / "build"
     tl = json.loads((build / "timeline.json").read_text())
     if a.sound is None:
-        # the cue sheet beside the script with the same title + episode as the timeline (not always story/sound.json)
+        # the cue sheet beside the script the timeline was made from: same title + episode + spoken lines
+        # (two versions of one day, e.g. a GET OFF and a STAY ON Day 2, share title and episode)
+        said = [l.get("say") for l in tl["lines"]]
         for sp in sorted((ROOT / "story").rglob("script.json")):
             sc = json.loads(sp.read_text())
-            if (sc.get("title"), sc.get("episode")) == (tl.get("title"), tl.get("episode")) and (sp.parent / "sound.json").exists():
+            if (sc.get("title"), sc.get("episode")) == (tl.get("title"), tl.get("episode")) and (sp.parent / "sound.json").exists() \
+                    and [l.get("say") for l in sc.get("lines", [])] == said:
                 a.sound = str(sp.parent / "sound.json")
                 break
         else:

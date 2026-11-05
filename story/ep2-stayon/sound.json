@@ -1,0 +1,34 @@
+{
+ "_doc": "Sound design for THE LAST TRAIN Day 2 (STAY ON). Same refs as story/sound.json; reuses the Day 1 sound library.",
+ "music": {
+  "file": "music/fright_night", "gain_db": -9.5, "fade_in": 1.5, "fade_out": 2.0, "duck_db": 3,
+  "dips": [
+   { "at": { "line": "L18" }, "pre": 0.3, "dur": 1.8, "depth_db": -12 },
+   { "at": { "word": ["L19", "red"] }, "pre": 0.8, "dur": 0.15, "depth_db": -40 },
+   { "at": { "line": "L22" }, "pre": 0.6, "dur": 0.1, "depth_db": -30 }
+  ]
+ },
+ "voice_fx": { "L08": "intercom" },
+ "beds": [
+  { "file": "music/tension_drone", "gain_db": -24, "from": { "t": 0 }, "to": { "end": true }, "fade": 1.5 },
+  { "file": "sfx/empty_station_wind", "gain_db": -26, "from": { "t": 0 }, "to": { "word": ["L03", "pulls"] }, "fade": 1.0 },
+  { "file": "sfx/train_rumble_loop", "gain_db": -21, "from": { "word": ["L03", "pulls"] }, "to": { "end": true }, "fade": 2.0 }
+ ],
+ "cues": [
+  { "sfx": "sfx/door_close",        "at": { "word": ["L01", "doors"] }, "offset": 0.2, "gain_db": -13 },
+  { "sfx": "sfx/station_ambience",  "at": { "word": ["L03", "pulls"] }, "gain_db": -18, "until": { "line": "L05" } },
+  { "sfx": "sfx/bag_drop_soft",     "at": { "line": "L05" }, "offset": 1.2, "gain_db": -13 },
+  { "sfx": "sfx/phone_buzz",        "at": { "cut": "L06" }, "gain_db": -10 },
+  { "sfx": "sfx/intercom_crackle",  "at": { "word": ["L07", "crackles"] }, "gain_db": -12, "fx": "intercom" },
+  { "sfx": "sfx/intercom_chime",    "at": { "cut": "L08" }, "offset": -0.25, "gain_db": -14, "fx": "intercom" },
+  { "sfx": "sfx/rule_hit",          "at": { "cut": "L09" }, "gain_db": -9 },
+  { "sfx": "sfx/door_open_hiss",    "at": { "word": ["L10", "slides"] }, "gain_db": -12 },
+  { "sfx": "sfx/heels_footsteps",   "at": { "line": "L11" }, "gain_db": -16, "until": { "cut": "L12" } },
+  { "sfx": "sfx/rule_hit",          "at": { "cut": "L15" }, "gain_db": -9 },
+  { "sfx": "sfx/tension_riser",     "at": { "line": "L16" }, "gain_db": -16, "until": { "word": ["L19", "red"] } },
+  { "sfx": "sfx/reveal_hit",        "at": { "word": ["L19", "red"] }, "offset": -0.1, "gain_db": -7 },
+  { "sfx": "sfx/fluorescent_flicker","at": { "word": ["L19", "red"] }, "offset": 0.1, "gain_db": -14 },
+  { "sfx": "sfx/heartbeat",         "at": { "line": "L22" }, "offset": -0.4, "gain_db": -12, "until": { "word": ["L23", "follow"] } },
+  { "sfx": "sfx/end_hit",           "at": { "word": ["L23", "follow"] }, "offset": -0.1, "gain_db": -10 }
+ ]
+}

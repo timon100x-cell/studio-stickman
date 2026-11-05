@@ -1,33 +1,289 @@
 {
-  "title": "THE LAST TRAIN",
-  "episode": 1,
-  "voice": "am_onyx",
-  "speed": 1.0,
-  "lines": [
-    { "id": "L01", "shot": "opener",    "clock": "11:47", "say": "Imagine you fall asleep on the last train home.", "keys": ["last", "train"] },
-    { "id": "L02", "shot": "phone_time","clock": "11:47", "say": "You wake up at eleven forty-seven P M.", "caption": "You wake up at 11:47 PM", "keys": ["11:47"] },
-    { "id": "L03", "shot": "empty_car", "clock": "11:47", "say": "The car is completely empty.", "keys": ["empty"] },
-    { "id": "L04", "shot": "intercom",  "clock": "11:48", "say": "Then the intercom crackles.", "keys": ["intercom"] },
-    { "id": "L05", "shot": "intercom_text", "clock": "11:48", "say": "This is your driver. Follow the rules.", "keys": ["rules"], "ticker": "THIS IS YOUR DRIVER. FOLLOW THE RULES." },
-    { "id": "L06", "shot": "rule1",     "clock": "11:48", "say": "Rule number one. Don't look out the windows.", "keys": ["one", "windows"], "rule": [1, "DON'T LOOK OUT THE WINDOWS"] },
-    { "id": "L07", "shot": "window_pace","clock": "11:49", "say": "Something out there is keeping pace with the train.", "keys": ["keeping", "pace"] },
-    { "id": "L08", "shot": "stare_floor","clock": "11:49", "say": "You stare at the floor.", "keys": ["floor"] },
-    { "id": "L09", "shot": "rule2",     "clock": "11:50", "say": "Rule number two. Don't let anyone sit next to you.", "keys": ["two", "sit"], "rule": [2, "NOBODY SITS NEXT TO YOU"] },
-    { "id": "L10", "shot": "doors_open","clock": "11:51", "say": "Next stop. The doors open.", "keys": ["doors"] },
-    { "id": "L11", "shot": "woman_enter","clock": "11:51", "say": "A woman gets on.", "keys": ["woman"] },
-    { "id": "L12", "shot": "woman_walk","clock": "11:51", "say": "She walks past every empty seat.", "keys": ["every", "empty"] },
-    { "id": "L13", "shot": "woman_stop","clock": "11:52", "say": "And stops right in front of you.", "keys": ["front"] },
-    { "id": "L14", "shot": "bag_seat",  "clock": "11:52", "say": "You drop your bag on the seat beside you.", "keys": ["bag"] },
-    { "id": "L15", "shot": "face_close","clock": "11:52", "say": "She doesn't blink. She just waits.", "keys": ["waits"] },
-    { "id": "L16", "shot": "rule3",     "clock": "11:53", "say": "Rule number three. When the lights go out, don't move.", "keys": ["three", "move"], "rule": [3, "LIGHTS OUT? DON'T MOVE"] },
-    { "id": "L17", "shot": "lights_out","clock": "11:53", "say": "Eleven fifty-three. The lights go out.", "caption": "11:53. The lights go out.", "keys": ["11:53", "out"] },
-    { "id": "L18", "shot": "dark_creak","clock": "11:53", "say": "The seat beside you creaks.", "keys": ["creaks"] },
-    { "id": "L19", "shot": "bag_fall",  "clock": "11:54", "say": "Something pushes your bag onto the floor.", "keys": ["bag"] },
-    { "id": "L20", "shot": "lights_back","clock": "11:57", "say": "The lights come back.", "keys": ["back"] },
-    { "id": "L21", "shot": "twist",     "clock": "11:57", "say": "She is sitting right next to you.", "keys": ["next", "you"] },
-    { "id": "L22", "shot": "phone_map", "clock": "11:58", "say": "Your phone buzzes. The next station is not on the map.", "keys": ["not", "map"] },
-    { "id": "L23", "shot": "doors_final","clock": "11:59", "say": "Eleven fifty-nine. The doors open.", "caption": "11:59. The doors open.", "keys": ["11:59"] },
-    { "id": "L24", "shot": "choice",    "clock": "11:59", "say": "Do you get off?", "keys": ["off"] },
-    { "id": "L25", "shot": "endcard",   "clock": "11:59", "say": "Comment below. Follow for day two.", "caption": "Comment below. Follow for day 2.", "keys": ["comment", "2"] }
-  ]
+ "title": "THE LAST TRAIN",
+ "episode": 1,
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "GET OFF",
+  "STAY ON"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "opener",
+   "clock": "11:47",
+   "say": "Imagine you fall asleep on the last train home.",
+   "keys": [
+    "last",
+    "train"
+   ],
+   "gap": 0.292
+  },
+  {
+   "id": "L02",
+   "shot": "phone_time",
+   "clock": "11:47",
+   "say": "You wake up at eleven forty-seven P M.",
+   "caption": "You wake up at 11:47 PM",
+   "keys": [
+    "11:47"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L03",
+   "shot": "empty_car",
+   "clock": "11:47",
+   "say": "The car is completely empty.",
+   "keys": [
+    "empty"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L04",
+   "shot": "intercom",
+   "clock": "11:48",
+   "say": "Then the intercom crackles.",
+   "keys": [
+    "intercom"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L05",
+   "shot": "intercom_text",
+   "clock": "11:48",
+   "say": "This is your driver. Follow the rules.",
+   "keys": [
+    "rules"
+   ],
+   "ticker": "THIS IS YOUR DRIVER. FOLLOW THE RULES.",
+   "gap": 0.233
+  },
+  {
+   "id": "L06",
+   "shot": "rule1",
+   "clock": "11:48",
+   "say": "Rule number one. Don't look out the windows.",
+   "keys": [
+    "one",
+    "windows"
+   ],
+   "rule": [
+    1,
+    "DON'T LOOK OUT THE WINDOWS"
+   ],
+   "gap": 0.375
+  },
+  {
+   "id": "L07",
+   "shot": "window_pace",
+   "clock": "11:49",
+   "say": "Something out there is keeping pace with the train.",
+   "keys": [
+    "keeping",
+    "pace"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L08",
+   "shot": "stare_floor",
+   "clock": "11:49",
+   "say": "You stare at the floor.",
+   "keys": [
+    "floor"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L09",
+   "shot": "rule2",
+   "clock": "11:50",
+   "say": "Rule number two. Don't let anyone sit next to you.",
+   "keys": [
+    "two",
+    "sit"
+   ],
+   "rule": [
+    2,
+    "NOBODY SITS NEXT TO YOU"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L10",
+   "shot": "doors_open",
+   "clock": "11:51",
+   "say": "Next stop. The doors open.",
+   "keys": [
+    "doors"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L11",
+   "shot": "woman_enter",
+   "clock": "11:51",
+   "say": "A woman gets on.",
+   "keys": [
+    "woman"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L12",
+   "shot": "woman_walk",
+   "clock": "11:51",
+   "say": "She walks past every empty seat.",
+   "keys": [
+    "every",
+    "empty"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L13",
+   "shot": "woman_stop",
+   "clock": "11:52",
+   "say": "And stops right in front of you.",
+   "keys": [
+    "front"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L14",
+   "shot": "bag_seat",
+   "clock": "11:52",
+   "say": "You drop your bag on the seat beside you.",
+   "keys": [
+    "bag"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L15",
+   "shot": "face_close",
+   "clock": "11:52",
+   "say": "She doesn't blink. She just waits.",
+   "keys": [
+    "waits"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L16",
+   "shot": "rule3",
+   "clock": "11:53",
+   "say": "Rule number three. When the lights go out, don't move.",
+   "keys": [
+    "three",
+    "move"
+   ],
+   "rule": [
+    3,
+    "LIGHTS OUT? DON'T MOVE"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L17",
+   "shot": "lights_out",
+   "clock": "11:53",
+   "say": "Eleven fifty-three. The lights go out.",
+   "caption": "11:53. The lights go out.",
+   "keys": [
+    "11:53",
+    "out"
+   ],
+   "gap": 0.333
+  },
+  {
+   "id": "L18",
+   "shot": "dark_creak",
+   "clock": "11:53",
+   "say": "The seat beside you creaks.",
+   "keys": [
+    "creaks"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L19",
+   "shot": "bag_fall",
+   "clock": "11:54",
+   "say": "Something pushes your bag onto the floor.",
+   "keys": [
+    "bag"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L20",
+   "shot": "lights_back",
+   "clock": "11:57",
+   "say": "The lights come back.",
+   "keys": [
+    "back"
+   ],
+   "gap": 0.75
+  },
+  {
+   "id": "L21",
+   "shot": "twist",
+   "clock": "11:57",
+   "say": "She is sitting right next to you.",
+   "keys": [
+    "next",
+    "you"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L22",
+   "shot": "phone_map",
+   "clock": "11:58",
+   "say": "Your phone buzzes. The next station is not on the map.",
+   "keys": [
+    "not",
+    "map"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L23",
+   "shot": "doors_final",
+   "clock": "11:59",
+   "say": "Eleven fifty-nine. The doors open.",
+   "caption": "11:59. The doors open.",
+   "keys": [
+    "11:59"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L24",
+   "shot": "choice",
+   "clock": "11:59",
+   "say": "Do you get off?",
+   "keys": [
+    "off"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L25",
+   "shot": "endcard",
+   "clock": "11:59",
+   "say": "Comment below. Follow for day two.",
+   "caption": "Comment below. Follow for day 2.",
+   "keys": [
+    "comment",
+    "2"
+   ],
+   "gap": 0.75
+  }
+ ]
 }

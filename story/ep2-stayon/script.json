@@ -1,0 +1,264 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 2,
+ "branch": "Day 1 vote = STAY ON",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "STOP HIM",
+  "STAY SILENT"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "doors_close_inside",
+   "clock": "11:59",
+   "say": "You stayed on. The doors close. She still hasn't moved.",
+   "keys": [
+    "stayed",
+    "moved"
+   ],
+   "gap": 0.292
+  },
+  {
+   "id": "L02",
+   "shot": "vote_callback",
+   "clock": "11:59",
+   "say": "Most of you said stay. So you did.",
+   "keys": [
+    "stay"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L03",
+   "shot": "pull_out",
+   "clock": "12:00",
+   "say": "Midnight. The train pulls out.",
+   "keys": [
+    "midnight"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L04",
+   "shot": "bag_pickup",
+   "clock": "12:00",
+   "say": "Then she picks your bag up off the floor.",
+   "keys": [
+    "bag"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L05",
+   "shot": "bag_lap",
+   "clock": "12:00",
+   "say": "And sets it gently on your lap. Like a mother would.",
+   "keys": [
+    "mother"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L06",
+   "shot": "phone_map",
+   "clock": "12:01",
+   "say": "Your phone buzzes. The next station is the same one.",
+   "keys": [
+    "same",
+    "one"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L07",
+   "shot": "intercom",
+   "clock": "12:01",
+   "say": "The intercom crackles.",
+   "keys": [
+    "intercom"
+   ],
+   "gap": 0.333
+  },
+  {
+   "id": "L08",
+   "shot": "intercom_text",
+   "clock": "12:01",
+   "say": "Tickets, please. The rules still apply.",
+   "keys": [
+    "tickets",
+    "rules"
+   ],
+   "ticker": "TICKETS, PLEASE. THE RULES STILL APPLY.",
+   "gap": 0.233
+  },
+  {
+   "id": "L09",
+   "shot": "rule4",
+   "clock": "12:02",
+   "say": "Rule number four. Never say your name out loud.",
+   "keys": [
+    "four",
+    "name"
+   ],
+   "rule": [
+    4,
+    "NEVER SAY YOUR NAME"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L10",
+   "shot": "car_door",
+   "clock": "12:02",
+   "say": "The door at the end of the car slides open.",
+   "keys": [
+    "door"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L11",
+   "shot": "inspector",
+   "clock": "12:02",
+   "say": "An inspector with a clipboard.",
+   "keys": [
+    "clipboard"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L12",
+   "shot": "clipboard",
+   "clock": "12:03",
+   "say": "Every name on his list is crossed out. Except one.",
+   "keys": [
+    "crossed",
+    "one"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L13",
+   "shot": "who_are_you",
+   "clock": "12:03",
+   "say": "He leans in.",
+   "keys": [
+    "leans"
+   ],
+   "gap": 0.375
+  },
+  {
+   "id": "L14",
+   "shot": "who_are_you_close",
+   "clock": "12:03",
+   "who": "inspector",
+   "say": "Who are you?",
+   "keys": [
+    "who"
+   ],
+   "gap": 0.233
+  },
+  {
+   "id": "L15",
+   "shot": "rule5",
+   "clock": "12:03",
+   "say": "Rule number five. Always answer the staff.",
+   "keys": [
+    "five",
+    "staff"
+   ],
+   "rule": [
+    5,
+    "ALWAYS ANSWER THE STAFF"
+   ],
+   "gap": 0.417
+  },
+  {
+   "id": "L16",
+   "shot": "woman_hand",
+   "clock": "12:04",
+   "say": "But before you can speak, she puts her hand over yours.",
+   "keys": [
+    "hand"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L17",
+   "shot": "woman_answers",
+   "clock": "12:04",
+   "say": "She answers for you.",
+   "keys": [
+    "for",
+    "you"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L18",
+   "shot": "woman_says_name",
+   "clock": "12:04",
+   "who": "woman",
+   "say": "Steff. His name is Steff.",
+   "keys": [
+    "steff"
+   ],
+   "gap": 0.333
+  },
+  {
+   "id": "L19",
+   "shot": "red_lights",
+   "clock": "12:04",
+   "say": "Every light in the car turns red.",
+   "keys": [
+    "red"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L20",
+   "shot": "inspector_turns",
+   "clock": "12:05",
+   "say": "The inspector uncaps his pen, and turns to her.",
+   "keys": [
+    "pen",
+    "her"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L21",
+   "shot": "writing",
+   "clock": "12:05",
+   "say": "Her name isn't on the list. So he starts writing it.",
+   "keys": [
+    "writing"
+   ],
+   "gap": 0.583
+  },
+  {
+   "id": "L22",
+   "shot": "choice",
+   "clock": "12:05",
+   "say": "Do you stop him?",
+   "keys": [
+    "stop"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L23",
+   "shot": "endcard",
+   "clock": "12:05",
+   "say": "Comment below. Follow for day three.",
+   "keys": [
+    "comment",
+    "3"
+   ],
+   "caption": "Comment below. Follow for day 3.",
+   "gap": 0.75
+  }
+ ]
+}

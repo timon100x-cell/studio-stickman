@@ -1,0 +1,30 @@
+{
+ "_doc": "Sound design for THE LAST TRAIN Part 3 (STAY SILENT, v2 standalone). Same refs as story/sound.json; reuses the Day 1 sound library.",
+ "music": {
+  "file": "music/fright_night", "gain_db": -7, "fade_in": 1.5, "fade_out": 2.0, "duck_db": 3,
+  "dips": [
+   { "at": { "line": "L15" }, "pre": 0.3, "dur": 4.0, "depth_db": -14 },
+   { "at": { "line": "L18" }, "pre": 0.3, "dur": 3.0, "depth_db": -12 },
+   { "at": { "line": "L21" }, "pre": 0.6, "dur": 0.1, "depth_db": -30 }
+  ]
+ },
+ "beds": [
+  { "file": "music/tension_drone", "gain_db": -24, "from": { "t": 0 }, "to": { "end": true }, "fade": 1.5 },
+  { "file": "sfx/train_rumble_loop", "gain_db": -21, "from": { "t": 0 }, "to": { "word": ["L19", "stops"] }, "fade": 2.0 },
+  { "file": "sfx/station_ambience", "gain_db": -24, "from": { "word": ["L19", "doors"] }, "to": { "end": true }, "fade": 1.0 }
+ ],
+ "cues": [
+  { "sfx": "sfx/rule_hit",          "at": { "word": ["L03", "four"] }, "offset": -0.1, "gain_db": -9 },
+  { "sfx": "sfx/fluorescent_flicker","at": { "word": ["L07", "yours"] }, "offset": 0.1, "gain_db": -14 },
+  { "sfx": "sfx/phone_buzz",        "at": { "cut": "L11" }, "gain_db": -10 },
+  { "sfx": "sfx/rule_hit",          "at": { "cut": "L12" }, "gain_db": -9 },
+  { "sfx": "sfx/heels_footsteps",   "at": { "line": "L13" }, "gain_db": -17, "until": { "cut": "L14" } },
+  { "sfx": "sfx/tension_riser",     "at": { "line": "L14" }, "gain_db": -16, "until": { "cut": "L16" } },
+  { "sfx": "sfx/reveal_hit",        "at": { "cut": "L16" }, "offset": -0.05, "gain_db": -7 },
+  { "sfx": "sfx/heartbeat",         "at": { "line": "L16" }, "offset": 0.3, "gain_db": -13, "until": { "line": "L19" } },
+  { "sfx": "sfx/train_brakes",      "at": { "word": ["L19", "stops"] }, "offset": -2.5, "gain_db": -13 },
+  { "sfx": "sfx/door_open_hiss",    "at": { "word": ["L19", "doors"] }, "gain_db": -12 },
+  { "sfx": "sfx/heartbeat",         "at": { "line": "L21" }, "offset": -0.4, "gain_db": -12, "until": { "word": ["L22", "follow"] } },
+  { "sfx": "sfx/end_hit",           "at": { "word": ["L22", "follow"] }, "offset": -0.1, "gain_db": -10 }
+ ]
+}

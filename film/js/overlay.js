@@ -6,14 +6,14 @@ const back = x => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (
 
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
-export function hud(ctx, day, clock, line) {
+export function hud(ctx, day, clock, line, label = 'DAY') {
   const [hm, ap = 'PM'] = clock.split(' ');
   const [hh, mm] = hm.split(':');
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10;
   ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(66, 84, 8, 0, 7); ctx.fill();
   ctx.font = '700 26px "JetBrains Mono"'; ctx.textBaseline = 'middle';
-  ctx.fillText(`DAY ${day}`, 84, 85);
+  ctx.fillText(`${label} ${day}`, 84, 85);
   ctx.fillStyle = '#fff'; ctx.font = '800 76px "JetBrains Mono"'; ctx.textBaseline = 'alphabetic';
   const txt = `${+hh}:${mm}`;
   ctx.fillText(txt, 56, 172);
@@ -140,7 +140,7 @@ export function phoneLock(ctx, u, shake) {
   });
 }
 
-export function phoneMap(ctx, u, t, shake) {
+export function phoneMap(ctx, u, t, shake, next = ['???', 'Not found on this map']) {
   phoneFrame(ctx, shake, (x, y, w, h) => {
     ctx.fillStyle = '#0d0f14'; ctx.fillRect(x, y, w, h);
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '800 36px Montserrat'; ctx.fillText('Line 4', x + 48, y + 150);
@@ -168,10 +168,10 @@ export function phoneMap(ctx, u, t, shake) {
       const sy = y + 900;
       ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.fillStyle = '#0d0f14';
       ctx.beginPath(); ctx.arc(lx, sy, 20, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = RED; ctx.font = '800 32px Montserrat'; ctx.fillText('???', lx + 50, sy + 11);
+      ctx.fillStyle = RED; ctx.font = '800 32px Montserrat'; ctx.fillText(next[0], lx + 50, sy + 11);
       ctx.fillStyle = 'rgba(255,59,48,0.16)'; rr(ctx, x + 24, y + h - 190, w - 48, 120, 26); ctx.fill();
       ctx.fillStyle = RED; ctx.font = '800 28px Montserrat'; ctx.fillText('NEXT STATION', x + 54, y + h - 140);
-      ctx.fillStyle = '#fff'; ctx.font = '600 26px Montserrat'; ctx.fillText('Not found on this map', x + 54, y + h - 100);
+      ctx.fillStyle = '#fff'; ctx.font = '600 26px Montserrat'; ctx.fillText(next[1], x + 54, y + h - 100);
     }
     ctx.textAlign = 'center';
   });
@@ -210,16 +210,16 @@ export function choice(ctx, u, t, q = ['DO YOU', 'GET OFF?'], opts = ['GET OFF',
   }
 }
 
-export function endCard(ctx, u, title, day = 1, stamp = '11:59 PM') {
+export function endCard(ctx, u, title, day = 1, stamp = '11:59 PM', label = 'DAY') {
   ctx.fillStyle = '#050506'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.textAlign = 'center';
   ctx.globalAlpha = ease(u / 0.15);
   ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 34px "JetBrains Mono"';
   ctx.fillText(title.split('').join(' '), W / 2, 780);
-  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText(`DAY ${day}`, W / 2, 1050);
+  ctx.fillStyle = '#fff'; ctx.font = '260px Anton'; ctx.fillText(`${label} ${day}`, W / 2, 1050);
   ctx.fillStyle = RED; ctx.font = '700 40px "JetBrains Mono"'; ctx.fillText(stamp, W / 2, 1130);
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; rr(ctx, W / 2 - 230, 1200, 460, 84, 42); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText(`FOLLOW FOR DAY ${day + 1}`, W / 2, 1254);
+  ctx.fillStyle = '#fff'; ctx.font = '800 34px Montserrat'; ctx.fillText(`FOLLOW FOR ${label} ${day + 1}`, W / 2, 1254);
   ctx.restore();
 }
 
