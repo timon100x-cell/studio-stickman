@@ -21,5 +21,10 @@
     "voice": "af_sky",
     "speed": 1.05,
     "note": "Nina, teenage ride operator (Ferris wheel test). Voice to be sampled at the shots gate."
+  },
+  "girl": {
+    "voice": "af_emma",
+    "speed": 1.0,
+    "note": "little girl at the door (first-hour test). Voice to be sampled at the shots gate."
   }
 }

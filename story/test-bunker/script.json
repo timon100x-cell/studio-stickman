@@ -41,11 +41,10 @@
   {
    "id": "L04",
    "shot": "white_sky",
-   "say": "Behind you, the sky in the east goes white. No sound yet. The sound comes later.",
-   "caption": "Behind you, the sky in the east goes white. No sound yet. The sound comes later.",
+   "say": "Behind you, the sky in the east goes white. No sound yet.",
+   "caption": "Behind you, the sky in the east goes white. No sound yet.",
    "keys": [
-    "white",
-    "later"
+    "white"
    ]
   },
   {
@@ -61,17 +60,18 @@
    "id": "L06",
    "shot": "hale_rule",
    "who": "hale",
-   "say": "One rule. You never touch the second door.",
-   "caption": "One rule. You never touch the second door.",
+   "say": "Two rules. You always do what I say. And you never touch the second door.",
+   "caption": "Two rules. You always do what I say. And you never touch the second door.",
    "keys": [
+    "say",
     "second"
    ]
   },
   {
    "id": "L07",
    "shot": "steff_nods",
-   "say": "You nod. Right now you'd promise him anything.",
-   "caption": "You nod. Right now you'd promise him anything.",
+   "say": "You nod. You'd promise anything.",
+   "caption": "You nod. You'd promise anything.",
    "keys": [
     "anything"
    ]
