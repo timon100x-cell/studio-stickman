@@ -1,0 +1,95 @@
+{
+ "_doc": "Mixkit picks for story/test-firsthour/sound.json. Download: .venv/bin/python -I tools/mixkit.py sync story/test-firsthour/sound_sources.json",
+ "music/tension_drone": {
+  "id": 3081,
+  "type": "sfx",
+  "title": "Dark cinematic room tone",
+  "alt": [
+   2510,
+   685,
+   1177
+  ]
+ },
+ "sfx/running_footsteps": {
+  "id": 543,
+  "type": "sfx",
+  "title": "Footsteps in a tunnel loop"
+ },
+ "sfx/seat_creak": {
+  "id": 337,
+  "type": "sfx",
+  "title": "Wooden floorboard creak"
+ },
+ "sfx/reveal_hit": {
+  "id": 2908,
+  "type": "sfx",
+  "title": "Movie trailer epic impact",
+  "alt": [
+   546
+  ]
+ },
+ "sfx/heartbeat": {
+  "id": 494,
+  "type": "sfx",
+  "title": "Slow heartbeat"
+ },
+ "sfx/end_hit": {
+  "id": 677,
+  "type": "sfx",
+  "title": "Cinematic glass hit suspense"
+ },
+ "sfx/tension_riser": {
+  "id": 786,
+  "type": "sfx",
+  "title": "Cinematic suspense swell",
+  "alt": [
+   648,
+   632
+  ]
+ },
+ "sfx/emergency_alert": {
+  "id": 2976,
+  "type": "sfx",
+  "title": "Urgent simple tone loop"
+ },
+ "sfx/car_alarm": {
+  "id": 1005,
+  "type": "sfx",
+  "title": "Alert alarm"
+ },
+ "sfx/city_screams": {
+  "id": 351,
+  "type": "sfx",
+  "title": "Trailer screaming people annihilation"
+ },
+ "sfx/siren_far": {
+  "id": 1642,
+  "type": "sfx",
+  "title": "Ambulance siren US"
+ },
+ "sfx/water_running": {
+  "id": 3126,
+  "type": "sfx",
+  "title": "Water flowing ambience loop"
+ },
+ "sfx/scream_male": {
+  "id": 391,
+  "type": "sfx",
+  "title": "Falling male scream"
+ },
+ "sfx/zombie_growl": {
+  "id": 1973,
+  "type": "sfx",
+  "title": "Zombie monster growl"
+ },
+ "sfx/zombie_breath": {
+  "id": 2233,
+  "type": "sfx",
+  "title": "Single zombie breath"
+ },
+ "sfx/door_knock": {
+  "id": 197,
+  "type": "sfx",
+  "title": "Knocking on a thick wooden door"
+ }
+}

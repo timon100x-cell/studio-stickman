@@ -7,7 +7,8 @@ Episode 1 is **THE LAST TRAIN** (`story/`).
 | Step | Tool | File |
 |---|---|---|
 | Beat sheet + script (caption and spoken forms) | — | `story/beats.md`, `story/script.json` |
-| Narrator (free, local) | Kokoro (`kokoro-onnx`, voice `am_onyx`) | `tools/voice.py` |
+| Narrator (free, local) | Chatterbox "Onyx dramatic" (voice copied from `assets/voice/narrator_onyx_ref.wav`, a Kokoro `am_onyx` take), in its own venv `.venv-cb` | `tools/voice.py`, `tools/chatterbox_say.py`, `story/cast.json` |
+| Character voices (free, local) | Kokoro (`kokoro-onnx`) | `tools/voice.py` |
 | Word timestamps, cut only in silence, caption alignment | faster-whisper `small.en` | `tools/voice.py` → `build/timeline.json` |
 | 3D sets, lights, shadows, bloom + lens shader | three.js | `film/js/world.js`, `film/js/film.js` |
 | Flat 2D stickmen on camera-facing planes (alpha-tested shadows, IK legs, planted-foot walk) | canvas 2D | `film/js/stick.js` |
@@ -23,6 +24,7 @@ python3 -m venv .venv && .venv/bin/pip install kokoro-onnx soundfile faster-whis
 mkdir -p models && cd models && \
   curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx && \
   curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin && cd ..
+uv venv -p 3.11 .venv-cb && VIRTUAL_ENV=$PWD/.venv-cb uv pip install chatterbox-tts "setuptools<81"   # narrator (CPU torch, ~4 GB)
 npm install
 .venv/bin/python -I tools/voice.py              # build/voice.wav + build/timeline.json
 node tools/render.mjs stills 2 20 40 60         # build/stills + build/sheet.jpg

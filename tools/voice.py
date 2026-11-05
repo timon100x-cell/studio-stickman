@@ -1,6 +1,8 @@
 """Narration + caption timing.
 
-1. Kokoro (local, free) speaks each script line into its own take.
+1. The narrator is Chatterbox "Onyx dramatic" (local, free; story/cast.json "narrator", runs in .venv-cb via
+   tools/chatterbox_say.py); character voices and scripts with "engine": "kokoro" use Kokoro (local, free).
+   A Chatterbox take that stumbles (repeated or dropped word) is re-spoken with a new seed, up to 2 times.
 2. Each take is trimmed only inside real silence (RMS gate), never mid-word.
 3. faster-whisper re-transcribes every take with word timestamps.
 4. Caption words are aligned to what was heard (numbers normalised, "11:47" = "eleven forty seven")
@@ -9,6 +11,7 @@
 
 Usage: .venv/bin/python -I tools/voice.py [story/<episode>/script.json]   (default story/script.json)
 A line can set its own pause with "gap": seconds, and its speaker with "who": "<name>" (voices in story/cast.json).
+A line with "day": "DAY 3" (slides docu edit) gets a 2 s pause before it for the black DAY card.
 """
 import difflib
 import subprocess
@@ -92,6 +95,79 @@ def resample(x, sr_in, sr_out):
     return np.interp(t_out, np.arange(len(x)) / sr_in, x).astype(np.float32)
 
 
+def listen(stt, take, line):
+    """Transcribe a take and align caption words to what was heard (times in seconds within the take)."""
+    segs, _ = stt.transcribe(resample(take, SR, 16000), word_timestamps=True, language="en", beam_size=5,
+                             initial_prompt=line["say"])
+    heard = [w for s in segs for w in s.words]
+
+    # flatten heard words into normalised sub-tokens carrying their time
+    h_tok, h_time = [], []
+    for w in heard:
+        for st in norm_tokens(w.word):
+            h_tok.append(st)
+            h_time.append((w.start, w.end))
+
+    cap_words = (line.get("caption") or line["say"]).split()
+    c_tok, owner = [], []
+    for i, w in enumerate(cap_words):
+        for st in norm_tokens(w):
+            c_tok.append(st)
+            owner.append(i)
+
+    sm = difflib.SequenceMatcher(a=c_tok, b=h_tok, autojunk=False)
+    starts, ends = [None] * len(cap_words), [None] * len(cap_words)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            ci, hi = owner[blk.a + k], blk.b + k
+            if starts[ci] is None:
+                starts[ci] = h_time[hi][0]
+            ends[ci] = h_time[hi][1]
+    matched = sum(s is not None for s in starts)
+    dur = len(take) / SR
+    # interpolate any word whisper didn't hear cleanly
+    for i in range(len(cap_words)):
+        if starts[i] is None:
+            prev = next((ends[j] for j in range(i - 1, -1, -1) if ends[j] is not None), 0.0)
+            nxt = next((starts[j] for j in range(i + 1, len(cap_words)) if starts[j] is not None), dur)
+            starts[i], ends[i] = prev, (prev + nxt) / 2 if nxt > prev else prev + 0.15
+    ratio = sm.ratio()
+    clean = ratio > 0.8 and matched == len(cap_words)
+    # stricter bar for expressive takes: no extra (repeated) words and a near-exact match
+    clean_strict = clean and ratio > 0.9 and len(h_tok) <= len(c_tok) + 1
+    return {"starts": starts, "ends": ends, "ratio": ratio, "matched": matched, "cap_words": cap_words, "heard": heard,
+            "heard_text": "".join(w.word for w in heard).strip(), "clean": clean, "clean_strict": clean_strict}
+
+
+def chatterbox(lines, speaker, seed_bump=0):
+    """Speak lines with Chatterbox in its own venv; takes land in build/takes/cb_<id>.wav."""
+    py = ROOT / ".venv-cb/bin/python"
+    if not py.exists():
+        sys.exit("Chatterbox narrator needs .venv-cb (see README Run), or set \"engine\": \"kokoro\" in the script")
+    jobs = []
+    for ln in lines:
+        who = speaker(ln)
+        jobs.append({"text": ln["say"], "out": f"build/takes/cb_{ln['id']}.wav", "ref": who["ref"],
+                     "exaggeration": who.get("exaggeration", 0.85), "cfg": who.get("cfg", 0.3),
+                     "seed": who.get("seed", 7) + 101 * seed_bump})
+    job_file = TAKES / "cb_jobs.json"
+    job_file.write_text(json.dumps(jobs, indent=1))
+    subprocess.run([str(py), "-I", str(ROOT / "tools/chatterbox_say.py"), str(job_file)], check=True)
+
+
+def speak(line, who, tts, script):
+    """One raw take at SR for a line: Chatterbox (pre-spoken file) or Kokoro, then the speaker's fx and tempo."""
+    if who.get("engine") == "chatterbox":
+        samples, sr = sf.read(TAKES / f"cb_{line['id']}.wav", dtype="float32")
+    else:
+        samples, sr = tts.create(line["say"], voice=who.get("voice", script["voice"]), speed=who.get("speed", script["speed"]), lang="en-us")
+    samples = np.asarray(samples, dtype=np.float32)
+    chain = ",".join(c for c in (who.get("fx"), f"atempo={who['tempo']}" if who.get("tempo", 1) != 1 else None) if c)
+    if chain:
+        samples = ffx(samples, sr, chain)
+    return resample(samples, sr, SR)
+
+
 def main():
     script = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "story/script.json").read_text())
     TAKES.mkdir(parents=True, exist_ok=True)
@@ -104,60 +180,45 @@ def main():
     tts = Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
     stt = WhisperModel("small.en", device="cpu", compute_type="int8")
 
+    def speaker(line):
+        """Cast entry for a line: its "who", else the cast narrator (unless the script says "engine": "kokoro")."""
+        if line.get("who"):
+            return cast.get(line["who"], {})
+        if script.get("engine") != "kokoro":
+            return cast.get("narrator", {})
+        return {}
+
+    # Chatterbox lines are spoken up front in one batch (the model loads once), then picked up below.
+    cb_lines = [ln for ln in script["lines"] if speaker(ln).get("engine") == "chatterbox"]
+    if cb_lines:
+        chatterbox(cb_lines, speaker, seed_bump=0)
+
     timeline, chunks, t = [], [], 0.0
     problems = 0
     for line in script["lines"]:
-        who = cast.get(line.get("who"), {})
-        samples, sr = tts.create(line["say"], voice=who.get("voice", script["voice"]), speed=who.get("speed", script["speed"]), lang="en-us")
-        samples = np.asarray(samples, dtype=np.float32)
-        if who.get("fx"):
-            samples = ffx(samples, sr, who["fx"])
-        take = trim(resample(samples, sr, SR), SR)
-        take = take / (np.abs(take).max() + 1e-9) * 0.89
-        path = TAKES / f"{line['id']}.wav"
-        sf.write(path, take, SR)
-
-        segs, _ = stt.transcribe(resample(take, SR, 16000), word_timestamps=True, language="en", beam_size=5,
-                                 initial_prompt=line["say"])
-        heard = [w for s in segs for w in s.words]
-
-        # flatten heard words into normalised sub-tokens carrying their time
-        h_tok, h_time = [], []
-        for w in heard:
-            for st in norm_tokens(w.word):
-                h_tok.append(st)
-                h_time.append((w.start, w.end))
-
-        cap_words = (line.get("caption") or line["say"]).split()
-        c_tok, owner = [], []
-        for i, w in enumerate(cap_words):
-            for st in norm_tokens(w):
-                c_tok.append(st)
-                owner.append(i)
-
-        sm = difflib.SequenceMatcher(a=c_tok, b=h_tok, autojunk=False)
-        starts, ends = [None] * len(cap_words), [None] * len(cap_words)
-        for blk in sm.get_matching_blocks():
-            for k in range(blk.size):
-                ci, hi = owner[blk.a + k], blk.b + k
-                if starts[ci] is None:
-                    starts[ci] = h_time[hi][0]
-                ends[ci] = h_time[hi][1]
-        matched = sum(s is not None for s in starts)
+        who = speaker(line)
+        tries = 0
+        while True:
+            take = speak(line, who, tts, script)
+            take = trim(take, SR)
+            take = take / (np.abs(take).max() + 1e-9) * 0.89
+            res = listen(stt, take, line)
+            # expressive takes can stumble (repeat or drop a word): re-speak with a new seed, up to 2 times
+            if who.get("engine") == "chatterbox" and not res["clean_strict"] and tries < 2:
+                tries += 1
+                print(f"{line['id']} retake {tries}: heard '{res['heard_text']}'")
+                chatterbox([line], lambda _l: who, seed_bump=tries)
+                continue
+            break
+        sf.write(TAKES / f"{line['id']}.wav", take, SR)
+        starts, ends, ratio, matched, cap_words, heard = (res[k] for k in ("starts", "ends", "ratio", "matched", "cap_words", "heard"))
         dur = len(take) / SR
-        # interpolate any word whisper didn't hear cleanly
-        for i in range(len(cap_words)):
-            if starts[i] is None:
-                prev = next((ends[j] for j in range(i - 1, -1, -1) if ends[j] is not None), 0.0)
-                nxt = next((starts[j] for j in range(i + 1, len(cap_words)) if starts[j] is not None), dur)
-                starts[i], ends[i] = prev, (prev + nxt) / 2 if nxt > prev else prev + 0.15
-        ratio = sm.ratio()
-        flag = "" if ratio > 0.8 and matched == len(cap_words) else "  <-- CHECK"
+        flag = "" if res["clean"] else "  <-- CHECK"
         if flag:
             problems += 1
-        print(f"{line['id']} {dur:5.2f}s match={ratio:.2f} words={matched}/{len(cap_words)} heard='{''.join(w.word for w in heard).strip()}'{flag}")
+        print(f"{line['id']} {dur:5.2f}s match={ratio:.2f} words={matched}/{len(cap_words)} heard='{res['heard_text']}'{flag}")
 
-        t += line.get("gap", GAP_BEFORE.get(line["id"], GAP))
+        t += line.get("gap", 2.0 if line.get("day") else GAP_BEFORE.get(line["id"], GAP))  # "day": room for the DAY card
         keys = [k.lower() for k in line.get("keys", [])]
         words = []
         for i, w in enumerate(cap_words):

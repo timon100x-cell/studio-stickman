@@ -4,5 +4,28 @@
  "steff": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin black stick arms and legs, white mitten hands. Same character in every image.",
  "steff_gown": "Steff: a cartoon stickman with a big perfectly round pure-white head with a thick black outline, half-closed tired eyes (black pupils under a flat eyelid line), thick short black eyebrows, a small simple mouth, messy spiky brown hair, no hat, a light-blue hospital gown with a small cross pattern, thin black stick legs with a white bandage on the left shin, white mitten hands. Same character in every image.",
  "others": "Other people use the same cartoon style: round white heads, bold outlines, stick limbs, simple clothes. Villains can be dark silhouettes.",
- "sizes": {"short": "1080x1920 (9:16 vertical)", "long": "1920x1080 (16:9)"}
+ "sizes": {
+  "short": "1080x1920 (9:16 vertical)",
+  "long": "1920x1080 (16:9)"
+ },
+ "looks": {
+  "gritty": {
+   "_about": "timon's pick 2026-11-05 for the long-form test Shorts: matches /mnt/project-files/style-2d/style-reference-gritty-day1-day10.png",
+   "style": "Gritty horror comic illustration, hand-inked bold black outlines with scratchy ink hatching, dirty textured painted backgrounds full of grime, cracks, debris and stains, moody dramatic lighting (deep red emergency light, cold purple night, harsh flashlight beams), high contrast, cinematic composition, character large in frame, one clear action. No text, no letters, no captions, no logos, no watermark.",
+   "steff": "Steff: a cartoon man with a big round off-white head, huge round frightened eyes with small black pupils, raised worried eyebrows, an expressive mouth, light stubble dots on his cheeks, sweat drops, messy spiky brown hair under a bright royal-blue baseball cap, a red-and-black plaid flannel shirt, blue jeans, brown boots, thin stick-like legs, white cartoon hands. Same character in every image.",
+   "others": "Other people are drawn in the same inked horror-comic style with round heads and big expressive eyes. Infected people have grey-green blotchy skin, torn dirty clothes and blank white eyes, shown without gore."
+  },
+  "ricks_bg": {
+   "_about": "timon 2026-11-05: Ricks Clips look, but the owner makes EMPTY backgrounds in Grok and Steff/Hale are drawn and animated by code on top (slides puppet layer).",
+   "style": "Background plate for a cartoon. Bright, detailed, colourful 3D video-game style environment (stylised game-engine render, chunky shapes, saturated light, soft shadows, rich textures). EMPTY SCENE: no people, no characters, no animals, no hands. Keep the lower-middle third of the frame clear and open as a stage (floor or ground visible), camera at chest height. No text, no letters, no captions, no logos, no watermark.",
+   "steff": "",
+   "others": ""
+  },
+  "docu": {
+   "_about": "timon 2026-11-05: same CONCEPT and art style family as the long-form reference in Drive (still illustrated frames, stickman hero, info cards, DAY cards), NOT an exact copy: own story/characters, darker moodier art is fine. v1 images were approved in spirit; fixes kept: same room via Grok edit, cap forwards, every person a stickman. Hero must not wear a beanie (competitor look).",
+   "style": "Hand-drawn cartoon illustration like a modern animated explainer video, with a darker, moodier tone. Clean black ink outlines, soft painted shading, muted colours, cinematic light (warm lamp or candle light against cool blue night, deep shadows). Richly detailed, lived-in, believable real-world location full of everyday props, correct perspective like a storyboard frame. Wide establishing view with the characters fairly small unless the scene says close-up. No text, no letters, no captions, no logos, no watermark.",
+   "steff": "Steff: a simple stickman. Perfectly round pure-white head outlined with a thick black line, two small black oval dot eyes, a tiny simple line mouth only when he reacts, no nose, no ears. Arms and legs are single THICK black lines, small round white hands. He wears a royal-blue baseball cap worn FORWARDS (brim pointing to the front, never backwards, never a beret), with brown messy hair tufts poking out at the sides, and a red-and-black plaid flannel shirt over his stick body. No beanie. Same character in every image.",
+   "others": "EVERY person, including children and infected, is the same kind of simple stickman: round white head, dot eyes, thick black stick limbs, never a realistic, anime or detailed face. Each has one clear item (pigtails, a raincoat, glasses). Infected people: same stickmen with grey-green heads, pale blank round eyes, torn clothes, no gore."
+  }
+ }
 }

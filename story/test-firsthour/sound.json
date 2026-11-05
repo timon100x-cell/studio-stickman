@@ -1,0 +1,191 @@
+{
+ "_doc": "Sound for the zombie first-hour test Short. Format: see story/sound.json.",
+ "music": {
+  "file": "music/tension_drone",
+  "gain_db": -12,
+  "fade_in": 1.0,
+  "fade_out": 2.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "line": "L12"
+    },
+    "pre": 0.5,
+    "dur": 0.15,
+    "depth_db": -30
+   },
+   {
+    "at": {
+     "line": "L14"
+    },
+    "pre": 0.4,
+    "dur": 0.1,
+    "depth_db": -24
+   }
+  ]
+ },
+ "voice_fx": {},
+ "beds": [
+  {
+   "file": "sfx/siren_far",
+   "gain_db": -30,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "cut": "L04"
+   },
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/water_running",
+   "gain_db": -20,
+   "from": {
+    "word": [
+     "L04",
+     "bathtub"
+    ]
+   },
+   "to": {
+    "word": [
+     "L05",
+     "coughs"
+    ]
+   },
+   "fade": 0.3
+  },
+  {
+   "file": "sfx/heartbeat",
+   "gain_db": -18,
+   "from": {
+    "cut": "L08"
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 0.5
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/emergency_alert",
+   "at": {
+    "cut": "L02"
+   },
+   "gain_db": -14,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/car_alarm",
+   "at": {
+    "word": [
+     "L03",
+     "alarm"
+    ]
+   },
+   "gain_db": -20,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/city_screams",
+   "at": {
+    "word": [
+     "L03",
+     "Then"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/scream_male",
+   "at": {
+    "word": [
+     "L06",
+     "Screaming"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/running_footsteps",
+   "at": {
+    "word": [
+     "L06",
+     "Someone"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "word": [
+     "L06",
+     "Something"
+    ]
+   },
+   "gain_db": -16,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/seat_creak",
+   "at": {
+    "word": [
+     "L07",
+     "drag"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "word": [
+     "L08",
+     "knock"
+    ]
+   },
+   "gain_db": -8
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "line": "L11"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "word": [
+     "L12",
+     "crawling"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/zombie_breath",
+   "at": {
+    "word": [
+     "L12",
+     "crawling"
+    ]
+   },
+   "offset": 0.3,
+   "gain_db": -14,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/end_hit",
+   "at": {
+    "line": "L14"
+   },
+   "gain_db": -12
+  }
+ ]
+}

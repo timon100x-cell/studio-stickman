@@ -1,0 +1,153 @@
+{
+ "title": "ZOMBIE OUTBREAK: 30 DAYS AT THE TOP OF A FERRIS WHEEL",
+ "episode": 1,
+ "format": "short: vertical test clip for a long-form idea",
+ "narrator": "Onyx dramatic",
+ "voice": "am_onyx",
+ "speed": 1.1,
+ "choice": [
+  "CLIMB DOWN",
+  "STAY UP"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "wheel_stop",
+   "say": "The wheel stops with you at the very top. Then the screaming starts below.",
+   "caption": "The wheel stops with you at the very top. Then the screaming starts below.",
+   "keys": [
+    "top",
+    "screaming"
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "fair_wide",
+   "say": "County fair, last ride of the night. Down in the booth, Nina, the ride girl, is still at the controls.",
+   "caption": "County fair, last ride of the night. Down in the booth, Nina, the ride girl, is still at the controls.",
+   "keys": [
+    "Nina"
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "runners",
+   "say": "People are running. Some of them run wrong. Too fast, on legs that bend the wrong way.",
+   "caption": "People are running. Some of them run wrong. Too fast, on legs that bend the wrong way.",
+   "keys": [
+    "wrong"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "cotton_candy",
+   "say": "One of them lands on the cotton candy man. He doesn't get back up. Then he does.",
+   "caption": "One of them lands on the cotton candy man. He doesn't get back up. Then he does.",
+   "keys": [
+    "does"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "nina_climbs",
+   "say": "Nina slams the emergency stop, grabs the key, and climbs. Straight up the spokes, toward you.",
+   "caption": "Nina slams the emergency stop, grabs the key, and climbs. Straight up the spokes, toward you.",
+   "keys": [
+    "climbs"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "nina_in_car",
+   "say": "She swings into your car, shaking.",
+   "caption": "She swings into your car, shaking.",
+   "keys": [
+    "shaking"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "nina_in_car",
+   "who": "nina",
+   "say": "They can't climb. I think.",
+   "caption": "They can't climb. I think.",
+   "keys": [
+    "think"
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "crowd_below",
+   "say": "Below, they fill the fair. Hundreds. All looking up.",
+   "caption": "Below, they fill the fair. Hundreds. All looking up.",
+   "keys": [
+    "up"
+   ]
+  },
+  {
+   "id": "L09",
+   "shot": "pockets",
+   "say": "You check what you have. Half a bottle of water. A phone at nine percent.",
+   "caption": "You check what you have. Half a bottle of water. A phone at nine percent.",
+   "keys": [
+    "nine"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "snack_cart",
+   "say": "Nina points at a snack cart under the wheel. There's rope in her booth.",
+   "caption": "Nina points at a snack cart under the wheel. There's rope in her booth.",
+   "keys": [
+    "rope"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "wheel_moves",
+   "say": "Then the wheel moves. One car. By itself.",
+   "caption": "Then the wheel moves. One car. By itself.",
+   "keys": [
+    "moves"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "key_up",
+   "say": "Nina holds up the key.",
+   "caption": "Nina holds up the key.",
+   "keys": [
+    "key"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "key_up",
+   "who": "nina",
+   "say": "I'm the only one with this.",
+   "caption": "I'm the only one with this.",
+   "keys": [
+    "only"
+   ]
+  },
+  {
+   "id": "L14",
+   "shot": "day1_card",
+   "say": "Day one. Twenty-nine to go.",
+   "caption": "Day one. Twenty-nine to go.",
+   "keys": [
+    "one"
+   ]
+  },
+  {
+   "id": "L15",
+   "shot": "choice",
+   "say": "Someone is down in that booth. Do you climb down, or stay up top? Comment below. Follow for day 2.",
+   "caption": "Someone is down in that booth. Do you climb down, or stay up top? Comment below. Follow for day 2.",
+   "keys": [
+    "down",
+    "up"
+   ]
+  }
+ ]
+}

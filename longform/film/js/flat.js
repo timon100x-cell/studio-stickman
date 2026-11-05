@@ -61,7 +61,8 @@ export const POSES = {
 
 const SKIN = '#fff';
 export function steff(o = {}) {
-  const { x = 0, y = 0, s = 1, flip = false, outfit = 'flannel', pose = 'stand', face = {}, cap, pack = outfit === 'flannel', hideLegs = false } = o;
+  const { x = 0, y = 0, s = 1, flip = false, outfit = 'flannel', pose = 'stand', face = {}, cap, pack = outfit === 'flannel', hideLegs = false,
+    shirt = 'url(#plaid)', pants = '#2552b8', hair = '#8a5426', beard = null } = o; // shirt/pants/hair/beard: other people (e.g. Hale)
   const J = typeof pose === 'string' ? POSES[pose] : pose;
   const root = g({ transform: `translate(${x} ${y}) scale(${flip ? -s : s} ${s})` });
   const wantCap = cap ?? outfit === 'flannel';
@@ -89,7 +90,7 @@ export function steff(o = {}) {
           el('path', { d: `M ${mx} ${my} L ${fx + (kx - fx) * .12} ${fy + (ky - fy) * .12}`, stroke: '#fff', 'stroke-width': 34, 'stroke-linecap': 'butt' }));
       }
     } else {
-      root.append(limb(J.hip[i], J.kn[i], J.ft[i], '#2552b8', 40));
+      root.append(limb(J.hip[i], J.kn[i], J.ft[i], pants, 40));
       const [fx, fy] = J.ft[i], dir = J.ft[i][0] >= J.kn[i][0] ? 1 : -1;
       root.append(el('path', { d: `M ${fx - 24 * dir} ${fy - 20} L ${fx + 8 * dir} ${fy - 22} Q ${fx + 46 * dir} ${fy - 14} ${fx + 50 * dir} ${fy + 10} L ${fx - 26 * dir} ${fy + 10} Z`, fill: '#7a4a22', stroke: INK, 'stroke-width': 7, 'stroke-linejoin': 'round' }));
     }
@@ -99,7 +100,7 @@ export function steff(o = {}) {
     root.append(poly([[-62, 120], [62, 120], [92, 175], [70, 190], [64, 170], [100, 430], [-100, 430], [-64, 170], [-70, 190], [-92, 175]], '#4f9be0', { 'stroke-width': 8 }));
     root.append(el('path', { d: 'M -26 122 Q 0 150 26 122', fill: 'none', stroke: INK, 'stroke-width': 6 }));
   } else {
-    root.append(poly([[-70, 118], [70, 118], [84, 340], [-84, 340]], 'url(#plaid)', { 'stroke-width': 8 }));
+    root.append(poly([[-70, 118], [70, 118], [84, 340], [-84, 340]], shirt, { 'stroke-width': 8 }));
     root.append(poly([[-24, 118], [0, 150], [24, 118]], '#fff', { 'stroke-width': 5 }));
     root.append(el('path', { d: 'M -30 118 L -6 160 L -44 150 Z M 30 118 L 6 160 L 44 150 Z', fill: '#b31f1c', stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round' }));
     if (pack) root.append(el('path', { d: 'M -52 122 L -60 330 M 52 122 L 60 330', stroke: INK, 'stroke-width': 18, 'stroke-linecap': 'round' }));
@@ -107,10 +108,10 @@ export function steff(o = {}) {
   // neck
   root.append(el('path', { d: 'M 0 90 L 0 122', stroke: INK, 'stroke-width': 11, 'stroke-linecap': 'round' }));
   // head
-  root.append(g({ transform: 'translate(0 -18) scale(1.25)' }, [head(face, wantCap, outfit)])); // big head, like the reference
+  root.append(g({ transform: 'translate(0 -18) scale(1.25)' }, [head(face, wantCap, outfit, hair, beard)])); // big head, like the reference
   // arms in front
   for (const i of [0, 1]) {
-    const sleeve = outfit === 'flannel' ? 'url(#plaid)' : null;
+    const sleeve = outfit === 'flannel' ? shirt : null;
     if (outfit === 'gown') { // short gown sleeve + stick arm
       root.append(limb(J.sh[i], J.el[i], J.ha[i]));
     } else root.append(limb(J.sh[i], J.el[i], J.ha[i], sleeve, 36));
@@ -120,7 +121,7 @@ export function steff(o = {}) {
   return root;
 }
 
-function head(f, cap, outfit) {
+function head(f, cap, outfit, hair = '#8a5426', beard = null) {
   const { eyes = 'tired', mouth = 'line', look = 0, brows } = f;
   const h = g({});
   // hair (brown spikes) behind the head
@@ -130,13 +131,14 @@ function head(f, cap, outfit) {
     const a = Math.PI * (1.02 + i / n * .96), rr = i % 2 ? 106 : 132 + r() * 14;
     spikes.push([Math.cos(a) * rr * 1.05, Math.sin(a) * rr - 6]);
   }
-  if (!cap) h.append(poly(spikes, '#8a5426', { 'stroke-width': 7 }));
+  if (!cap) h.append(poly(spikes, hair, { 'stroke-width': 7 }));
   h.append(el('ellipse', { cx: 0, cy: 0, rx: 100, ry: 96, fill: SKIN, stroke: INK, 'stroke-width': 9 }));
+  if (beard) h.append(el('path', { d: 'M -94 30 Q -90 116 0 122 Q 90 116 94 30 Q 70 58 40 70 Q 20 46 0 44 Q -20 46 -40 70 Q -70 58 -94 30 Z', fill: beard, stroke: INK, 'stroke-width': 7, 'stroke-linejoin': 'round' }));
   if (!cap) { // fringe over the forehead
-    h.append(poly([[-98, -30], [-80, -62], [-56, -36], [-40, -70], [-14, -40], [6, -74], [28, -42], [52, -72], [66, -40], [88, -60], [98, -26], [92, -64], [40, -96], [-40, -96], [-90, -66]], '#8a5426', { 'stroke-width': 7 }));
+    h.append(poly([[-98, -30], [-80, -62], [-56, -36], [-40, -70], [-14, -40], [6, -74], [28, -42], [52, -72], [66, -40], [88, -60], [98, -26], [92, -64], [40, -96], [-40, -96], [-90, -66]], hair, { 'stroke-width': 7 }));
   } else {
     // a few hair tufts under the cap at the side
-    h.append(poly([[-98, -14], [-118, -6], [-104, -34], [-122, -40], [-96, -54]], '#8a5426', { 'stroke-width': 6 }));
+    h.append(poly([[-98, -14], [-118, -6], [-104, -34], [-122, -40], [-96, -54]], hair, { 'stroke-width': 6 }));
   }
   const fx = look;
   // eyes

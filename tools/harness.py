@@ -9,6 +9,8 @@ Quick checks (no network, no models):
   script   script.json shape, unique ids, known shots, cast names, keys, caption vs spoken words, clock order,
            length, banned words, end card ritual, line ids/words the film page hard-codes
   sound    every cue ref (line/cut/word) resolves, every sound has a Mixkit source and a licence record
+  slides   every story/*/shots.json episode: script shots exist, image prompt or valid info card, same_as targets,
+           mid-line cuts inside the line, DAY card text; the long-form docu look + card page exist
   repo     no secrets in tracked files, .gitignore covers build/models/venv/audio, no huge committed files
 Full (uses the normal tools, writes only under build/harness/ except voice, which is the normal build/ input):
   voice    tools/voice.py: every line heard back cleanly (0 flagged), total length 55-75 s
@@ -309,9 +311,57 @@ def check_repo(rep):
     rep.check(A, "no .env / key files committed", tracked_env)
 
 
+CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count"}
+
+
+def check_slides(rep, shot_files=None):
+    """Every slides episode (story/*/shots.json): shots exist, cards are valid, DAY cards and mid-line cuts make sense."""
+    A = "slides"
+    style = json.loads((ROOT / "slides/style.json").read_text())
+    probs, cards, n = [], [], 0
+    for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
+        ep, n = sf.parent, n + 1
+        shots = json.loads(sf.read_text())
+        look = shots.get("_look")
+        if look and look not in style.get("looks", {}):
+            probs.append(f"{rel(sf)}: _look '{look}' is not in slides/style.json")
+        if shots.get("_edit", "shorts") not in ("shorts", "docu"):
+            probs.append(f"{rel(sf)}: _edit must be shorts or docu")
+        for k, v in shots.items():
+            if k.startswith("_"):
+                continue
+            if "card" in v:
+                if v["card"] not in CARD_TYPES:
+                    cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
+            elif not v.get("scene"):
+                probs.append(f"{rel(sf)} {k}: no scene text for the image prompt")
+            if v.get("same_as") and v["same_as"] not in shots:
+                probs.append(f"{rel(sf)} {k}: same_as '{v['same_as']}' is not a shot")
+        if not (ep / "script.json").exists():
+            continue
+        for ln in json.loads((ep / "script.json").read_text())["lines"]:
+            used = [ln.get("shot")] + [c[1] for c in ln.get("cuts", [])]
+            for s_ in used:
+                if s_ not in shots:
+                    probs.append(f"{rel(ep)} {ln['id']}: shot '{s_}' is not in shots.json")
+            words = len(ln.get("caption", ln["say"]).split())
+            for c in ln.get("cuts", []):
+                if not (0 < c[0] < words):
+                    probs.append(f"{rel(ep)} {ln['id']}: cut at word {c[0]} but the line has {words} words")
+            if "day" in ln and not str(ln["day"]).strip():
+                probs.append(f"{rel(ep)} {ln['id']}: empty DAY card text")
+    rep.check(A, f"slides episodes ({n}): every shot has an image prompt or a card, cuts and DAY cards valid", probs)
+    rep.check(A, "info cards use known card types (slides/cards.html)", cards)
+    rep.check(A, "long-form docu look and card page are present",
+              [m for m, ok in [("slides/style.json looks.docu", "docu" in style.get("looks", {})),
+                               ("slides/cards.html", (ROOT / "slides/cards.html").exists()),
+                               ("slides/cards.mjs", (ROOT / "slides/cards.mjs").exists())] if not ok])
+
+
 def quick(rep, ep, film):
     script = check_script(rep, ep / "script.json", film, ROOT / "story/cast.json")
     check_sound(rep, ep, script, ROOT / "assets/audio/sources.json")
+    check_slides(rep)
     return script
 
 
@@ -329,6 +379,12 @@ def full(rep, ep, film, clip, skip_voice=False):
     if not (ROOT / "models/kokoro-v1.0.onnx").exists():
         rep.fail(A, "voice models present", "no models/kokoro-v1.0.onnx (see README Run)")
         return
+    narr = json.loads((ROOT / "story/cast.json").read_text()).get("narrator", {})
+    if narr.get("engine") == "chatterbox":
+        miss = [p for p in (".venv-cb/bin/python", narr.get("ref", "?")) if not (ROOT / p).exists()]
+        rep.check(A, "Chatterbox narrator ready (.venv-cb + reference clip)", miss)
+        if miss:
+            return
     if skip_voice and (ROOT / "build/timeline.json").exists():
         rep.warn(A, "voice step", "skipped (--skip-voice), reusing build/timeline.json")
     else:
@@ -501,6 +557,35 @@ def redteam(rep, ep, film):
     r = Report()
     quick(r, e2, film)
     (rep.ok if any("valid JSON" in x[2] for x in r.failed()) else rep.fail)(A, "broken input caught: half-saved script.json", "")
+    # long-form slides episode (docu edit): broken copies of story/test-docu
+    docu = ROOT / "story/test-docu"
+    if (docu / "shots.json").exists():
+        def s_cut(sc, sh):
+            next(l for l in sc["lines"] if l.get("cuts"))["cuts"][0][0] = 999
+
+        def s_card(sc, sh):
+            next(v for v in sh.values() if isinstance(v, dict) and "card" in v)["card"] = "pie"
+
+        def s_missing(sc, sh):
+            sc["lines"][2]["shot"] = "street_topp"
+
+        def s_same(sc, sh):
+            next(v for v in sh.values() if isinstance(v, dict) and v.get("same_as"))["same_as"] = "kitchen"
+
+        for title, fn, expect in [("mid-line cut past the end of the line", s_cut, "cuts and DAY"),
+                                  ("unknown info card type", s_card, "known card types"),
+                                  ("script shot missing from shots.json", s_missing, "every shot has"),
+                                  ("same-room shot points at a shot that does not exist", s_same, "every shot has")]:
+            sc, sh = json.loads((docu / "script.json").read_text()), json.loads((docu / "shots.json").read_text())
+            fn(sc, sh)
+            e2 = tmp / ("slides_" + re.sub(r"\W+", "_", title))
+            e2.mkdir()
+            (e2 / "script.json").write_text(json.dumps(sc))
+            (e2 / "shots.json").write_text(json.dumps(sh))
+            r = Report()
+            check_slides(r, [e2 / "shots.json"])
+            hit = [x for x in r.failed() if expect.lower() in x[2].lower()]
+            (rep.ok if hit else rep.fail)(A, f"broken input caught: {title}", hit[0][3][:120] if hit else "the harness did NOT notice")
     shutil.rmtree(tmp)
 
 

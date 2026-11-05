@@ -16,3 +16,14 @@ Already in use: npm, PyPI, Hugging Face / GitHub releases (models), mixkit.co + 
 - `story/sound_sources.json` maps each sound name to a Mixkit id; `tools/mixkit.py sync` downloads them into `assets/audio/` (not committed, licence trail in `assets/audio/sources.json`).
 - Some Mixkit items return 403 (gated); use the `alt` ids.
 - Mix targets: music 12-14 dB under the voice, -14 LUFS, no dropouts or clipping (`tools/mix.py` prints all of these).
+
+## Long-form (docu edit, owner's choice Nov 5 2026)
+Long-form videos use the slides pipeline in the **docu edit**, modelled on the owner's reference video (same concept and
+art style family, our own story and characters, darker mood is fine; never copy the reference hero's yellow beanie):
+- One still image per sentence (about 3-4 s), images do NOT move, hard cuts, NO captions.
+- The same room comes back with Steff in a new pose: in shots.json `"same_as": "<shot>"`, and the owner uses Grok's edit on that image.
+- Code-drawn cards between scenes (`slides/cards.html`): cream info cards (supplies, fact, chart, tower, count) and black
+  silent DAY cards (`"day": "DAY 3"` on a script line).
+- Narration: second person, present tense, short sentences, ~158 words a minute, a survival fact with a number in most scenes.
+- `--format long` picks the docu edit and the `docu` image look by default. Full guide: slides/README.md ("Docu edit").
+- Images come from the owner's Grok app (numbered prompt list, `slides/grok_handoff.py`); they usually upload them in REVERSE order.

@@ -20,9 +20,13 @@ from imagegen import prompt_for  # noqa: E402
 MAGIC = {b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"RIFF": ".webp"}
 
 
-def shot_list(ep):
+def shot_list(ep, fmt="short"):
     shots = json.loads((ep / "shots.json").read_text())
-    return [(k, v) for k, v in shots.items() if not k.startswith("_")]
+    # one look for the whole episode, e.g. "gritty"; long-form defaults to the docu look (owner, Nov 5)
+    look = shots.get("_look") or ("docu" if fmt == "long" else None)
+    # "card" entries are drawn in code (slides/cards.html), so they need no image
+    return [(k, {"look": look, **v} if look else v) for k, v in shots.items()
+            if not k.startswith("_") and "card" not in v]
 
 
 def main():
@@ -35,7 +39,7 @@ def main():
     a = ap.parse_args()
     ep = (ROOT / a.episode).resolve()
     out = ROOT / "build/slides" / ep.name
-    shots = shot_list(ep)
+    shots = shot_list(ep, a.format)
     style = json.loads((ROOT / "slides/style.json").read_text())
 
     if a.mode == "prompts":
@@ -44,8 +48,15 @@ def main():
         lines = [f"# Grok prompts: {ep.name} ({len(shots)} images, {ratio})", "",
                  "Attach the Steff reference image to every prompt so he looks the same. "
                  "Save the images and upload them in this order.", ""]
+        number = {name: i for i, (name, _) in enumerate(shots, 1)}
         for i, (name, shot) in enumerate(shots, 1):
-            lines += [f"## {i}. {name}", "", prompt_for(style, shot, a.format), ""]
+            lines += [f"## {i}. {name}", ""]
+            if shot.get("same_as"):  # same set, new pose: the trick that makes the reference video feel animated
+                base = shot["same_as"]
+                lines += [f"**Use Grok's edit on image {number[base]} ({base})** (attach it and ask for an edit, not a new "
+                          "picture). Keep the room, camera angle, furniture and drawing style exactly the same; do not redraw the "
+                          "room. Change only what the scene says.", ""]
+            lines += [prompt_for(style, shot, a.format), ""]
         (out / "grok-prompts.md").write_text("\n".join(lines))
         print(f"wrote {(out / 'grok-prompts.md').relative_to(ROOT)} ({len(shots)} prompts)")
         return 0

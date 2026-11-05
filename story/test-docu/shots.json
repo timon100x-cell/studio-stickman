@@ -1,0 +1,104 @@
+{
+ "_about": "Docu-edit test (16:9). One small city apartment reused in several shots with Steff in new poses (same room, same camera), like the reference video. Night, power still on at the start.",
+ "_look": "docu",
+ "_edit": "docu",
+ "apt_window": {
+  "scene": "Wide view of a small, tidy city apartment living room at night on a high floor: tall windows on the left showing a blue night city skyline with tiny lit windows, a warm glowing floor lamp, a bookshelf, a green fabric couch, a rug with a coffee mug on a low table, a wooden front door with a chain lock on the right wall. Steff stands by the window holding a mug, looking out at the city."
+ },
+ "apt_couch_phone": {
+  "same_as": "apt_window",
+  "scene": "Steff now sits on the green couch, hunched over his phone; the phone screen glows bright red with a warning triangle and throws red light on his face. Everything else in the room exactly the same."
+ },
+ "phone_close": {
+  "scene": "Close-up of Steff on the green couch in his apartment at night, holding his phone in both hands, the screen glowing red with a big warning triangle symbol, red light on his white round face, worried dot eyes, city skyline through the window behind him."
+ },
+ "street_top": {
+  "scene": "Straight-down aerial view of a city street crossing at night from 30 floors up: parked cars with flashing orange hazard lights, one car crashed into a lamp post, dozens of tiny stickmen running in every direction, a few of them chasing the others, warm street lights."
+ },
+ "bath_wide": {
+  "scene": "Wide view of a small tiled bathroom at night lit by a ceiling light: sink with a mirror cabinet, shelf with bottles, white bathtub. Steff kneels by the bathtub turning the tap on full, water gushing in, a row of filled plastic water bottles and pots lined up on the floor."
+ },
+ "tap_close": {
+  "scene": "Close-up of a chrome bath tap with one last drop of water falling into a full bathtub; Steff's face leaning in at the side of the frame, staring at the tap."
+ },
+ "peephole_stairs": {
+  "scene": "Fisheye view through a door peephole (round view with dark edges) of a dim apartment stairwell landing: a panicked stickman running down the stairs, and behind him a grey-green infected stickman in torn clothes scrambling after him on all fours, flickering yellow ceiling light."
+ },
+ "apt_fridge": {
+  "same_as": "apt_window",
+  "scene": "Steff pushes a tall white fridge across the floor and wedges it against the front door, the couch already pushed beside it, scrape marks on the floor. The floor lamp is now off, the room lit only by the blue city glow and one candle. Everything else in the room the same."
+ },
+ "apt_door_dark": {
+  "same_as": "apt_fridge",
+  "scene": "Steff stands frozen with his back pressed against the fridge that blocks the door, one round white hand over his mouth, eyes wide; a thin line of warm hallway light under the door with a small shadow in it. Same dark room, same candle."
+ },
+ "peephole_girl": {
+  "scene": "Fisheye view through a door peephole (round view with dark edges) of a dim apartment hallway: a small stickman girl (round white head, dot eyes, stick limbs) with black pigtails and a yellow raincoat stands alone holding a brown teddy bear, looking up at the door; a red stain on her sleeve."
+ },
+ "girl_close": {
+  "scene": "Close-up through the peephole circle of the little stickman girl's arm (thick black stick arm in a torn yellow sleeve) holding the teddy bear: a torn yellow sleeve with a small red scratch, her worried face half in view; unclear whether it is a bite or a cut. No gore."
+ },
+ "peephole_mom": {
+  "same_as": "peephole_girl",
+  "scene": "Same peephole view and hallway: the little girl still in front, and far behind her at the end of the hall a grey-green infected stickman woman in a torn dress slowly standing up from the floor, head tilted. The girl has not noticed."
+ },
+ "apt_reach": {
+  "same_as": "apt_door_dark",
+  "scene": "Steff turns to face the blocked front door and reaches one hand toward the door handle past the fridge, hesitating. Same dark room, same candle, nearly burnt down."
+ },
+ "clock_card": {
+  "card": "fact",
+  "icon": "clock",
+  "title": "11:47 PM",
+  "text": "One hour. Starting now."
+ },
+ "water_card": {
+  "card": "supplies",
+  "title": "WATER  ·  MINUTE 9",
+  "rows": [
+   {
+    "label": "Bathtub + bottles",
+    "icon": "jug",
+    "have": 9,
+    "of": 9,
+    "value": "45 gal"
+   }
+  ],
+  "note": "One person needs one gallon a day."
+ },
+ "noise_card": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "NOISE",
+  "text": "Noise brings them."
+ },
+ "time_card": {
+  "card": "chart",
+  "title": "TIME LEFT",
+  "icon": "clock",
+  "points": [
+   [
+    "11:47",
+    60,
+    "60 min"
+   ],
+   [
+    "11:56",
+    51,
+    "51"
+   ],
+   [
+    "12:09",
+    38,
+    "38"
+   ],
+   [
+    "12:11",
+    36,
+    "36 min"
+   ]
+  ],
+  "color": "#c8352c",
+  "note": "Thirty-six minutes to go."
+ }
+}

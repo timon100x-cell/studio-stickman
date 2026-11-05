@@ -1,0 +1,60 @@
+{
+ "_about": "Bunker test Short, Ricks Clips look: Grok makes the empty background per shot; 'actors' says what the code-drawn puppets do on top (slides puppet layer).",
+ "_look": "ricks_bg",
+ "hatch_sirens": {
+  "scene": "A suburban American backyard at sunset: neat green lawn, a round grey steel bunker hatch set flat into the grass in the middle, a white wooden fence, a tall civil-defence siren on a pole, orange and purple sky, houses behind.",
+  "actors": "Steff runs in from the left, panicked, stops by the hatch."
+ },
+ "hale_fence": {
+  "scene": "A sunny suburban street in daylight: a tidy grey house with a neat lawn, a white picket fence with one section smashed flat and deep tyre tracks through it, an American flag on the porch.",
+  "actors": "Hale stands by the broken fence, arms crossed, glaring; Steff small and sheepish at the side."
+ },
+ "bang_hatch": {
+  "scene": "Low close view of a round heavy steel bunker hatch in the grass, bolts and a hand wheel, warm sunset light, the lawn stretching away.",
+  "actors": "Steff kneels and pounds on the hatch with both fists."
+ },
+ "white_sky": {
+  "scene": "A suburban street at dusk looking east: rooftops and trees in silhouette, the whole horizon glowing with a huge blinding white flash that lights the clouds from below.",
+  "actors": "Steff turns to look back, frozen, arm over his eyes."
+ },
+ "shotgun_crack": {
+  "scene": "Ground-level view of a round steel bunker hatch opened just a crack, a black gap inside, a double-barrel shotgun barrel poking out of the gap, two glowing eyes in the dark, grass around, sunset light.",
+  "actors": "Steff backs off with his hands up."
+ },
+ "hale_rule": {
+  "scene": "Inside a cosy but cramped underground concrete bunker: shelves of canned food, two bunk beds, a hanging bulb, and in the back wall a second heavy grey steel door with a round wheel lock, painted with a red stripe.",
+  "actors": "Hale in front, pointing one finger at Steff, talking; Steff listening."
+ },
+ "steff_nods": {
+  "scene": "The same concrete bunker from a different angle: a steel ladder going up to the hatch, sandbags, a workbench with tools and a lantern.",
+  "actors": "Steff nods fast, sweating."
+ },
+ "hatch_slam": {
+  "scene": "Looking straight up a narrow concrete shaft with a steel ladder to a closed round hatch, dust and small stones falling through the light of a hanging bulb.",
+  "actors": "none (camera shake)"
+ },
+ "cans_count": {
+  "scene": "A long wall of metal shelves packed with canned food, water jugs and boxes in the bunker, a small wooden table in front with a notebook.",
+  "actors": "Hale counts cans one by one, Steff watches."
+ },
+ "photo_wall": {
+  "scene": "A corner of the bunker with one old armchair, a small lamp, and a wall of framed family photos where one frame is turned face down.",
+  "actors": "Steff looks at the face-down frame."
+ },
+ "second_door": {
+  "scene": "Close view of the second heavy grey steel bunker door with a round wheel lock and a red stripe, lit by a dim red night lamp, a bunk bed edge in the foreground.",
+  "actors": "Steff in the bunk, sitting up, staring at the door (knocks: door shakes slightly)."
+ },
+ "radio_up": {
+  "scene": "A wooden table in the bunker with an old glowing tube radio, a mug and a kerosene lamp, warm light.",
+  "actors": "Hale sits at the table and turns the radio knob, not looking up; Steff in the background."
+ },
+ "day1_card": {
+  "scene": "Wide view of the whole bunker at night, only a red night lamp on, bunks, shelves, the second door at the back, a wall calendar with the first day circled.",
+  "actors": "Steff lies in the bottom bunk, eyes open."
+ },
+ "choice": {
+  "scene": "Very close view of the round wheel lock of the steel second door, red night light, scratches on the paint around the wheel.",
+  "actors": "Steff's hand reaches toward the wheel, he looks back at the viewer."
+ }
+}
