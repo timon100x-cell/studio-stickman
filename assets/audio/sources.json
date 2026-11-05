@@ -55,6 +55,30 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1638/1638.wav"
  },
+ "sfx/door_close_wood": {
+  "file": "door_close_wood.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 189,
+  "title": "Creaky closing wood door",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/189/189.wav"
+ },
+ "sfx/door_creak_open": {
+  "file": "door_creak_open.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 190,
+  "title": "Scary wooden door opening",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/190/190.wav"
+ },
+ "sfx/door_knock": {
+  "file": "door_knock.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 197,
+  "title": "Knocking on a thick wooden door",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/197/197.wav"
+ },
  "sfx/door_open_hiss": {
   "file": "door_open_hiss.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -127,6 +151,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
  },
+ "sfx/lock_turn": {
+  "file": "lock_turn.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2842,
+  "title": "Door key in door lock",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2842/2842.wav"
+ },
  "sfx/mountain_wind": {
   "file": "mountain_wind.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -158,6 +190,14 @@
   "title": "Heavy electric shockwave impact",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2599/2599.wav"
+ },
+ "sfx/radio_static": {
+  "file": "radio_static.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2563,
+  "title": "Broken radio frequency signal",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2563/2563.wav"
  },
  "sfx/reveal_hit": {
   "file": "reveal_hit.wav",
@@ -230,6 +270,14 @@
   "title": "Train passenger passing by rattle",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ },
+ "sfx/wall_clock": {
+  "file": "wall_clock.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1060,
+  "title": "Wall clock tick tock",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1060/1060.wav"
  },
  "sfx/winter_wind_loop": {
   "file": "winter_wind_loop.wav",

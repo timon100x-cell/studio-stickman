@@ -1,0 +1,221 @@
+{
+ "_doc": "Sound design for THE LAST TRAIN Part 5 (GO INSIDE: The Night She Left). Street recap: night wind + heels; inside: knocking stops at the lock, then a quiet kitchen (wall clock ticking, old radio). Reuses the Part 1-4 library plus door/lock/clock/radio sounds.",
+ "music": {
+  "file": "music/fright_night",
+  "gain_db": -7,
+  "fade_in": 1.5,
+  "fade_out": 2.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "line": "L07"
+    },
+    "pre": 0.2,
+    "dur": 2.5,
+    "depth_db": -14
+   },
+   {
+    "at": {
+     "line": "L14"
+    },
+    "pre": 0.3,
+    "dur": 3.0,
+    "depth_db": -12
+   },
+   {
+    "at": {
+     "line": "L17"
+    },
+    "pre": 0.3,
+    "dur": 3.0,
+    "depth_db": -10
+   },
+   {
+    "at": {
+     "line": "L19"
+    },
+    "pre": 0.6,
+    "dur": 0.1,
+    "depth_db": -30
+   }
+  ]
+ },
+ "beds": [
+  {
+   "file": "music/tension_drone",
+   "gain_db": -24,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/empty_station_wind",
+   "gain_db": -26,
+   "from": {
+    "cut": "L04"
+   },
+   "to": {
+    "cut": "L06"
+   },
+   "fade": 0.6
+  },
+  {
+   "file": "sfx/wall_clock",
+   "gain_db": -26,
+   "from": {
+    "cut": "L09"
+   },
+   "to": {
+    "cut": "L20"
+   },
+   "fade": 0.8
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "t": 0.05
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "t": 1.4
+   },
+   "gain_db": -13
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "cut": "L03"
+   },
+   "offset": -0.05,
+   "gain_db": -11
+  },
+  {
+   "sfx": "sfx/heels_footsteps",
+   "at": {
+    "cut": "L04"
+   },
+   "gain_db": -18,
+   "until": {
+    "cut": "L05"
+   }
+  },
+  {
+   "sfx": "sfx/rule_hit",
+   "at": {
+    "word": [
+     "L05",
+     "seven"
+    ]
+   },
+   "offset": -0.1,
+   "gain_db": -9
+  },
+  {
+   "sfx": "sfx/door_creak_open",
+   "at": {
+    "cut": "L06"
+   },
+   "offset": 0.1,
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/door_close_wood",
+   "at": {
+    "word": [
+     "L06",
+     "did"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "line": "L07"
+   },
+   "gain_db": -11
+  },
+  {
+   "sfx": "sfx/lock_turn",
+   "at": {
+    "word": [
+     "L07",
+     "lock"
+    ]
+   },
+   "offset": -0.15,
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "cut": "L10"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "line": "L13"
+   },
+   "gain_db": -16,
+   "until": {
+    "cut": "L14"
+   }
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "cut": "L14"
+   },
+   "offset": -0.05,
+   "gain_db": -8
+  },
+  {
+   "sfx": "sfx/heartbeat",
+   "at": {
+    "line": "L16"
+   },
+   "offset": 0.2,
+   "gain_db": -13,
+   "until": {
+    "line": "L18"
+   }
+  },
+  {
+   "sfx": "sfx/heartbeat",
+   "at": {
+    "line": "L19"
+   },
+   "offset": -0.4,
+   "gain_db": -12,
+   "until": {
+    "word": [
+     "L20",
+     "follow"
+    ]
+   }
+  },
+  {
+   "sfx": "sfx/end_hit",
+   "at": {
+    "word": [
+     "L20",
+     "follow"
+    ]
+   },
+   "offset": -0.1,
+   "gain_db": -10
+  }
+ ]
+}
