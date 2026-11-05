@@ -2,7 +2,7 @@
 
 timon's idea (Nov 5): a zombie outbreak, 30 days on a farm, one upgrade a day until it's the ultimate place to survive,
 a bird's-eye view every few days to show progress, and zombie days in between.
-Long-form 16:9, docu edit (one still per sentence, hard cuts, no captions, cream info cards, black DAY cards). About 9.5 minutes. Steff has a wife (Claire) and two kids (Noah 5, Ivy 3) on the farm: every upgrade is to keep them alive.
+Long-form 16:9, docu edit (one still per sentence, hard cuts, no captions, cream info cards, black DAY cards). About 11 minutes. Steff has a wife (Claire) and two kids (Noah 5, Ivy 3) on the farm: every upgrade is to keep them alive. On Day 3 his brother Owen and Owen's wife Beth arrive with nothing: six mouths now, so water, food and beds all have to stretch (living room floor first, their own log cabin on Day 23).
 Narrator Onyx dramatic, second person, present tense, a survival fact with a number in most days.
 
 **The turn (one sentence):** the watcher who has been stealing hens and cutting your alarm lines is a starving boy,
@@ -13,7 +13,7 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 |---|---|---|
 | 1 | Gate chained; hand pump on the dead electric well | A dairy cow drinks up to 50 gallons a day |
 | 2 | Food garden (potatoes, beans, radishes), hens, cows into the barn | Radishes: ~25 days seed to plate |
-| 3 | First zombie, killed quietly. Gate chain found CUT | A rifle shot is heard over a mile away |
+| 3 | Brother Owen + wife Beth arrive (food for 4 people x 2 weeks now = 9 days for 6; they sleep in the living room). Their car horn draws the first zombie, killed quietly. Gate chain found CUT that night | A rifle shot is heard over a mile away |
 | 4 | Wall planned: 240 m, ~900 logs, chainsaw + tractor | 900 logs at 60 a day = 15 days; chainsaw 110 dB |
 | 5 | **Zombie day:** 4 come out of the woods at the saw (9 bullets left). **Bird's-eye #1** | |
 | 6 | Scavenging in town: gun shop stripped, crossbow found, feed/fuel/fishing line | Crossbow: 300 ft/s, silent, reusable bolts |
@@ -26,6 +26,7 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 | 19 | **Bird's-eye #3**: wall closed | |
 | 20 | **Zombie day:** a herd of 200 passes on the highway, farm goes dark | A candle is seen over a mile away |
 | 22 | The watcher seen: a thin boy with one of your hens. You don't shoot | |
+| 23 | A log cabin for Owen and Beth inside the wall, from leftover wall logs | A small cabin needs about 60 logs |
 | 25 | Rain barrels on the barn gutters | 1 inch on this roof = 1,200+ gallons |
 | 27 | First radishes (pays off Day 2). **Bird's-eye #4**: the finished farm | |
 | 28 | **Big attack:** 100+ hit the wall on every side; the wall holds; 2 bullets left. The herd was drawn by someone running through the woods | Count card |
@@ -46,6 +47,8 @@ and on Day 30 he's at your gate with a hurt mother and a second herd behind them
 - **Claire (wife):** practical and steady; runs the garden, guards the house with the rifle on Day 6, holds the light on Day 11, hushes Ivy while the herd passes on Day 20, takes the kids to the cellar in attacks.
 - **Noah (5):** digs in the garden, drinks from the first bucket, asks if the boy is a bad guy, and on Day 30 says "He's just a kid."
 - **Ivy (3):** counts the hens every evening, which is how the missing hens are noticed; cries on the herd night.
+- **Owen (brother):** runs the chainsaw, comes on the town trip, holds the gap with an axe on Day 11, stands on the tower on Day 28.
+- **Beth (Owen's wife):** arrives with nothing, sleeps on the living room floor for 20 days, smiles for the first time when the cabin is done; helps Claire with the kids in the cellar.
 - Nine cows, twelve hens.
 
 ## Sets (same-room reuse in Grok)

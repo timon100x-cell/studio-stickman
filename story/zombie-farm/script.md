@@ -1,6 +1,6 @@
 # Zombie Outbreak: 30 Days to Build the Ultimate Survival Farm
 
-Long-form, 16:9 docu edit. About 9.5 minutes (1496 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic. Family: wife Claire, Noah (5), Ivy (3).
+Long-form, 16:9 docu edit. About 11 minutes (1711 words at 158 a minute, plus DAY cards). Narrator: Onyx dramatic. Family: wife Claire, Noah (5), Ivy (3); from Day 3 brother Owen and his wife Beth.
 Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE are the farm from above, the same picture each time with more built. **BOY** is a character voice.
 
 - On day thirty, nothing can get onto your farm. A wall of logs. A tower. Traps in the trees.  _[BIRD'S-EYE]_
@@ -30,21 +30,27 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 
 ## DAY 3
 
-- On day three, someone walks up your road.  _[road_figure]_
+- On day three, a dented car comes up your road, honking. It's your brother Owen and his wife Beth.  _[brother_car]_
+- Their town is gone. They have the clothes they're wearing, half a tank of gas, and nothing else.  _[brother_gate]_
+- You open the gate and pull them inside. Of course you do. He's your brother.  _[brother_hug]_
+- But while Claire hugs Beth, you're already doing the math.  _[steff_math]_
+- Six people now. The canned food that would last four people two weeks now lasts nine days.  _[CARD]_
+- Owen and Beth sleep on the living room floor, between the couch and the kids' toys. For now.  _[living_room_beds]_
+- And that afternoon, something else comes up the road, following the sound of their horn.  _[road_figure]_
 - He walks wrong. One shoe. His head hangs to the side like it's too heavy.  _[figure_close]_
 - Claire pulls the kids away from the window.  _[claire_window]_
 - You raise the rifle. Then you lower it.  _[steff_rifle]_
 - A rifle shot can be heard more than a mile away. Every one of them for a mile would know where you are.  _[CARD]_
 - So you wait at the gate with a pitchfork, and you do it quietly.  _[pitchfork]_
 - Afterwards, you sit in the grass for a long time.  _[pitchfork_after]_
-- Then you see the gate chain. It's been cut. Clean, with bolt cutters. Not by him.  _[chain_cut]_
+- That night, you check the gate chain. It's been cut. Clean, with bolt cutters. Not by him, and not by Owen.  _[chain_cut]_
 
 ## DAY 4
 
 - If one can walk in, a hundred can. You need a wall.  _[forest_edge]_
 - You pace it out. Around the house, the barn, the well and the garden. Two hundred and forty meters.  _[plan_paper]_
 - That's about nine hundred logs. At sixty a day, fifteen days. If nothing goes wrong.  _[CARD]_
-- The chainsaw screams through the first pine. The tractor drags the logs home.  _[chainsaw]_
+- Owen runs the chainsaw. You drive the tractor and drag the logs home.  _[chainsaw]_
 - But a chainsaw is a hundred and ten decibels. That's as loud as a rock concert.  _[CARD]_
 
 ## DAY 5
@@ -58,7 +64,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 
 ## DAY 6
 
-- On day six, you drive into town for the one thing the farm can't grow. Weapons.  _[pickup_road]_
+- On day six, you and Owen drive into town for the one thing the farm can't grow. Weapons.  _[pickup_road]_
 - You leave the rifle with Claire. You take a hammer.  _[rifle_handover]_
 - Main Street is empty. Car doors hang open. A shoe in the middle of the road.  _[town_street]_
 - The gun shop is stripped bare. But in the back of the sporting goods store, under a fallen shelf, you find a crossbow.  _[pawn_shop]_
@@ -77,7 +83,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 ## DAY 10
 
 - Day ten. Half the wall is standing.  _[BIRD'S-EYE]_
-- You're behind. You manage forty logs a day, and your hands bleed through the gloves.  _[CARD]_
+- You're behind. Even with two of you, it's forty logs a day, and your hands bleed through the gloves.  _[CARD]_
 
 ## DAY 11
 
@@ -86,7 +92,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - They're coming for the gap where the wall isn't finished yet.  _[gap_wall]_
 - You stand in the gap with the crossbow. Behind you, Claire holds the flashlight with both hands so it won't shake.  _[crossbow_night]_
 - Twelve of them.  _[CARD]_
-- It takes until sunrise. Ten bolts, used again and again. Two bullets.  _[fight_gap]_
+- Owen holds the gap beside you with an axe. It takes until sunrise. Ten bolts, used again and again. Two bullets.  _[fight_gap]_
 - When it's over, one of your cows is lying in the mud by the barn.  _[dead_cow]_
 - Seven bullets left. And you haven't slept.  _[steff_tired]_
 
@@ -133,6 +139,13 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - You had the rifle up. You didn't fire.  _[steff_lowers]_
 - That night, Noah asks if the boy is a bad guy. You don't know what to tell him.  _[noah_ask]_
 
+## DAY 23
+
+- Three weeks of six people in one small house. Owen and Beth have had the living room floor for twenty days.  _[living_room_crowded]_
+- So you use the leftover logs from the wall to build them a cabin, inside the wall, next to the barn.  _[cabin_build]_
+- A small log cabin needs about sixty logs. You have eighty left over.  _[CARD]_
+- On the first night, Beth hangs a curtain in the window. It's the first time she's smiled since she got here.  _[cabin_done]_
+
 ## DAY 25
 
 - On day twenty five, you hook the barn gutters up to six blue barrels.  _[barrels]_
@@ -142,14 +155,14 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 ## DAY 27
 
 - On day twenty seven, you pull the first radishes. They're small and bitter, and Noah eats four of them without stopping.  _[radish_pull]_
-- Water. Food. A wall. Power. A tower. Traps. Your farm is the safest place for fifty miles.  _[BIRD'S-EYE]_
+- Water. Food. A wall. Power. A tower. Traps. A cabin for your brother. Your farm is the safest place for fifty miles.  _[BIRD'S-EYE]_
 
 ## DAY 28
 
 - And on day twenty eight, every can in the woods rattles at once.  _[cans_all]_
 - The herd from the highway has turned around.  _[tower_night]_
 - Over a hundred of them. Coming out of the trees on every side.  _[CARD]_
-- Claire takes the kids down into the cellar and locks it from inside.  _[cellar_family]_
+- Claire and Beth take the kids down into the cellar and lock it from inside. Owen climbs up the tower next to you.  _[cellar_family]_
 - They hit the wall. The logs groan. Hands come through the gaps.  _[wall_hands]_
 - You shoot until your fingers can't pull the string anymore.  _[crossbow_tower]_
 - But the wall holds. By sunrise, it's quiet.  _[wall_holds]_
