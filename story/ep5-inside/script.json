@@ -1,0 +1,237 @@
+{
+ "title": "THE LAST TRAIN",
+ "episode": 5,
+ "part_label": "PART",
+ "branch": "Part 4 vote = GO INSIDE (you don't look back)",
+ "voice": "am_onyx",
+ "speed": 1.2,
+ "choice": [
+  "GET ON",
+  "STAY HOME"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "locked_door",
+   "clock": "12:25",
+   "say": "You locked your dead mother out of your house.",
+   "keys": [
+    "locked",
+    "mother"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L02",
+   "shot": "list_recap",
+   "clock": "12:25",
+   "say": "Your name was on a train's list. Anyone on it never gets off.",
+   "keys": [
+    "list",
+    "never"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L03",
+   "shot": "grave_recap",
+   "clock": "12:25",
+   "say": "A stranger took your place. Her name is on your mother's grave.",
+   "keys": [
+    "stranger",
+    "grave"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L04",
+   "shot": "voice_recap",
+   "clock": "12:25",
+   "say": "She followed you home, begging you to turn around.",
+   "keys": [
+    "followed",
+    "around"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "L05",
+   "shot": "rule7",
+   "clock": "12:25",
+   "say": "Rule seven. Off the train? Never look back.",
+   "keys": [
+    "seven",
+    "back"
+   ],
+   "gap": 0.35,
+   "rule": [
+    7,
+    "OFF THE TRAIN? NEVER LOOK BACK"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "vote_callback",
+   "clock": "12:25",
+   "say": "Most of you said go inside. So you did.",
+   "keys": [
+    "inside",
+    "did"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L07",
+   "shot": "lock_clicks",
+   "clock": "12:25",
+   "say": "The lock clicks. The knocking stops.",
+   "keys": [
+    "lock",
+    "stops"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L08",
+   "shot": "kitchen_light",
+   "clock": "12:26",
+   "say": "But your kitchen light is on. You live alone.",
+   "keys": [
+    "kitchen",
+    "alone"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L09",
+   "shot": "train_backyard",
+   "clock": "12:26",
+   "say": "The light is coming from the train, parked in your backyard.",
+   "keys": [
+    "train",
+    "backyard"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L10",
+   "shot": "her_window",
+   "clock": "12:26",
+   "say": "In the window seat sits your mother. She never got off.",
+   "keys": [
+    "mother",
+    "never"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L11",
+   "shot": "who_knocked",
+   "clock": "12:26",
+   "say": "So who was knocking?",
+   "keys": [
+    "knocking"
+   ],
+   "gap": 0.55
+  },
+  {
+   "id": "L12",
+   "shot": "fridge_photo",
+   "clock": "12:27",
+   "say": "The photo on your fridge: you and her, age six.",
+   "keys": [
+    "photo",
+    "six"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "L13",
+   "shot": "photo_seats",
+   "clock": "12:27",
+   "say": "Now you notice the seats. It was taken on this train.",
+   "keys": [
+    "seats",
+    "train"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L14",
+   "shot": "photo_date",
+   "clock": "12:27",
+   "say": "The night she died.",
+   "keys": [
+    "died"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L15",
+   "shot": "took_place",
+   "clock": "12:27",
+   "say": "She took your place once before. Tonight, she did it again.",
+   "keys": [
+    "once",
+    "again"
+   ],
+   "gap": 0.45
+  },
+  {
+   "id": "L16",
+   "shot": "inspector_pen",
+   "clock": "12:28",
+   "say": "The inspector steps off, pen over her name, pointing at you.",
+   "keys": [
+    "pen",
+    "you"
+   ],
+   "gap": 0.4
+  },
+  {
+   "id": "L17",
+   "shot": "intercom_last",
+   "clock": "12:28",
+   "say": "Last call. We leave with one of you.",
+   "keys": [
+    "call",
+    "one"
+   ],
+   "gap": 0.45,
+   "ticker": "LAST CALL. WE LEAVE WITH ONE OF YOU."
+  },
+  {
+   "id": "L18",
+   "shot": "stakes",
+   "clock": "12:28",
+   "say": "If you get on, she goes free, but you never get off. If you stay, she rides forever.",
+   "keys": [
+    "free",
+    "forever"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L19",
+   "shot": "choice",
+   "clock": "12:28",
+   "say": "Do you get back on the train?",
+   "keys": [
+    "back"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "L20",
+   "shot": "endcard",
+   "clock": "12:28",
+   "say": "Comment below. Follow for part six. The final part.",
+   "keys": [
+    "comment",
+    "6"
+   ],
+   "gap": 0.75,
+   "caption": "Comment below. Follow for part 6. The final part."
+  }
+ ]
+}
