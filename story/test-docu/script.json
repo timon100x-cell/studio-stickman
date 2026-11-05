@@ -1,0 +1,173 @@
+{
+ "title": "ZOMBIE OUTBREAK: THE FIRST HOUR DECIDES IF YOU LIVE",
+ "episode": 1,
+ "format": "short: vertical test clip for a long-form idea",
+ "narrator": "Onyx dramatic",
+ "voice": "am_onyx",
+ "speed": 1.1,
+ "choice": [
+  "OPEN THE DOOR",
+  "STAY SILENT"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "apt_window",
+   "say": "When the outbreak starts, you get one hour. It's eleven forty-seven. What you do next decides if you live.",
+   "caption": "When the outbreak starts, you get one hour. It's eleven forty-seven. What you do next decides if you live.",
+   "keys": [
+    "hour",
+    "live"
+   ],
+   "cuts": [
+    [
+     8,
+     "clock_card"
+    ]
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "apt_couch_phone",
+   "say": "Minute one. Your phone screams with an emergency alert. Stay inside. Do not open your door for anyone.",
+   "caption": "Minute one. Your phone screams with an emergency alert. Stay inside. Do not open your door for anyone.",
+   "keys": [
+    "anyone"
+   ],
+   "day": "MINUTE 1",
+   "cuts": [
+    [
+     9,
+     "phone_close"
+    ]
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "street_top",
+   "say": "Minute four. A car alarm outside. Then another. Then every car on the street.",
+   "caption": "Minute four. A car alarm outside. Then another. Then every car on the street.",
+   "keys": [
+    "every"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "bath_wide",
+   "say": "Most people run to the window. You don't. You fill the bathtub while the water still runs.",
+   "caption": "Most people run to the window. You don't. You fill the bathtub while the water still runs.",
+   "keys": [
+    "bathtub"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "tap_close",
+   "say": "Minute nine. The tap coughs and the water stops. Everyone who waited is already too late.",
+   "caption": "Minute nine. The tap coughs and the water stops. Everyone who waited is already too late.",
+   "keys": [
+    "stops"
+   ],
+   "day": "MINUTE 9",
+   "cuts": [
+    [
+     9,
+     "water_card"
+    ]
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "peephole_stairs",
+   "say": "Minute fourteen. Screaming in the stairwell. Someone runs past your door. Something follows, on all fours.",
+   "caption": "Minute fourteen. Screaming in the stairwell. Someone runs past your door. Something follows, on all fours.",
+   "keys": [
+    "fours"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "apt_fridge",
+   "say": "You drag the fridge against the door, and you stay silent. Noise brings them.",
+   "caption": "You drag the fridge against the door, and you stay silent. Noise brings them.",
+   "keys": [
+    "silent",
+    "noise"
+   ],
+   "cuts": [
+    [
+     11,
+     "noise_card"
+    ]
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "apt_door_dark",
+   "say": "Minute twenty-two. A soft knock.",
+   "caption": "Minute twenty-two. A soft knock.",
+   "keys": [
+    "knock"
+   ],
+   "day": "MINUTE 22"
+  },
+  {
+   "id": "L09",
+   "shot": "apt_door_dark",
+   "who": "girl",
+   "say": "Please. My mom won't wake up.",
+   "caption": "Please. My mom won't wake up.",
+   "keys": [
+    "mom"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "peephole_girl",
+   "say": "Through the peephole you see a little girl, alone, holding a teddy bear. Her arm is bleeding.",
+   "caption": "Through the peephole you see a little girl, alone, holding a teddy bear. Her arm is bleeding.",
+   "keys": [
+    "bleeding"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "girl_close",
+   "say": "Was she bitten, or cut on glass? From here you can't tell.",
+   "caption": "Was she bitten, or cut on glass? From here you can't tell.",
+   "keys": [
+    "bitten"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "peephole_mom",
+   "say": "Then, at the end of the hall, behind her, her mom starts crawling toward her.",
+   "caption": "Then, at the end of the hall, behind her, her mom starts crawling toward her.",
+   "keys": [
+    "crawling"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "time_card",
+   "say": "Minute twenty-four. Thirty-six to go.",
+   "caption": "Minute twenty-four. Thirty-six to go.",
+   "keys": [
+    "Minute"
+   ],
+   "day": "MINUTE 24"
+  },
+  {
+   "id": "L14",
+   "shot": "apt_reach",
+   "say": "Do you open the door for her, or stay silent? Comment below. Follow for part 2.",
+   "caption": "Do you open the door for her, or stay silent? Comment below. Follow for part 2.",
+   "keys": [
+    "open",
+    "silent"
+   ]
+  }
+ ],
+ "_about": "Pipeline test only (Nov 5): the approved zombie first-hour test Short re-cut as 16:9 long-form in the docu edit, to compare with the owner's reference video. Not an episode."
+}

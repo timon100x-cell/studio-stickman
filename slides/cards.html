@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Info cards for the "docu" edit (slides/render.py). Drawn in code, so numbers are always right.
+     Look: plain cream page, one bold title, simple icons, a short grey line underneath.
+     DAY cards: near-black page, big white "DAY 3".
+     Open cards.html?demo=1 in a browser to see every card type. -->
+<html><head><meta charset="utf-8">
+<style>
+  :root { --u: 1px; --cream: #f4efe8; --ink: #17171c; --grey: #6e6e72; --night: #15161d; --red: #c8352c; --blue: #4f9bd9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: "Inter", "Inter Display", "DejaVu Sans", Arial, sans-serif; color: var(--ink); }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          background: var(--cream); gap: calc(26 * var(--u)); padding: calc(40 * var(--u)); }
+  .card.day { background: var(--night); color: #fff; }
+  .day h1 { font-size: calc(128 * var(--u)); font-weight: 700; color: #f1ede6; letter-spacing: calc(1 * var(--u)); }
+  h2 { font-size: calc(52 * var(--u)); font-weight: 800; letter-spacing: calc(0.5 * var(--u)); text-align: center; }
+  h3 { font-size: calc(22 * var(--u)); font-weight: 800; letter-spacing: calc(0.3 * var(--u)); text-align: center; }
+  .note { font-size: calc(13 * var(--u)); color: var(--grey); font-weight: 600; text-align: center; }
+  .label { font-size: calc(34 * var(--u)); color: var(--grey); font-weight: 700; }
+  .value { font-size: calc(58 * var(--u)); font-weight: 800; white-space: nowrap; }
+  svg { display: block; overflow: visible; }
+  /* supplies */
+  .rows { display: grid; grid-template-columns: auto auto; column-gap: calc(40 * var(--u)); row-gap: calc(10 * var(--u)); width: calc(800 * var(--u)); }
+  .rows .label { grid-column: 1; align-self: end; }
+  .rows .value { grid-column: 2; justify-self: end; align-self: end; }
+  .rows { max-width: 92vw; }
+  .icons { grid-column: 1 / span 2; display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); margin-bottom: calc(16 * var(--u)); }
+  .icons .off { opacity: 0.18; }
+  /* fact */
+  .fact h3 { margin-top: calc(-6 * var(--u)); }
+  /* tower */
+  .tower { display: flex; align-items: center; gap: calc(30 * var(--u)); }
+  .big { text-align: center; } .big b { display: block; font-size: calc(62 * var(--u)); font-weight: 800; }
+  .big span { font-size: calc(18 * var(--u)); color: var(--grey); font-weight: 600; }
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+// ---------- icons (simple flat cartoon, black outline) ----------
+const O = 'stroke="#1b1b1f" stroke-width="2.2" stroke-linejoin="round"';
+const ICON = {
+  jug: (s = 1) => `<svg width="${50*s}" height="${86*s}" viewBox="0 0 50 86"><path d="M18 3h14v8h-14z" fill="#2b2b30" ${O}/>
+    <path d="M17 11h16c0 6 14 8 14 20v44q0 8-8 8h-28q-8 0-8-8v-44c0-12 14-14 14-20z" fill="#5fb3ec" ${O}/>
+    <path d="M9 34v38" stroke="#bfe2fa" stroke-width="4" stroke-linecap="round"/>
+    <rect x="35" y="38" width="7" height="18" rx="3" fill="#fff" ${O}/>
+    ${[44, 52, 60, 68].map(y => `<path d="M22 ${y}h7" stroke="#2c6fa3" stroke-width="1.6"/>`).join('')}</svg>`,
+  can: (s = 1) => `<svg width="${56*s}" height="${86*s}" viewBox="0 0 56 86"><path d="M4 10v64q0 8 24 8t24-8v-64" fill="#c9cccf" ${O}/>
+    <ellipse cx="28" cy="10" rx="24" ry="7" fill="#e4e6e8" ${O}/><ellipse cx="28" cy="10" rx="17" ry="4" fill="none" stroke="#9aa0a5" stroke-width="1.6"/>
+    <path d="M4 22q24 8 48 0v44q-24 8-48 0z" fill="#f28a1e" ${O}/><path d="M9 28v36" stroke="#fbbf7a" stroke-width="4" stroke-linecap="round"/></svg>`,
+  bell: (s = 1) => `<svg width="${60*s}" height="${80*s}" viewBox="0 0 60 80"><rect x="26" y="2" width="8" height="18" rx="3" fill="#6b4a2b" ${O}/>
+    <path d="M30 18c-12 0-15 10-16 24-1 12-6 18-10 22h52c-4-4-9-10-10-22-1-14-4-24-16-24z" fill="#e2b33c" ${O}/>
+    <path d="M20 30q-2 14-6 28" stroke="#f6dd8a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="6" fill="#b78a1f" ${O}/></svg>`,
+  bucket: (s = 1) => `<svg width="${70*s}" height="${80*s}" viewBox="0 0 70 80"><path d="M10 26q25-36 50 0" fill="none" stroke="#55595e" stroke-width="3"/>
+    <path d="M8 26h54l-6 48q-21 6-42 0z" fill="#b9bfc4" ${O}/><ellipse cx="35" cy="26" rx="27" ry="6" fill="#8d9398" ${O}/>
+    <path d="M16 34l4 36" stroke="#e4e8eb" stroke-width="4" stroke-linecap="round"/></svg>`,
+  clock: (s = 1) => `<svg width="${70*s}" height="${80*s}" viewBox="0 0 70 80"><circle cx="16" cy="12" r="9" fill="#c8352c" ${O}/><circle cx="54" cy="12" r="9" fill="#c8352c" ${O}/>
+    <path d="M14 72l6-8M56 72l-6-8" ${O}/><circle cx="35" cy="42" r="28" fill="#c8352c" ${O}/><circle cx="35" cy="42" r="21" fill="#fff" ${O}/>
+    <path d="M35 42v-13M35 42l9 6" stroke="#1b1b1f" stroke-width="3" stroke-linecap="round"/></svg>`,
+  freezer: (s = 1) => `<svg width="${56*s}" height="${90*s}" viewBox="0 0 56 90"><rect x="3" y="3" width="50" height="84" rx="5" fill="#f3f5f7" ${O}/>
+    <path d="M3 34h50" ${O}/><path d="M44 12v14M44 44v20" stroke="#9aa0a5" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#4f9bd9" stroke-width="2.4" stroke-linecap="round"><path d="M20 10v16M12 18h16M14 12l12 12M26 12l-12 12"/></g></svg>`,
+  flame: (s = 1) => `<svg width="${50*s}" height="${70*s}" viewBox="0 0 50 70"><path d="M25 3c4 14 20 22 20 40a20 20 0 0 1-40 0c0-10 6-14 8-22 4 6 4 10 6 12 2-10 2-18 6-30z" fill="#f28a1e" ${O}/>
+    <path d="M25 34c2 8 10 10 10 18a10 10 0 0 1-20 0c0-6 6-8 10-18z" fill="#ffd34d"/></svg>`,
+  head: (s = 1, extra = '') => `<svg width="${46*s}" height="${46*s}" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#fff" ${O}/>
+    <circle cx="17" cy="22" r="2.6" fill="#1b1b1f"/><circle cx="29" cy="22" r="2.6" fill="#1b1b1f"/>${extra}</svg>`,
+  dead: (s = 1) => `<svg width="${30*s}" height="${30*s}" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#c9cbc2" stroke="#55585a" stroke-width="1.8"/>
+    <circle cx="11" cy="14" r="2.4" fill="#fff" stroke="#55585a" stroke-width="1"/><circle cx="19" cy="14" r="2.4" fill="#fff" stroke="#55585a" stroke-width="1"/></svg>`,
+  radio: (s = 1) => `<svg width="${80*s}" height="${70*s}" viewBox="0 0 80 70"><path d="M58 20l12-18" ${O}/><rect x="4" y="20" width="72" height="46" rx="8" fill="#8a6a48" ${O}/>
+    <circle cx="26" cy="43" r="14" fill="#3a3a40" ${O}/><rect x="48" y="32" width="20" height="8" rx="2" fill="#f4e3a3" ${O}/><circle cx="58" cy="52" r="5" fill="#d9d9d9" ${O}/></svg>`,
+  candle: (s = 1) => `<svg width="${36*s}" height="${80*s}" viewBox="0 0 36 80"><path d="M18 4c5 8 8 12 8 17a8 8 0 0 1-16 0c0-5 3-9 8-17z" fill="#ffc94a" ${O}/>
+    <path d="M18 29v6" ${O}/><rect x="8" y="35" width="20" height="40" rx="3" fill="#f6f0dc" ${O}/></svg>`,
+  door: (s = 1) => `<svg width="${50*s}" height="${80*s}" viewBox="0 0 50 80"><rect x="4" y="3" width="42" height="74" rx="2" fill="#8a5a36" ${O}/>
+    <rect x="11" y="10" width="28" height="26" fill="none" stroke="#6a4224" stroke-width="2"/><rect x="11" y="42" width="28" height="28" fill="none" stroke="#6a4224" stroke-width="2"/>
+    <circle cx="38" cy="40" r="3" fill="#e2b33c" ${O}/></svg>`,
+};
+const icon = (name, s) => (ICON[name] || ICON.head)(s);
+const esc = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+// ---------- card types ----------
+const CARDS = {
+  // {"card":"day","text":"DAY 3"}
+  day: c => `<div class="card day"><h1>${esc(c.text)}</h1></div>`,
+  // {"card":"fact","icon":"bell","title":"RULE OF THE SIEGE","text":"Noise is a dinner bell."}
+  fact: c => `<div class="card fact">${icon(c.icon || 'bell', 0.9)}<h3>${esc(c.title)}</h3><div class="note">${esc(c.text)}</div></div>`,
+  // {"card":"supplies","title":"SUPPLIES · DAY 1","rows":[{"label":"Water","icon":"jug","have":9,"of":9,"value":"45 gal"}],"note":"..."}
+  supplies: c => `<div class="card"><h2>${esc(c.title)}</h2><div class="rows">${(c.rows || []).map(r => {
+      const of = r.of ?? r.have, have = r.have ?? of;
+      const ic = Array.from({ length: of }, (_, i) => `<span class="${i < have ? '' : 'off'}">${icon(r.icon || 'jug', 1.0)}</span>`).join('');
+      return `<div class="label">${esc(r.label)}</div><div class="value">${esc(r.value)}</div><div class="icons">${ic}</div>`;
+    }).join('')}</div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div>`,
+  // {"card":"chart","title":"FREEZER, POWER OFF","icon":"freezer","points":[["0 h",0,"0°F"],["24 h",8,"8°F"]],"note":"Keep the door shut"}
+  chart: c => {
+    const pts = c.points || [], W = 520, H = 190;
+    const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs) || 1;
+    const xy = pts.map((p, i) => [40 + i * (W - 60) / Math.max(1, pts.length - 1), H - 26 - (p[1] - lo) / (hi - lo || 1) * (H - 60)]);
+    return `<div class="card"><h3 style="font-size:calc(26*var(--u))">${esc(c.title)}</h3>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(20*var(--u));max-width:94vw">${icon(c.icon || 'freezer', 1.3)}
+      <svg viewBox="0 0 ${W} ${H + 20}" style="width:min(calc(${W}*var(--u)),90vw);height:auto">
+        <path d="M30 6V${H - 14}H${W}" fill="none" stroke="#1b1b1f" stroke-width="1.6"/>
+        <polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c.color || '#4f9bd9'}" stroke-width="3"/>
+        ${xy.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${c.color || '#4f9bd9'}"/>
+          <text x="${p[0] - 8}" y="${p[1] - 12}" font-size="15" font-weight="800" fill="#1b1b1f">${esc(pts[i][2] ?? pts[i][1])}</text>
+          <text x="${p[0]}" y="${H + 6}" font-size="13" font-weight="700" fill="#6e6e72" text-anchor="middle">${esc(pts[i][0])}</text>`).join('')}
+      </svg></div>${c.note ? `<div class="note" style="font-size:calc(17*var(--u))">${esc(c.note)}</div>` : ''}</div>`;
+  },
+  // {"card":"tower","title":"YOUR BUILDING","floors":30,"marks":[{"floor":30,"label":"YOU · FLOOR 30","icon":"head"},
+  //   {"floor":11,"label":"FIRE · FLOOR 11","icon":"flame","color":"#c8352c"}],"big":"19","bigsub":"floors between","note":"..."}
+  tower: c => {
+    const n = c.floors || 30, fh = 9, W = 120, H = n * fh;
+    const fy = f => H - f * fh + 1;
+    const marks = (c.marks || []).map(m => `<g transform="translate(${W + 8},${fy(m.floor) - 10})">
+        <g transform="scale(0.5)">${(ICON[m.icon] || ICON.head)(1).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>
+        <text x="30" y="17" font-size="17" font-weight="800" fill="${m.color || '#1b1b1f'}">${esc(m.label)}</text></g>
+        ${m.color ? `<rect x="0" y="${fy(m.floor) - fh + 2}" width="${W}" height="${fh - 2}" fill="${m.color}" opacity="0.55"/>` : ''}`).join('');
+    return `<div class="card"><h3 style="font-size:calc(32*var(--u))">${esc(c.title)}</h3><div class="tower">
+      ${c.big ? `<div class="big"><b>${esc(c.big)}</b><span>${esc(c.bigsub || '')}</span></div>` : ''}
+      <svg viewBox="-4 -4 ${W + 200} ${H + 8}" style="width:calc(${(W + 200) * 1.4}*var(--u))">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#fff" stroke="#1b1b1f" stroke-width="2"/>
+        ${Array.from({ length: n }, (_, i) => `<rect x="6" y="${i * fh + 2.5}" width="${W - 12}" height="${fh - 5}" fill="none" stroke="#b8b8bd" stroke-width="0.8" stroke-dasharray="9 4"/>`).join('')}
+        ${Array.from({ length: n - 1 }, (_, i) => `<path d="M0 ${(i + 1) * fh}H${W}" stroke="#1b1b1f" stroke-width="1.2"/>`).join('')}
+        ${marks}</svg></div>${c.note ? `<div class="note" style="font-size:calc(19*var(--u))">${esc(c.note)}</div>` : ''}</div>`;
+  },
+  // {"card":"count","title":"IN THE HALLWAY","groups":[{"n":4,"label":"Day 9"},{"n":9,"label":"Day 10"}],"note":"..."}
+  count: c => `<div class="card"><h3>${esc(c.title)}</h3><div style="display:flex;align-items:flex-end;gap:calc(34*var(--u))">${(c.groups || []).map(g =>
+      `<div style="display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--u))">
+        <b style="color:#c8352c;font-size:calc(15*var(--u))">${esc(g.n)}</b>
+        <div style="display:grid;grid-template-columns:repeat(${Math.min(6, Math.max(3, Math.ceil(Math.sqrt(g.n))))},calc(24*var(--u)));gap:calc(2*var(--u))">
+          ${Array.from({ length: g.n }, () => `<span style="width:calc(24*var(--u))">${ICON.dead(0.8)}</span>`).join('')}</div>
+        <span class="note" style="font-size:calc(11*var(--u))">${esc(g.label)}</span></div>`).join('')}</div>
+      ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}</div>`,
+};
+
+// icons sized in viewBox px: scale every svg that has a width attr by --u
+function fit() {
+  for (const s of document.querySelectorAll('#root svg[width]')) {
+    const w = parseFloat(s.getAttribute('width')), h = parseFloat(s.getAttribute('height'));
+    s.style.width = `calc(${w} * var(--u))`; s.style.height = `calc(${h} * var(--u))`;
+  }
+}
+
+// window.draw({card spec}, width, height): base design is 1280x720; vertical frames scale by width
+window.draw = (c, w, h) => {
+  // per-type zoom so every card fills the frame like the reference (measured against it, Nov 5)
+  const k = { fact: 2.4, chart: 1.75, tower: 1.35, count: 2.0 }[c.card] || 1;
+  document.documentElement.style.setProperty('--u', k * (w >= h ? Math.min(w / 1280, h / 720) : w / 860) + 'px');
+  const f = CARDS[c.card];
+  if (!f) throw new Error('unknown card type: ' + c.card);
+  document.getElementById('root').innerHTML = f(c);
+  fit();
+};
+
+if (new URLSearchParams(location.search).get('demo')) {
+  const demo = JSON.parse(decodeURIComponent(new URLSearchParams(location.search).get('demo')));
+  document.body.style.width = innerWidth + 'px';
+  window.draw(demo, innerWidth, innerHeight);
+}
+</script>
+</body></html>

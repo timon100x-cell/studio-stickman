@@ -7,7 +7,16 @@ No 3D and no character animation: the look comes from the images (see slides/sty
 Usage:
   python3 -I slides/render.py --episode story/<ep> --format short|long [--timeline build/timeline.json]
                               [--audio build/voice.wav] [--images build/slides/<ep>/images] [--fake-timing]
-                              [--from 0 --to 15]
+                              [--from 0 --to 15] [--edit shorts|docu]
+
+Two edits:
+  shorts (default): slow zoom/pan on every image + GSAP word captions.
+  docu: the long-form look from the owner's reference video (Nov 5): images do NOT move, hard cuts, no captions,
+        plus code-drawn cards. Set it per episode with "_edit": "docu" in shots.json.
+Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|day" is drawn in code
+instead of needing an image. A script line with "day": "DAY 3" gets a black DAY card in the pause before it
+(tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
+to another image mid-line, so long lines can show one image per sentence.
 Output: build/slides/<ep>/<format>.mp4  (Shorts 1080x1920, long-form 1920x1080, 30 fps)
 
 --fake-timing makes rough word times from the script (no voice needed), for quick picture tests.
@@ -27,10 +36,13 @@ SIZES = {"short": (1080, 1920), "long": (1920, 1080)}
 MOVES = ["in", "pan_r", "out", "pan_l", "in_up", "pan_d"]  # cycled so consecutive shots move differently
 
 
+DAY_GAP = 2.0  # pause before a line with a DAY card (same as tools/voice.py)
+
+
 def fake_timeline(script):
     t, lines = 0.6, []
     for ln in script["lines"]:
-        t += ln.get("gap", 0.3)
+        t += ln.get("gap", DAY_GAP if ln.get("day") else 0.3)
         words, start = [], t
         for w in ln.get("caption", ln["say"]).split():
             d = 0.12 + 0.045 * len(re.sub(r"\W", "", w))
@@ -58,9 +70,15 @@ def placeholder(path, shot, size):
 
 
 def segment(img, out, dur, size, move):
-    """One shot: the image fills the frame (cropped to fit) and slowly moves for `dur` seconds."""
+    """One shot: the image fills the frame (cropped to fit) and slowly moves for `dur` seconds ("still" = no move)."""
     w, h = size
     n = max(1, round(dur * FPS))
+    if move == "still":
+        vf = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,format=yuv420p"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-vf", vf,
+                        "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-tune", "stillimage",
+                        str(out)], check=True)
+        return
     z = {"in": "1.0+0.10*on/{n}", "out": "1.10-0.10*on/{n}", "in_up": "1.0+0.12*on/{n}"}.get(move, "1.10").format(n=n)
     cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
     x = {"pan_r": f"(iw-iw/zoom)*on/{n}", "pan_l": f"(iw-iw/zoom)*(1-on/{n})"}.get(move, cx)
@@ -109,6 +127,52 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     path.write_text(head + "\n".join(ev) + "\n")
 
 
+def shot_cuts(tl, t0, t1):
+    """(start, shot, end) for every picture: a new shot at each line whose shot changes, at "cuts" inside a line,
+    and a DAY card in the pause before a line that has "day"."""
+    cuts, prev_end = [], 0.0
+    for i, ln in enumerate(tl["lines"]):
+        start = 0.0 if i == 0 else ln["start"] - 0.15  # cut just before the line's first word
+        if ln.get("day"):
+            d0 = 0.0 if i == 0 else prev_end + 0.25
+            if start - d0 < 0.8:
+                print(f"WARN {ln.get('id')}: only {start - d0:.1f}s pause for the {ln['day']} card (re-run tools/voice.py)")
+            cuts.append([d0, {"card": "day", "text": ln["day"]}])
+            cuts.append([start, ln["shot"]])
+        elif not cuts or cuts[-1][1] != ln["shot"]:
+            cuts.append([start, ln["shot"]])
+        for wi, shot in ln.get("cuts", []):
+            if wi < len(ln["words"]):
+                cuts.append([ln["words"][wi]["start"] - 0.12, shot])
+        prev_end = ln["end"]
+    out = []
+    for k, (s, shot) in enumerate(cuts):
+        e = cuts[k + 1][0] if k + 1 < len(cuts) else tl["duration"]
+        s, e = max(s, t0), min(e, t1)
+        if e > s:
+            out.append((s, shot, e))
+    return out
+
+
+def card_name(spec):
+    return "card-" + re.sub(r"[^a-z0-9]+", "-", json.dumps(spec, sort_keys=True).lower()).strip("-")[:60] + \
+        f"-{abs(hash(json.dumps(spec, sort_keys=True))) % 10**6}"
+
+
+def draw_cards(specs, work, size):
+    """Draws code cards to PNG (one browser for all). Returns {name: path}."""
+    jobs, paths = [], {}
+    for spec in specs:
+        name = card_name(spec)
+        paths[name] = work / f"{name}.png"
+        jobs.append({"spec": spec, "out": str(paths[name])})
+    if jobs:
+        (work / "cards.json").write_text(json.dumps(jobs))
+        subprocess.run(["node", str(ROOT / "slides/cards.mjs"), "--size", f"{size[0]}x{size[1]}",
+                        "--jobs", str(work / "cards.json")], check=True)
+    return paths
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
@@ -119,8 +183,11 @@ def main():
     ap.add_argument("--fake-timing", action="store_true")
     ap.add_argument("--from", dest="t_from", type=float, default=0.0)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
-    ap.add_argument("--captions", choices=["gsap", "plain"], default="gsap",
-                    help="gsap = animated pop-in captions (slides/captions.html); plain = the old fixed captions")
+    ap.add_argument("--captions", choices=["gsap", "plain", "none"], default=None,
+                    help="gsap = animated pop-in captions (slides/captions.html); plain = the old fixed captions; "
+                         "none = no captions (default for the docu edit)")
+    ap.add_argument("--edit", choices=["shorts", "docu"], default=None,
+                    help="shorts = zoom/pan + captions; docu = still images, hard cuts, no captions (default: shots.json _edit)")
     a = ap.parse_args()
 
     ep = (ROOT / a.episode).resolve()
@@ -133,35 +200,45 @@ def main():
     work.mkdir(parents=True)
 
     script = json.loads((ep / "script.json").read_text())
+    shots_file = ep / "shots.json"
+    shots = json.loads(shots_file.read_text()) if shots_file.exists() else {}
+    edit = a.edit or shots.get("_edit", "shorts")
+    caps = a.captions or ("none" if edit == "docu" else "gsap")
     tl = fake_timeline(script) if a.fake_timing else json.loads(Path(a.timeline).read_text())
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]
 
-    # shots: a new shot starts at each line whose shot differs from the one before
-    cuts = []
-    for i, ln in enumerate(tl["lines"]):
-        start = 0.0 if i == 0 else ln["start"] - 0.15  # cut just before the line's first word
-        if not cuts or cuts[-1][1] != ln["shot"]:
-            cuts.append([start, ln["shot"]])
-    cuts = [(max(s, t0), shot, (cuts[k + 1][0] if k + 1 < len(cuts) else tl["duration"]))
-            for k, (s, shot) in enumerate(cuts)]
-    cuts = [(s, shot, min(e, t1)) for s, shot, e in cuts if e > t0 and s < t1]
+    cuts = shot_cuts(tl, t0, t1)
+    # a shot is a code card if it is a card spec itself (DAY cards) or its shots.json entry has "card"
+    specs = {}
+    for _, shot, _ in cuts:
+        spec = shot if isinstance(shot, dict) else (shots.get(shot) if isinstance(shots.get(shot), dict) and "card" in shots.get(shot, {}) else None)
+        if spec is not None:
+            specs[card_name(spec)] = spec
+    card_png = draw_cards(list(specs.values()), work, size)
 
     missing, parts = [], []
     for k, (s, shot, e) in enumerate(cuts):
+        spec = shot if isinstance(shot, dict) else (shots.get(shot) if "card" in (shots.get(shot) or {}) else None)
+        if spec is not None:
+            img, shot = card_png[card_name(spec)], spec.get("text") or spec.get("title") or spec["card"]
+            segment(img, work / f"{k:04d}.mp4", e - s, size, "still")
+            parts.append(work / f"{k:04d}.mp4")
+            print(f"{s:7.2f}-{e:7.2f}  [card] {shot}", flush=True)
+            continue
         img = find_image(images, shot)
         if img is None:
             missing.append(shot)
             img = work / f"missing-{shot}.png"
             placeholder(img, shot, size)
         part = work / f"{k:04d}.mp4"
-        segment(img, part, e - s, size, MOVES[k % len(MOVES)])
+        segment(img, part, e - s, size, "still" if edit == "docu" else MOVES[k % len(MOVES)])
         parts.append(part)
         print(f"{s:7.2f}-{e:7.2f}  {shot}  {'(MISSING)' if shot in missing else img.name}", flush=True)
 
     (work / "list.txt").write_text("".join(f"file '{p.name}'\n" for p in parts))
     out = out_dir / f"{a.format}.mp4"
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(work / "list.txt")]
-    if a.captions == "gsap":
+    if caps == "gsap":
         (work / "timeline.json").write_text(json.dumps(tl))
         subprocess.run(["node", str(ROOT / "slides/captions.mjs"), "--timeline", str(work / "timeline.json"),
                         "--size", f"{size[0]}x{size[1]}", "--from", str(t0), "--to", str(t1),
@@ -169,20 +246,22 @@ def main():
         cmd += ["-i", str(work / "caps.mov")]
         picture = ["-filter_complex", "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto[v]", "-map", "[v]"]
         audio_idx = 2
-    else:
+    elif caps == "plain":
         captions(tl, work / "caps.ass", size, t0)
         picture = ["-vf", f"subtitles={work / 'caps.ass'}"]
         audio_idx = 1
+    else:
+        picture, audio_idx = ["-map", "0:v"], 1
     audio = Path(a.audio)
     use_audio = audio.exists() and not a.fake_timing
     if use_audio:
         cmd += ["-ss", str(t0), "-t", str(t1 - t0), "-i", str(audio)]
-        if a.captions == "gsap":
+        if caps != "plain":
             picture += ["-map", f"{audio_idx}:a"]
     cmd += picture + ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
     cmd += (["-c:a", "aac", "-b:a", "192k", "-shortest"] if use_audio else ["-an"])
     subprocess.run(cmd + [str(out)], check=True)
-    print(f"wrote {out.relative_to(ROOT)}  ({len(cuts)} shots, {t1 - t0:.1f}s{', no audio' if not use_audio else ''})")
+    print(f"wrote {out.relative_to(ROOT)}  ({edit} edit, {len(cuts)} shots, {t1 - t0:.1f}s{', no audio' if not use_audio else ''})")
     if missing:
         print(f"MISSING images for {len(set(missing))} shot(s): {', '.join(sorted(set(missing)))}")
     return 0

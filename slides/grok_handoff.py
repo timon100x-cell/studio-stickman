@@ -23,7 +23,9 @@ MAGIC = {b"\x89PNG": ".png", b"\xff\xd8\xff": ".jpg", b"RIFF": ".webp"}
 def shot_list(ep):
     shots = json.loads((ep / "shots.json").read_text())
     look = shots.get("_look")  # one look for the whole episode, e.g. "gritty"
-    return [(k, {"look": look, **v} if look else v) for k, v in shots.items() if not k.startswith("_")]
+    # "card" entries are drawn in code (slides/cards.html), so they need no image
+    return [(k, {"look": look, **v} if look else v) for k, v in shots.items()
+            if not k.startswith("_") and "card" not in v]
 
 
 def main():
@@ -45,8 +47,14 @@ def main():
         lines = [f"# Grok prompts: {ep.name} ({len(shots)} images, {ratio})", "",
                  "Attach the Steff reference image to every prompt so he looks the same. "
                  "Save the images and upload them in this order.", ""]
+        number = {name: i for i, (name, _) in enumerate(shots, 1)}
         for i, (name, shot) in enumerate(shots, 1):
-            lines += [f"## {i}. {name}", "", prompt_for(style, shot, a.format), ""]
+            lines += [f"## {i}. {name}", ""]
+            if shot.get("same_as"):  # same set, new pose: the trick that makes the reference video feel animated
+                base = shot["same_as"]
+                lines += [f"**Also attach image {number[base]} ({base}).** Same room, same camera angle, same furniture "
+                          "and same light as that image; change only what the scene says.", ""]
+            lines += [prompt_for(style, shot, a.format), ""]
         (out / "grok-prompts.md").write_text("\n".join(lines))
         print(f"wrote {(out / 'grok-prompts.md').relative_to(ROOT)} ({len(shots)} prompts)")
         return 0

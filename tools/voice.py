@@ -11,6 +11,7 @@
 
 Usage: .venv/bin/python -I tools/voice.py [story/<episode>/script.json]   (default story/script.json)
 A line can set its own pause with "gap": seconds, and its speaker with "who": "<name>" (voices in story/cast.json).
+A line with "day": "DAY 3" (slides docu edit) gets a 2 s pause before it for the black DAY card.
 """
 import difflib
 import subprocess
@@ -217,7 +218,7 @@ def main():
             problems += 1
         print(f"{line['id']} {dur:5.2f}s match={ratio:.2f} words={matched}/{len(cap_words)} heard='{res['heard_text']}'{flag}")
 
-        t += line.get("gap", GAP_BEFORE.get(line["id"], GAP))
+        t += line.get("gap", 2.0 if line.get("day") else GAP_BEFORE.get(line["id"], GAP))  # "day": room for the DAY card
         keys = [k.lower() for k in line.get("keys", [])]
         words = []
         for i, w in enumerate(cap_words):

@@ -39,3 +39,21 @@ The owner's Grok subscription is separate from the paid xAI API, so by default t
 (build/slides/<ep>/grok-prompts.md). The owner makes each image in Grok with the Steff reference image attached
 and uploads them in order; `python3 -I slides/grok_handoff.py import --episode story/<ep> FILE...` files them
 under the right shot names for render.py.
+
+## Docu edit (long-form, Nov 5): matches the owner's reference video
+Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google Drive, 8:12). Measured frame by frame:
+- **Images never move.** No zoom, no pan, no animation: one still per sentence (about 3-4 s), hard cuts.
+- **The same set comes back** with the hero in a new pose and new light (wide, then close-up, then the room again at night).
+  In shots.json, `"same_as": "<shot>"` tells the Grok prompt list to attach that earlier image so the room stays identical.
+- **No captions.** Narration only, second person, present tense, short sentences, about 158 words a minute, a survival fact
+  with a number in most scenes, two or three running mysteries, cliffhanger at the end.
+- **Cards drawn in code** (`slides/cards.html`, `slides/cards.mjs`): cream page `#f4efe8`, one bold title, simple icons,
+  short grey note. Types: `supplies` (jugs/cans that empty out), `fact` (icon + title + one line), `chart` (line chart),
+  `tower` (building diagram with markers), `count` (crowd heads per day), and black `day` cards ("DAY 3", ~1.5-2 s, silent).
+- **Sound:** steady low drone bed, effects that match the picture (sirens), and silence under the DAY cards.
+
+How to use it: put `"_edit": "docu"` and `"_look": "docu"` in shots.json. A shots.json entry with `"card": ...` is drawn,
+not generated. A script line with `"day": "DAY 3"` gets the black card in a 2 s pause before it (tools/voice.py leaves the pause).
+`"cuts": [[word_index, "shot"]]` on a line switches image mid-line (one image per sentence).
+Test: `story/test-docu` (the approved zombie first-hour Short re-cut 16:9 in this edit).
+`--edit shorts|docu` and `--captions gsap|plain|none` override the shots.json setting.
