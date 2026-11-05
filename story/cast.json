@@ -1,5 +1,14 @@
 {
-  "_doc": "Standard voice per character, used by tools/voice.py for any script line with \"who\": \"<name>\". Lines without \"who\" use the script's narrator voice. fx is an ffmpeg filter chain applied to the raw 24 kHz Kokoro take. Samples timon picked on 2026-10-30: /mnt/project-files/farm-series/voice-samples/.",
+  "_doc": "Standard voice per character, used by tools/voice.py for any script line with \"who\": \"<name>\". Lines without \"who\" use the script's narrator voice. fx is an ffmpeg filter chain applied to the raw 24 kHz Kokoro take. Samples timon picked on 2026-10-30: /mnt/project-files/farm-series/voice-samples/. Lines without \"who\" use \"narrator\" (unless the script sets \"engine\": \"kokoro\", which falls back to the script's Kokoro voice/speed).",
+  "narrator": {
+    "engine": "chatterbox",
+    "ref": "assets/voice/narrator_onyx_ref.wav",
+    "exaggeration": 0.85,
+    "cfg": 0.3,
+    "seed": 7,
+    "tempo": 1.1,
+    "note": "'Onyx dramatic', picked by timon 2026-11-02 for all future videos (sample I in /mnt/project-files/narrator-voice/). Chatterbox copies the sound of the reference clip (our own Kokoro am_onyx take) and adds drama. tempo 1.1 keeps Shorts near the old length."
+  },
   "grandpa": {
     "voice": "am_santa",
     "speed": 0.88,
