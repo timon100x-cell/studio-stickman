@@ -1,0 +1,621 @@
+{
+ "title": "ZOMBIE OUTBREAK: 30 DAYS TO BUILD THE ULTIMATE SURVIVAL FARM",
+ "episode": 1,
+ "format": "long: 16:9 docu edit (still images, hard cuts, no captions, code cards, DAY cards)",
+ "narrator": "Onyx dramatic",
+ "choice": [
+  "OPEN THE GATE",
+  "KEEP IT SHUT"
+ ],
+ "words": 1334,
+ "lines": [
+  {
+   "id": "L001",
+   "shot": "aerial_d30",
+   "say": "On day thirty, nothing can get onto your farm. A wall of logs. A tower. Traps in the trees.",
+   "caption": "On day thirty, nothing can get onto your farm. A wall of logs. A tower. Traps in the trees."
+  },
+  {
+   "id": "L002",
+   "shot": "aerial_d1",
+   "say": "On day one, you have an open gate, a field of cows, and a hunting rifle with eleven bullets.",
+   "caption": "On day one, you have an open gate, a field of cows, and a hunting rifle with eleven bullets."
+  },
+  {
+   "id": "L003",
+   "shot": "cows_stare",
+   "say": "And your cows have stopped eating. All of them are staring at the treeline.",
+   "caption": "And your cows have stopped eating. All of them are staring at the treeline."
+  },
+  {
+   "id": "L004",
+   "shot": "kitchen_radio",
+   "say": "The radio says it started in the city, two days ago. People who get bitten don't stay dead.",
+   "caption": "The radio says it started in the city, two days ago. People who get bitten don't stay dead.",
+   "day": "DAY 1"
+  },
+  {
+   "id": "L005",
+   "shot": "radio_close",
+   "say": "Then the radio says nothing at all. And the lights go out.",
+   "caption": "Then the radio says nothing at all. And the lights go out."
+  },
+  {
+   "id": "L006",
+   "shot": "gate_chain",
+   "say": "You drive to the end of your road, swing the gate shut, and wrap it with chain.",
+   "caption": "You drive to the end of your road, swing the gate shut, and wrap it with chain."
+  },
+  {
+   "id": "L007",
+   "shot": "card_supplies1",
+   "say": "Rifle, eleven bullets. Canned food, about two weeks. Water, whatever is in the well.",
+   "caption": "Rifle, eleven bullets. Canned food, about two weeks. Water, whatever is in the well."
+  },
+  {
+   "id": "L008",
+   "shot": "well_pump",
+   "say": "But the well pump runs on electricity. Without power, it's just a hole in the ground.",
+   "caption": "But the well pump runs on electricity. Without power, it's just a hole in the ground."
+  },
+  {
+   "id": "L009",
+   "shot": "card_cowwater",
+   "say": "A dairy cow drinks up to fifty gallons of water a day. You have nine cows.",
+   "caption": "A dairy cow drinks up to fifty gallons of water a day. You have nine cows."
+  },
+  {
+   "id": "L010",
+   "shot": "barn_handpump",
+   "say": "So you dig your grandfather's old hand pump out of the barn, and bolt it onto the well.",
+   "caption": "So you dig your grandfather's old hand pump out of the barn, and bolt it onto the well."
+  },
+  {
+   "id": "L011",
+   "shot": "pump_water",
+   "say": "By sunset your arms are shaking. But the water comes up cold and clear.",
+   "caption": "By sunset your arms are shaking. But the water comes up cold and clear."
+  },
+  {
+   "id": "L012",
+   "shot": "garden_dig",
+   "say": "On day two, you turn the lawn behind the house into a garden.",
+   "caption": "On day two, you turn the lawn behind the house into a garden.",
+   "day": "DAY 2"
+  },
+  {
+   "id": "L013",
+   "shot": "seed_close",
+   "say": "Potatoes and beans from the cellar, and three packets of radish seed from the kitchen drawer.",
+   "caption": "Potatoes and beans from the cellar, and three packets of radish seed from the kitchen drawer."
+  },
+  {
+   "id": "L014",
+   "shot": "card_radish",
+   "say": "Radishes are the fastest food you can grow. About twenty five days from seed to plate.",
+   "caption": "Radishes are the fastest food you can grow. About twenty five days from seed to plate."
+  },
+  {
+   "id": "L015",
+   "shot": "chickens",
+   "say": "Your twelve hens lay almost one egg each a day. You count them every evening.",
+   "caption": "Your twelve hens lay almost one egg each a day. You count them every evening."
+  },
+  {
+   "id": "L016",
+   "shot": "cows_barn",
+   "say": "And you bring the cows in from the far field, because the far field touches the woods.",
+   "caption": "And you bring the cows in from the far field, because the far field touches the woods."
+  },
+  {
+   "id": "L017",
+   "shot": "road_figure",
+   "say": "On day three, someone walks up your road.",
+   "caption": "On day three, someone walks up your road.",
+   "day": "DAY 3"
+  },
+  {
+   "id": "L018",
+   "shot": "figure_close",
+   "say": "He walks wrong. One shoe. His head hangs to the side like it's too heavy.",
+   "caption": "He walks wrong. One shoe. His head hangs to the side like it's too heavy."
+  },
+  {
+   "id": "L019",
+   "shot": "steff_rifle",
+   "say": "You raise the rifle. Then you lower it.",
+   "caption": "You raise the rifle. Then you lower it."
+  },
+  {
+   "id": "L020",
+   "shot": "card_gunshot",
+   "say": "A rifle shot can be heard more than a mile away. Every one of them for a mile would know where you are.",
+   "caption": "A rifle shot can be heard more than a mile away. Every one of them for a mile would know where you are."
+  },
+  {
+   "id": "L021",
+   "shot": "pitchfork",
+   "say": "So you wait at the gate with a pitchfork, and you do it quietly.",
+   "caption": "So you wait at the gate with a pitchfork, and you do it quietly."
+  },
+  {
+   "id": "L022",
+   "shot": "pitchfork_after",
+   "say": "Afterwards, you sit in the grass for a long time.",
+   "caption": "Afterwards, you sit in the grass for a long time."
+  },
+  {
+   "id": "L023",
+   "shot": "chain_cut",
+   "say": "Then you see the gate chain. It's been cut. Clean, with bolt cutters. Not by him.",
+   "caption": "Then you see the gate chain. It's been cut. Clean, with bolt cutters. Not by him."
+  },
+  {
+   "id": "L024",
+   "shot": "forest_edge",
+   "say": "If one can walk in, a hundred can. You need a wall.",
+   "caption": "If one can walk in, a hundred can. You need a wall.",
+   "day": "DAY 4"
+  },
+  {
+   "id": "L025",
+   "shot": "plan_paper",
+   "say": "You pace it out. Around the house, the barn, the well and the garden. Two hundred and forty meters.",
+   "caption": "You pace it out. Around the house, the barn, the well and the garden. Two hundred and forty meters."
+  },
+  {
+   "id": "L026",
+   "shot": "card_wall",
+   "say": "That's about nine hundred logs. At sixty a day, fifteen days. If nothing goes wrong.",
+   "caption": "That's about nine hundred logs. At sixty a day, fifteen days. If nothing goes wrong."
+  },
+  {
+   "id": "L027",
+   "shot": "chainsaw",
+   "say": "The chainsaw screams through the first pine. The tractor drags the logs home.",
+   "caption": "The chainsaw screams through the first pine. The tractor drags the logs home."
+  },
+  {
+   "id": "L028",
+   "shot": "card_chainsaw",
+   "say": "But a chainsaw is a hundred and ten decibels. That's as loud as a rock concert.",
+   "caption": "But a chainsaw is a hundred and ten decibels. That's as loud as a rock concert."
+  },
+  {
+   "id": "L029",
+   "shot": "treeline_shapes",
+   "say": "On day five, they come out of the trees while you're cutting. Four of them, drawn by the noise.",
+   "caption": "On day five, they come out of the trees while you're cutting. Four of them, drawn by the noise.",
+   "day": "DAY 5"
+  },
+  {
+   "id": "L030",
+   "shot": "tractor_run",
+   "say": "You leave the saw running and get the tractor between you and them.",
+   "caption": "You leave the saw running and get the tractor between you and them."
+  },
+  {
+   "id": "L031",
+   "shot": "rifle_fire",
+   "say": "Two shots. Two down. Nine bullets left.",
+   "caption": "Two shots. Two down. Nine bullets left."
+  },
+  {
+   "id": "L032",
+   "shot": "pitchfork_two",
+   "say": "The other two you finish by hand, with your back against the tractor wheel.",
+   "caption": "The other two you finish by hand, with your back against the tractor wheel."
+  },
+  {
+   "id": "L033",
+   "shot": "aerial_d5",
+   "say": "Five days in. A gate, a garden, and thirty meters of wall.",
+   "caption": "Five days in. A gate, a garden, and thirty meters of wall."
+  },
+  {
+   "id": "L034",
+   "shot": "chickens_count",
+   "say": "That evening, you count the hens. Eleven.",
+   "caption": "That evening, you count the hens. Eleven."
+  },
+  {
+   "id": "L035",
+   "shot": "pickup_road",
+   "say": "On day six, you drive into town for the one thing the farm can't grow. Weapons.",
+   "caption": "On day six, you drive into town for the one thing the farm can't grow. Weapons.",
+   "day": "DAY 6"
+  },
+  {
+   "id": "L036",
+   "shot": "town_street",
+   "say": "Main Street is empty. Car doors hang open. A shoe in the middle of the road.",
+   "caption": "Main Street is empty. Car doors hang open. A shoe in the middle of the road."
+  },
+  {
+   "id": "L037",
+   "shot": "pawn_shop",
+   "say": "The gun shop is stripped bare. But in the back of the sporting goods store, under a fallen shelf, you find a crossbow.",
+   "caption": "The gun shop is stripped bare. But in the back of the sporting goods store, under a fallen shelf, you find a crossbow."
+  },
+  {
+   "id": "L038",
+   "shot": "card_crossbow",
+   "say": "A crossbow fires a bolt at three hundred feet per second, almost without a sound. And you can pick up the bolt and shoot it again.",
+   "caption": "A crossbow fires a bolt at three hundred feet per second, almost without a sound. And you can pick up the bolt and shoot it again."
+  },
+  {
+   "id": "L039",
+   "shot": "feed_store",
+   "say": "At the feed store, you load the truck with chicken feed, fuel cans, and a roll of fishing line.",
+   "caption": "At the feed store, you load the truck with chicken feed, fuel cans, and a roll of fishing line."
+  },
+  {
+   "id": "L040",
+   "shot": "store_window",
+   "say": "Behind you, something slaps its hands against the glass.",
+   "caption": "Behind you, something slaps its hands against the glass."
+  },
+  {
+   "id": "L041",
+   "shot": "truck_drive",
+   "say": "You don't look back.",
+   "caption": "You don't look back."
+  },
+  {
+   "id": "L042",
+   "shot": "cans_line",
+   "say": "On day eight, you build your alarm. Fishing line around the whole treeline, hung with empty cans.",
+   "caption": "On day eight, you build your alarm. Fishing line around the whole treeline, hung with empty cans.",
+   "day": "DAY 8"
+  },
+  {
+   "id": "L043",
+   "shot": "cans_close",
+   "say": "Anything walking through the woods will rattle them before it reaches your wall.",
+   "caption": "Anything walking through the woods will rattle them before it reaches your wall."
+  },
+  {
+   "id": "L044",
+   "shot": "hens_ten",
+   "say": "That night, there are ten hens.",
+   "caption": "That night, there are ten hens."
+  },
+  {
+   "id": "L045",
+   "shot": "coop_feathers",
+   "say": "No blood. No feathers. The coop door is latched from the outside.",
+   "caption": "No blood. No feathers. The coop door is latched from the outside."
+  },
+  {
+   "id": "L046",
+   "shot": "aerial_d10",
+   "say": "Day ten. Half the wall is standing.",
+   "caption": "Day ten. Half the wall is standing.",
+   "day": "DAY 10"
+  },
+  {
+   "id": "L047",
+   "shot": "card_wallchart",
+   "say": "You're behind. You manage forty logs a day, and your hands bleed through the gloves.",
+   "caption": "You're behind. You manage forty logs a day, and your hands bleed through the gloves."
+  },
+  {
+   "id": "L048",
+   "shot": "cans_rattle",
+   "say": "On day eleven, at two in the morning, the cans start to rattle.",
+   "caption": "On day eleven, at two in the morning, the cans start to rattle.",
+   "day": "DAY 11"
+  },
+  {
+   "id": "L049",
+   "shot": "cans_rattle_more",
+   "say": "Then all of them.",
+   "caption": "Then all of them."
+  },
+  {
+   "id": "L050",
+   "shot": "gap_wall",
+   "say": "They're coming for the gap where the wall isn't finished yet.",
+   "caption": "They're coming for the gap where the wall isn't finished yet."
+  },
+  {
+   "id": "L051",
+   "shot": "crossbow_night",
+   "say": "You stand in the gap with the crossbow and a flashlight taped to it.",
+   "caption": "You stand in the gap with the crossbow and a flashlight taped to it."
+  },
+  {
+   "id": "L052",
+   "shot": "card_count11",
+   "say": "Twelve of them.",
+   "caption": "Twelve of them."
+  },
+  {
+   "id": "L053",
+   "shot": "fight_gap",
+   "say": "It takes until sunrise. Ten bolts, used again and again. Two bullets.",
+   "caption": "It takes until sunrise. Ten bolts, used again and again. Two bullets."
+  },
+  {
+   "id": "L054",
+   "shot": "dead_cow",
+   "say": "When it's over, one of your cows is lying in the mud by the barn.",
+   "caption": "When it's over, one of your cows is lying in the mud by the barn."
+  },
+  {
+   "id": "L055",
+   "shot": "steff_tired",
+   "say": "Seven bullets left. And you haven't slept.",
+   "caption": "Seven bullets left. And you haven't slept."
+  },
+  {
+   "id": "L056",
+   "shot": "school_roof",
+   "say": "On day thirteen, you go after power. The school in town has solar panels on its roof.",
+   "caption": "On day thirteen, you go after power. The school in town has solar panels on its roof.",
+   "day": "DAY 13"
+  },
+  {
+   "id": "L057",
+   "shot": "panels_unbolt",
+   "say": "It takes all day to unbolt four of them and lower them down with a rope.",
+   "caption": "It takes all day to unbolt four of them and lower them down with a rope."
+  },
+  {
+   "id": "L058",
+   "shot": "card_solar",
+   "say": "One solar panel makes about one kilowatt hour a day. That's enough to run a freezer.",
+   "caption": "One solar panel makes about one kilowatt hour a day. That's enough to run a freezer."
+  },
+  {
+   "id": "L059",
+   "shot": "barn_panels",
+   "say": "Now the barn roof has power. The freezer hums. The meat from your cow won't go to waste.",
+   "caption": "Now the barn roof has power. The freezer hums. The meat from your cow won't go to waste."
+  },
+  {
+   "id": "L060",
+   "shot": "cans_one",
+   "say": "On day fifteen, the alarm rattles once, and stops.",
+   "caption": "On day fifteen, the alarm rattles once, and stops.",
+   "day": "DAY 15"
+  },
+  {
+   "id": "L061",
+   "shot": "line_cut",
+   "say": "At first light, you find the line. Cut. Neatly, with a knife.",
+   "caption": "At first light, you find the line. Cut. Neatly, with a knife."
+  },
+  {
+   "id": "L062",
+   "shot": "footprint",
+   "say": "And next to it, a footprint. Sneakers. Small ones.",
+   "caption": "And next to it, a footprint. Sneakers. Small ones."
+  },
+  {
+   "id": "L063",
+   "shot": "steff_woods",
+   "say": "The dead don't use knives. Someone is watching your farm.",
+   "caption": "The dead don't use knives. Someone is watching your farm."
+  },
+  {
+   "id": "L064",
+   "shot": "silo_tower",
+   "say": "On day seventeen, you build a lookout on top of the old grain silo.",
+   "caption": "On day seventeen, you build a lookout on top of the old grain silo.",
+   "day": "DAY 17"
+  },
+  {
+   "id": "L065",
+   "shot": "card_horizon",
+   "say": "From thirty feet up, you can see about seven miles to the horizon.",
+   "caption": "From thirty feet up, you can see about seven miles to the horizon."
+  },
+  {
+   "id": "L066",
+   "shot": "tower_view",
+   "say": "Now nothing gets close without you seeing it first.",
+   "caption": "Now nothing gets close without you seeing it first."
+  },
+  {
+   "id": "L067",
+   "shot": "aerial_d19",
+   "say": "Day nineteen. The last log goes in. The wall is closed.",
+   "caption": "Day nineteen. The last log goes in. The wall is closed.",
+   "day": "DAY 19"
+  },
+  {
+   "id": "L068",
+   "shot": "steff_wall_hand",
+   "say": "You walk the whole circle with your hand on the logs, just to feel it.",
+   "caption": "You walk the whole circle with your hand on the logs, just to feel it."
+  },
+  {
+   "id": "L069",
+   "shot": "highway_herd",
+   "say": "On day twenty, you see why the woods have been so quiet. On the highway, a herd.",
+   "caption": "On day twenty, you see why the woods have been so quiet. On the highway, a herd.",
+   "day": "DAY 20"
+  },
+  {
+   "id": "L070",
+   "shot": "card_herd",
+   "say": "Two hundred of them, moving together, slow, heading south.",
+   "caption": "Two hundred of them, moving together, slow, heading south."
+  },
+  {
+   "id": "L071",
+   "shot": "lights_out",
+   "say": "You blow out every candle on the farm.",
+   "caption": "You blow out every candle on the farm."
+  },
+  {
+   "id": "L072",
+   "shot": "card_candle",
+   "say": "On a dark night, a single candle can be seen from more than a mile away.",
+   "caption": "On a dark night, a single candle can be seen from more than a mile away."
+  },
+  {
+   "id": "L073",
+   "shot": "herd_pass",
+   "say": "It takes them six hours to pass. You don't sleep. Neither do the cows.",
+   "caption": "It takes them six hours to pass. You don't sleep. Neither do the cows."
+  },
+  {
+   "id": "L074",
+   "shot": "tower_binocs",
+   "say": "On day twenty two, from the tower, you see him. A boy at the edge of the trees.",
+   "caption": "On day twenty two, from the tower, you see him. A boy at the edge of the trees.",
+   "day": "DAY 22"
+  },
+  {
+   "id": "L075",
+   "shot": "boy_hen",
+   "say": "Maybe twelve. Bone thin. Holding one of your hens under his arm.",
+   "caption": "Maybe twelve. Bone thin. Holding one of your hens under his arm."
+  },
+  {
+   "id": "L076",
+   "shot": "boy_run",
+   "say": "He sees you see him. He runs.",
+   "caption": "He sees you see him. He runs."
+  },
+  {
+   "id": "L077",
+   "shot": "steff_lowers",
+   "say": "You had the rifle up. You didn't fire. You don't know if that was right.",
+   "caption": "You had the rifle up. You didn't fire. You don't know if that was right."
+  },
+  {
+   "id": "L078",
+   "shot": "barrels",
+   "say": "On day twenty five, you hook the barn gutters up to six blue barrels.",
+   "caption": "On day twenty five, you hook the barn gutters up to six blue barrels.",
+   "day": "DAY 25"
+  },
+  {
+   "id": "L079",
+   "shot": "card_rain",
+   "say": "One inch of rain on a roof this size gives you more than twelve hundred gallons.",
+   "caption": "One inch of rain on a roof this size gives you more than twelve hundred gallons."
+  },
+  {
+   "id": "L080",
+   "shot": "rain_barrels",
+   "say": "That night it pours. In the morning, every barrel is full.",
+   "caption": "That night it pours. In the morning, every barrel is full."
+  },
+  {
+   "id": "L081",
+   "shot": "radish_pull",
+   "say": "On day twenty seven, you pull the first radishes. They're small and bitter, and they're the best thing you've ever eaten.",
+   "caption": "On day twenty seven, you pull the first radishes. They're small and bitter, and they're the best thing you've ever eaten.",
+   "day": "DAY 27"
+  },
+  {
+   "id": "L082",
+   "shot": "aerial_d27",
+   "say": "Water. Food. A wall. Power. A tower. Traps. Your farm is the safest place for fifty miles.",
+   "caption": "Water. Food. A wall. Power. A tower. Traps. Your farm is the safest place for fifty miles."
+  },
+  {
+   "id": "L083",
+   "shot": "cans_all",
+   "say": "And on day twenty eight, every can in the woods rattles at once.",
+   "caption": "And on day twenty eight, every can in the woods rattles at once.",
+   "day": "DAY 28"
+  },
+  {
+   "id": "L084",
+   "shot": "tower_night",
+   "say": "The herd from the highway has turned around.",
+   "caption": "The herd from the highway has turned around."
+  },
+  {
+   "id": "L085",
+   "shot": "card_count28",
+   "say": "Over a hundred of them. Coming out of the trees on every side.",
+   "caption": "Over a hundred of them. Coming out of the trees on every side."
+  },
+  {
+   "id": "L086",
+   "shot": "wall_hands",
+   "say": "They hit the wall. The logs groan. Hands come through the gaps.",
+   "caption": "They hit the wall. The logs groan. Hands come through the gaps."
+  },
+  {
+   "id": "L087",
+   "shot": "crossbow_tower",
+   "say": "You shoot until your fingers can't pull the string anymore.",
+   "caption": "You shoot until your fingers can't pull the string anymore."
+  },
+  {
+   "id": "L088",
+   "shot": "wall_holds",
+   "say": "But the wall holds. By sunrise, it's quiet.",
+   "caption": "But the wall holds. By sunrise, it's quiet."
+  },
+  {
+   "id": "L089",
+   "shot": "steff_count_bullets",
+   "say": "You count your bullets. Two left.",
+   "caption": "You count your bullets. Two left."
+  },
+  {
+   "id": "L090",
+   "shot": "cut_line_again",
+   "say": "Then you find out why it turned. On the north side, your alarm line is cut again. Whoever has been watching you came through here last night, running, with the herd behind them.",
+   "caption": "Then you find out why it turned. On the north side, your alarm line is cut again. Whoever has been watching you came through here last night, running, with the herd behind them."
+  },
+  {
+   "id": "L091",
+   "shot": "gate_dawn",
+   "say": "On day thirty, someone bangs on your gate.",
+   "caption": "On day thirty, someone bangs on your gate.",
+   "day": "DAY 30"
+  },
+  {
+   "id": "L092",
+   "shot": "boy_gate",
+   "say": "It's the boy, with bolt cutters on his belt. And a woman leaning on him, barely standing.",
+   "caption": "It's the boy, with bolt cutters on his belt. And a woman leaning on him, barely standing."
+  },
+  {
+   "id": "L093",
+   "shot": "boy_line",
+   "say": "Please. My mom's hurt. They're right behind us.",
+   "caption": "Please. My mom's hurt. They're right behind us.",
+   "who": "boy"
+  },
+  {
+   "id": "L094",
+   "shot": "tower_far",
+   "say": "Behind them, a mile out, a second herd is following their trail.",
+   "caption": "Behind them, a mile out, a second herd is following their trail."
+  },
+  {
+   "id": "L095",
+   "shot": "mom_arm",
+   "say": "His mother's arm is wrapped in a bandage, soaked dark. She says it's barbed wire.",
+   "caption": "His mother's arm is wrapped in a bandage, soaked dark. She says it's barbed wire."
+  },
+  {
+   "id": "L096",
+   "shot": "steff_gate_hand",
+   "say": "You have two bullets, a farm that finally works, and your hand on the chain.",
+   "caption": "You have two bullets, a farm that finally works, and your hand on the chain."
+  },
+  {
+   "id": "L097",
+   "shot": "choice_split",
+   "say": "Open the gate, and you let in whatever is under that bandage. Keep it shut, and you watch a boy die at your wall.",
+   "caption": "Open the gate, and you let in whatever is under that bandage. Keep it shut, and you watch a boy die at your wall."
+  },
+  {
+   "id": "L098",
+   "shot": "choice_card",
+   "say": "Do you open the gate, or keep it shut? Comment below.",
+   "caption": "Do you open the gate, or keep it shut? Comment below."
+  }
+ ]
+}
