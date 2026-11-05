@@ -33,10 +33,10 @@
   "scene": "Steff stands frozen with his back pressed against the fridge that blocks the door, one round white hand over his mouth, eyes wide; a thin line of warm hallway light under the door with a small shadow in it. Same dark room, same candle."
  },
  "peephole_girl": {
-  "scene": "Fisheye view through a door peephole (round view with dark edges) of a dim apartment hallway: a small stickman girl with pigtails and a yellow raincoat stands alone holding a brown teddy bear, looking up at the door; a red stain on her sleeve."
+  "scene": "Fisheye view through a door peephole (round view with dark edges) of a dim apartment hallway: a small stickman girl (round white head, dot eyes, stick limbs) with black pigtails and a yellow raincoat stands alone holding a brown teddy bear, looking up at the door; a red stain on her sleeve."
  },
  "girl_close": {
-  "scene": "Close-up through the peephole circle of the little girl's arm holding the teddy bear: a torn yellow sleeve with a small red scratch, her worried face half in view; unclear whether it is a bite or a cut. No gore."
+  "scene": "Close-up through the peephole circle of the little stickman girl's arm (thick black stick arm in a torn yellow sleeve) holding the teddy bear: a torn yellow sleeve with a small red scratch, her worried face half in view; unclear whether it is a bite or a cut. No gore."
  },
  "peephole_mom": {
   "same_as": "peephole_girl",

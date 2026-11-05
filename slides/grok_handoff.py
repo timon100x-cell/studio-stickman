@@ -52,8 +52,9 @@ def main():
             lines += [f"## {i}. {name}", ""]
             if shot.get("same_as"):  # same set, new pose: the trick that makes the reference video feel animated
                 base = shot["same_as"]
-                lines += [f"**Also attach image {number[base]} ({base}).** Same room, same camera angle, same furniture "
-                          "and same light as that image; change only what the scene says.", ""]
+                lines += [f"**Use Grok's edit on image {number[base]} ({base})** (attach it and ask for an edit, not a new "
+                          "picture). Keep the room, camera angle, furniture and drawing style exactly the same; do not redraw the "
+                          "room. Change only what the scene says.", ""]
             lines += [prompt_for(style, shot, a.format), ""]
         (out / "grok-prompts.md").write_text("\n".join(lines))
         print(f"wrote {(out / 'grok-prompts.md').relative_to(ROOT)} ({len(shots)} prompts)")
