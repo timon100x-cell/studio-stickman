@@ -734,6 +734,7 @@ function seek(t) {
     if (opt.fadeIn !== undefined && opt.fadeIn < 1) { ctx.fillStyle = `rgba(0,0,0,${1 - eout(opt.fadeIn)})`; ctx.fillRect(0, 0, OUT_W, OUT_H); }
     if (opt.flash) { const a = clamp(1 - Math.abs(t - opt.flash - 0.1) / 0.25) * 0.5; if (a > 0) { ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(0, 0, OUT_W, OUT_H); } }
   }
+  if (q.get('clean')) return; // thumbnail frames: no HUD, no captions
   const where = HOUSE_SHOTS.includes(shot.name) ? 'HOME · 2006' : MORNING.includes(shot.name) ? 'LINE 4 · HOME STATION' : ['list_recap'].includes(shot.name) ? 'LINE 4' : 'LINE 4 · NO STOPS';
   O.hud(ctx, TL.episode || 6, line.clock, where, 'PART');
   if (opt.rule && line.rule) O.ruleSticker(ctx, line.rule[0], line.rule[1], (t - line.start + 0.1) / 1.2);
