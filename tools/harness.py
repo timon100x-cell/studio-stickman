@@ -117,7 +117,11 @@ def check_script(rep, script_path, film, cast_path):
         rep.fail(A, "has lines", "no lines")
         return None
     ch = s.get("choice")
-    rep.check(A, "ends in a two-way vote", [] if isinstance(ch, list) and len(ch) == 2 and all(ch) else [f"choice = {ch!r}"])
+    finale = bool(s.get("ending"))  # a series finale ends on a card (e.g. "THE END") instead of a vote
+    if finale:
+        rep.check(A, f"finale ends on '{s['ending']}' (no vote)", [] if ch is None else [f"choice = {ch!r} on a finale"])
+    else:
+        rep.check(A, "ends in a two-way vote", [] if isinstance(ch, list) and len(ch) == 2 and all(ch) else [f"choice = {ch!r}"])
 
     probs = []
     for i, l in enumerate(lines):
@@ -209,6 +213,8 @@ def check_script(rep, script_path, film, cast_path):
     else:  # Day 2+ opens on yesterday's vote result ("You stayed by the fire.")
         rep.check(A, "first line opens on yesterday's vote ('You ...')", [] if re.match(r"(you|your|you're) ", first) else [first], warn=True)
     end = lines[-1].get("say", "")
+    if finale:
+        return s
     rep.check(A, "end card ritual 'Comment below. Follow for day/part N.'", [] if re.match(r"Comment below\. Follow for (day|part) \w+\.", end) else [end], warn=True)
     return s
 

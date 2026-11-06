@@ -1,0 +1,236 @@
+{
+  "_doc": "Mixkit picks for story/ep6-finale/sound.json (name -> Mixkit id). Download all: .venv/bin/python -I tools/mixkit.py sync. Swap an id to try another take; 'alt' lists runners-up.",
+  "music/fright_night": {
+    "id": 871,
+    "type": "music",
+    "title": "Fright Night"
+  },
+  "music/tension_drone": {
+    "id": 3081,
+    "type": "sfx",
+    "title": "Dark cinematic room tone",
+    "alt": [
+      2510,
+      685,
+      1177
+    ]
+  },
+  "sfx/train_rumble_loop": {
+    "id": 1636,
+    "type": "sfx",
+    "title": "Train passenger passing by rattle",
+    "alt": [
+      1635
+    ]
+  },
+  "sfx/station_ambience": {
+    "id": 1639,
+    "type": "sfx",
+    "title": "Train station depart ambience"
+  },
+  "sfx/empty_station_wind": {
+    "id": 1177,
+    "type": "sfx",
+    "title": "Deep cinematic wind hum",
+    "alt": [
+      1157
+    ]
+  },
+  "sfx/phone_buzz": {
+    "id": 1152,
+    "type": "sfx",
+    "title": "Vibration hit transition",
+    "alt": [
+      2354
+    ]
+  },
+  "sfx/intercom_crackle": {
+    "id": 1446,
+    "type": "sfx",
+    "title": "Radio noise static and crackles",
+    "alt": [
+      2561,
+      2563
+    ]
+  },
+  "sfx/intercom_chime": {
+    "id": 1570,
+    "type": "sfx",
+    "title": "Melodic airport announcement ding",
+    "alt": [
+      1569
+    ]
+  },
+  "sfx/rule_hit": {
+    "id": 565,
+    "type": "sfx",
+    "title": "Hard horror hit drum",
+    "alt": [
+      559,
+      546
+    ]
+  },
+  "sfx/running_footsteps": {
+    "id": 543,
+    "type": "sfx",
+    "title": "Footsteps in a tunnel loop"
+  },
+  "sfx/train_brakes": {
+    "id": 1629,
+    "type": "sfx",
+    "title": "Train arrival at station"
+  },
+  "sfx/door_open_hiss": {
+    "id": 1637,
+    "type": "sfx",
+    "title": "Train door open"
+  },
+  "sfx/door_close": {
+    "id": 1638,
+    "type": "sfx",
+    "title": "Train door close",
+    "alt": [
+      182
+    ]
+  },
+  "sfx/heels_footsteps": {
+    "id": 542,
+    "type": "sfx",
+    "title": "Footsteps on heels on the pavement"
+  },
+  "sfx/bag_drop_soft": {
+    "id": 1989,
+    "type": "sfx",
+    "title": "Money bag drop"
+  },
+  "sfx/tension_riser": {
+    "id": 786,
+    "type": "sfx",
+    "title": "Cinematic suspense swell",
+    "alt": [
+      648,
+      632
+    ]
+  },
+  "sfx/power_down": {
+    "id": 2599,
+    "type": "sfx",
+    "title": "Heavy electric shockwave impact",
+    "alt": [
+      2585
+    ]
+  },
+  "sfx/seat_creak": {
+    "id": 337,
+    "type": "sfx",
+    "title": "Wooden floorboard creak"
+  },
+  "sfx/bag_fall_thud": {
+    "id": 757,
+    "type": "sfx",
+    "title": "Falling hit",
+    "alt": [
+      2498
+    ]
+  },
+  "sfx/fluorescent_flicker": {
+    "id": 2594,
+    "type": "sfx",
+    "title": "Electric buzz glitch",
+    "alt": [
+      2595
+    ]
+  },
+  "sfx/reveal_hit": {
+    "id": 2908,
+    "type": "sfx",
+    "title": "Movie trailer epic impact",
+    "alt": [
+      546
+    ]
+  },
+  "sfx/heartbeat": {
+    "id": 494,
+    "type": "sfx",
+    "title": "Slow heartbeat"
+  },
+  "sfx/end_hit": {
+    "id": 677,
+    "type": "sfx",
+    "title": "Cinematic glass hit suspense"
+  },
+  "sfx/door_knock": {
+    "id": 197,
+    "type": "sfx",
+    "title": "Knocking on a thick wooden door"
+  },
+  "sfx/door_creak_open": {
+    "id": 190,
+    "type": "sfx",
+    "title": "Scary wooden door opening",
+    "alt": [
+      195
+    ]
+  },
+  "sfx/door_close_wood": {
+    "id": 189,
+    "type": "sfx",
+    "title": "Creaky closing wood door",
+    "alt": [
+      194
+    ]
+  },
+  "sfx/lock_turn": {
+    "id": 2842,
+    "type": "sfx",
+    "title": "Door key in door lock",
+    "alt": [
+      187
+    ]
+  },
+  "sfx/wall_clock": {
+    "id": 1060,
+    "type": "sfx",
+    "title": "Wall clock tick tock",
+    "alt": [
+      1059
+    ]
+  },
+  "sfx/radio_static": {
+    "id": 2563,
+    "type": "sfx",
+    "title": "Broken radio frequency signal",
+    "alt": [
+      1446
+    ]
+  },
+  "sfx/paper_rip": {
+    "id": 2379,
+    "type": "sfx",
+    "title": "Papers being moved or wrinkling",
+    "alt": [
+      2380
+    ]
+  },
+  "sfx/clock_strike": {
+    "id": 1058,
+    "type": "sfx",
+    "title": "Classic melodic clock strike",
+    "alt": [
+      1069
+    ]
+  },
+  "sfx/morning_birds": {
+    "id": 2467,
+    "type": "sfx",
+    "title": "Morning birds singing",
+    "alt": [
+      2472
+    ]
+  },
+  "sfx/page_turn": {
+    "id": 1104,
+    "type": "sfx",
+    "title": "Page turn single"
+  }
+}

@@ -76,7 +76,7 @@ export function drawFigure(ctx, s, p, st) {
   }
   // long hair falls behind everything
   if (st.mark === 'hair') {
-    ctx.strokeStyle = '#26262b'; ctx.lineWidth = 0.05;
+    ctx.strokeStyle = st.hair || '#26262b'; ctx.lineWidth = 0.05;
     for (let i = -3; i <= 3; i++) {
       const x0 = s.head[0] + i * 0.055, y0 = s.head[1] + 0.05;
       path([[x0, y0], [x0 + i * 0.02, s.head[1] - 0.2], [x0 + i * 0.028, s.neck[1] - 0.24]]);
@@ -159,7 +159,7 @@ export function drawFigure(ctx, s, p, st) {
     ctx.restore();
   } else if (st.mark === 'hair') {
     ctx.beginPath(); ctx.arc(hx, hy + 0.02, r * 1.05, 0.25, Math.PI - 0.25); ctx.closePath();
-    ctx.fillStyle = '#26262b'; ctx.fill();
+    ctx.fillStyle = st.hair || '#26262b'; ctx.fill();
   }
 }
 

@@ -47,6 +47,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1330/1330.wav"
  },
+ "sfx/clock_strike": {
+  "file": "clock_strike.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1058,
+  "title": "Classic melodic clock strike",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1058/1058.wav"
+ },
  "sfx/door_close": {
   "file": "door_close.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -159,6 +167,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2842/2842.wav"
  },
+ "sfx/morning_birds": {
+  "file": "morning_birds.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2467,
+  "title": "Morning birds singing",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2467/2467.wav"
+ },
  "sfx/mountain_wind": {
   "file": "mountain_wind.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -174,6 +190,22 @@
   "title": "Owl in a forest",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2466/2466.wav"
+ },
+ "sfx/page_turn": {
+  "file": "page_turn.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1104,
+  "title": "Page turn single",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1104/1104.wav"
+ },
+ "sfx/paper_rip": {
+  "file": "paper_rip.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2379,
+  "title": "Papers being moved or wrinkling",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2379/2379.wav"
  },
  "sfx/phone_buzz": {
   "file": "phone_buzz.wav",
