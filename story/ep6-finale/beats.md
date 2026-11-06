@@ -2,7 +2,7 @@
 
 **Vote callback:** Part 5 asked "Do you stop her?" (STOP HER / LET HER GO). timon said "you pick": built on **STOP HER**.
 About 60 s, 189 words, narrator "Onyx dramatic", inspector (santa) and the woman (Nicole, now your mother at ~60).
-3D look of Parts 1-5, numbered rules kept (Last Train exceptions). End card: THE END, no "follow for part 7".
+3D look of Parts 1-5, numbered rules kept (Last Train exceptions). End card: THE END only, no vote (timon, Nov 6).
 
 **The logic, in one line each:**
 - The train has a list; anyone on it never gets off. Your name was on it.
@@ -35,7 +35,7 @@ About 60 s, 189 words, narrator "Onyx dramatic", inspector (santa) and the woman
 | 47-50 s | Old woman with gray hair waiting | Mother, gray hair, on the platform |
 | 50-53 s | "Twenty years, Steff. You're late." | Two-shot |
 | 53-56 s | The last train leaves empty, never comes back | Train pulling out at sunrise |
-| 56-60 s | Vote: SHOULD STEFF RIDE AGAIN? RIDE AGAIN / NEVER AGAIN; THE END | Choice card, end card |
+| 56-59 s | THE END (no vote, timon Nov 6) | End card, silent |
 
 ## Storytelling checklist
 1. Turn in one sentence, in the last third? **Yes**, 34-44 s of 60 (rule 8).
@@ -47,7 +47,7 @@ About 60 s, 189 words, narrator "Onyx dramatic", inspector (santa) and the woman
 7. Escalation: midnight dark → alone on the train → your name is the last one → you say it.
 8-9. No vouching, no banned words.
 10. Turn gets the most lines in a row (L13-L16). Short lines after long ones (L08, L12).
-11. The finale vote is for the channel (ride again?), the story's cost was paid on screen: you gave your name.
+11. No vote (finale). The story's cost was paid on screen: you gave your name.
 12. 189 words, ~60 s.
 13. Nothing from MrBallen.
 14. New viewer test: L02-L05 set up list, trade, time slip, vote.

@@ -5,10 +5,6 @@
  "branch": "Part 5 vote = STOP HER (picked by timon's call: 'you pick')",
  "voice": "am_onyx",
  "speed": 1.2,
- "choice": [
-  "RIDE AGAIN",
-  "NEVER AGAIN"
- ],
  "lines": [
   {
    "id": "L01",
@@ -237,27 +233,7 @@
     "never"
    ],
    "gap": 0.6
-  },
-  {
-   "id": "L21",
-   "shot": "choice",
-   "clock": "6:13 AM",
-   "say": "Should Steff ride again?",
-   "keys": [
-    "ride"
-   ],
-   "gap": 0.5
-  },
-  {
-   "id": "L22",
-   "shot": "endcard",
-   "clock": "6:13 AM",
-   "say": "Comment below. Thanks for riding.",
-   "keys": [
-    "comment",
-    "riding"
-   ],
-   "gap": 0.75
   }
- ]
+ ],
+ "ending": "THE END"
 }
