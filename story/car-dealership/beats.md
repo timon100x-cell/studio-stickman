@@ -6,7 +6,7 @@ he catches rain up there. The manager walks in just as the radio goes to an emer
 happening; he acts strange, then attacks; Steff locks him in his office, which also holds the keys to the doors and roof.
 
 Long-form 16:9 docu edit: one still per sentence, hard cuts, no captions, cream info cards, black DAY cards.
-90 lines, 1,461 words (~9:15 at 158 a minute) + 4 DAY cards (no DAY 1 card) = about 9.5 minutes. Narrator: Lewis (deep).
+91 lines, 1,508 words (~9:30 at 158 a minute) + 4 DAY cards (no DAY 1 card) = about 9:40. All checks: checks.md. Narrator: Lewis (deep).
 Ends in a vote.
 
 **Steff (new look):** brown cowboy hat, black flannel shirt with dark grey checks, jeans, brown boots. Truck salesman.
