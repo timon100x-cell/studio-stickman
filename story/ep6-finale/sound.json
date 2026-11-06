@@ -2,7 +2,7 @@
  "_doc": "Sound design for THE LAST TRAIN Part 6 FINALE (STOP HER: A Name Given Freely). Kitchen: wall clock, ticket rip, midnight strike, blackout. Train: rumble + tunnel wind, inspector, rule hits, the list fading. Morning: birds, station ambience, the train leaving. Music drops out for THE END.",
  "music": {
   "file": "music/fright_night",
-  "gain_db": -6.5,
+  "gain_db": -4.8,
   "fade_in": 1.5,
   "fade_out": 3.0,
   "duck_db": 3,
