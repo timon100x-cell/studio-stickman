@@ -1,0 +1,620 @@
+{
+ "title": "ZOMBIE OUTBREAK: 5 DAYS TRAPPED ON A WIND TURBINE",
+ "episode": 1,
+ "format": "long: 16:9 docu edit (still images, hard cuts, no captions, code cards, DAY cards)",
+ "narrator": "Lewis deep (Kokoro bm_lewis, pitched down)",
+ "choice": [
+  "PULL THE PIN",
+  "CLIMB DOWN"
+ ],
+ "words": 1426,
+ "lines": [
+  {
+   "id": "L001",
+   "shot": "hook_tower",
+   "say": "Ninety meters above a wheat field, you're sitting on top of a wind turbine. And three hundred dead people are standing at the door below you.",
+   "caption": "Ninety meters above a wheat field, you're sitting on top of a wind turbine. And three hundred dead people are standing at the door below you."
+  },
+  {
+   "id": "L002",
+   "shot": "hook_wheat",
+   "say": "They come and go with the wind. Nobody can tell you why.",
+   "caption": "They come and go with the wind. Nobody can tell you why."
+  },
+  {
+   "id": "L003",
+   "shot": "hook_truck",
+   "say": "And somewhere down there is a white truck, with your hat on the dashboard.",
+   "caption": "And somewhere down there is a white truck, with your hat on the dashboard."
+  },
+  {
+   "id": "L004",
+   "shot": "dawn_truck",
+   "say": "It starts at six in the morning, with gas station coffee and a sunrise over the Harlan Flats wind farm.",
+   "caption": "It starts at six in the morning, with gas station coffee and a sunrise over the Harlan Flats wind farm.",
+   "day": "DAY 1"
+  },
+  {
+   "id": "L005",
+   "shot": "dale_burrito",
+   "say": "Your partner Dale drives. He eats a breakfast burrito with one hand, and shows you photos of his daughter Lily with the other.",
+   "caption": "Your partner Dale drives. He eats a breakfast burrito with one hand, and shows you photos of his daughter Lily with the other."
+  },
+  {
+   "id": "L006",
+   "shot": "hat_dash",
+   "say": "You toss your cowboy hat on the dash, like always. Up there, you wear a hard hat.",
+   "caption": "You toss your cowboy hat on the dash, like always. Up there, you wear a hard hat."
+  },
+  {
+   "id": "L007",
+   "shot": "tower_base",
+   "say": "Turbine twelve. Ninety meters of white steel, with three blades, each as long as a football field is wide.",
+   "caption": "Turbine twelve. Ninety meters of white steel, with three blades, each as long as a football field is wide."
+  },
+  {
+   "id": "L008",
+   "shot": "lift_ride",
+   "say": "The service lift takes nine minutes to the top. Dale stays at the bottom. Somebody always does.",
+   "caption": "The service lift takes nine minutes to the top. Dale stays at the bottom. Somebody always does."
+  },
+  {
+   "id": "L009",
+   "shot": "nacelle_inside",
+   "say": "The nacelle up top is the size of a school bus. It smells of oil and it hums.",
+   "caption": "The nacelle up top is the size of a school bus. It smells of oil and it hums."
+  },
+  {
+   "id": "L010",
+   "shot": "bolts",
+   "say": "Your job today is the main bearing. Ninety-six bolts, each one torqued by hand.",
+   "caption": "Your job today is the main bearing. Ninety-six bolts, each one torqued by hand."
+  },
+  {
+   "id": "L011",
+   "shot": "lockpin",
+   "say": "Next to you is the rotor lock. A steel pin as thick as your arm. Push it in, and the blades can't turn. You don't need it today.",
+   "caption": "Next to you is the rotor lock. A steel pin as thick as your arm. Push it in, and the blades can't turn. You don't need it today."
+  },
+  {
+   "id": "L012",
+   "shot": "window_view",
+   "say": "By bolt sixty, the sun is up, and you can see all forty-eight turbines turning slowly over the wheat.",
+   "caption": "By bolt sixty, the sun is up, and you can see all forty-eight turbines turning slowly over the wheat."
+  },
+  {
+   "id": "L013",
+   "shot": "radio_static",
+   "say": "Then your work radio cuts to static.",
+   "caption": "Then your work radio cuts to static."
+  },
+  {
+   "id": "L014",
+   "shot": "alert_tone",
+   "say": "And then to a tone you've only ever heard in tests. An emergency alert.",
+   "caption": "And then to a tone you've only ever heard in tests. An emergency alert."
+  },
+  {
+   "id": "L015",
+   "shot": "radio_close",
+   "say": "Shelter in place. Do not approach anyone who is injured. Do not approach anyone who has been bitten.",
+   "caption": "Shelter in place. Do not approach anyone who is injured. Do not approach anyone who has been bitten.",
+   "who": "alert"
+  },
+  {
+   "id": "L016",
+   "shot": "window_look",
+   "say": "You look out the nacelle window.",
+   "caption": "You look out the nacelle window."
+  },
+  {
+   "id": "L017",
+   "shot": "road_trucks",
+   "say": "On the access road below, two service trucks are stopped at angles. People are running between them.",
+   "caption": "On the access road below, two service trucks are stopped at angles. People are running between them."
+  },
+  {
+   "id": "L018",
+   "shot": "road_one",
+   "say": "One of them isn't running away.",
+   "caption": "One of them isn't running away."
+  },
+  {
+   "id": "L019",
+   "shot": "radio_dale",
+   "say": "You call Dale. He's already in the truck. He says a man is walking up the gravel road, and his arm is hanging the wrong way.",
+   "caption": "You call Dale. He's already in the truck. He says a man is walking up the gravel road, and his arm is hanging the wrong way."
+  },
+  {
+   "id": "L020",
+   "shot": "dale_cab",
+   "say": "Don't come down, Steff. I'm getting Lily. I'll be back for you before dark.",
+   "caption": "Don't come down, Steff. I'm getting Lily. I'll be back for you before dark.",
+   "who": "dale"
+  },
+  {
+   "id": "L021",
+   "shot": "binoculars",
+   "say": "You grab the binoculars you use for blade inspections. Dale's truck is heading east, toward town, eighteen kilometers away.",
+   "caption": "You grab the binoculars you use for blade inspections. Dale's truck is heading east, toward town, eighteen kilometers away."
+  },
+  {
+   "id": "L022",
+   "shot": "hat_far",
+   "say": "Through the back window, your hat is still sitting where you left it.",
+   "caption": "Through the back window, your hat is still sitting where you left it."
+  },
+  {
+   "id": "L023",
+   "shot": "base_first",
+   "say": "The man with the broken arm reaches your tower. He doesn't try the door. He just stands there with his face turned up.",
+   "caption": "The man with the broken arm reaches your tower. He doesn't try the door. He just stands there with his face turned up."
+  },
+  {
+   "id": "L024",
+   "shot": "card_supplies",
+   "say": "So you take stock. Half a liter of water. One turkey sandwich. Two granola bars. A torque wrench, the binoculars, and a phone with one bar.",
+   "caption": "So you take stock. Half a liter of water. One turkey sandwich. Two granola bars. A torque wrench, the binoculars, and a phone with one bar."
+  },
+  {
+   "id": "L025",
+   "shot": "card_water",
+   "say": "A grown man needs about two and a half liters of water a day. You have a fifth of that.",
+   "caption": "A grown man needs about two and a half liters of water a day. You have a fifth of that."
+  },
+  {
+   "id": "L026",
+   "shot": "phone_bar",
+   "say": "You call nine one one. Nobody picks up.",
+   "caption": "You call nine one one. Nobody picks up."
+  },
+  {
+   "id": "L027",
+   "shot": "lights_out",
+   "say": "At four in the afternoon, the lights in the nacelle flicker. Then the whole farm goes dark. The grid is down.",
+   "caption": "At four in the afternoon, the lights in the nacelle flicker. Then the whole farm goes dark. The grid is down."
+  },
+  {
+   "id": "L028",
+   "shot": "lift_dead",
+   "say": "Without power, the service lift is dead. Now there's only the ladder.",
+   "caption": "Without power, the service lift is dead. Now there's only the ladder."
+  },
+  {
+   "id": "L029",
+   "shot": "card_ladder",
+   "say": "Ninety meters. About three hundred rungs, inside a steel tube, in the dark.",
+   "caption": "Ninety meters. About three hundred rungs, inside a steel tube, in the dark."
+  },
+  {
+   "id": "L030",
+   "shot": "base_dusk",
+   "say": "By sunset, there are twelve of them at the base. Dale isn't back.",
+   "caption": "By sunset, there are twelve of them at the base. Dale isn't back."
+  },
+  {
+   "id": "L031",
+   "shot": "night_lights",
+   "say": "At night, the red light on your roof blinks every two seconds. So do the lights on the other forty-seven turbines. All at the same time.",
+   "caption": "At night, the red light on your roof blinks every two seconds. So do the lights on the other forty-seven turbines. All at the same time.",
+   "day": "NIGHT 1"
+  },
+  {
+   "id": "L032",
+   "shot": "flashlight_far",
+   "say": "Then one light blinks out of rhythm. A flashlight, on turbine thirty-one, two kilometers north. You pick up the radio.",
+   "caption": "Then one light blinks out of rhythm. A flashlight, on turbine thirty-one, two kilometers north. You pick up the radio."
+  },
+  {
+   "id": "L033",
+   "shot": "nora_radio",
+   "say": "Who's that on twelve? This is Nora. I've been up here since five.",
+   "caption": "Who's that on twelve? This is Nora. I've been up here since five.",
+   "who": "nora"
+  },
+  {
+   "id": "L034",
+   "shot": "nora_tower",
+   "say": "Nora has climbed turbines for thirty years. She was doing a blade inspection, so her rotor is locked.",
+   "caption": "Nora has climbed turbines for thirty years. She was doing a blade inspection, so her rotor is locked."
+  },
+  {
+   "id": "L035",
+   "shot": "nora_cooler",
+   "say": "She has a cooler with four liters of water. She tells you to stop moving around. Sweat is water you can't get back.",
+   "caption": "She has a cooler with four liters of water. She tells you to stop moving around. Sweat is water you can't get back."
+  },
+  {
+   "id": "L036",
+   "shot": "eli_radio",
+   "say": "This is Eli, on seven. Is anybody coming for us?",
+   "caption": "This is Eli, on seven. Is anybody coming for us?",
+   "who": "eli"
+  },
+  {
+   "id": "L037",
+   "shot": "eli_tower",
+   "say": "Eli is twenty-two, in his third week on the job. He brought no water at all.",
+   "caption": "Eli is twenty-two, in his third week on the job. He brought no water at all."
+  },
+  {
+   "id": "L038",
+   "shot": "radio_quiet",
+   "say": "Nobody answers him.",
+   "caption": "Nobody answers him."
+  },
+  {
+   "id": "L039",
+   "shot": "door_bang",
+   "say": "Below you, something hits the base door. The whole tower rings, all the way up.",
+   "caption": "Below you, something hits the base door. The whole tower rings, all the way up."
+  },
+  {
+   "id": "L040",
+   "shot": "morning_more",
+   "say": "In the morning, the wind is up, and there are more of them.",
+   "caption": "In the morning, the wind is up, and there are more of them.",
+   "day": "DAY 2"
+  },
+  {
+   "id": "L041",
+   "shot": "card_count80",
+   "say": "Eighty.",
+   "caption": "Eighty."
+  },
+  {
+   "id": "L042",
+   "shot": "water_sip",
+   "say": "By noon the nacelle is an oven. You take one sip of water every hour. By two o'clock, the bottle is empty.",
+   "caption": "By noon the nacelle is an oven. You take one sip of water every hour. By two o'clock, the bottle is empty."
+  },
+  {
+   "id": "L043",
+   "shot": "card_3days",
+   "say": "Without water, a person lasts about three days. In heat like this, less.",
+   "caption": "Without water, a person lasts about three days. In heat like this, less."
+  },
+  {
+   "id": "L044",
+   "shot": "eli_radio2",
+   "say": "My base is clear. I'm going down. I'm not dying of thirst up here.",
+   "caption": "My base is clear. I'm going down. I'm not dying of thirst up here.",
+   "who": "eli"
+  },
+  {
+   "id": "L045",
+   "shot": "eli_climb",
+   "say": "He keys his radio while he climbs. You hear him breathing, counting rungs out loud.",
+   "caption": "He keys his radio while he climbs. You hear him breathing, counting rungs out loud."
+  },
+  {
+   "id": "L046",
+   "shot": "eli_gust",
+   "say": "A gust comes over the wheat. Eli's blades start to turn.",
+   "caption": "A gust comes over the wheat. Eli's blades start to turn."
+  },
+  {
+   "id": "L047",
+   "shot": "field_walk",
+   "say": "Out in the field, the dead lift their heads, and start walking toward turbine seven.",
+   "caption": "Out in the field, the dead lift their heads, and start walking toward turbine seven."
+  },
+  {
+   "id": "L048",
+   "shot": "eli_radio3",
+   "say": "Two hundred and fifty. Almost there.",
+   "caption": "Two hundred and fifty. Almost there.",
+   "who": "eli"
+  },
+  {
+   "id": "L049",
+   "shot": "eli_door",
+   "say": "By the time he opens his base door, forty of them are waiting outside it.",
+   "caption": "By the time he opens his base door, forty of them are waiting outside it."
+  },
+  {
+   "id": "L050",
+   "shot": "eli_static",
+   "say": "His radio stays on for eleven seconds. Then channel three is quiet.",
+   "caption": "His radio stays on for eleven seconds. Then channel three is quiet."
+  },
+  {
+   "id": "L051",
+   "shot": "nora_radio2",
+   "say": "They heard him on the ladder. Nobody goes down while they're out there. Nobody.",
+   "caption": "They heard him on the ladder. Nobody goes down while they're out there. Nobody.",
+   "who": "nora"
+  },
+  {
+   "id": "L052",
+   "shot": "rain_clouds",
+   "say": "In the afternoon, clouds roll over the farm, low and black. Rain.",
+   "caption": "In the afternoon, clouds roll over the farm, low and black. Rain."
+  },
+  {
+   "id": "L053",
+   "shot": "roof_hatch",
+   "say": "You open the roof hatch and climb out on top of the nacelle, clipped to the safety rail.",
+   "caption": "You open the roof hatch and climb out on top of the nacelle, clipped to the safety rail."
+  },
+  {
+   "id": "L054",
+   "shot": "card_wind",
+   "say": "Ninety meters up, the wind blows about a third harder than it does on the ground.",
+   "caption": "Ninety meters up, the wind blows about a third harder than it does on the ground."
+  },
+  {
+   "id": "L055",
+   "shot": "tarp",
+   "say": "You spread the blade repair tarp, and funnel the rain into your bottle and your hard hat.",
+   "caption": "You spread the blade repair tarp, and funnel the rain into your bottle and your hard hat."
+  },
+  {
+   "id": "L056",
+   "shot": "card_rain",
+   "say": "One millimeter of rain on one square meter of tarp makes one liter of water. In ten minutes, you catch almost three.",
+   "caption": "One millimeter of rain on one square meter of tarp makes one liter of water. In ten minutes, you catch almost three."
+  },
+  {
+   "id": "L057",
+   "shot": "drink",
+   "say": "You drink until your stomach hurts.",
+   "caption": "You drink until your stomach hurts."
+  },
+  {
+   "id": "L058",
+   "shot": "storm_field",
+   "say": "Below you, the blades turn in the storm. And the field fills up.",
+   "caption": "Below you, the blades turn in the storm. And the field fills up."
+  },
+  {
+   "id": "L059",
+   "shot": "count_morning",
+   "say": "On day three, you count them again.",
+   "caption": "On day three, you count them again.",
+   "day": "DAY 3"
+  },
+  {
+   "id": "L060",
+   "shot": "card_count300",
+   "say": "Three hundred.",
+   "caption": "Three hundred."
+  },
+  {
+   "id": "L061",
+   "shot": "granola",
+   "say": "You eat the last granola bar in eight small bites. You can live three weeks without food. It's the water that kills you.",
+   "caption": "You eat the last granola bar in eight small bites. You can live three weeks without food. It's the water that kills you."
+  },
+  {
+   "id": "L062",
+   "shot": "phone_text",
+   "say": "Your phone is at nine percent. You text Dale. Where are you. It says delivered. No answer.",
+   "caption": "Your phone is at nine percent. You text Dale. Where are you. It says delivered. No answer."
+  },
+  {
+   "id": "L063",
+   "shot": "nora_binoc",
+   "say": "In the binoculars, Nora's tower looks different. There are six of them at her base. Just six.",
+   "caption": "In the binoculars, Nora's tower looks different. There are six of them at her base. Just six."
+  },
+  {
+   "id": "L064",
+   "shot": "nora_radio3",
+   "say": "Guess they don't like me much.",
+   "caption": "Guess they don't like me much.",
+   "who": "nora"
+  },
+  {
+   "id": "L065",
+   "shot": "nora_ray",
+   "say": "Nora's husband Ray is in town, on oxygen. His tanks last four days. Today is day three.",
+   "caption": "Nora's husband Ray is in town, on oxygen. His tanks last four days. Today is day three."
+  },
+  {
+   "id": "L066",
+   "shot": "wind_dies",
+   "say": "At dusk, the wind dies. By midnight, the field is quiet. Nora says she's going down at first light.",
+   "caption": "At dusk, the wind dies. By midnight, the field is quiet. Nora says she's going down at first light."
+  },
+  {
+   "id": "L067",
+   "shot": "nora_dawn",
+   "say": "At first light, Nora's base is empty.",
+   "caption": "At first light, Nora's base is empty.",
+   "day": "DAY 4"
+  },
+  {
+   "id": "L068",
+   "shot": "nora_radio4",
+   "say": "If I make it, I'll flash my headlights twice. Keep my seat warm, twelve.",
+   "caption": "If I make it, I'll flash my headlights twice. Keep my seat warm, twelve.",
+   "who": "nora"
+  },
+  {
+   "id": "L069",
+   "shot": "nora_climb",
+   "say": "She counts rungs on channel three, like Eli did. Three hundred rungs take her twenty-two minutes.",
+   "caption": "She counts rungs on channel three, like Eli did. Three hundred rungs take her twenty-two minutes."
+  },
+  {
+   "id": "L070",
+   "shot": "nora_door",
+   "say": "Her door opens. Nobody is waiting.",
+   "caption": "Her door opens. Nobody is waiting."
+  },
+  {
+   "id": "L071",
+   "shot": "nora_truck",
+   "say": "She runs to her truck. Two flashes of the headlights. Then she's over the hill.",
+   "caption": "She runs to her truck. Two flashes of the headlights. Then she's over the hill."
+  },
+  {
+   "id": "L072",
+   "shot": "base_drift",
+   "say": "Your base is almost clear too. Thirty of them, drifting away into the wheat.",
+   "caption": "Your base is almost clear too. Thirty of them, drifting away into the wheat."
+  },
+  {
+   "id": "L073",
+   "shot": "gear_up",
+   "say": "You pull on your harness. You fill your bottle with the last of the rain. You put your hand on the floor hatch.",
+   "caption": "You pull on your harness. You fill your bottle with the last of the rain. You put your hand on the floor hatch."
+  },
+  {
+   "id": "L074",
+   "shot": "wind_back",
+   "say": "Then the wind comes back.",
+   "caption": "Then the wind comes back."
+  },
+  {
+   "id": "L075",
+   "shot": "blades_turn",
+   "say": "Your blades start to turn. Slowly. Three arms of white steel, sweeping over the field.",
+   "caption": "Your blades start to turn. Slowly. Three arms of white steel, sweeping over the field."
+  },
+  {
+   "id": "L076",
+   "shot": "heads_up",
+   "say": "Through the binoculars, you watch three hundred heads turn up. All at once.",
+   "caption": "Through the binoculars, you watch three hundred heads turn up. All at once."
+  },
+  {
+   "id": "L077",
+   "shot": "heads_follow",
+   "say": "Every face follows the blades around.",
+   "caption": "Every face follows the blades around."
+  },
+  {
+   "id": "L078",
+   "shot": "eli_memory",
+   "say": "Eli's blades were turning when he climbed down.",
+   "caption": "Eli's blades were turning when he climbed down."
+  },
+  {
+   "id": "L079",
+   "shot": "nora_memory",
+   "say": "Nora's never turned once. Her rotor was locked.",
+   "caption": "Nora's never turned once. Her rotor was locked."
+  },
+  {
+   "id": "L080",
+   "shot": "realize",
+   "say": "They don't come for you. They come for whatever moves.",
+   "caption": "They don't come for you. They come for whatever moves."
+  },
+  {
+   "id": "L081",
+   "shot": "lockpin_push",
+   "say": "You wait for the rotor to slow, line up the hole, and drive the lock pin in with your shoulder.",
+   "caption": "You wait for the rotor to slow, line up the hole, and drive the lock pin in with your shoulder."
+  },
+  {
+   "id": "L082",
+   "shot": "blades_stop",
+   "say": "The blades stop.",
+   "caption": "The blades stop."
+  },
+  {
+   "id": "L083",
+   "shot": "field_still",
+   "say": "Down in the field, nobody moves. Then, one by one, they stop looking up.",
+   "caption": "Down in the field, nobody moves. Then, one by one, they stop looking up."
+  },
+  {
+   "id": "L084",
+   "shot": "day5_base",
+   "say": "On day five, there are only twenty left at your base. They wander off into the wheat, one at a time.",
+   "caption": "On day five, there are only twenty left at your base. They wander off into the wheat, one at a time.",
+   "day": "DAY 5"
+  },
+  {
+   "id": "L085",
+   "shot": "ladder_top",
+   "say": "This is your window. Three hundred rungs, and a door with nothing behind it.",
+   "caption": "This is your window. Three hundred rungs, and a door with nothing behind it."
+  },
+  {
+   "id": "L086",
+   "shot": "clip_ladder",
+   "say": "You clip your harness to the ladder.",
+   "caption": "You clip your harness to the ladder."
+  },
+  {
+   "id": "L087",
+   "shot": "horn",
+   "say": "Then you hear a horn.",
+   "caption": "Then you hear a horn."
+  },
+  {
+   "id": "L088",
+   "shot": "truck_ditch",
+   "say": "A white truck comes up the access road too fast and slides nose first into the ditch.",
+   "caption": "A white truck comes up the access road too fast and slides nose first into the ditch."
+  },
+  {
+   "id": "L089",
+   "shot": "hat_binoc",
+   "say": "In the binoculars, you see your hat on the dashboard.",
+   "caption": "In the binoculars, you see your hat on the dashboard."
+  },
+  {
+   "id": "L090",
+   "shot": "dale_roof",
+   "say": "Dale climbs onto the cab roof and pulls Lily up after him. She's maybe nine.",
+   "caption": "Dale climbs onto the cab roof and pulls Lily up after him. She's maybe nine."
+  },
+  {
+   "id": "L091",
+   "shot": "herd_turn",
+   "say": "Out in the wheat, the dead turn toward the truck. All of them.",
+   "caption": "Out in the wheat, the dead turn toward the truck. All of them."
+  },
+  {
+   "id": "L092",
+   "shot": "dale_radio",
+   "say": "Steff! If you can hear me, we came back. We came back for you.",
+   "caption": "Steff! If you can hear me, we came back. We came back for you.",
+   "who": "dale"
+  },
+  {
+   "id": "L093",
+   "shot": "pin_hand",
+   "say": "If you pull the pin, your blades will turn, and every one of them will walk back to you. Dale can dig out and drive away.",
+   "caption": "If you pull the pin, your blades will turn, and every one of them will walk back to you. Dale can dig out and drive away."
+  },
+  {
+   "id": "L094",
+   "shot": "base_full",
+   "say": "And you'll be stuck up here with one bottle of rain water, and three hundred of them at your door.",
+   "caption": "And you'll be stuck up here with one bottle of rain water, and three hundred of them at your door."
+  },
+  {
+   "id": "L095",
+   "shot": "ladder_down",
+   "say": "Or you climb down now, while they're busy with the truck.",
+   "caption": "Or you climb down now, while they're busy with the truck."
+  },
+  {
+   "id": "L096",
+   "shot": "truck_lure",
+   "say": "Right now, Dale's truck is doing what your blades did. It's pulling them away from you.",
+   "caption": "Right now, Dale's truck is doing what your blades did. It's pulling them away from you."
+  },
+  {
+   "id": "L097",
+   "shot": "hand_roof",
+   "say": "On the cab roof, Lily pulls her feet up. A gray hand is reaching over the edge.",
+   "caption": "On the cab roof, Lily pulls her feet up. A gray hand is reaching over the edge."
+  },
+  {
+   "id": "L098",
+   "shot": "card_vote",
+   "say": "Do you pull the pin, or climb down? Tell me in the comments.",
+   "caption": "Do you pull the pin, or climb down? Tell me in the comments."
+  }
+ ],
+ "narrator_cast": "lewis",
+ "voice": "bm_lewis",
+ "speed": 0.95
+}
