@@ -41,6 +41,37 @@ it is not an edit: use `same_place`.
 - Bright enough to see what happens.
 If one thing is wrong, change only that part of the prompt and try again; for a small fix, use an edit.
 
+## Lessons from the wind turbine renders (Nov 6 2026, 48 images checked)
+What went wrong, why, and the rule that prevents it. Owner's rule: **simpler beats complete.**
+- **One subject per picture.** "Steff on the platform looking down at the crowd at the base" came out as a fisheye
+  with Steff's head huge and the platform cut loose from the base. Leave Steff out of view-down shots and show only
+  the thing he sees. Same for "split view" (19 gave two Dales): one place, one moment.
+- **Height needs a size cue.** "Far below" / "90 m" alone gave ~10 m drops. Say "as if from a drone", "people small
+  as rice grains", "trucks as small as toys", "the tower narrows toward the ground". Never put a window frame or a
+  character in the foreground of a view down.
+- **Every character gets full clothes.** "Thick black stick limbs, told apart by clothes and hair" with no clothes
+  listed gave bare stick bodies (Nora, Eli) next to a dressed Steff. Write out the whole outfit for everyone.
+- **Infected: say what they wear and "bare heads".** With Steff's tech outfit in the prompt list nearby, the first
+  zombie got a hard hat and harness and looked like a turbine tech.
+- **Grok reads "Steff's turbine ... his figure in the window" as Steff at that spot.** Mentioning Steff puts him in
+  the picture (28: at a ground window). Describe the place without his name when he is not in it.
+- **Close-ups lose the room.** "The nacelle behind, blurred" gave an outdoor or workshop background. Attach the room
+  picture as the place reference and name 2-3 of its things (grey gearbox, yellow railings).
+- **Key story objects get their own picture, no person.** The lock pin was unreadable next to Steff. Show the object
+  alone, make it "the brightest thing in the picture", add the person in the next shot.
+- **Spell out who sits where.** "Steff in the passenger seat" alone put Steff at the wheel. Name the driver and
+  left/right.
+- **Small props drift.** "Hat on the dashboard seen from far above" put it on the roof. Pick a camera that can see
+  the prop (ground level, through the windshield).
+- **Dark/light changes need a reason.** "Lights dead" kept the lamps on; say "every lamp dark, the only light is
+  the sunset through the window".
+- **Style drift on bright daytime exteriors** (07, 31 came out clean and bright). Ask for haze, low golden light,
+  muted dusty colours, and attach an approved picture as the style reference.
+- **One look for recurring frames.** Binocular views came out as one shape or two circles; always "one wide
+  figure-eight black mask around the picture".
+- **Edits that add a whole new element invent extras** (37 got flying hats). Keep edits to 1-2 small changes.
+- **Things a still can't show** ("blades start turning") don't read; show the result (wheat bending, a blur).
+
 ## Commands
 ```bash
 python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --split   # list + one .txt per prompt
