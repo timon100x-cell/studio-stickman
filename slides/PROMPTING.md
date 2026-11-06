@@ -70,6 +70,7 @@ What went wrong, why, and the rule that prevents it. Owner's rule: **simpler bea
 - **One look for recurring frames.** Binocular views came out as one shape or two circles; always "one wide
   figure-eight black mask around the picture".
 - **Edits that add a whole new element invent extras** (37 got flying hats). Keep edits to 1-2 small changes.
+- **The Grok bot reuses results by file name.** Re-uploading a fixed prompt under the same name gives back the old image. Always give a redo a new name (`wt-NN-name_v2.txt`).
 - **Things a still can't show** ("blades start turning") don't read; show the result (wheat bending, a blur).
 
 ## Commands
