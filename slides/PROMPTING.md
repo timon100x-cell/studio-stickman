@@ -19,7 +19,7 @@ any look that has a `"v2"` block in `slides/style.json`, and `tools/harness.py` 
 6. **The picture keeps Steff the same, not the words.** Make one reference sheet per outfit (the prompt list
    starts with them) and attach it to every new picture with Steff in it. Recurring side characters get their
    own reference the first time they appear. Grok takes up to 5 attached pictures.
-7. **Size is a setting.** In Grok: aspect ratio **16:9** (Shorts 9:16) and **Quality / 2K**. Importing warns
+7. **Size is a setting.** In Grok: aspect ratio **16:9** (Shorts 9:16) at the **highest size (1080p)**, and save the full-size file. Importing warns
    about any picture smaller than 1920x1080 or the wrong shape, before anything is rendered.
 
 ## Three kinds of shot

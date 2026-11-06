@@ -76,7 +76,7 @@ def size_problem(size, fmt):
     need_w, need_h, ratio, shape = (1920, 1080, 16 / 9, "16:9") if fmt == "long" else (1080, 1920, 9 / 16, "9:16")
     probs = []
     if w < need_w or h < need_h:
-        probs.append(f"too small ({w}x{h}, needs {need_w}x{need_h}: set 2K/Quality in Grok, or upscale)")
+        probs.append(f"too small ({w}x{h}, needs {need_w}x{need_h}: use 16:9 at 1080p in Grok and the full-size download, or upscale)")
     if abs(w / h - ratio) / ratio > 0.03:
         probs.append(f"not {shape} ({w}x{h}, will be cropped)")
     return "; ".join(probs) or None
@@ -103,7 +103,7 @@ def main():
         ratio = "9:16 (vertical)" if a.format == "short" else "16:9 (wide)"
         tag = "-old" if a.old else ""
         lines = [f"# Grok prompts: {ep.name} ({len(shots)} images, {ratio}){' [old style]' if a.old else ''}", "",
-                 f"Grok settings: aspect ratio {ratio.split()[0]}, Quality / 2K. "
+                 f"Grok settings: aspect ratio {ratio.split()[0]}, 1080p (full-size download). "
                  "Save the images and upload them in this order.", ""]
         number = {name: i for i, (name, _) in enumerate(shots, 1)}
         want = set(a.only.split(",")) if a.only else None

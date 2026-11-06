@@ -26,5 +26,5 @@ art style family, our own story and characters, darker mood is fine; never copy 
   silent DAY cards (`"day": "DAY 3"` on a script line).
 - Narration: second person, present tense, short sentences, ~158 words a minute, a survival fact with a number in most scenes.
 - `--format long` picks the docu edit and the `docu` image look by default. Full guide: slides/README.md ("Docu edit").
-- Grok prompts follow `slides/PROMPTING.md` (scene first, ~100-150 words, short edits, Steff reference sheet, 16:9 + 2K).
+- Grok prompts follow `slides/PROMPTING.md` (scene first, ~100-150 words, short edits, Steff reference sheet, 16:9 at 1080p).
 - Images come from the owner's Grok app (numbered prompt list, `slides/grok_handoff.py`); they usually upload them in REVERSE order.
