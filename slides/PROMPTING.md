@@ -79,3 +79,9 @@ python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --s
 python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --old      # previous long prompts (A/B)
 python3 -I slides/grok_handoff.py import  --episode story/<ep> --format long FILE...    # files + size warnings
 ```
+
+## Lessons from the car dealership renders (Nov 6)
+- A character drawn at a desk in one shot can come back as a tiny "ghost" in later shots of the same place. Say "nobody sits at any desk, Steff appears only once".
+- State the landscape in every outdoor prompt (e.g. "green pine forest and low hills, no desert"), or wide shots drift to desert.
+- A soft edit ("the crowd now walks away") can return the same image. Say "Change ..." and describe the new pose fully.
+- In an edit, repeat a character's full look (hair, clothes) or Grok may swap the person.
