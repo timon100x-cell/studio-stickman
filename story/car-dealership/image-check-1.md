@@ -1,6 +1,6 @@
 # Car dealership: render check 1 (Nov 6)
 
-All 78 renders are in (cd-00 to cd-77). Contact sheets 1-7 in this folder, numbered.
+All 78 renders are in (cd-00 to cd-77). Contact sheets A (00-47) and B (48-77) in this folder, numbered.
 
 ## Size warning
 Every image is 1280x720, below 1920x1080. Before the full render they need a 1.5x AI upscale to 1920x1080
