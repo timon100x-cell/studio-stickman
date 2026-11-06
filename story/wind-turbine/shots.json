@@ -18,7 +18,7 @@
  },
  "dale_burrito": {
   "scene": "Same truck cab at sunrise, from the dashboard looking back: Dale (a stickman with a red trucker cap and a grey work jacket) drives with a breakfast burrito in one hand and holds out his phone with the other showing a photo of a smiling stickman girl with two braids. Steff smiles beside him.",
-  "same_as": "dawn_truck"
+  "same_place": "dawn_truck"
  },
  "hat_dash": {
   "scene": "Close-up of the truck's dashboard: Steff's white stick hand putting down his brown leather cowboy hat on the dash, a white hard hat in his other hand. Sunrise through the windshield.",
@@ -39,12 +39,12 @@
  "bolts": {
   "scene": "Close-up in the nacelle: Steff kneels at the giant round main shaft and its ring of big hex bolts, pulling on a long torque wrench, sweat on his head. Some bolts marked with a yellow paint dot.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_place": "nacelle_inside"
  },
  "lockpin": {
   "scene": "Close-up in the nacelle of the rotor lock: a thick polished steel pin as thick as an arm, sitting in a heavy bracket next to a big disc with holes in it, a yellow and black striped lever. Steff looks at it.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_place": "nacelle_inside"
  },
  "window_view": {
   "scene": "From inside the nacelle looking out the small square side window: flat golden wheat fields to the horizon with rows of white three-blade wind turbines and straight gravel access roads, all the turbines turning slowly in the warm morning sun. Steff's silhouette at the window, wrench in hand. Peaceful.",
@@ -57,7 +57,8 @@
  "alert_tone": {
   "scene": "The yellow work radio held up in Steff's white stick hand, a red light blinking on it. Steff's face beside it, dot eyes wide.",
   "outfit": "tech",
-  "same_as": "radio_static"
+  "same_as": "radio_static",
+  "change": "A red light now blinks on the radio, and Steff's face appears beside it with wide dot eyes."
  },
  "radio_close": {
   "scene": "Extreme close-up of the yellow work radio's speaker grille and its small red alert light, the nacelle dim behind.",
@@ -66,15 +67,17 @@
  "window_look": {
   "scene": "Steff from behind, at the small square nacelle window, leaning close to the glass, looking down. Bright day outside.",
   "outfit": "tech",
-  "same_as": "window_view"
+  "same_as": "window_view",
+  "change": "Steff now leans close to the glass, looking straight down."
  },
  "road_trucks": {
   "scene": "Looking down from the nacelle window at a gravel access road far below: two white service pickup trucks stopped at odd angles across the road, doors open, small stickmen running between them. Wheat fields and turbines around.",
-  "same_as": "window_view"
+  "same_place": "window_view"
  },
  "road_one": {
   "scene": "Same view down at the two trucks, closer: among the running stickmen, one grey-green infected stickman walks steadily toward them, arms hanging, while everyone else runs away.",
-  "same_as": "road_trucks"
+  "same_as": "road_trucks",
+  "change": "Among the running stickmen, add one grey-green infected stickman walking steadily toward them, arms hanging."
  },
  "radio_dale": {
   "scene": "Split view: Steff in the nacelle holding the radio to his face; far below, Dale (a stickman with a red trucker cap and a grey work jacket) in the driver's seat of a white crew pickup truck with a radio, a stickman with a crooked broken arm walking up the gravel road toward the truck.",
@@ -86,7 +89,8 @@
  "binoculars": {
   "scene": "Steff at the nacelle window looking through a pair of black binoculars. Outside, far away, a white pickup truck drives east on a gravel road trailing dust.",
   "outfit": "tech",
-  "same_as": "window_view"
+  "same_as": "window_view",
+  "change": "Steff now holds black binoculars to his eyes. Far away, a white pickup truck drives east on a gravel road trailing dust."
  },
  "hat_far": {
   "scene": "Binocular view (round black frame around the picture): the back window of a white pickup truck driving away on a dusty road, a brown cowboy hat on its dashboard visible through the glass."
@@ -122,13 +126,14 @@
   "text": "What a grown man needs a day. You have a fifth of that."
  },
  "phone_bar": {
-  "scene": "Close-up of Steff's phone in his hand showing a call screen with one signal bar (no readable words), the nacelle behind.",
+  "scene": "Close-up of Steff's phone in his hand showing a call screen with one signal bar, the nacelle behind.",
   "outfit": "tech"
  },
  "lights_out": {
   "scene": "The nacelle in the late afternoon, all the machine lights dead, the room dim and orange from the low sun through the window. Steff stands still looking at the dark lamps.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "All the machine lights are dead and the room is dim orange from the low sun. Steff stands still, looking up at the dark lamps."
  },
  "lift_dead": {
   "scene": "Looking down the inside of the dark tower tube from the floor hatch: the service lift cage stopped far below in the dark, and a single steel ladder running down into blackness. Steff's flashlight beam.",
@@ -156,8 +161,9 @@
   "note": "Power out: the ladder is the only way down."
  },
  "base_dusk": {
-  "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. At sunset: twelve infected stickmen stand around the tower base and the steel door, faces up. Long shadows, orange sky. No truck.",
-  "same_as": "base_first"
+  "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. At sunset: twelve infected stickmen stand around the tower base and the steel door, faces up. Long shadows, orange sky.",
+  "same_as": "base_first",
+  "change": "Sunset light with long shadows. Twelve infected stickmen now stand around the tower base and the door, faces up."
  },
  "night_lights": {
   "scene": "Night over the wind farm: dozens of turbines as dark shapes on the flat land, a red warning light glowing on top of every nacelle at the same moment. Stars. Steff's turbine in the foreground, his small figure in the window.",
@@ -165,7 +171,8 @@
  },
  "flashlight_far": {
   "scene": "Night, from Steff's nacelle window: among the red turbine lights on the horizon, one turbine far to the north has a small white flashlight beam blinking from its nacelle.",
-  "same_as": "night_lights"
+  "same_as": "night_lights",
+  "change": "On one turbine far to the north, a small white flashlight beam blinks from its nacelle."
  },
  "nora_radio": {
   "scene": "Night, inside another turbine nacelle far away: Nora (an older stickman woman with a long grey braid and a yellow hard hat) sits on a big cooler talking into a yellow radio, a flashlight beside her, sunflower seed shells on the floor."
@@ -175,28 +182,33 @@
  },
  "nora_cooler": {
   "scene": "Inside Nora's nacelle: Nora (an older stickman woman with a long grey braid and a yellow hard hat) opens a red-and-white cooler full of water bottles, holding one up. Calm and organised: tools hung neatly.",
-  "same_as": "nora_radio"
+  "same_as": "nora_radio",
+  "change": "Daylight. Nora opens the red-and-white cooler full of water bottles and holds one up."
  },
  "eli_radio": {
   "scene": "Night, inside a third turbine nacelle: Eli (a young skinny stickman with a blue hard hat and an oversized orange harness) curled up against the wall, gripping a yellow radio with both hands."
  },
  "eli_tower": {
   "scene": "Eli (a young skinny stickman with a blue hard hat and an oversized orange harness) holding up an empty lunch bag upside down, nothing in it. Inside his nacelle, daylight.",
-  "same_as": "eli_radio"
+  "same_as": "eli_radio",
+  "change": "Daylight. Eli holds up an empty lunch bag upside down."
  },
  "radio_quiet": {
   "scene": "Night in the nacelle: Steff sits on the metal floor with his back against the gearbox, the radio on his knee, silent. Red light blinking through the window.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "Make it night: dark, red light blinking through the window. Steff sits on the floor against the gearbox, the radio on his knee."
  },
  "door_bang": {
   "scene": "Looking down the inside of the dark tower tube from the top: the ladder running down 90 meters, and at the very bottom a thin line of light around the steel base door, which is bent inward slightly. Dust falling.",
   "outfit": "tech",
-  "same_as": "lift_dead"
+  "same_as": "lift_dead",
+  "change": "Steff is gone. At the very bottom, a thin line of light around the steel base door, which is dented inward. Dust falling."
  },
  "morning_more": {
   "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. Windy morning: about eighty infected stickmen stand around the tower in the trampled wheat, faces up. The turbine's blade shadow sweeps across them.",
-  "same_as": "base_first"
+  "same_as": "base_first",
+  "change": "Windy morning. About eighty infected stickmen crowd the trampled wheat around the tower, faces up, a blade shadow sweeping over them."
  },
  "card_count80": {
   "card": "fact",
@@ -207,7 +219,8 @@
  "water_sip": {
   "scene": "Hot midday in the nacelle, sun blazing through the window: Steff, sweaty, hard hat off beside him, takes a tiny sip from a small half-empty plastic water bottle.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "Hot midday sun blazes through the window. Steff sits sweating, hard hat beside him, taking a tiny sip from a small half-empty water bottle."
  },
  "card_3days": {
   "card": "fact",
@@ -217,21 +230,24 @@
  },
  "eli_radio2": {
   "scene": "Daytime, Eli (a young skinny stickman with a blue hard hat and an oversized orange harness) at his open floor hatch, radio in one hand, ready to climb down the ladder.",
-  "same_as": "eli_radio"
+  "same_as": "eli_radio",
+  "change": "Daylight. Eli stands at his open floor hatch, radio in one hand, ready to climb down."
  },
  "eli_climb": {
   "scene": "Inside a tall dark turbine tower tube: Eli (a young skinny stickman with a blue hard hat and an oversized orange harness) climbing down the long ladder, a radio clipped to his chest, the tube stretching far below him."
  },
  "eli_gust": {
   "scene": "From Steff's window, a distant a tall white three-blade wind turbine with a red warning light on top of its nacelle in a gust of wind, its three blades starting to turn, wheat bending around it.",
-  "same_as": "window_view"
+  "same_as": "window_view",
+  "change": "Steff is gone. One distant turbine's blades start turning in a gust, the wheat bending around it."
  },
  "field_walk": {
   "scene": "High view of the wheat field: dozens of infected stickmen turning their heads up and walking in one direction, toward a distant turning wind turbine, leaving trails in the wheat."
  },
  "eli_radio3": {
   "scene": "Eli (a young skinny stickman with a blue hard hat and an oversized orange harness) near the bottom of the dark tower ladder, looking down at the steel door below him, panting.",
-  "same_as": "eli_climb"
+  "same_as": "eli_climb",
+  "change": "Eli is now near the bottom of the ladder, panting, looking down at the steel door just below him."
  },
  "eli_door": {
   "scene": "Far away through binoculars (round black frame): the base of a distant turbine, its steel door open, a crowd of about forty infected stickmen packed around it."
@@ -239,11 +255,13 @@
  "eli_static": {
   "scene": "Steff alone in the nacelle holding the yellow radio in both hands, head down. Afternoon light.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "Afternoon light. Steff stands alone holding the yellow radio in both hands, head down."
  },
  "nora_radio2": {
   "scene": "Nora (an older stickman woman with a long grey braid and a yellow hard hat) in her nacelle, gripping her radio, eyes closed, back against the wall.",
-  "same_as": "nora_radio"
+  "same_as": "nora_radio",
+  "change": "Nora grips her radio, eyes closed, back against the wall."
  },
  "rain_clouds": {
   "scene": "Low black storm clouds rolling over flat golden wheat fields to the horizon with rows of white three-blade wind turbines and straight gravel access roads, a curtain of rain coming across the fields toward Steff's turbine.",
@@ -262,7 +280,8 @@
  "tarp": {
   "scene": "On the nacelle roof in pouring rain: Steff kneels holding out a blue plastic tarp like a funnel, rainwater pouring from it into a plastic bottle and into his upturned white hard hat.",
   "outfit": "tech",
-  "same_as": "roof_hatch"
+  "same_as": "roof_hatch",
+  "change": "Pouring rain. Steff kneels holding a blue tarp like a funnel, rainwater running into a plastic bottle and his upturned white hard hat."
  },
  "card_rain": {
   "card": "fact",
@@ -273,17 +292,19 @@
  "drink": {
   "scene": "Close-up on the nacelle roof in the rain: Steff, soaked, drinking from the white hard hat full of rainwater, eyes closed.",
   "outfit": "tech",
-  "same_as": "roof_hatch"
+  "same_place": "roof_hatch"
  },
  "storm_field": {
   "scene": "Looking straight down from the top of a 90 meter wind turbine: the white tower dropping away, tiny gravel pad and steel door far below, wheat fields all around. In the storm: the blades turning past the camera, and the wheat below filling with infected stickmen streaming toward the tower from every direction.",
   "outfit": "tech",
-  "same_as": "hook_tower"
+  "same_as": "hook_tower",
+  "change": "Make it a storm: rain, a blade sweeping past the camera, and many more infected stickmen streaming toward the tower from every direction."
  },
  "count_morning": {
   "scene": "Morning in the nacelle: Steff at the window with the binoculars, his lips moving as he counts, a scratched tally of marks on the white wall beside him.",
   "outfit": "tech",
-  "same_as": "window_view"
+  "same_as": "window_view",
+  "change": "Morning. Steff looks through binoculars, and a tally of scratched marks covers the white wall beside the window."
  },
  "card_count300": {
   "card": "fact",
@@ -296,51 +317,58 @@
   "outfit": "tech"
  },
  "phone_text": {
-  "scene": "Close-up of Steff's phone: a message screen with one sent bubble (no readable words) and a low battery icon in red. Steff's thumb over it.",
+  "scene": "Close-up of Steff's phone: a message screen with one sent bubble and a low battery icon in red. Steff's thumb over it.",
   "outfit": "tech",
-  "same_as": "phone_bar"
+  "same_as": "phone_bar",
+  "change": "The screen now shows a message screen with one sent bubble and a red low-battery icon."
  },
  "nora_binoc": {
   "scene": "Binocular view (round black frame): Nora's distant turbine, blades perfectly still and locked, only six infected stickmen loitering at its base."
  },
  "nora_radio3": {
   "scene": "Nora (an older stickman woman with a long grey braid and a yellow hard hat) in her nacelle at dusk, shrugging at the radio, spitting a sunflower seed shell.",
-  "same_as": "nora_radio"
+  "same_as": "nora_radio",
+  "change": "Dusk light. Nora shrugs at the radio, spitting out a sunflower seed shell."
  },
  "nora_ray": {
   "scene": "A small photo taped inside Nora's radio case: an old stickman man with glasses and a thin oxygen tube under his nose, smiling, holding Nora's hand.",
-  "same_as": "nora_radio"
+  "same_place": "nora_radio"
  },
  "wind_dies": {
   "scene": "Night, calm and clear over flat golden wheat fields to the horizon with rows of white three-blade wind turbines and straight gravel access roads: every turbine standing still, the wheat not moving, the red lights glowing. Peaceful and silent.",
-  "same_as": "night_lights"
+  "same_as": "night_lights",
+  "change": "Every turbine stands perfectly still, the wheat is calm, the red lights glow. Steff's window is dark."
  },
  "nora_dawn": {
   "scene": "Binocular view (round black frame) at first light, pale blue: the base of Nora's turbine, empty gravel, its steel door shut.",
-  "same_as": "nora_binoc"
+  "same_as": "nora_binoc",
+  "change": "Pale blue first light. The gravel around the tower base is empty and the door is shut."
  },
  "nora_radio4": {
   "scene": "Nora (an older stickman woman with a long grey braid and a yellow hard hat) at her open floor hatch at dawn, radio in her hand, a small backpack on, half a smile.",
-  "same_as": "nora_radio"
+  "same_as": "nora_radio",
+  "change": "Pale dawn light. Nora stands at her open floor hatch with a small backpack on, radio in hand, half a smile."
  },
  "nora_climb": {
   "scene": "Inside a dark turbine tower tube: Nora (an older stickman woman with a long grey braid and a yellow hard hat) climbing down the long ladder steadily, a flashlight clipped to her harness, the tube below lit by her beam.",
-  "same_as": "eli_climb"
+  "same_place": "eli_climb"
  },
  "nora_door": {
-  "scene": "Nora (an older stickman woman with a long grey braid and a yellow hard hat) pushing open the steel door at the base of her tower into pale dawn light: empty gravel and quiet wheat outside, nobody there."
+  "scene": "Nora (an older stickman woman with a long grey braid and a yellow hard hat) pushing open the steel door at the base of her tower into pale dawn light: empty gravel and quiet wheat outside."
  },
  "nora_truck": {
   "scene": "Wide view at dawn: a small pickup truck driving fast away from a distant turbine on a gravel road, two headlight flashes, heading over a low hill."
  },
  "base_drift": {
   "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. Early morning: about thirty infected stickmen slowly wandering away from the tower into the wheat, backs turned. Calm air.",
-  "same_as": "base_first"
+  "same_as": "base_first",
+  "change": "Early morning. About thirty infected stickmen slowly wander away from the tower into the wheat, backs turned."
  },
  "gear_up": {
   "scene": "In the nacelle at morning: Steff tightening the straps of his orange harness, a small bottle of rainwater sticking out of his back pocket, one hand on the open floor hatch.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "Morning light. Steff tightens his harness straps, a small water bottle in his back pocket, one hand on the open floor hatch."
  },
  "wind_back": {
   "scene": "The wheat field rippling hard as a gust of wind sweeps across it toward Steff's turbine, grey clouds racing.",
@@ -359,21 +387,24 @@
  },
  "eli_memory": {
   "scene": "Memory: Eli's distant turbine with its blades turning in the wind, the crowd walking toward it. Slightly faded colours.",
-  "same_as": "eli_gust"
+  "same_as": "window_view",
+  "change": "Steff is gone. Faded colours like a memory: one distant turbine turning, a crowd walking through the wheat toward it."
  },
  "nora_memory": {
   "scene": "Memory: Nora's distant turbine with blades perfectly still, the thick lock pin at the hub, almost nobody below. Slightly faded colours.",
-  "same_as": "nora_binoc"
+  "same_as": "nora_binoc",
+  "change": "Faded, washed-out colours like a memory, and almost nobody at the base."
  },
  "realize": {
   "scene": "Close-up of Steff's face at the nacelle window, the shadow of a passing blade crossing his face, his dot eyes wide.",
   "outfit": "tech",
-  "same_as": "window_view"
+  "same_place": "window_view"
  },
  "lockpin_push": {
   "scene": "In the nacelle: Steff throwing his whole shoulder against the thick steel rotor lock pin, driving it into the hole of the big disc, teeth clenched.",
   "outfit": "tech",
-  "same_as": "lockpin"
+  "same_as": "lockpin",
+  "change": "Steff now throws his whole shoulder against the steel pin, driving it into the hole of the disc, teeth clenched."
  },
  "blades_stop": {
   "scene": "Outside view of Steff's turbine against a grey sky: the three blades standing completely still, wind still blowing the wheat below.",
@@ -381,16 +412,19 @@
  },
  "field_still": {
   "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. The crowd of infected stickmen around the tower standing still, some slowly lowering their heads, some turning away into the wheat.",
-  "same_as": "base_first"
+  "same_as": "base_first",
+  "change": "A big crowd stands around the tower, some lowering their heads, some turning away into the wheat."
  },
  "day5_base": {
   "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. Clear morning: only a scattered handful of infected stickmen wandering away from the tower, far apart, in the trampled wheat.",
-  "same_as": "base_first"
+  "same_as": "base_first",
+  "change": "Clear morning. Only a few infected stickmen, far apart, wander away from the tower."
  },
  "ladder_top": {
   "scene": "Looking down the long tower ladder from the open floor hatch in morning light: rungs dropping away into the tube, a small circle of light at the bottom.",
   "outfit": "tech",
-  "same_as": "lift_dead"
+  "same_as": "lift_dead",
+  "change": "Morning light. The lift cage is gone and a small circle of daylight shows at the bottom of the ladder."
  },
  "clip_ladder": {
   "scene": "Close-up: Steff's white stick hand clipping a steel carabiner from his orange harness onto the ladder's safety rail at the hatch.",
@@ -399,48 +433,54 @@
  "horn": {
   "scene": "Steff on the ladder at the hatch, head snapping up toward the nacelle window, half in, half out.",
   "outfit": "tech",
-  "same_as": "nacelle_inside"
+  "same_as": "nacelle_inside",
+  "change": "Steff is halfway down the floor hatch on the ladder, head snapped up toward the window."
  },
  "truck_ditch": {
   "scene": "From high above: a white crew pickup truck slid nose-first into the ditch beside a gravel access road, dust in the air, about 300 meters from the turbine.",
-  "same_as": "road_trucks"
+  "same_place": "road_trucks"
  },
  "hat_binoc": {
   "scene": "Binocular view (round black frame): through the cracked windshield of the white pickup in the ditch, a brown leather cowboy hat sitting on the dashboard."
  },
  "dale_roof": {
   "scene": "Dale (a stickman with a red trucker cap and a grey work jacket) standing on the cab roof of the white pickup in the ditch, pulling Lily (a small stickman girl about 9 with two braids and a purple raincoat) up beside him by the hand, wheat all around.",
-  "same_as": "truck_ditch"
+  "same_as": "truck_ditch",
+  "change": "Dale now stands on the cab roof pulling Lily up beside him by the hand."
  },
  "herd_turn": {
   "scene": "High wide view: the whole crowd of infected stickmen in the wheat turning and streaming toward the small white pickup in the ditch.",
-  "same_as": "truck_ditch"
+  "same_as": "truck_ditch",
+  "change": "Dale and Lily on the cab roof; the whole crowd of infected stickmen in the wheat streams toward the truck."
  },
  "dale_radio": {
   "scene": "Dale (a stickman with a red trucker cap and a grey work jacket) on the truck roof shouting into a radio, one arm around Lily (a small stickman girl about 9 with two braids and a purple raincoat), looking up at the turbine.",
-  "same_as": "dale_roof"
+  "same_as": "truck_ditch",
+  "change": "Dale on the cab roof shouts into a radio, one arm around Lily, looking up toward the turbine."
  },
  "pin_hand": {
   "scene": "Close-up: Steff's white stick hand gripping the yellow and black lever of the rotor lock pin.",
   "outfit": "tech",
-  "same_as": "lockpin"
+  "same_place": "lockpin"
  },
  "base_full": {
   "scene": "Looking straight down from the top of a 90 meter wind turbine: the white tower dropping away, tiny gravel pad and steel door far below, wheat fields all around. The base packed with infected stickmen again, hundreds, faces up, the blades turning.",
   "outfit": "tech",
-  "same_as": "hook_tower"
+  "same_as": "hook_tower",
+  "change": "Daylight. The base is packed with hundreds of infected stickmen, faces up, a blade sweeping past the camera."
  },
  "ladder_down": {
   "scene": "Steff on the ladder inside the tower tube, looking down the long drop, carabiner clipped, the steel door far below.",
   "outfit": "tech",
-  "same_as": "lift_dead"
+  "same_place": "lift_dead"
  },
  "truck_lure": {
   "scene": "Wide view from the nacelle: the crowd swarming around the small white pickup in the ditch, while the turbine base below is empty.",
-  "same_as": "window_view"
+  "same_as": "window_view",
+  "change": "Steff is gone. Far below, a crowd swarms a small white pickup in a ditch, and the base of the tower is empty."
  },
  "hand_roof": {
-  "scene": "Close-up on the truck cab roof: Lily (a small stickman girl about 9 with two braids and a purple raincoat) pulling her feet up, a grey-green infected stickman hand reaching over the edge of the roof. No gore."
+  "scene": "Close-up on the truck cab roof: Lily (a small stickman girl about 9 with two braids and a purple raincoat) pulling her feet up, a grey-green infected stickman hand reaching over the edge of the roof."
  },
  "card_vote": {
   "card": "fact",
