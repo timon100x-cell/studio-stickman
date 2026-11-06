@@ -96,7 +96,8 @@
   "scene": "Binocular view (round black frame around the picture): the back window of a white pickup truck driving away on a dusty road, a brown cowboy hat on its dashboard visible through the glass."
  },
  "base_first": {
-  "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. A single grey-green infected stickman with a crooked broken arm stands at the foot of the tower, face turned straight up. Bright midday."
+  "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. A single grey-green infected stickman with a crooked broken arm stands at the foot of the tower, face turned straight up. Bright midday.",
+  "cast": []
  },
  "card_supplies": {
   "card": "supplies",
@@ -265,7 +266,7 @@
  },
  "rain_clouds": {
   "scene": "Low black storm clouds rolling over flat golden wheat fields to the horizon with rows of white three-blade wind turbines and straight gravel access roads, a curtain of rain coming across the fields toward Steff's turbine.",
-  "outfit": "tech"
+  "cast": []
  },
  "roof_hatch": {
   "scene": "On top of the nacelle in the rain, 90 meters up: Steff climbs out of the open roof hatch, clipping his harness to a steel safety rail. The giant hub and blades beside him, the farm far below, storm sky.",
@@ -372,11 +373,11 @@
  },
  "wind_back": {
   "scene": "The wheat field rippling hard as a gust of wind sweeps across it toward Steff's turbine, grey clouds racing.",
-  "outfit": "tech"
+  "cast": []
  },
  "blades_turn": {
   "scene": "Seen from below the nacelle: Steff's turbine blades beginning to turn, three huge white arms sweeping slowly over the golden wheat field.",
-  "outfit": "tech"
+  "cast": []
  },
  "heads_up": {
   "scene": "Binocular view (round black frame): a crowd of infected stickmen in the wheat, every grey-green face tilted up at the same angle."
@@ -408,7 +409,7 @@
  },
  "blades_stop": {
   "scene": "Outside view of Steff's turbine against a grey sky: the three blades standing completely still, wind still blowing the wheat below.",
-  "outfit": "tech"
+  "cast": []
  },
  "field_still": {
   "scene": "The bottom of Steff's wind turbine tower seen from the ground nearby: a wide white steel tower rising out of frame, a few concrete steps up to a grey steel door at its base, gravel pad, wheat field all around. The crowd of infected stickmen around the tower standing still, some slowly lowering their heads, some turning away into the wheat.",
@@ -446,17 +447,17 @@
  "dale_roof": {
   "scene": "Dale (a stickman with a red trucker cap and a grey work jacket) standing on the cab roof of the white pickup in the ditch, pulling Lily (a small stickman girl about 9 with two braids and a purple raincoat) up beside him by the hand, wheat all around.",
   "same_as": "truck_ditch",
-  "change": "Dale now stands on the cab roof pulling Lily up beside him by the hand."
+  "change": "Dale (red trucker cap, grey work jacket) now stands on the cab roof pulling Lily (small girl, two braids, purple raincoat) up beside him by the hand."
  },
  "herd_turn": {
   "scene": "High wide view: the whole crowd of infected stickmen in the wheat turning and streaming toward the small white pickup in the ditch.",
   "same_as": "truck_ditch",
-  "change": "Dale and Lily on the cab roof; the whole crowd of infected stickmen in the wheat streams toward the truck."
+  "change": "Dale (red trucker cap, grey work jacket) and Lily (small girl, two braids, purple raincoat) stand on the cab roof; the whole crowd of infected stickmen in the wheat streams toward the truck."
  },
  "dale_radio": {
   "scene": "Dale (a stickman with a red trucker cap and a grey work jacket) on the truck roof shouting into a radio, one arm around Lily (a small stickman girl about 9 with two braids and a purple raincoat), looking up at the turbine.",
   "same_as": "truck_ditch",
-  "change": "Dale on the cab roof shouts into a radio, one arm around Lily, looking up toward the turbine."
+  "change": "Dale (red trucker cap, grey work jacket) on the cab roof shouts into a radio, one arm around Lily (small girl, two braids, purple raincoat), looking up toward the turbine."
  },
  "pin_hand": {
   "scene": "Close-up: Steff's white stick hand gripping the yellow and black lever of the rotor lock pin.",
