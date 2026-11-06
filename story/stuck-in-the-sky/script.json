@@ -1,0 +1,494 @@
+{
+ "title": "ZOMBIE OUTBREAK: 3 DAYS STUCK IN A CABLE CAR",
+ "episode": 1,
+ "format": "long: 16:9 docu edit (still images, hard cuts, no captions, code cards, DAY cards)",
+ "narrator": "new deep male voice (to be picked at script gate)",
+ "choice": [
+  "TELL THE TRUTH",
+  "LIE"
+ ],
+ "words": 1320,
+ "lines": [
+  {
+   "id": "L001",
+   "shot": "hook_cabin_wide",
+   "say": "Two hundred feet above a slope full of the dead, you're hanging in a glass box with three strangers."
+  },
+  {
+   "id": "L002",
+   "shot": "hook_inside",
+   "say": "The cable has stopped. The radio is silent. And one of the people in here is hiding a bite."
+  },
+  {
+   "id": "L003",
+   "shot": "base_morning",
+   "say": "It starts as the best morning you've had in a month. Blue sky, fresh snow, nowhere to be.",
+   "day": "DAY 1"
+  },
+  {
+   "id": "L004",
+   "shot": "steff_thermos",
+   "say": "You don't even ski. You came up to Copper Ridge for the view from the top, and a thermos of coffee."
+  },
+  {
+   "id": "L005",
+   "shot": "cabin_board",
+   "say": "The cable car takes twelve minutes to the summit. You share it with three strangers."
+  },
+  {
+   "id": "L006",
+   "shot": "mara_leo",
+   "say": "A mother in a red jacket, Mara. And her son Leo, eleven, drawing faces in the fog on the glass."
+  },
+  {
+   "id": "L007",
+   "shot": "walt_seat",
+   "say": "And Walt, the old lift operator in the orange uniform, riding up at the end of his shift."
+  },
+  {
+   "id": "L008",
+   "shot": "walt_limp",
+   "say": "He's limping. He says he slipped on the ice at the bottom."
+  },
+  {
+   "id": "L009",
+   "shot": "cabin_jerk",
+   "say": "Halfway up, over the steepest part of the slope, the cabin jerks."
+  },
+  {
+   "id": "L010",
+   "shot": "cabin_hang",
+   "say": "Then it stops. Swinging gently, two hundred feet above the snow."
+  },
+  {
+   "id": "L011",
+   "shot": "walt_calm",
+   "say": "Walt says it happens all the time. A gust of wind trips a sensor. Ten minutes, tops."
+  },
+  {
+   "id": "L012",
+   "shot": "leo_glass",
+   "say": "Leo presses his nose to the glass. He asks why that man is lying down."
+  },
+  {
+   "id": "L013",
+   "shot": "slope_help",
+   "say": "Below you, a skier lies face down in the snow. Another skier stops to help him up."
+  },
+  {
+   "id": "L014",
+   "shot": "slope_bite",
+   "say": "The one on the ground bites him in the neck."
+  },
+  {
+   "id": "L015",
+   "shot": "mara_pull",
+   "say": "Nobody in the cabin says a word. Mara pulls Leo's face away from the glass."
+  },
+  {
+   "id": "L016",
+   "shot": "walt_radio",
+   "say": "Walt's radio crackles. Someone at the base station is screaming. Then a different voice. Very calm."
+  },
+  {
+   "id": "L017",
+   "shot": "radio_close",
+   "say": "Shut it down. Shut the whole line down. Nothing comes up.",
+   "who": "radio"
+  },
+  {
+   "id": "L018",
+   "shot": "radio_quiet",
+   "say": "Then the radio goes quiet. And it stays quiet."
+  },
+  {
+   "id": "L019",
+   "shot": "slope_standing",
+   "say": "By the afternoon, the people on the slope have stopped skiing."
+  },
+  {
+   "id": "L020",
+   "shot": "slope_lookup",
+   "say": "They stand in the snow without moving. Then, one by one, they look up. At you."
+  },
+  {
+   "id": "L021",
+   "shot": "tower_walk",
+   "say": "They wade uphill, through snow up to their knees, to the steel tower that holds your cable."
+  },
+  {
+   "id": "L022",
+   "shot": "card_count12",
+   "say": "Twelve of them."
+  },
+  {
+   "id": "L023",
+   "shot": "tower_push",
+   "say": "They can't climb. But they can push. And every time they hit the tower, you feel it in the cable."
+  },
+  {
+   "id": "L024",
+   "shot": "walt_tower",
+   "say": "Walt says that tower sits on nine feet of concrete. It isn't going anywhere. The cabin swings anyway."
+  },
+  {
+   "id": "L025",
+   "shot": "card_supplies",
+   "say": "So you take stock. Half a thermos of coffee. One chocolate bar. Walt's radio. And an emergency bag under the seat."
+  },
+  {
+   "id": "L026",
+   "shot": "rope_bag",
+   "say": "Inside, two flares and a rescue rope. One hundred and fifty feet long. Fifty feet too short."
+  },
+  {
+   "id": "L027",
+   "shot": "card_windchill",
+   "say": "It's ten degrees outside, with a twenty mile an hour wind. That feels like nine below zero."
+  },
+  {
+   "id": "L028",
+   "shot": "cabin_dark",
+   "say": "There's no heater. With the motor stopped, there's no power in the cabin at all."
+  },
+  {
+   "id": "L029",
+   "shot": "mara_glove",
+   "say": "At sunset, Mara unwraps the chocolate for Leo. She keeps her left glove on the whole time."
+  },
+  {
+   "id": "L030",
+   "shot": "mara_chocolate",
+   "say": "She breaks it into four pieces. She doesn't eat hers."
+  },
+  {
+   "id": "L031",
+   "shot": "night_cabin",
+   "say": "The first night, the temperature drops to five below.",
+   "day": "NIGHT 1"
+  },
+  {
+   "id": "L032",
+   "shot": "huddle",
+   "say": "You sit four in a row, shoulder to shoulder, with Leo in the middle."
+  },
+  {
+   "id": "L033",
+   "shot": "card_100w",
+   "say": "A person at rest gives off about a hundred watts of heat. Four of you are one small heater."
+  },
+  {
+   "id": "L034",
+   "shot": "top_light",
+   "say": "Around midnight, a light blinks at the top station. Three short. Three long. Three short."
+  },
+  {
+   "id": "L035",
+   "shot": "walt_watch",
+   "say": "Walt sits up. That's the summit lodge, he says. Somebody up there is alive."
+  },
+  {
+   "id": "L036",
+   "shot": "steff_phone",
+   "say": "You hold your phone to the glass and flash it back. Three short. Three long. Three short."
+  },
+  {
+   "id": "L037",
+   "shot": "top_dark",
+   "say": "The light at the top goes out. And it doesn't come back."
+  },
+  {
+   "id": "L038",
+   "shot": "tower_night",
+   "say": "All night, in the dark under the tower, you can hear them. Hands on steel."
+  },
+  {
+   "id": "L039",
+   "shot": "slope_more",
+   "say": "In the morning, there are more of them.",
+   "day": "DAY 2"
+  },
+  {
+   "id": "L040",
+   "shot": "card_count40",
+   "say": "Forty."
+  },
+  {
+   "id": "L041",
+   "shot": "steff_thirst",
+   "say": "The cold isn't the worst part anymore. Thirst is."
+  },
+  {
+   "id": "L042",
+   "shot": "card_water",
+   "say": "A person can last about three days without water. You've each had half a cup of coffee."
+  },
+  {
+   "id": "L043",
+   "shot": "hatch_snow",
+   "say": "There's snow on the roof hatch. But eating snow cools you from the inside, and you can't lose any more heat."
+  },
+  {
+   "id": "L044",
+   "shot": "thermos_snow",
+   "say": "So you reach out the hatch, pack the empty thermos with snow, and keep it inside your shirt until it melts."
+  },
+  {
+   "id": "L045",
+   "shot": "card_snow",
+   "say": "It takes about ten cups of snow to make one cup of water."
+  },
+  {
+   "id": "L046",
+   "shot": "leo_drink",
+   "say": "It takes all morning to fill it. You give the first cup to Leo."
+  },
+  {
+   "id": "L047",
+   "shot": "walt_sweat",
+   "say": "Walt won't drink. He says he isn't thirsty. His forehead is wet with sweat. At ten degrees."
+  },
+  {
+   "id": "L048",
+   "shot": "mara_glove2",
+   "say": "And Mara still hasn't taken off her glove."
+  },
+  {
+   "id": "L049",
+   "shot": "heli",
+   "say": "At noon, a helicopter comes over the ridge."
+  },
+  {
+   "id": "L050",
+   "shot": "leo_bang",
+   "say": "Leo bangs on the glass and screams until his voice cracks."
+  },
+  {
+   "id": "L051",
+   "shot": "heli_gone",
+   "say": "It doesn't even slow down. It crosses the valley, and it's gone."
+  },
+  {
+   "id": "L052",
+   "shot": "cabin_two",
+   "say": "But the noise has woken something else. Down the line, the next cabin starts to swing."
+  },
+  {
+   "id": "L053",
+   "shot": "cabin_two_men",
+   "say": "There are people in that one too. Two men. You didn't even know."
+  },
+  {
+   "id": "L054",
+   "shot": "cable_crawl",
+   "say": "One of them climbs out of the roof hatch and onto the cable. He's going to crawl to the tower."
+  },
+  {
+   "id": "L055",
+   "shot": "cable_ice",
+   "say": "The cable is coated in ice. He makes it about thirty feet."
+  },
+  {
+   "id": "L056",
+   "shot": "steff_cover_leo",
+   "say": "Leo doesn't see what happens next. You make sure of that."
+  },
+  {
+   "id": "L057",
+   "shot": "radio_on",
+   "say": "That afternoon, Walt's radio crackles again. It's the calm voice from yesterday."
+  },
+  {
+   "id": "L058",
+   "shot": "radio_close2",
+   "say": "Cabin nine, this is the summit lodge. We saw your light last night. How many of you?",
+   "who": "radio"
+  },
+  {
+   "id": "L059",
+   "shot": "steff_radio",
+   "say": "You grab the radio. Four, you tell him. One of them is a kid."
+  },
+  {
+   "id": "L060",
+   "shot": "lodge_people",
+   "say": "He says there are nineteen people at the top. Food, heat, a generator. And he tells you why the line stopped."
+  },
+  {
+   "id": "L061",
+   "shot": "cabins_arrive",
+   "say": "Yesterday, cabins came up from the base with people inside who had been bitten."
+  },
+  {
+   "id": "L062",
+   "shot": "lodge_door",
+   "say": "The doors opened at the top. Six people died in the lodge before he pulled the switch."
+  },
+  {
+   "id": "L063",
+   "shot": "steff_radio_listen",
+   "say": "He'll restart the line at sunrise and bring you up. On one condition."
+  },
+  {
+   "id": "L064",
+   "shot": "radio_close3",
+   "say": "No bites. We check every arm and every leg at the door. If anyone in there is bitten, you stay where you are.",
+   "who": "radio"
+  },
+  {
+   "id": "L065",
+   "shot": "mara_walt_look",
+   "say": "Mara looks at her glove. Walt looks at the floor."
+  },
+  {
+   "id": "L066",
+   "shot": "card_windchill2",
+   "say": "The second night is colder. With the wind, it feels like twenty below. At that, bare skin can freeze in thirty minutes.",
+   "day": "NIGHT 2"
+  },
+  {
+   "id": "L067",
+   "shot": "leo_sleep",
+   "say": "Leo falls asleep against his mother."
+  },
+  {
+   "id": "L068",
+   "shot": "steff_glove",
+   "say": "You wait until Mara's breathing slows. Then you take hold of her glove."
+  },
+  {
+   "id": "L069",
+   "shot": "mara_wrist",
+   "say": "She's awake. She grabs your wrist. Then, slowly, she lets you pull it off."
+  },
+  {
+   "id": "L070",
+   "shot": "mara_frostbite",
+   "say": "No bite. Her fingers are white, hard and waxy. Frostbite."
+  },
+  {
+   "id": "L071",
+   "shot": "mara_mittens",
+   "say": "She gave Leo her mittens in the first hour. She hid it so he wouldn't feel guilty."
+  },
+  {
+   "id": "L072",
+   "shot": "steff_warm_hand",
+   "say": "You hold her hand inside your shirt, against your stomach. It's the only warm thing left in the cabin."
+  },
+  {
+   "id": "L073",
+   "shot": "walt_sound",
+   "say": "Then you hear it. A small, wet sound from the other end of the bench."
+  },
+  {
+   "id": "L074",
+   "shot": "walt_ankle",
+   "say": "Walt is awake. He's rolled up his trouser leg, and he's looking at his ankle."
+  },
+  {
+   "id": "L075",
+   "shot": "walt_bite",
+   "say": "He didn't slip on the ice."
+  },
+  {
+   "id": "L076",
+   "shot": "walt_bite_close",
+   "say": "It's a bite. Two days old. Gray at the edges."
+  },
+  {
+   "id": "L077",
+   "shot": "walt_confess",
+   "say": "Walt doesn't look at you. He says it happened at the base, before he got on."
+  },
+  {
+   "id": "L078",
+   "shot": "walt_line",
+   "say": "I wasn't ending my shift, son. I was running.",
+   "who": "walt"
+  },
+  {
+   "id": "L079",
+   "shot": "walt_knew",
+   "say": "He's known the whole time. Every time he told you to wait, he knew."
+  },
+  {
+   "id": "L080",
+   "shot": "walt_how_long",
+   "say": "You ask him how long he has. He says he doesn't know. Nobody does."
+  },
+  {
+   "id": "L081",
+   "shot": "walt_rope",
+   "say": "Then Walt asks for the rescue rope. Fifty feet too short to climb down."
+  },
+  {
+   "id": "L082",
+   "shot": "walt_tied",
+   "say": "But long enough to tie a man's hands to the seat rail. He asks you to do it, so the three of you can sleep."
+  },
+  {
+   "id": "L083",
+   "shot": "steff_tie",
+   "say": "You tie the knots tight. Nobody sleeps."
+  },
+  {
+   "id": "L084",
+   "shot": "radio_dawn",
+   "say": "At sunrise, the radio comes on.",
+   "day": "DAY 3"
+  },
+  {
+   "id": "L085",
+   "shot": "radio_close4",
+   "say": "Cabin nine. We start the line in five minutes. Last time I ask. Any bites?",
+   "who": "radio"
+  },
+  {
+   "id": "L086",
+   "shot": "slope_200",
+   "say": "Below you, more than two hundred of them stand under the tower, faces up."
+  },
+  {
+   "id": "L087",
+   "shot": "leo_thirsty",
+   "say": "Leo hasn't had water since yesterday. Mara can't feel her fingers."
+  },
+  {
+   "id": "L088",
+   "shot": "stakes_truth",
+   "say": "If you tell the truth, the line stays dead. Another night up here, with a man who is turning."
+  },
+  {
+   "id": "L089",
+   "shot": "stakes_lie",
+   "say": "If you lie, the cabin rides up in eight minutes. Into a lodge with nineteen people, and Walt tied to the rail."
+  },
+  {
+   "id": "L090",
+   "shot": "walt_eyes",
+   "say": "Walt lifts his head. His eyes have gone pale, like milk in coffee."
+  },
+  {
+   "id": "L091",
+   "shot": "walt_mouth",
+   "say": "He tries to say something. It isn't a word anymore."
+  },
+  {
+   "id": "L092",
+   "shot": "radio_close5",
+   "say": "Cabin nine. Any bites?",
+   "who": "radio"
+  },
+  {
+   "id": "L093",
+   "shot": "choice_split",
+   "say": "Do you tell them the truth?"
+  },
+  {
+   "id": "L094",
+   "shot": "endcard",
+   "say": "Comment below and tell us what you would do."
+  }
+ ]
+}
