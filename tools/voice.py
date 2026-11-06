@@ -10,6 +10,7 @@
 5. Takes are laid on one timeline with pauses; writes build/voice.wav + build/timeline.json.
 
 Usage: .venv/bin/python -I tools/voice.py [story/<episode>/script.json]   (default story/script.json)
+A script can pick its narrator from the cast with "narrator_cast": "<name>"; a cast entry can set "lang" (default en-us).
 A line can set its own pause with "gap": seconds, and its speaker with "who": "<name>" (voices in story/cast.json).
 A line with "day": "DAY 3" (slides docu edit) gets a 2 s pause before it for the black DAY card.
 """
@@ -160,7 +161,8 @@ def speak(line, who, tts, script):
     if who.get("engine") == "chatterbox":
         samples, sr = sf.read(TAKES / f"cb_{line['id']}.wav", dtype="float32")
     else:
-        samples, sr = tts.create(line["say"], voice=who.get("voice", script["voice"]), speed=who.get("speed", script["speed"]), lang="en-us")
+        samples, sr = tts.create(line["say"], voice=who.get("voice", script["voice"]), speed=who.get("speed", script["speed"]),
+                                  lang=who.get("lang", script.get("lang", "en-us")))
     samples = np.asarray(samples, dtype=np.float32)
     chain = ",".join(c for c in (who.get("fx"), f"atempo={who['tempo']}" if who.get("tempo", 1) != 1 else None) if c)
     if chain:
@@ -184,6 +186,8 @@ def main():
         """Cast entry for a line: its "who", else the cast narrator (unless the script says "engine": "kokoro")."""
         if line.get("who"):
             return cast.get(line["who"], {})
+        if script.get("narrator_cast"):  # e.g. "lewis": a cast entry used as this script's narrator
+            return cast[script["narrator_cast"]]
         if script.get("engine") != "kokoro":
             return cast.get("narrator", {})
         return {}

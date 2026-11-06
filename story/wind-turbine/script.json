@@ -613,5 +613,8 @@
    "say": "Do you pull the pin, or climb down? Tell me in the comments.",
    "caption": "Do you pull the pin, or climb down? Tell me in the comments."
   }
- ]
+ ],
+ "narrator_cast": "lewis",
+ "voice": "bm_lewis",
+ "speed": 0.95
 }

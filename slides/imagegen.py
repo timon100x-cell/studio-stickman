@@ -26,7 +26,8 @@ def prompt_for(style, shot, fmt):
     look = shot.get("look")  # e.g. "gritty": swaps in style.json looks.<name> (style, steff, others)
     if look:
         style = {**style, **style["looks"][look]}
-    who = style["steff_gown"] if shot.get("outfit") == "gown" else style["steff"]
+    # "outfit": "gown" / "tech" / ... picks style["steff_<outfit>"] (falls back to the normal Steff)
+    who = style.get(f"steff_{shot['outfit']}", style["steff"]) if shot.get("outfit") else style["steff"]
     framing = "Vertical 9:16 frame." if fmt == "short" else "Wide 16:9 frame."
     return f"{framing} {style['style']} {who} {style['others']} Scene: {shot['scene']}"
 
