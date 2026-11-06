@@ -7,576 +7,551 @@
   "JUMP FOR THE TRUCK",
   "WAIT FOR THE HELICOPTER"
  ],
- "words": 1495,
+ "words": 1461,
  "lines": [
   {
    "id": "L001",
-   "shot": "hook_roof",
-   "say": "You're on the roof of a car dealership, in the rain. And two hundred dead people are standing between forty brand-new cars below you.",
-   "caption": "You're on the roof of a car dealership, in the rain. And two hundred dead people are standing between forty brand-new cars below you."
-  },
-  {
-   "id": "L002",
-   "shot": "hook_keys",
-   "say": "In your pocket is a ring with every key to the place. You took it from your boss.",
-   "caption": "In your pocket is a ring with every key to the place. You took it from your boss."
-  },
-  {
-   "id": "L003",
-   "shot": "hook_ron",
-   "say": "He's down there too.",
-   "caption": "He's down there too."
-  },
-  {
-   "id": "L004",
-   "shot": "lot_dusk",
-   "say": "It starts on a Friday night at Ridgeway Motors, a small truck dealership outside town.",
-   "caption": "It starts on a Friday night at Ridgeway Motors, a small truck dealership outside town.",
-   "day": "DAY 1"
-  },
-  {
-   "id": "L005",
    "shot": "showroom_empty",
    "say": "Everybody went home at six. You stayed, because a big sale closes tomorrow and the paperwork isn't done.",
    "caption": "Everybody went home at six. You stayed, because a big sale closes tomorrow and the paperwork isn't done."
   },
   {
-   "id": "L006",
+   "id": "L002",
    "shot": "desk_coffee",
-   "say": "Cold coffee, country music on the radio, and your cowboy hat on the desk next to a stack of contracts.",
-   "caption": "Cold coffee, country music on the radio, and your cowboy hat on the desk next to a stack of contracts."
+   "say": "Cold coffee, country music on the radio, and your cowboy hat on the desk at Ridgeway Motors, a small truck dealership outside town.",
+   "caption": "Cold coffee, country music on the radio, and your cowboy hat on the desk at Ridgeway Motors, a small truck dealership outside town."
   },
   {
-   "id": "L007",
+   "id": "L003",
    "shot": "truck_bow",
    "say": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer.",
    "caption": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer."
   },
   {
-   "id": "L008",
+   "id": "L004",
    "shot": "card_fuel",
    "say": "That's not normal. A new car on a lot usually has about five liters in the tank. This one has ninety-eight.",
    "caption": "That's not normal. A new car on a lot usually has about five liters in the tank. This one has ninety-eight."
   },
   {
-   "id": "L009",
+   "id": "L005",
    "shot": "office_keybox",
    "say": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof.",
    "caption": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof."
   },
   {
-   "id": "L010",
+   "id": "L006",
    "shot": "office_door",
    "say": "The office door locks by itself when it closes. Only the manager carries that key.",
    "caption": "The office door locks by itself when it closes. Only the manager carries that key."
   },
   {
-   "id": "L011",
+   "id": "L007",
    "shot": "radio_cut",
    "say": "At ten past ten, the song on the radio stops in the middle of a line. A long beep. An emergency alert.",
    "caption": "At ten past ten, the song on the radio stops in the middle of a line. A long beep. An emergency alert."
   },
   {
-   "id": "L012",
+   "id": "L008",
    "shot": "door_ron",
    "say": "At that exact moment, the front door opens. It's your manager, Ron.",
    "caption": "At that exact moment, the front door opens. It's your manager, Ron."
   },
   {
-   "id": "L013",
+   "id": "L009",
    "shot": "radio_down",
    "say": "You turn the radio down to say hi. So you never hear what the alert says.",
    "caption": "You turn the radio down to say hi. So you never hear what the alert says."
   },
   {
-   "id": "L014",
+   "id": "L010",
    "shot": "ron_lock",
    "say": "Ron locks the glass doors behind him, like always, and clips the key ring back on his belt.",
    "caption": "Ron locks the glass doors behind him, like always, and clips the key ring back on his belt."
   },
   {
-   "id": "L015",
+   "id": "L011",
    "shot": "ron_bandage",
    "say": "His hand is wrapped in paper towels, and they're soaked through.",
    "caption": "His hand is wrapped in paper towels, and they're soaked through."
   },
   {
-   "id": "L016",
+   "id": "L012",
    "shot": "ron_talk",
    "say": "Some guy bit me at the gas station. Can you believe that?",
    "caption": "Some guy bit me at the gas station. Can you believe that?",
    "who": "ron"
   },
   {
-   "id": "L017",
+   "id": "L013",
    "shot": "ron_sweat",
    "say": "Sweat runs down his face while he smiles at nothing. He asks you the same question three more times.",
    "caption": "Sweat runs down his face while he smiles at nothing. He asks you the same question three more times."
   },
   {
-   "id": "L018",
+   "id": "L014",
    "shot": "ron_box",
    "say": "Then he walks into his office and stares at the key box.",
    "caption": "Then he walks into his office and stares at the key box."
   },
   {
-   "id": "L019",
+   "id": "L015",
    "shot": "ron_still",
    "say": "You ask if he needs a doctor. He doesn't answer, or move, for eleven minutes.",
    "caption": "You ask if he needs a doctor. He doesn't answer, or move, for eleven minutes."
   },
   {
-   "id": "L020",
+   "id": "L016",
    "shot": "ron_turn",
    "say": "Then he turns around. His eyes have gone gray.",
    "caption": "Then he turns around. His eyes have gone gray."
   },
   {
-   "id": "L021",
+   "id": "L017",
    "shot": "ron_attack",
    "say": "He comes at you over the desk. His teeth snap an inch from your neck.",
    "caption": "He comes at you over the desk. His teeth snap an inch from your neck."
   },
   {
-   "id": "L022",
+   "id": "L018",
    "shot": "steff_chair",
    "say": "You shove him back with a chair, run out, and pull the door shut behind you.",
    "caption": "You shove him back with a chair, run out, and pull the door shut behind you."
   },
   {
-   "id": "L023",
+   "id": "L019",
    "shot": "door_click",
    "say": "Click. It locks by itself.",
    "caption": "Click. It locks by itself."
   },
   {
-   "id": "L024",
+   "id": "L020",
    "shot": "ron_window",
    "say": "Ron slams into the office window. Behind him hang the keys to every car, the doors, and the roof.",
    "caption": "Ron slams into the office window. Behind him hang the keys to every car, the doors, and the roof."
   },
   {
-   "id": "L025",
+   "id": "L021",
    "shot": "front_locked",
    "say": "And the front doors are locked. You're stuck in a glass box.",
    "caption": "And the front doors are locked. You're stuck in a glass box."
   },
   {
-   "id": "L026",
+   "id": "L022",
    "shot": "radio_up",
    "say": "You turn the radio back up. The alert is still running, over and over.",
    "caption": "You turn the radio back up. The alert is still running, over and over."
   },
   {
-   "id": "L027",
+   "id": "L023",
    "shot": "radio_close",
    "say": "Stay indoors. Lock your doors. Do not let in anyone who has been bitten.",
    "caption": "Stay indoors. Lock your doors. Do not let in anyone who has been bitten.",
    "who": "alert"
   },
   {
-   "id": "L028",
+   "id": "L024",
    "shot": "phone_busy",
    "say": "You call nine one one. A recording says all lines are busy.",
    "caption": "You call nine one one. A recording says all lines are busy."
   },
   {
-   "id": "L029",
+   "id": "L025",
    "shot": "lot_shapes",
    "say": "Around midnight, the first shapes walk in from the highway, straight up to the glass, looking in at the lights.",
    "caption": "Around midnight, the first shapes walk in from the highway, straight up to the glass, looking in at the lights."
   },
   {
-   "id": "L030",
+   "id": "L026",
    "shot": "card_shiftlock",
    "say": "So you block the doors. Every automatic car has a tiny shift lock release slot by the gear lever. Push a pen in, and the car rolls in neutral, no key needed.",
    "caption": "So you block the doors. Every automatic car has a tiny shift lock release slot by the gear lever. Push a pen in, and the car rolls in neutral, no key needed."
   },
   {
-   "id": "L031",
+   "id": "L027",
    "shot": "push_suv",
    "say": "Rolling a car on a flat floor takes about the force of lifting a twenty kilo bag. You roll two SUVs nose first against the front doors.",
    "caption": "Rolling a car on a flat floor takes about the force of lifting a twenty kilo bag. You roll two SUVs nose first against the front doors."
   },
   {
-   "id": "L032",
+   "id": "L028",
    "shot": "suv_sleep",
    "say": "You switch off the lights and sleep in a display SUV, doors locked, hat over your face.",
    "caption": "You switch off the lights and sleep in a display SUV, doors locked, hat over your face."
   },
   {
-   "id": "L033",
+   "id": "L029",
    "shot": "dawn_glass",
    "say": "In the morning, there are thirty of them at the glass. They didn't leave.",
    "caption": "In the morning, there are thirty of them at the glass. They didn't leave.",
    "day": "DAY 2"
   },
   {
-   "id": "L034",
+   "id": "L030",
    "shot": "card_supplies",
    "say": "So you take stock. A water cooler jug, half full. A vending machine. Free cookies. A first aid kit from the parts shelf.",
    "caption": "So you take stock. A water cooler jug, half full. A vending machine. Free cookies. A first aid kit from the parts shelf."
   },
   {
-   "id": "L035",
+   "id": "L031",
    "shot": "card_water",
    "say": "The jug holds about nine liters. You need two and a half a day. That's under four days.",
    "caption": "The jug holds about nine liters. You need two and a half a day. That's under four days."
   },
   {
-   "id": "L036",
+   "id": "L032",
    "shot": "vending",
    "say": "One hit of a tire iron opens the vending machine. About four thousand calories of candy bars and chips.",
    "caption": "One hit of a tire iron opens the vending machine. About four thousand calories of candy bars and chips."
   },
   {
-   "id": "L037",
+   "id": "L033",
    "shot": "ron_follow",
    "say": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof.",
    "caption": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof."
   },
   {
-   "id": "L038",
+   "id": "L034",
    "shot": "hinges",
    "say": "Then you notice the hinges on the office door. They're on your side.",
    "caption": "Then you notice the hinges on the office door. They're on your side."
   },
   {
-   "id": "L039",
+   "id": "L035",
    "shot": "card_hinge",
    "say": "If the hinges are on your side, the lock doesn't matter. Tap the three pins up, and the door lifts right out.",
    "caption": "If the hinges are on your side, the lock doesn't matter. Tap the three pins up, and the door lifts right out."
   },
   {
-   "id": "L040",
+   "id": "L036",
    "shot": "bay_tools",
    "say": "You get a screwdriver and a hammer from the service bay. But Ron is right behind that door.",
    "caption": "You get a screwdriver and a hammer from the service bay. But Ron is right behind that door."
   },
   {
-   "id": "L041",
+   "id": "L037",
    "shot": "desk_phone",
    "say": "So you pick up the phone on the sales desk and dial the office. Extension one.",
    "caption": "So you pick up the phone on the sales desk and dial the office. Extension one."
   },
   {
-   "id": "L042",
+   "id": "L038",
    "shot": "office_ring",
    "say": "On the far side of the office, Ron's desk phone rings. Ron shuffles over to it.",
    "caption": "On the far side of the office, Ron's desk phone rings. Ron shuffles over to it."
   },
   {
-   "id": "L043",
+   "id": "L039",
    "shot": "pins_out",
    "say": "One pin. Two pins. Three.",
    "caption": "One pin. Two pins. Three."
   },
   {
-   "id": "L044",
+   "id": "L040",
    "shot": "door_off",
-   "say": "You lift the door away, step inside, and grab the key ring.",
-   "caption": "You lift the door away, step inside, and grab the key ring."
+   "say": "You lift the door away, step inside, and sweep every key off the hooks into a parts bag. Forty car keys, and every key to the building.",
+   "caption": "You lift the door away, step inside, and sweep every key off the hooks into a parts bag. Forty car keys, and every key to the building."
   },
   {
-   "id": "L045",
+   "id": "L041",
    "shot": "ron_turns",
    "say": "The ringing stops. Ron turns around.",
    "caption": "The ringing stops. Ron turns around."
   },
   {
-   "id": "L046",
+   "id": "L042",
    "shot": "run_bay",
    "say": "You run for the service bay, with him right behind you.",
    "caption": "You run for the service bay, with him right behind you."
   },
   {
-   "id": "L047",
+   "id": "L043",
    "shot": "bay_lock",
    "say": "The fourth key fits. You lock the steel bay door between you.",
    "caption": "The fourth key fits. You lock the steel bay door between you."
   },
   {
-   "id": "L048",
+   "id": "L044",
    "shot": "ron_loose",
    "say": "Now Ron walks the dark showroom. And your water jug is out there with him.",
    "caption": "Now Ron walks the dark showroom. And your water jug is out there with him."
   },
   {
-   "id": "L049",
+   "id": "L045",
    "shot": "bay_inside",
-   "say": "The bay has a hose, a pickup on the lift, and a ladder to the roof hatch.",
-   "caption": "The bay has a hose, a pickup on the lift, and a ladder to the roof hatch."
+   "say": "The bay is all yours. It has a hose, a customer's pickup up on the lift, and a ladder to the roof hatch.",
+   "caption": "The bay is all yours. It has a hose, a customer's pickup up on the lift, and a ladder to the roof hatch."
   },
   {
-   "id": "L050",
+   "id": "L046",
    "shot": "card_taps",
    "say": "You fill every jug you can find. When the power goes, water towers keep the taps running for a day or two. Then they run dry.",
    "caption": "You fill every jug you can find. When the power goes, water towers keep the taps running for a day or two. Then they run dry."
   },
   {
-   "id": "L051",
+   "id": "L047",
    "shot": "washer_jugs",
    "say": "They're old washer fluid jugs. That fluid has methanol in it, which can blind you, so you rinse each one three times.",
    "caption": "They're old washer fluid jugs. That fluid has methanol in it, which can blind you, so you rinse each one three times."
   },
   {
-   "id": "L052",
+   "id": "L048",
    "shot": "hatch_climb",
    "say": "In the afternoon, you find the roof key and climb up through the hatch.",
    "caption": "In the afternoon, you find the roof key and climb up through the hatch."
   },
   {
-   "id": "L053",
+   "id": "L049",
    "shot": "roof_view",
    "say": "From up here, you see smoke over the gas station, an empty highway, and about eighty of them between the cars.",
    "caption": "From up here, you see smoke over the gas station, an empty highway, and about eighty of them between the cars."
   },
   {
-   "id": "L054",
+   "id": "L050",
    "shot": "card_sos",
    "say": "You need to be seen from the air. Three of anything means help, and letters for a pilot should be at least three meters tall.",
    "caption": "You need to be seen from the air. Three of anything means help, and letters for a pilot should be at least three meters tall."
   },
   {
-   "id": "L055",
+   "id": "L051",
    "shot": "sos_lay",
    "say": "The bay has a stack of white car covers. It takes two hours, but you lay them out on the black roof in three giant letters. S, O, S.",
    "caption": "The bay has a stack of white car covers. It takes two hours, but you lay them out on the black roof in three giant letters. S, O, S."
   },
   {
-   "id": "L056",
+   "id": "L052",
    "shot": "power_out",
    "say": "At noon on day three, the power goes out. By evening, the hose coughs out its last drop.",
    "caption": "At noon on day three, the power goes out. By evening, the hose coughs out its last drop.",
    "day": "DAY 3"
   },
   {
-   "id": "L057",
+   "id": "L053",
    "shot": "card_count",
    "say": "Day one, one. Night one, thirty. Day two, eighty. Day three, a hundred and sixty.",
    "caption": "Day one, one. Night one, thirty. Day two, eighty. Day three, a hundred and sixty."
   },
   {
-   "id": "L058",
+   "id": "L054",
    "shot": "heli_far",
    "say": "Late that afternoon, you hear rotor blades. A helicopter, far away, low over the highway.",
    "caption": "Late that afternoon, you hear rotor blades. A helicopter, far away, low over the highway."
   },
   {
-   "id": "L059",
+   "id": "L055",
    "shot": "mirror_pry",
-   "say": "You rip the side mirror off the pickup and run up the ladder.",
-   "caption": "You rip the side mirror off the pickup and run up the ladder."
+   "say": "You lower the pickup on the lift, rip off its side mirror, and run up the ladder.",
+   "caption": "You lower the pickup on the lift, rip off its side mirror, and run up the ladder."
   },
   {
-   "id": "L060",
+   "id": "L056",
    "shot": "card_mirror",
    "say": "On a sunny day, a mirror flash can be seen more than ten kilometers away. You aim it through a V of two fingers.",
    "caption": "On a sunny day, a mirror flash can be seen more than ten kilometers away. You aim it through a V of two fingers."
   },
   {
-   "id": "L061",
+   "id": "L057",
    "shot": "heli_away",
    "say": "The helicopter keeps going. It doesn't turn.",
    "caption": "The helicopter keeps going. It doesn't turn."
   },
   {
-   "id": "L062",
+   "id": "L058",
    "shot": "phone_charge",
-   "say": "That night, you charge your phone from the pickup, key turned one click. Never the engine.",
-   "caption": "That night, you charge your phone from the pickup, key turned one click. Never the engine."
+   "say": "That night, you charge your phone from that same pickup, key turned one click. Never the engine.",
+   "caption": "That night, you charge your phone from that same pickup, key turned one click. Never the engine."
   },
   {
-   "id": "L063",
+   "id": "L059",
    "shot": "card_co",
    "say": "A running engine can fill a closed garage with deadly carbon monoxide in about ten minutes.",
    "caption": "A running engine can fill a closed garage with deadly carbon monoxide in about ten minutes."
   },
   {
-   "id": "L064",
+   "id": "L060",
    "shot": "glass_crack",
    "say": "At two in the morning, a long, thin crack echoes from the showroom.",
    "caption": "At two in the morning, a long, thin crack echoes from the showroom."
   },
   {
-   "id": "L065",
+   "id": "L061",
    "shot": "card_glass",
    "say": "Showroom glass is tempered, about four times stronger than normal glass. But when it breaks, the whole pane drops at once.",
    "caption": "Showroom glass is tempered, about four times stronger than normal glass. But when it breaks, the whole pane drops at once."
   },
   {
-   "id": "L066",
+   "id": "L062",
    "shot": "glass_break",
    "say": "And it does.",
    "caption": "And it does."
   },
   {
-   "id": "L067",
+   "id": "L063",
    "shot": "glass_floor",
    "say": "Thousands of tiny glass cubes slide across the floor. Then come the feet.",
    "caption": "Thousands of tiny glass cubes slide across the floor. Then come the feet."
   },
   {
-   "id": "L068",
+   "id": "L064",
    "shot": "bay_bang",
    "say": "Within a minute, they're hitting the bay door, and the steel starts to bend.",
    "caption": "Within a minute, they're hitting the bay door, and the steel starts to bend."
   },
   {
-   "id": "L069",
+   "id": "L065",
    "shot": "grab",
-   "say": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the key ring.",
-   "caption": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the key ring."
+   "say": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the bag of keys.",
+   "caption": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the bag of keys."
   },
   {
-   "id": "L070",
+   "id": "L066",
    "shot": "hatch_lock",
    "say": "You climb the ladder and lock the hatch behind you. Below you, the bay door gives way.",
    "caption": "You climb the ladder and lock the hatch behind you. Below you, the bay door gives way."
   },
   {
-   "id": "L071",
+   "id": "L067",
    "shot": "roof_dawn",
    "say": "Dawn on the roof. The showroom below you is packed.",
    "caption": "Dawn on the roof. The showroom below you is packed.",
    "day": "DAY 4"
   },
   {
-   "id": "L072",
+   "id": "L068",
    "shot": "ron_crowd",
    "say": "Near the front of the crowd, still in his tie, is Ron.",
    "caption": "Near the front of the crowd, still in his tie, is Ron."
   },
   {
-   "id": "L073",
+   "id": "L069",
    "shot": "water_left",
    "say": "Three liters of water left. Not much more than a day.",
    "caption": "Three liters of water left. Not much more than a day."
   },
   {
-   "id": "L074",
+   "id": "L070",
    "shot": "clouds",
    "say": "In the afternoon, the sky over the hills turns dark. Rain.",
    "caption": "In the afternoon, the sky over the hills turns dark. Rain."
   },
   {
-   "id": "L075",
+   "id": "L071",
    "shot": "card_rain",
    "say": "A car cover spreads about ten square meters. A short, hard shower can drop five millimeters of rain. Caught in a cover, that's fifty liters.",
    "caption": "A car cover spreads about ten square meters. A short, hard shower can drop five millimeters of rain. Caught in a cover, that's fifty liters."
   },
   {
-   "id": "L076",
+   "id": "L072",
    "shot": "rain_catch",
    "say": "You tie the cover's corners to the vent pipes and let the middle sag into your jugs.",
    "caption": "You tie the cover's corners to the vent pipes and let the middle sag into your jugs."
   },
   {
-   "id": "L077",
+   "id": "L073",
    "shot": "rain_drink",
    "say": "You drink straight from the cover, hat off, face up.",
    "caption": "You drink straight from the cover, hat off, face up."
   },
   {
-   "id": "L078",
+   "id": "L074",
    "shot": "roof_edge",
-   "say": "When the rain stops, you sit on the edge of the roof, the key ring in your back pocket.",
-   "caption": "When the rain stops, you sit on the edge of the roof, the key ring in your back pocket."
+   "say": "When the rain stops, you sit down on the edge of the roof, right on the bag of keys.",
+   "caption": "When the rain stops, you sit down on the edge of the roof, right on the bag of keys."
   },
   {
-   "id": "L079",
+   "id": "L075",
    "shot": "alarm_go",
    "say": "And down on the lot, a car alarm goes off.",
    "caption": "And down on the lot, a car alarm goes off."
   },
   {
-   "id": "L080",
+   "id": "L076",
    "shot": "heads_turn",
    "say": "Every head on the lot turns.",
    "caption": "Every head on the lot turns."
   },
   {
-   "id": "L081",
+   "id": "L077",
    "shot": "crowd_walk",
    "say": "Then they walk to it. All of them. Away from you.",
    "caption": "Then they walk to it. All of them. Away from you."
   },
   {
-   "id": "L082",
+   "id": "L078",
    "shot": "keys_hand",
-   "say": "You look at the ring in your hand. You sat on a panic button.",
-   "caption": "You look at the ring in your hand. You sat on a panic button."
+   "say": "You open the bag. You sat on a panic button.",
+   "caption": "You open the bag. You sat on a panic button."
   },
   {
-   "id": "L083",
+   "id": "L079",
    "shot": "turn_line",
    "say": "They don't come for you. They come for noise.",
    "caption": "They don't come for you. They come for noise."
   },
   {
-   "id": "L084",
+   "id": "L080",
    "shot": "forty_fobs",
-   "say": "And you're holding forty alarms.",
-   "caption": "And you're holding forty alarms."
+   "say": "And you're sitting on forty alarms.",
+   "caption": "And you're sitting on forty alarms."
   },
   {
-   "id": "L085",
+   "id": "L081",
    "shot": "heli_back",
    "say": "On the fifth morning, the helicopter comes back. It circles your SOS twice.",
    "caption": "On the fifth morning, the helicopter comes back. It circles your SOS twice.",
    "day": "DAY 5"
   },
   {
-   "id": "L086",
+   "id": "L082",
    "shot": "heli_speaker",
    "say": "We see you. Stay on the roof. We will come back for you.",
    "caption": "We see you. Stay on the roof. We will come back for you.",
    "who": "pilot"
   },
   {
-   "id": "L087",
+   "id": "L083",
    "shot": "heli_leaves",
    "say": "Then it flies off toward town, and half the dead follow the sound.",
    "caption": "Then it flies off toward town, and half the dead follow the sound."
   },
   {
-   "id": "L088",
+   "id": "L084",
    "shot": "hatch_shake",
    "say": "But the other half heard it too. Under your feet, the roof hatch starts to shake.",
    "caption": "But the other half heard it too. Under your feet, the roof hatch starts to shake."
   },
   {
-   "id": "L089",
+   "id": "L085",
    "shot": "truck_below",
    "say": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is on your ring.",
    "caption": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is on your ring."
   },
   {
-   "id": "L090",
+   "id": "L086",
    "shot": "ron_truck",
    "say": "And Ron is standing next to the driver's door.",
    "caption": "And Ron is standing next to the driver's door."
   },
   {
-   "id": "L091",
+   "id": "L087",
    "shot": "card_jump",
    "say": "It's a three meter drop to the cab roof. That can break an ankle. Land with your knees bent and roll forward.",
    "caption": "It's a three meter drop to the cab roof. That can break an ankle. Land with your knees bent and roll forward."
   },
   {
-   "id": "L092",
+   "id": "L088",
    "shot": "fobs_plan",
    "say": "Set off the alarms on the far side of the lot, and they'll walk away from the truck. But every alarm calls more of them, from all over town.",
    "caption": "Set off the alarms on the far side of the lot, and they'll walk away from the truck. But every alarm calls more of them, from all over town."
   },
   {
-   "id": "L093",
+   "id": "L089",
    "shot": "hatch_bend",
    "say": "The hatch lock is bending. The helicopter said it would come back. It didn't say when.",
    "caption": "The hatch lock is bending. The helicopter said it would come back. It didn't say when."
   },
   {
-   "id": "L094",
+   "id": "L090",
    "shot": "card_vote",
    "say": "Do you jump for the truck, or wait for the helicopter? Tell me in the comments.",
    "caption": "Do you jump for the truck, or wait for the helicopter? Tell me in the comments."

@@ -6,7 +6,7 @@ he catches rain up there. The manager walks in just as the radio goes to an emer
 happening; he acts strange, then attacks; Steff locks him in his office, which also holds the keys to the doors and roof.
 
 Long-form 16:9 docu edit: one still per sentence, hard cuts, no captions, cream info cards, black DAY cards.
-94 lines, 1,495 words (~9:28 at 158 a minute) + 5 DAY cards = just under 10 minutes. Narrator: Lewis (deep).
+90 lines, 1,461 words (~9:15 at 158 a minute) + 4 DAY cards (no DAY 1 card) = about 9.5 minutes. Narrator: Lewis (deep).
 Ends in a vote.
 
 **Steff (new look):** brown cowboy hat, black flannel shirt with dark grey checks, jeans, brown boots. Truck salesman.
@@ -30,22 +30,21 @@ about 85% in). It makes the vote: use the alarms and jump for the truck, or wait
 
 | Card | Beat (but / therefore) | Open question | Fact card |
 |---|---|---|---|
-| Cold open | On the roof in the rain, 200 dead among 40 cars; you took the keys from your boss; he's down there | How? Where's the boss? | |
-| DAY 1 | Late paperwork, coffee, radio, truck with the bow | | Lot car ~5 L, this one 98 L |
+| Opening (no card, timon Nov 6: no cold open) | Late paperwork, coffee, radio, truck with the bow | | Lot car ~5 L, this one 98 L |
 | | **But** the alert starts and Ron walks in at the same second; you turn the radio down | What did the alert say? | |
 | | Ron's soaked bandage, "Can you believe that?" ×4, 11 minutes still at the key box, then gray eyes, attack | | |
 | | **Therefore** you lock him in; **but** the keys, doors and roof key are in there with him | How do you get out? | |
 | | The alert, heard at last; 911 busy; first shapes at the glass at midnight | | |
 | | **Therefore** barricade with display SUVs | | Shift lock release; rolling a car = lifting 20 kg |
 | DAY 2 | 30 at the glass. Take stock | | Supplies; 9 L = under 4 days |
-| | Hinges on your side; phone call lures Ron; three pins; grab the key ring | Will it work? | Hinge pins beat the lock |
+| | Hinges on your side; phone call lures Ron; three pins; every key off the hooks into a parts bag | Will it work? | Hinge pins beat the lock |
 | | **But** Ron gets out, the water jug is now on his side | | |
 | | **Therefore** fill jugs from the bay hose, roof key, SOS from white car covers; 80 on the lot | Will anyone see it? | Taps last 1-2 days; washer fluid; 3 m letters |
 | DAY 3 | Power out, hose dry. 160 dead. Helicopter far off; mirror flash; it doesn't turn | | Crowd count card; mirror 10 km; CO in 10 min |
 | | **But** 2 a.m. crack, the glass drops, they fill the showroom and bend the bay door | | Tempered glass |
 | | **Therefore** flee up the hatch with 2 jugs, a car cover, first aid kit, chips, keys | | |
 | DAY 4 | Ron in the crowd. 3 L left. **But** rain: car cover catches it | | 10 m² × 5 mm = 50 L |
-| | **TURN:** you sit on a panic button; every head turns; they come for noise; forty alarms | | |
+| | **TURN:** you sit on the bag of keys and press a panic button; every head turns; they come for noise; forty alarms | | |
 | DAY 5 | Helicopter: "Stay on the roof, we will come back." Half the dead follow it, the rest shake the hatch | When? | |
 | | The pickup below, Ron at its door; alarms could clear it but call the whole town. **Vote: JUMP FOR THE TRUCK / WAIT FOR THE HELICOPTER** | Both cost | 3 m drop, knees bent, roll |
 
@@ -66,17 +65,22 @@ tempered glass; catching rain in a car cover; landing a drop with bent knees.
 - Music 12-14 dB under the voice, -14 LUFS.
 
 ## Pre-gate checklist (story/storytelling-guide.md)
-1. Turn in one sentence, at ~85%: yes. 2. First line shows something wrong (200 dead under you): yes.
+1. Turn in one sentence, at ~85%: yes. 2. No cold open (timon's choice): the story starts calm on "Everybody went home at six".
 3. First wrong detail at 0 s in the hook; in the intro, the radio cuts out at ~1:00 (long-form intro rule: calm first).
 4. But/therefore chain: yes (table). 5. Open question at every point: yes.
 6. You act: barricade, ration, take the door off, lure Ron with the phone, SOS, mirror, flee, catch rain.
 Ron wants the keys (he stares at the box), the pilot wants you to wait.
 7. Escalates: a man who repeats himself (odd) → Ron attacks (wrong) → 30, 80, 160 → the glass drops (active).
 8. No vouching lines. 9. No banned words. 10. The turn gets six short lines in a row.
-11. Both choices cost; last image = the bending hatch lock. 12. 1,495 words, just under 10 min with cards.
+11. Both choices cost; last image = the bending hatch lock. 12. 1,461 words, about 9.5 min with cards.
 13. Nothing copied from MrBallen or the reference video. 14. slopcheck 100/100 (clean).
 
 ## Different from the other stories
 Wind turbine and Stuck in the Sky are "stuck up high from the start"; here you're on the ground and only reach the
 roof late. The lure idea (noise draws them) is close to the Ferris wheel pitch (music) and the turbine (moving
 blades): here it's the turn and a tool you hold, not the cause of the siege.
+
+## Fixes after timon's notes (Nov 6)
+- Cold open removed; starts at "Everybody went home at six", no DAY 1 card.
+- Mirror and phone charging use the customer's pickup on the lift in the service bay (Steff's side of the steel door), not the showroom.
+- Keys: on Day 2 Steff sweeps every key off the hooks into a parts bag; on Day 4 he sits on that bag and sets off an alarm.
