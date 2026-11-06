@@ -76,7 +76,7 @@ Long-form, 16:9 docu edit. 98 lines, 1426 words, about 9.0 minutes at 158 a minu
 
 - On day three, you count them again.  _[count_morning]_
 - Three hundred.  _[CARD]_
-- You eat the last granola bar in eight small bites. You can live three weeks without food. It's the water that kills you.  _[CARD]_
+- You eat the last granola bar in eight small bites. You can live three weeks without food. It's the water that kills you.  _[granola]_
 - Your phone is at nine percent. You text Dale. Where are you. It says delivered. No answer.  _[phone_text]_
 - In the binoculars, Nora's tower looks different. There are six of them at her base. Just six.  _[nora_binoc]_
 - **NORA:** Guess they don't like me much.  _[nora_radio3]_
