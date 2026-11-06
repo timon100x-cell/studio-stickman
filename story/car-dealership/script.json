@@ -7,7 +7,7 @@
   "JUMP FOR THE TRUCK",
   "WAIT FOR THE HELICOPTER"
  ],
- "words": 1508,
+ "words": 1510,
  "lines": [
   {
    "id": "L001",
@@ -85,8 +85,8 @@
   {
    "id": "L013",
    "shot": "ron_sweat",
-   "say": "Sweat runs down his face while he smiles at nothing. He asks you the same question three more times.",
-   "caption": "Sweat runs down his face while he smiles at nothing. He asks you the same question three more times."
+   "say": "His face is wet with sweat, and he keeps smiling at nothing. He asks you the same question three more times.",
+   "caption": "His face is wet with sweat, and he keeps smiling at nothing. He asks you the same question three more times."
   },
   {
    "id": "L014",

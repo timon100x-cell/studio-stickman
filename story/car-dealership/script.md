@@ -1,6 +1,6 @@
 # Zombie Outbreak: 5 Days Locked in a Car Dealership
 
-Long-form, 16:9 docu edit. 91 lines, 1508 words, about 9.5 minutes at 158 a minute, plus 4 DAY cards (under 10 min). Narrator: Lewis (deep). Lines marked CARD are drawn in code. **ALERT**, **RON** and **PILOT** are character voices.
+Long-form, 16:9 docu edit. 91 lines, 1510 words, about 9.6 minutes at 158 a minute, plus 4 DAY cards (under 10 min). Narrator: Lewis (deep). Lines marked CARD are drawn in code. **ALERT**, **RON** and **PILOT** are character voices.
 
 ## Opening (no DAY card)
 
@@ -16,7 +16,7 @@ Long-form, 16:9 docu edit. 91 lines, 1508 words, about 9.5 minutes at 158 a minu
 - Ron locks the glass doors behind him, like always, and clips the key ring back on his belt.  _[ron_lock]_
 - His hand is wrapped in paper towels, and they're soaked through.  _[ron_bandage]_
 - **RON:** Some guy bit me at the gas station. Can you believe that?  _[ron_talk]_
-- Sweat runs down his face while he smiles at nothing. He asks you the same question three more times.  _[ron_sweat]_
+- His face is wet with sweat, and he keeps smiling at nothing. He asks you the same question three more times.  _[ron_sweat]_
 - He walks into his office and stares at the key box.  _[ron_box]_
 - You ask if he needs a doctor. He doesn't answer, or move, for eleven minutes.  _[ron_still]_
 - Finally, he turns around. His eyes have gone gray.  _[ron_turn]_
