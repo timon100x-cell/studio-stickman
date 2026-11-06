@@ -176,7 +176,7 @@ Lines marked CARD are drawn in code (cream info cards). Lines marked BIRD'S-EYE 
 - **BOY:** Please. My mom's hurt. They're right behind us.  _[boy_line]_
 - Behind them, a mile out, a second herd is following their trail.  _[tower_far]_
 - His mother's arm is wrapped in a bandage, soaked dark. She says it's barbed wire.  _[mom_arm]_
-- At the window, Noah watches the boy. Dad, he says. He's just a kid.  _[noah_window]_
+- Noah has climbed up the tower next to you. He waves at the boy. Dad, he says. He's just a kid.  _[noah_window]_
 - You have two bullets, a farm that finally works, a family behind you, and your hand on the chain.  _[steff_gate_hand]_
 - Open the gate, and whatever is under that bandage is inside the wall with your children. Keep it shut, and your son watches a boy die at your gate.  _[choice_split]_
 - Do you open the gate, or keep it shut? Comment below.  _[CARD]_
