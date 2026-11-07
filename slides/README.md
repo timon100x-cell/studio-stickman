@@ -39,6 +39,7 @@ The owner's Grok subscription is separate from the paid xAI API, so by default t
 (build/slides/<ep>/grok-prompts.md). The owner makes each image in Grok with the Steff reference image attached
 and uploads them in order; `python3 -I slides/grok_handoff.py import --episode story/<ep> FILE...` files them
 under the right shot names for render.py.
+How to write the prompts (scene first, short edits, Steff reference sheet, 16:9 + 2K): `slides/PROMPTING.md`.
 
 ## Docu edit (long-form, Nov 5): matches the owner's reference video
 Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google Drive, 8:12). Measured frame by frame:

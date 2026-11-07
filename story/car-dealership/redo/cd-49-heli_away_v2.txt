@@ -1,0 +1,3 @@
+Attach cd-47-heli_far_v2 and use Grok's edit.
+
+Edit of cd-47-heli_far_v2. The helicopter is smaller now, flying away to the right. Keep the same place, camera angle, lighting and drawing style.

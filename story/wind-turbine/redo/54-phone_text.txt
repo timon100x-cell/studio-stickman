@@ -1,0 +1,3 @@
+Attach the NEW image 24 (phone_bar) and use Grok's edit.
+
+Edit image 24. The screen now shows a message screen with one sent bubble and a red low-battery icon. Keep the same room, camera angle, lighting and drawing style.
