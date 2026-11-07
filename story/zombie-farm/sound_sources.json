@@ -1,0 +1,228 @@
+{
+ "_doc": "Mixkit picks for story/zombie-farm/sound.json. Download: .venv/bin/python -I tools/mixkit.py sync story/zombie-farm/sound_sources.json. sfx/can_rattle, sfx/rifle_shot are made locally by tools/sfx_farm.py.",
+ "music/tension_drone": {
+  "id": 3081,
+  "type": "sfx",
+  "title": "Dark cinematic room tone",
+  "alt": [
+   2510,
+   685,
+   1177
+  ]
+ },
+ "sfx/deep_wind": {
+  "id": 1177,
+  "type": "sfx",
+  "title": "Deep cinematic wind hum"
+ },
+ "sfx/farm_morning": {
+  "id": 7,
+  "type": "sfx",
+  "title": "Farm animals in the morning"
+ },
+ "sfx/cow_moo": {
+  "id": 1751,
+  "type": "sfx",
+  "title": "Cow moo in the barn"
+ },
+ "sfx/cows_many": {
+  "id": 1750,
+  "type": "sfx",
+  "title": "Multiple moo in the barn"
+ },
+ "sfx/hens": {
+  "id": 1756,
+  "type": "sfx",
+  "title": "Hens and rooster ambience"
+ },
+ "sfx/rooster": {
+  "id": 2462,
+  "type": "sfx",
+  "title": "Rooster crowing in the morning"
+ },
+ "sfx/chainsaw": {
+  "id": 796,
+  "type": "sfx",
+  "title": "Cutting trees with chainsaw ambiance and axe hits"
+ },
+ "sfx/tractor": {
+  "id": 1601,
+  "type": "sfx",
+  "title": "Tractor driving along and stopping"
+ },
+ "sfx/crickets": {
+  "id": 1789,
+  "type": "sfx",
+  "title": "Summer night crickets loop"
+ },
+ "sfx/night_forest": {
+  "id": 2414,
+  "type": "sfx",
+  "title": "Night forest with insects"
+ },
+ "sfx/wind": {
+  "id": 2658,
+  "type": "sfx",
+  "title": "Wind blowing ambience"
+ },
+ "sfx/rain": {
+  "id": 2393,
+  "type": "sfx",
+  "title": "Light rain loop"
+ },
+ "sfx/thunder": {
+  "id": 2395,
+  "type": "sfx",
+  "title": "Thunder rumble during a storm"
+ },
+ "sfx/radio_static": {
+  "id": 1446,
+  "type": "sfx",
+  "title": "Radio noise static and crackles"
+ },
+ "sfx/power_down": {
+  "id": 2599,
+  "type": "sfx",
+  "title": "Heavy electric shockwave impact"
+ },
+ "sfx/truck": {
+  "id": 1621,
+  "type": "sfx",
+  "title": "Truck driving steady"
+ },
+ "sfx/truck_start": {
+  "id": 1623,
+  "type": "sfx",
+  "title": "Truck start engine"
+ },
+ "sfx/car_horn": {
+  "id": 719,
+  "type": "sfx",
+  "title": "Car double horn"
+ },
+ "sfx/zombie_growl": {
+  "id": 1973,
+  "type": "sfx",
+  "title": "Zombie monster growl"
+ },
+ "sfx/zombie_breath": {
+  "id": 2233,
+  "type": "sfx",
+  "title": "Single zombie breath"
+ },
+ "sfx/zombie_grunt": {
+  "id": 297,
+  "type": "sfx",
+  "title": "Angry zombie grunting"
+ },
+ "sfx/zombie_roar": {
+  "id": 2235,
+  "type": "sfx",
+  "title": "Frightening zombie roar"
+ },
+ "sfx/zombie_gasp": {
+  "id": 963,
+  "type": "sfx",
+  "title": "Gasping zombie"
+ },
+ "sfx/hammer_wood": {
+  "id": 830,
+  "type": "sfx",
+  "title": "Hammer hit on wood"
+ },
+ "sfx/wood_hit": {
+  "id": 2182,
+  "type": "sfx",
+  "title": "Wood hard hit"
+ },
+ "sfx/arrow_shot": {
+  "id": 2771,
+  "type": "sfx",
+  "title": "Arrow shot through air"
+ },
+ "sfx/arrow_hit": {
+  "id": 2769,
+  "type": "sfx",
+  "title": "Metal arrow hit"
+ },
+ "sfx/running": {
+  "id": 1232,
+  "type": "sfx",
+  "title": "Running through the forest"
+ },
+ "sfx/heartbeat": {
+  "id": 494,
+  "type": "sfx",
+  "title": "Slow heartbeat"
+ },
+ "sfx/tension_riser": {
+  "id": 786,
+  "type": "sfx",
+  "title": "Cinematic suspense swell"
+ },
+ "sfx/reveal_hit": {
+  "id": 2908,
+  "type": "sfx",
+  "title": "Movie trailer epic impact"
+ },
+ "sfx/end_hit": {
+  "id": 677,
+  "type": "sfx",
+  "title": "Cinematic glass hit suspense"
+ },
+ "sfx/hit": {
+  "id": 565,
+  "type": "sfx",
+  "title": "Hard horror hit drum"
+ },
+ "sfx/freezer_hum": {
+  "id": 2504,
+  "type": "sfx",
+  "title": "Industrial machine hum"
+ },
+ "sfx/door_knock": {
+  "id": 197,
+  "type": "sfx",
+  "title": "Knocking on a thick wooden door"
+ },
+ "sfx/gate_latch": {
+  "id": 1924,
+  "type": "sfx",
+  "title": "Gate latch click"
+ },
+ "sfx/chain_click": {
+  "id": 2858,
+  "type": "sfx",
+  "title": "Gear metallic lock sound"
+ },
+ "sfx/footsteps_crunch": {
+  "id": 535,
+  "type": "sfx",
+  "title": "Crunchy footsteps loop"
+ },
+ "sfx/birds_morning": {
+  "id": 2472,
+  "type": "sfx",
+  "title": "Morning birds"
+ },
+ "sfx/wood_creak": {
+  "id": 337,
+  "type": "sfx",
+  "title": "Wooden floorboard creak"
+ },
+ "sfx/fire": {
+  "id": 1329,
+  "type": "sfx",
+  "title": "Campfire burning crackles"
+ },
+ "sfx/mystery_pulse": {
+  "id": 492,
+  "type": "sfx",
+  "title": "Cinematic mystery heartbeat transition"
+ },
+ "sfx/glass": {
+  "id": 759,
+  "type": "sfx",
+  "title": "Glass break with hammer thud"
+ }
+}

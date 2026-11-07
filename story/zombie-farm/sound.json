@@ -1,0 +1,1514 @@
+{
+ "_doc": "Sound for Zombie Farm long-form. Format: see story/sound.json. Sources: sound_sources.json + tools/sfx_farm.py.",
+ "music": {
+  "_doc": "Mood playlist (Kevin MacLeod, incompetech.com, CC BY 4.0; credit in the video description).",
+  "gain_db": -9,
+  "fade_in": 2.0,
+  "fade_out": 3.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "word": [
+      "L040",
+      "Two"
+     ]
+    },
+    "pre": 0.6,
+    "dur": 0.2,
+    "depth_db": -24
+   },
+   {
+    "at": {
+     "line": "L063"
+    },
+    "pre": 0.6,
+    "dur": 0.2,
+    "depth_db": -20
+   },
+   {
+    "at": {
+     "word": [
+      "L109",
+      "bangs"
+     ]
+    },
+    "pre": 0.8,
+    "dur": 0.2,
+    "depth_db": -28
+   },
+   {
+    "at": {
+     "line": "L117"
+    },
+    "pre": 0.6,
+    "dur": 0.3,
+    "depth_db": -20
+   }
+  ],
+  "tracks": [
+   {
+    "file": "music/long_note_four",
+    "from": {
+     "t": 0
+    },
+    "to": {
+     "cut": "L005"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L005"
+    },
+    "to": {
+     "cut": "L014"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L014"
+    },
+    "to": {
+     "cut": "L019"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/long_road_ahead_b",
+    "from": {
+     "cut": "L019"
+    },
+    "to": {
+     "cut": "L025"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/gathering_darkness",
+    "from": {
+     "cut": "L025"
+    },
+    "to": {
+     "cut": "L033"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/stay_the_course",
+    "from": {
+     "cut": "L033"
+    },
+    "to": {
+     "cut": "L038"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/the_descent",
+    "from": {
+     "cut": "L038"
+    },
+    "to": {
+     "cut": "L042"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/comfortable_mystery",
+    "from": {
+     "cut": "L042"
+    },
+    "to": {
+     "cut": "L044"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L044"
+    },
+    "to": {
+     "cut": "L052"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L052"
+    },
+    "to": {
+     "cut": "L056"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lightless_dawn",
+    "from": {
+     "cut": "L056"
+    },
+    "to": {
+     "cut": "L058"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/darkest_child",
+    "from": {
+     "cut": "L058"
+    },
+    "to": {
+     "cut": "L066"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/healing",
+    "from": {
+     "cut": "L066"
+    },
+    "to": {
+     "cut": "L070"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L070"
+    },
+    "to": {
+     "cut": "L077"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lasting_hope",
+    "from": {
+     "cut": "L077"
+    },
+    "to": {
+     "cut": "L079"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L079"
+    },
+    "to": {
+     "cut": "L086"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/bittersweet",
+    "from": {
+     "cut": "L086"
+    },
+    "to": {
+     "cut": "L091"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/morning",
+    "from": {
+     "cut": "L091"
+    },
+    "to": {
+     "cut": "L099"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/lasting_hope",
+    "from": {
+     "cut": "L099"
+    },
+    "to": {
+     "cut": "L100"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/the_descent",
+    "from": {
+     "cut": "L100"
+    },
+    "to": {
+     "cut": "L107"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/long_note_four",
+    "from": {
+     "cut": "L107"
+    },
+    "to": {
+     "cut": "L109"
+    },
+    "xfade": 2.5
+   },
+   {
+    "file": "music/heartbreaking",
+    "from": {
+     "cut": "L109"
+    },
+    "to": {
+     "end": true
+    },
+    "xfade": 2.5
+   }
+  ]
+ },
+ "voice_fx": {},
+ "beds": [
+  {
+   "file": "sfx/wind",
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "cut": "L005"
+   },
+   "gain_db": -30,
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/farm_morning",
+   "from": {
+    "cut": "L003"
+   },
+   "to": {
+    "cut": "L005"
+   },
+   "gain_db": -28,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/crickets",
+   "from": {
+    "cut": "L005"
+   },
+   "to": {
+    "cut": "L008"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L012"
+   },
+   "to": {
+    "cut": "L019"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/farm_morning",
+   "from": {
+    "cut": "L017"
+   },
+   "to": {
+    "cut": "L019"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L019"
+   },
+   "to": {
+    "cut": "L032"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/crickets",
+   "from": {
+    "cut": "L032"
+   },
+   "to": {
+    "cut": "L033"
+   },
+   "gain_db": -28,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L033"
+   },
+   "to": {
+    "cut": "L036"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/chainsaw",
+   "from": {
+    "cut": "L036"
+   },
+   "to": {
+    "cut": "L038"
+   },
+   "gain_db": -26,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/chainsaw",
+   "from": {
+    "cut": "L038"
+   },
+   "to": {
+    "cut": "L040"
+   },
+   "gain_db": -30,
+   "fade": 1.0,
+   "fx": "far"
+  },
+  {
+   "file": "sfx/heartbeat",
+   "from": {
+    "cut": "L039"
+   },
+   "to": {
+    "cut": "L042"
+   },
+   "gain_db": -24,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L042"
+   },
+   "to": {
+    "cut": "L044"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/truck",
+   "from": {
+    "cut": "L044"
+   },
+   "to": {
+    "cut": "L046"
+   },
+   "gain_db": -28,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/deep_wind",
+   "from": {
+    "cut": "L046"
+   },
+   "to": {
+    "cut": "L051"
+   },
+   "gain_db": -24,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/truck",
+   "from": {
+    "cut": "L051"
+   },
+   "to": {
+    "cut": "L052"
+   },
+   "gain_db": -26,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L052"
+   },
+   "to": {
+    "cut": "L054"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/crickets",
+   "from": {
+    "cut": "L054"
+   },
+   "to": {
+    "cut": "L056"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L056"
+   },
+   "to": {
+    "cut": "L058"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/night_forest",
+   "from": {
+    "cut": "L058"
+   },
+   "to": {
+    "cut": "L064"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/heartbeat",
+   "from": {
+    "cut": "L060"
+   },
+   "to": {
+    "cut": "L064"
+   },
+   "gain_db": -24,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L064"
+   },
+   "to": {
+    "cut": "L066"
+   },
+   "gain_db": -34,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/deep_wind",
+   "from": {
+    "cut": "L066"
+   },
+   "to": {
+    "cut": "L068"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/freezer_hum",
+   "from": {
+    "word": [
+     "L069",
+     "freezer"
+    ]
+   },
+   "to": {
+    "cut": "L070"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/night_forest",
+   "from": {
+    "cut": "L070"
+   },
+   "to": {
+    "cut": "L071"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L071"
+   },
+   "to": {
+    "cut": "L074"
+   },
+   "gain_db": -34,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L074"
+   },
+   "to": {
+    "cut": "L079"
+   },
+   "gain_db": -28,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/deep_wind",
+   "from": {
+    "cut": "L079"
+   },
+   "to": {
+    "cut": "L081"
+   },
+   "gain_db": -26,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/crickets",
+   "from": {
+    "cut": "L081"
+   },
+   "to": {
+    "cut": "L086"
+   },
+   "gain_db": -30,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L086"
+   },
+   "to": {
+    "cut": "L095"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/farm_morning",
+   "from": {
+    "cut": "L091"
+   },
+   "to": {
+    "cut": "L095"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/rain",
+   "from": {
+    "cut": "L097"
+   },
+   "to": {
+    "cut": "L098"
+   },
+   "gain_db": -22,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L098"
+   },
+   "to": {
+    "cut": "L100"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/night_forest",
+   "from": {
+    "cut": "L100"
+   },
+   "to": {
+    "cut": "L106"
+   },
+   "gain_db": -32,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/heartbeat",
+   "from": {
+    "cut": "L103"
+   },
+   "to": {
+    "cut": "L106"
+   },
+   "gain_db": -24,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/birds_morning",
+   "from": {
+    "cut": "L106"
+   },
+   "to": {
+    "cut": "L109"
+   },
+   "gain_db": -34,
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L109"
+   },
+   "to": {
+    "end": true
+   },
+   "gain_db": -30,
+   "fade": 2.0
+  },
+  {
+   "file": "sfx/heartbeat",
+   "from": {
+    "cut": "L115"
+   },
+   "to": {
+    "end": true
+   },
+   "gain_db": -22,
+   "fade": 1.5
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L005"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L014"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L019"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L033"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L038"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L044"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L052"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L056"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L058"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L070"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L074"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L077"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L079"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L086"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L091"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L095"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L098"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L100"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/hit",
+   "at": {
+    "line": "L109"
+   },
+   "gain_db": -22,
+   "offset": -1.9
+  },
+  {
+   "sfx": "sfx/cows_many",
+   "at": {
+    "cut": "L004"
+   },
+   "gain_db": -24
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "cut": "L005"
+   },
+   "gain_db": -22,
+   "fx": "phone",
+   "until": {
+    "cut": "L006"
+   }
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "cut": "L006"
+   },
+   "gain_db": -20,
+   "fx": "phone",
+   "until": {
+    "word": [
+     "L006",
+     "nothing"
+    ]
+   }
+  },
+  {
+   "sfx": "sfx/power_down",
+   "at": {
+    "word": [
+     "L006",
+     "lights"
+    ]
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/chain_click",
+   "at": {
+    "word": [
+     "L008",
+     "chain"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/gate_latch",
+   "at": {
+    "word": [
+     "L008",
+     "swing"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/hammer_wood",
+   "at": {
+    "word": [
+     "L012",
+     "bolt"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/wood_creak",
+   "at": {
+    "cut": "L013"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/hens",
+   "at": {
+    "cut": "L017"
+   },
+   "gain_db": -24
+  },
+  {
+   "sfx": "sfx/cow_moo",
+   "at": {
+    "cut": "L018"
+   },
+   "gain_db": -24
+  },
+  {
+   "sfx": "sfx/car_horn",
+   "at": {
+    "word": [
+     "L019",
+     "honking"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/gate_latch",
+   "at": {
+    "word": [
+     "L021",
+     "open"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/footsteps_crunch",
+   "at": {
+    "cut": "L025"
+   },
+   "gain_db": -26,
+   "until": {
+    "cut": "L026"
+   }
+  },
+  {
+   "sfx": "sfx/zombie_breath",
+   "at": {
+    "cut": "L026"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "word": [
+     "L026",
+     "head"
+    ]
+   },
+   "gain_db": -20,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "cut": "L028"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/zombie_grunt",
+   "at": {
+    "cut": "L030"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/wood_hit",
+   "at": {
+    "word": [
+     "L030",
+     "quietly"
+    ]
+   },
+   "gain_db": -14,
+   "offset": 0.6
+  },
+  {
+   "sfx": "sfx/chain_click",
+   "at": {
+    "word": [
+     "L032",
+     "cut"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "word": [
+     "L032",
+     "Not"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/tractor",
+   "at": {
+    "cut": "L036"
+   },
+   "gain_db": -26
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L038"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/zombie_roar",
+   "at": {
+    "word": [
+     "L038",
+     "Four"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/tractor",
+   "at": {
+    "cut": "L039"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/rifle_shot",
+   "at": {
+    "word": [
+     "L040",
+     "Two"
+    ]
+   },
+   "gain_db": -8
+  },
+  {
+   "sfx": "sfx/rifle_shot",
+   "at": {
+    "word": [
+     "L040",
+     "shots"
+    ]
+   },
+   "gain_db": -9,
+   "offset": 0.25
+  },
+  {
+   "sfx": "sfx/zombie_gasp",
+   "at": {
+    "cut": "L041"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/wood_hit",
+   "at": {
+    "word": [
+     "L041",
+     "finish"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/hens",
+   "at": {
+    "cut": "L043"
+   },
+   "gain_db": -26
+  },
+  {
+   "sfx": "sfx/truck_start",
+   "at": {
+    "cut": "L044"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/glass",
+   "at": {
+    "word": [
+     "L050",
+     "slaps"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "word": [
+     "L050",
+     "glass"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "word": [
+     "L050",
+     "something"
+    ]
+   },
+   "gain_db": -20,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/can_rattle",
+   "at": {
+    "cut": "L053"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/hens",
+   "at": {
+    "cut": "L054"
+   },
+   "gain_db": -30
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "word": [
+     "L055",
+     "latched"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/can_rattle",
+   "at": {
+    "word": [
+     "L058",
+     "rattle"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/can_rattle_all",
+   "at": {
+    "cut": "L059"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L060"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/arrow_shot",
+   "at": {
+    "cut": "L061"
+   },
+   "gain_db": -14,
+   "offset": 3.0
+  },
+  {
+   "sfx": "sfx/zombie_roar",
+   "at": {
+    "cut": "L062"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/arrow_shot",
+   "at": {
+    "cut": "L063"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/arrow_hit",
+   "at": {
+    "cut": "L063"
+   },
+   "gain_db": -18,
+   "offset": 0.4
+  },
+  {
+   "sfx": "sfx/rifle_shot",
+   "at": {
+    "word": [
+     "L063",
+     "Two"
+    ]
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/cow_moo",
+   "at": {
+    "cut": "L064"
+   },
+   "gain_db": -30,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/hammer_wood",
+   "at": {
+    "cut": "L067"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/can_rattle",
+   "at": {
+    "cut": "L070"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "cut": "L072"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/reveal_hit",
+   "at": {
+    "word": [
+     "L073",
+     "Someone"
+    ]
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/hammer_wood",
+   "at": {
+    "cut": "L074"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/hammer_wood",
+   "at": {
+    "word": [
+     "L077",
+     "last"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/wood_hit",
+   "at": {
+    "word": [
+     "L077",
+     "closed"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L079"
+   },
+   "gain_db": -26,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/zombie_breath",
+   "at": {
+    "cut": "L080"
+   },
+   "gain_db": -22,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/mystery_pulse",
+   "at": {
+    "cut": "L081"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L085"
+   },
+   "gain_db": -28,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/hens",
+   "at": {
+    "cut": "L087"
+   },
+   "gain_db": -26
+  },
+  {
+   "sfx": "sfx/running",
+   "at": {
+    "word": [
+     "L088",
+     "runs"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/hammer_wood",
+   "at": {
+    "cut": "L092"
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/thunder",
+   "at": {
+    "cut": "L097"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/can_rattle_all",
+   "at": {
+    "cut": "L100"
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/zombie_roar",
+   "at": {
+    "cut": "L101"
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L102"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/wood_creak",
+   "at": {
+    "word": [
+     "L103",
+     "lock"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/wood_hit",
+   "at": {
+    "word": [
+     "L104",
+     "hit"
+    ]
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/wood_creak",
+   "at": {
+    "word": [
+     "L104",
+     "groan"
+    ]
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/zombie_grunt",
+   "at": {
+    "word": [
+     "L104",
+     "Hands"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/arrow_shot",
+   "at": {
+    "cut": "L105"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/arrow_shot",
+   "at": {
+    "cut": "L105"
+   },
+   "gain_db": -15,
+   "offset": 1.2
+  },
+  {
+   "sfx": "sfx/arrow_shot",
+   "at": {
+    "cut": "L105"
+   },
+   "gain_db": -16,
+   "offset": 2.3
+  },
+  {
+   "sfx": "sfx/tension_riser",
+   "at": {
+    "cut": "L108"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "word": [
+     "L109",
+     "bangs"
+    ]
+   },
+   "gain_db": -8
+  },
+  {
+   "sfx": "sfx/door_knock",
+   "at": {
+    "word": [
+     "L109",
+     "gate"
+    ]
+   },
+   "gain_db": -10,
+   "offset": 0.3
+  },
+  {
+   "sfx": "sfx/zombie_growl",
+   "at": {
+    "cut": "L112"
+   },
+   "gain_db": -24,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/zombie_roar",
+   "at": {
+    "word": [
+     "L112",
+     "trail"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/chain_click",
+   "at": {
+    "word": [
+     "L115",
+     "chain"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/end_hit",
+   "at": {
+    "cut": "L117"
+   },
+   "gain_db": -14
+  }
+ ]
+}

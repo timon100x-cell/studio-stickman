@@ -19,6 +19,18 @@
   .label { font-size: calc(34 * var(--u)); color: var(--grey); font-weight: 700; }
   .value { font-size: calc(58 * var(--u)); font-weight: 800; white-space: nowrap; }
   svg { display: block; overflow: visible; }
+  /* bars (progress panel over a bird's-eye picture) */
+  .card.pic { background-color: #222; justify-content: flex-start; align-items: flex-start; padding: calc(34 * var(--u)); }
+  .pic img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bpanel { position: relative; }
+  .bpanel { background: rgba(18,18,22,0.78); border: calc(3 * var(--u)) solid #f4efe8; border-radius: calc(14 * var(--u));
+            padding: calc(18 * var(--u)) calc(22 * var(--u)); display: flex; flex-direction: column; gap: calc(10 * var(--u)); color: #f4efe8; }
+  .btitle { font-size: calc(30 * var(--u)); font-weight: 800; letter-spacing: calc(1 * var(--u)); }
+  .brow { display: grid; grid-template-columns: calc(150 * var(--u)) calc(260 * var(--u)) calc(70 * var(--u)); align-items: center; gap: calc(12 * var(--u)); }
+  .bname { font-size: calc(22 * var(--u)); font-weight: 800; }
+  .btrack { height: calc(22 * var(--u)); background: rgba(255,255,255,0.15); border: calc(2 * var(--u)) solid #f4efe8; border-radius: calc(6 * var(--u)); overflow: hidden; }
+  .bfill { display: block; height: 100%; }
+  .bval { font-size: calc(20 * var(--u)); font-weight: 800; text-align: right; }
   /* supplies */
   .rows { display: grid; grid-template-columns: auto auto; column-gap: calc(40 * var(--u)); row-gap: calc(10 * var(--u)); width: calc(800 * var(--u)); }
   .rows .label { grid-column: 1; align-self: end; }
@@ -47,6 +59,9 @@ const ICON = {
   can: (s = 1) => `<svg width="${56*s}" height="${86*s}" viewBox="0 0 56 86"><path d="M4 10v64q0 8 24 8t24-8v-64" fill="#c9cccf" ${O}/>
     <ellipse cx="28" cy="10" rx="24" ry="7" fill="#e4e6e8" ${O}/><ellipse cx="28" cy="10" rx="17" ry="4" fill="none" stroke="#9aa0a5" stroke-width="1.6"/>
     <path d="M4 22q24 8 48 0v44q-24 8-48 0z" fill="#f28a1e" ${O}/><path d="M9 28v36" stroke="#fbbf7a" stroke-width="4" stroke-linecap="round"/></svg>`,
+  bullet: (s = 1) => `<svg width="${30*s}" height="${86*s}" viewBox="0 0 30 86"><path d="M7 30q0-24 8-28q8 4 8 28z" fill="#b8743a" ${O}/>
+    <rect x="5" y="30" width="20" height="48" rx="2" fill="#e2b33c" ${O}/><rect x="3" y="76" width="24" height="7" rx="2" fill="#c9962a" ${O}/>
+    <path d="M10 36v34" stroke="#f6dd8a" stroke-width="3" stroke-linecap="round"/></svg>`,
   bell: (s = 1) => `<svg width="${60*s}" height="${80*s}" viewBox="0 0 60 80"><rect x="26" y="2" width="8" height="18" rx="3" fill="#6b4a2b" ${O}/>
     <path d="M30 18c-12 0-15 10-16 24-1 12-6 18-10 22h52c-4-4-9-10-10-22-1-14-4-24-16-24z" fill="#e2b33c" ${O}/>
     <path d="M20 30q-2 14-6 28" stroke="#f6dd8a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="6" fill="#b78a1f" ${O}/></svg>`,
@@ -78,6 +93,16 @@ const esc = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&
 
 // ---------- card types ----------
 const CARDS = {
+  // {"card":"bars","img":"/abs/aerial.png","title":"DAY 10","bars":[["DEFENSE",45],["WATER",40],["ENERGY",0],["FOOD",35]]}
+  // A picture (bird's-eye view) with a progress panel on top. render.py adds "img" for a shots.json entry with "bars".
+  bars: c => {
+    const col = { DEFENSE: '#d0473b', WATER: '#4f9bd9', ENERGY: '#f2c230', FOOD: '#5bb04a' };
+    const rows = (c.bars || []).map(([name, v]) => `<div class="brow"><span class="bname">${esc(name)}</span>
+      <span class="btrack"><span class="bfill" style="width:${Math.max(0, Math.min(100, v))}%;background:${col[name] || '#ddd'}"></span></span>
+      <span class="bval">${Math.round(v)}%</span></div>`).join('');
+    return `<div class="card pic">${c.img ? `<img class="bg" src="file://${encodeURI(c.img)}">` : ''}
+      <div class="bpanel">${c.title ? `<div class="btitle">${esc(c.title)}</div>` : ''}${rows}</div></div>`;
+  },
   // {"card":"day","text":"DAY 3"}
   day: c => `<div class="card day"><h1>${esc(c.text)}</h1></div>`,
   // {"card":"fact","icon":"bell","title":"RULE OF THE SIEGE","text":"Noise is a dinner bell."}
@@ -141,7 +166,7 @@ function fit() {
 // window.draw({card spec}, width, height): base design is 1280x720; vertical frames scale by width
 window.draw = (c, w, h) => {
   // per-type zoom so every card fills the frame like the reference (measured against it, Nov 5)
-  const k = { fact: 2.4, chart: 1.75, tower: 1.35, count: 2.0 }[c.card] || 1;
+  const k = { bars: 0.8, fact: 2.4, chart: 1.75, tower: 1.35, count: 2.0 }[c.card] || 1;
   document.documentElement.style.setProperty('--u', k * (w >= h ? Math.min(w / 1280, h / 720) : w / 860) + 'px');
   const f = CARDS[c.card];
   if (!f) throw new Error('unknown card type: ' + c.card);

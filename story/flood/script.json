@@ -1,0 +1,651 @@
+{
+ "title": "THE DAM BROKE: 30 DAYS TRAPPED IN A FLOODED SUPERMARKET",
+ "episode": 1,
+ "format": "long: 16:9 docu edit (still images, hard cuts, no captions, code cards, DAY cards)",
+ "narrator": "Onyx dramatic",
+ "choice": [
+  "LIGHT THE FLARE",
+  "STAY HIDDEN"
+ ],
+ "words": 1514,
+ "lines": [
+  {
+   "id": "L001",
+   "shot": "doors_water",
+   "say": "At two fourteen in the morning, brown water starts pouring in under the supermarket doors.",
+   "caption": "At two fourteen in the morning, brown water starts pouring in under the supermarket doors."
+  },
+  {
+   "id": "L002",
+   "shot": "clear_sky",
+   "say": "It isn't raining. There isn't a single cloud in the sky.",
+   "caption": "It isn't raining. There isn't a single cloud in the sky."
+  },
+  {
+   "id": "L003",
+   "shot": "roof_lonely",
+   "say": "You will spend the next thirty days trapped in this building. And you are not as alone as you think.",
+   "caption": "You will spend the next thirty days trapped in this building. And you are not as alone as you think."
+  },
+  {
+   "id": "L004",
+   "shot": "aisle_night",
+   "say": "You work the night shift at Kessler's Market, stacking cans while the little town of Harlow Valley sleeps.",
+   "caption": "You work the night shift at Kessler's Market, stacking cans while the little town of Harlow Valley sleeps.",
+   "day": "DAY 1"
+  },
+  {
+   "id": "L005",
+   "shot": "ray_wave",
+   "say": "At ten to two, Ray, the night cleaner, waves goodnight and pushes his cart out the back.",
+   "caption": "At ten to two, Ray, the night cleaner, waves goodnight and pushes his cart out the back."
+  },
+  {
+   "id": "L006",
+   "shot": "doors_water",
+   "say": "Twenty minutes later, you hear the hiss.",
+   "caption": "Twenty minutes later, you hear the hiss."
+  },
+  {
+   "id": "L007",
+   "shot": "doors_burst",
+   "say": "An inch of water. Then a foot. Then the glass doors burst inward with a bang like a gunshot.",
+   "caption": "An inch of water. Then a foot. Then the glass doors burst inward with a bang like a gunshot."
+  },
+  {
+   "id": "L008",
+   "shot": "card_current",
+   "say": "Six inches of moving water can knock a grown man off his feet. Twelve inches can carry away a car.",
+   "caption": "Six inches of moving water can knock a grown man off his feet. Twelve inches can carry away a car."
+  },
+  {
+   "id": "L009",
+   "shot": "aisle_flood",
+   "say": "The current drags you down aisle four, and cans roll past your legs like river stones.",
+   "caption": "The current drags you down aisle four, and cans roll past your legs like river stones."
+  },
+  {
+   "id": "L010",
+   "shot": "climb_shelf",
+   "say": "You climb the shelves. The water climbs after you.",
+   "caption": "You climb the shelves. The water climbs after you."
+  },
+  {
+   "id": "L011",
+   "shot": "loft_stairs",
+   "say": "The only high ground is the stockroom loft at the back, ten feet above the floor.",
+   "caption": "The only high ground is the stockroom loft at the back, ten feet above the floor."
+  },
+  {
+   "id": "L012",
+   "shot": "loft_stairs_dark",
+   "say": "You reach the top of the metal stairs just as the lights die.",
+   "caption": "You reach the top of the metal stairs just as the lights die."
+  },
+  {
+   "id": "L013",
+   "shot": "aisle9_glow",
+   "say": "Down in the black water of aisle nine, a flashlight is glowing. It doesn't move.",
+   "caption": "Down in the black water of aisle nine, a flashlight is glowing. It doesn't move."
+  },
+  {
+   "id": "L014",
+   "shot": "loft_dark",
+   "say": "You sit in the dark and listen to the water rise. No sirens. Not one.",
+   "caption": "You sit in the dark and listen to the water rise. No sirens. Not one."
+  },
+  {
+   "id": "L015",
+   "shot": "loft_edge_dawn",
+   "say": "At dawn, it stops. One foot below the edge of the loft.",
+   "caption": "At dawn, it stops. One foot below the edge of the loft."
+  },
+  {
+   "id": "L016",
+   "shot": "roof_hatch",
+   "say": "You climb the ladder, push open the roof hatch, and crawl out into the sun.",
+   "caption": "You climb the ladder, push open the roof hatch, and crawl out into the sun."
+  },
+  {
+   "id": "L017",
+   "shot": "town_drowned",
+   "say": "Harlow Valley is gone. Brown water all the way to the hills, with rooftops poking out like stepping stones.",
+   "caption": "Harlow Valley is gone. Brown water all the way to the hills, with rooftops poking out like stepping stones."
+  },
+  {
+   "id": "L018",
+   "shot": "millers_roof",
+   "say": "Across the street, the Miller family sits on their roof. Mister Miller waves both arms at you.",
+   "caption": "Across the street, the Miller family sits on their roof. Mister Miller waves both arms at you."
+  },
+  {
+   "id": "L019",
+   "shot": "roof_steff_wave",
+   "say": "You wave back. Neither of you can do anything else.",
+   "caption": "You wave back. Neither of you can do anything else."
+  },
+  {
+   "id": "L020",
+   "shot": "town_silence",
+   "say": "No boats. No helicopters. Just water, and the hum of flies.",
+   "caption": "No boats. No helicopters. Just water, and the hum of flies."
+  },
+  {
+   "id": "L021",
+   "shot": "steff_edge_water",
+   "say": "You're surrounded by millions of gallons of water, and you can't drink a single drop.",
+   "caption": "You're surrounded by millions of gallons of water, and you can't drink a single drop."
+  },
+  {
+   "id": "L022",
+   "shot": "card_floodwater",
+   "say": "Flood water is sewage, gasoline and chemicals. One mouthful can make you sick for a week.",
+   "caption": "Flood water is sewage, gasoline and chemicals. One mouthful can make you sick for a week."
+  },
+  {
+   "id": "L023",
+   "shot": "loft_count",
+   "say": "So you count what made it up to the loft. Twenty-four small bottles of water. A crate of crackers. Twelve jars of peanut butter.",
+   "caption": "So you count what made it up to the loft. Twenty-four small bottles of water. A crate of crackers. Twelve jars of peanut butter."
+  },
+  {
+   "id": "L024",
+   "shot": "flares_box",
+   "say": "And a box of three road flares. You put them away for the day you hear a helicopter.",
+   "caption": "And a box of three road flares. You put them away for the day you hear a helicopter."
+  },
+  {
+   "id": "L025",
+   "shot": "card_supplies1",
+   "say": "You need about three liters of water a day. You have twelve. That's four days.",
+   "caption": "You need about three liters of water a day. You have twelve. That's four days."
+  },
+  {
+   "id": "L026",
+   "shot": "bottles_ceiling",
+   "say": "Overnight, every sealed bottle in the store floats up and gathers under the ceiling.",
+   "caption": "Overnight, every sealed bottle in the store floats up and gathers under the ceiling.",
+   "day": "DAY 2"
+  },
+  {
+   "id": "L027",
+   "shot": "mop_hook",
+   "say": "You tie a mop to a broom handle and spend the whole day fishing them in. Forty-one bottles.",
+   "caption": "You tie a mop to a broom handle and spend the whole day fishing them in. Forty-one bottles."
+  },
+  {
+   "id": "L028",
+   "shot": "bleach_bucket",
+   "say": "But they've been floating in sewage. Before you open one, you scrub it in bleach.",
+   "caption": "But they've been floating in sewage. Before you open one, you scrub it in bleach."
+  },
+  {
+   "id": "L029",
+   "shot": "card_bleach",
+   "say": "One cup of bleach in five gallons of water kills the germs on anything the flood touched.",
+   "caption": "One cup of bleach in five gallons of water kills the germs on anything the flood touched."
+  },
+  {
+   "id": "L030",
+   "shot": "loft_night_count",
+   "say": "That night, you count the peanut butter again. Eleven jars.",
+   "caption": "That night, you count the peanut butter again. Eleven jars."
+  },
+  {
+   "id": "L031",
+   "shot": "count_close",
+   "say": "You count again. Eleven. You haven't eaten one.",
+   "caption": "You count again. Eleven. You haven't eaten one."
+  },
+  {
+   "id": "L032",
+   "shot": "roof_noon",
+   "say": "By noon, the flat black roof is a frying pan.",
+   "caption": "By noon, the flat black roof is a frying pan.",
+   "day": "DAY 3"
+  },
+  {
+   "id": "L033",
+   "shot": "card_roofheat",
+   "say": "In full summer sun, a black roof can reach seventy degrees. Hot enough to fry an egg.",
+   "caption": "In full summer sun, a black roof can reach seventy degrees. Hot enough to fry an egg."
+  },
+  {
+   "id": "L034",
+   "shot": "roof_tarp",
+   "say": "You build shade out of a tarp and two shopping carts, and you spread plastic sheeting to catch rain.",
+   "caption": "You build shade out of a tarp and two shopping carts, and you spread plastic sheeting to catch rain."
+  },
+  {
+   "id": "L035",
+   "shot": "card_rain",
+   "say": "One inch of rain on one square meter of plastic gives you twenty-five liters.",
+   "caption": "One inch of rain on one square meter of plastic gives you twenty-five liters."
+  },
+  {
+   "id": "L036",
+   "shot": "clear_sky_day",
+   "say": "But the sky stays clear.",
+   "caption": "But the sky stays clear."
+  },
+  {
+   "id": "L037",
+   "shot": "red_light_far",
+   "say": "That night, a red light moves across the water. A boat, gliding from roof to roof, its engine off.",
+   "caption": "That night, a red light moves across the water. A boat, gliding from roof to roof, its engine off."
+  },
+  {
+   "id": "L038",
+   "shot": "red_light_millers",
+   "say": "It stops at the Millers' house.",
+   "caption": "It stops at the Millers' house."
+  },
+  {
+   "id": "L039",
+   "shot": "millers_flashlight",
+   "say": "You see their flashlight wave. Then it goes out.",
+   "caption": "You see their flashlight wave. Then it goes out."
+  },
+  {
+   "id": "L040",
+   "shot": "red_light_leaves",
+   "say": "The red light moves on.",
+   "caption": "The red light moves on."
+  },
+  {
+   "id": "L041",
+   "shot": "millers_empty",
+   "say": "In the morning, the Millers' roof is empty. Rescued, you tell yourself. At night, in the dark, without a sound.",
+   "caption": "In the morning, the Millers' roof is empty. Rescued, you tell yourself. At night, in the dark, without a sound."
+  },
+  {
+   "id": "L042",
+   "shot": "aisle9_dark",
+   "say": "On day four, the flashlight in aisle nine finally goes dark.",
+   "caption": "On day four, the flashlight in aisle nine finally goes dark."
+  },
+  {
+   "id": "L043",
+   "shot": "card_supplies5",
+   "say": "Water, forty bottles. Crackers, half a crate. Peanut butter, nine jars.",
+   "caption": "Water, forty bottles. Crackers, half a crate. Peanut butter, nine jars.",
+   "day": "DAY 5"
+  },
+  {
+   "id": "L044",
+   "shot": "loft_crate",
+   "say": "Nine. You've eaten one.",
+   "caption": "Nine. You've eaten one."
+  },
+  {
+   "id": "L045",
+   "shot": "flour_spread",
+   "say": "So you rip open a bag of flour and spread it thin around the crate.",
+   "caption": "So you rip open a bag of flour and spread it thin around the crate."
+  },
+  {
+   "id": "L046",
+   "shot": "footprints",
+   "say": "In the morning, there are footprints in the flour. Bare feet. Small ones.",
+   "caption": "In the morning, there are footprints in the flour. Bare feet. Small ones."
+  },
+  {
+   "id": "L047",
+   "shot": "footprints_wall",
+   "say": "They lead to the back wall and stop under a ceiling tile that's been pushed aside.",
+   "caption": "They lead to the back wall and stop under a ceiling tile that's been pushed aside."
+  },
+  {
+   "id": "L048",
+   "shot": "ceiling_look",
+   "say": "You stand on a box and look up into the dark. You hear breathing. Then nothing.",
+   "caption": "You stand on a box and look up into the dark. You hear breathing. Then nothing."
+  },
+  {
+   "id": "L049",
+   "shot": "storm_roof",
+   "say": "The storm comes on day seven. You stand on the roof in the pouring rain with your mouth open, laughing.",
+   "caption": "The storm comes on day seven. You stand on the roof in the pouring rain with your mouth open, laughing.",
+   "day": "DAY 7"
+  },
+  {
+   "id": "L050",
+   "shot": "buckets_full",
+   "say": "By midnight, you've caught forty liters. Almost two weeks of water.",
+   "caption": "By midnight, you've caught forty liters. Almost two weeks of water."
+  },
+  {
+   "id": "L051",
+   "shot": "card_drops",
+   "say": "Rain water still needs cleaning. Eight drops of bleach per gallon, then wait thirty minutes.",
+   "caption": "Rain water still needs cleaning. Eight drops of bleach per gallon, then wait thirty minutes."
+  },
+  {
+   "id": "L052",
+   "shot": "loft_lightning",
+   "say": "Back in the loft, lightning fills the room with white light.",
+   "caption": "Back in the loft, lightning fills the room with white light."
+  },
+  {
+   "id": "L053",
+   "shot": "girl_beam",
+   "say": "And for one second, you see her. A girl, maybe nine years old, crouched on a steel beam under the roof, staring down at you.",
+   "caption": "And for one second, you see her. A girl, maybe nine years old, crouched on a steel beam under the roof, staring down at you."
+  },
+  {
+   "id": "L054",
+   "shot": "beam_empty",
+   "say": "The next flash, the beam is empty.",
+   "caption": "The next flash, the beam is empty."
+  },
+  {
+   "id": "L055",
+   "shot": "note_leave",
+   "say": "You leave a jar of peanut butter and a bottle of water under the open tile, with a note. I won't hurt you.",
+   "caption": "You leave a jar of peanut butter and a bottle of water under the open tile, with a note. I won't hurt you.",
+   "day": "DAY 10"
+  },
+  {
+   "id": "L056",
+   "shot": "note_reply",
+   "say": "The next morning, the jar is gone. On the back of your note, in pencil: My dad says don't let anyone see me. He's coming back.",
+   "caption": "The next morning, the jar is gone. On the back of your note, in pencil: My dad says don't let anyone see me. He's coming back."
+  },
+  {
+   "id": "L057",
+   "shot": "note_name",
+   "say": "It's signed, Mae.",
+   "caption": "It's signed, Mae."
+  },
+  {
+   "id": "L058",
+   "shot": "mae_down",
+   "say": "It takes her two more days to climb down. She eats like she hasn't eaten in a week. She hasn't.",
+   "caption": "It takes her two more days to climb down. She eats like she hasn't eaten in a week. She hasn't."
+  },
+  {
+   "id": "L059",
+   "shot": "mae_talk",
+   "say": "Her dad is Ray. The night cleaner. He couldn't pay for a babysitter, so she slept on the break room couch while he worked.",
+   "caption": "Her dad is Ray. The night cleaner. He couldn't pay for a babysitter, so she slept on the break room couch while he worked."
+  },
+  {
+   "id": "L060",
+   "shot": "mae_ceiling_flash",
+   "say": "When the water came, he lifted her up into the ceiling and told her to stay hidden, no matter who came. Then he went back down to find a way out.",
+   "caption": "When the water came, he lifted her up into the ceiling and told her to stay hidden, no matter who came. Then he went back down to find a way out."
+  },
+  {
+   "id": "L061",
+   "shot": "steff_thinks",
+   "say": "You think about the flashlight in aisle nine.",
+   "caption": "You think about the flashlight in aisle nine."
+  },
+  {
+   "id": "L062",
+   "shot": "steff_silent",
+   "say": "You don't say a word.",
+   "caption": "You don't say a word."
+  },
+  {
+   "id": "L063",
+   "shot": "office_radio",
+   "say": "In the manager's desk, Mae finds a radio with batteries still in it.",
+   "caption": "In the manager's desk, Mae finds a radio with batteries still in it.",
+   "day": "DAY 14"
+  },
+  {
+   "id": "L064",
+   "shot": "radio_static",
+   "say": "For an hour, nothing but static. Then a voice.",
+   "caption": "For an hour, nothing but static. Then a voice."
+  },
+  {
+   "id": "L065",
+   "shot": "radio_close",
+   "say": "The emergency release at Harlow Dam has protected the city of Brenton. Harlow Valley was evacuated in advance.",
+   "caption": "The emergency release at Harlow Dam has protected the city of Brenton. Harlow Valley was evacuated in advance.",
+   "who": "radio"
+  },
+  {
+   "id": "L066",
+   "shot": "steff_radio_face",
+   "say": "Evacuated. Nobody evacuated you. Nobody evacuated anyone.",
+   "caption": "Evacuated. Nobody evacuated you. Nobody evacuated anyone."
+  },
+  {
+   "id": "L067",
+   "shot": "dam_gates",
+   "say": "They opened the dam on purpose, to save the big city downstream. And the sirens in Harlow Valley were never switched on.",
+   "caption": "They opened the dam on purpose, to save the big city downstream. And the sirens in Harlow Valley were never switched on."
+  },
+  {
+   "id": "L068",
+   "shot": "clear_sky",
+   "say": "That's why the water came on a cloudless night.",
+   "caption": "That's why the water came on a cloudless night."
+  },
+  {
+   "id": "L069",
+   "shot": "mae_radio",
+   "say": "And that's why nobody is coming. As far as the world knows, this valley is empty.",
+   "caption": "And that's why nobody is coming. As far as the world knows, this valley is empty."
+  },
+  {
+   "id": "L070",
+   "shot": "card_three",
+   "say": "Three of anything is a call for help. Three fires. Three whistles. Three flashes.",
+   "caption": "Three of anything is a call for help. Three fires. Three whistles. Three flashes."
+  },
+  {
+   "id": "L071",
+   "shot": "roof_help",
+   "say": "So you drag shelf boards up through the hatch and spell HELP across the roof, letters ten feet tall.",
+   "caption": "So you drag shelf boards up through the hatch and spell HELP across the roof, letters ten feet tall."
+  },
+  {
+   "id": "L072",
+   "shot": "store_drained",
+   "say": "The water is going down. Seven feet in four days. The shelves rise out of the mud like ribs.",
+   "caption": "The water is going down. Seven feet in four days. The shelves rise out of the mud like ribs.",
+   "day": "DAY 18"
+  },
+  {
+   "id": "L073",
+   "shot": "aisle9_find",
+   "say": "In aisle nine, you find the flashlight. It's still clipped to a key ring.",
+   "caption": "In aisle nine, you find the flashlight. It's still clipped to a key ring."
+  },
+  {
+   "id": "L074",
+   "shot": "tag_close",
+   "say": "On the key ring, there's a name tag. Ray.",
+   "caption": "On the key ring, there's a name tag. Ray."
+  },
+  {
+   "id": "L075",
+   "shot": "steff_pocket",
+   "say": "You put it in your pocket. Upstairs, Mae is asleep, still waiting.",
+   "caption": "You put it in your pocket. Upstairs, Mae is asleep, still waiting."
+  },
+  {
+   "id": "L076",
+   "shot": "street_deep",
+   "say": "Outside, the street is still chest deep, and the hills are two miles away through currents you can't see. Mae can't swim.",
+   "caption": "Outside, the street is still chest deep, and the hills are two miles away through currents you can't see. Mae can't swim."
+  },
+  {
+   "id": "L077",
+   "shot": "card_mosquito",
+   "say": "The puddles are hatching mosquitoes now. In standing water, eggs become biting adults in about seven days.",
+   "caption": "The puddles are hatching mosquitoes now. In standing water, eggs become biting adults in about seven days."
+  },
+  {
+   "id": "L078",
+   "shot": "mae_bites",
+   "say": "By night, they come in clouds.",
+   "caption": "By night, they come in clouds."
+  },
+  {
+   "id": "L079",
+   "shot": "boat_daylight",
+   "say": "On day twenty one, the red-light boat comes back. This time in daylight.",
+   "caption": "On day twenty one, the red-light boat comes back. This time in daylight.",
+   "day": "DAY 21"
+  },
+  {
+   "id": "L080",
+   "shot": "binoculars",
+   "say": "Through a pair of binoculars from the toy aisle, you see three men. No uniforms.",
+   "caption": "Through a pair of binoculars from the toy aisle, you see three men. No uniforms."
+  },
+  {
+   "id": "L081",
+   "shot": "boat_loaded",
+   "say": "Their boat sits low in the water, piled high with water jugs and canned food.",
+   "caption": "Their boat sits low in the water, piled high with water jugs and canned food."
+  },
+  {
+   "id": "L082",
+   "shot": "men_paint",
+   "say": "At every house, one of them climbs onto the roof and spray paints a big orange X.",
+   "caption": "At every house, one of them climbs onto the roof and spray paints a big orange X."
+  },
+  {
+   "id": "L083",
+   "shot": "card_xcode",
+   "say": "After big floods, rescue teams mark every house they've searched with an X. Four boxes. The date, the team, the dangers, and how many people they found. Teams skip a house that's already marked.",
+   "caption": "After big floods, rescue teams mark every house they've searched with an X. Four boxes. The date, the team, the dangers, and how many people they found. Teams skip a house that's already marked."
+  },
+  {
+   "id": "L084",
+   "shot": "men_laugh",
+   "say": "These men aren't rescuers. They mark the houses first, so the real rescuers skip them, and nobody ever comes back to ask what happened there.",
+   "caption": "These men aren't rescuers. They mark the houses first, so the real rescuers skip them, and nobody ever comes back to ask what happened there."
+  },
+  {
+   "id": "L085",
+   "shot": "millers_x",
+   "say": "The Millers' roof has an orange X on it. In the bottom box, a zero.",
+   "caption": "The Millers' roof has an orange X on it. In the bottom box, a zero."
+  },
+  {
+   "id": "L086",
+   "shot": "man_points",
+   "say": "Then one of them points his paddle at your store, and says something that makes the others laugh.",
+   "caption": "Then one of them points his paddle at your store, and says something that makes the others laugh."
+  },
+  {
+   "id": "L087",
+   "shot": "mae_edge",
+   "say": "When the water drops, a supermarket is the richest place in the valley.",
+   "caption": "When the water drops, a supermarket is the richest place in the valley."
+  },
+  {
+   "id": "L088",
+   "shot": "card_supplies25",
+   "say": "Water, nine liters. Crackers, none. Peanut butter, one jar. Two people.",
+   "caption": "Water, nine liters. Crackers, none. Peanut butter, one jar. Two people.",
+   "day": "DAY 25"
+  },
+  {
+   "id": "L089",
+   "shot": "card_threes",
+   "say": "A person can live about three weeks without food. Three days without water.",
+   "caption": "A person can live about three weeks without food. Three days without water."
+  },
+  {
+   "id": "L090",
+   "shot": "mae_hollow",
+   "say": "Mae's cheeks have gone hollow. She's stopped asking about her dad.",
+   "caption": "Mae's cheeks have gone hollow. She's stopped asking about her dad."
+  },
+  {
+   "id": "L091",
+   "shot": "steff_tag_night",
+   "say": "At night, you hold Ray's name tag and try to find the words. You don't find them.",
+   "caption": "At night, you hold Ray's name tag and try to find the words. You don't find them."
+  },
+  {
+   "id": "L092",
+   "shot": "heli_far",
+   "say": "On the twenty ninth night, far to the south, you hear it. Rotors.",
+   "caption": "On the twenty ninth night, far to the south, you hear it. Rotors.",
+   "day": "DAY 29"
+  },
+  {
+   "id": "L093",
+   "shot": "searchlight",
+   "say": "A helicopter sweeps a searchlight across the drowned roofs.",
+   "caption": "A helicopter sweeps a searchlight across the drowned roofs."
+  },
+  {
+   "id": "L094",
+   "shot": "searchlight_skip",
+   "say": "The light finds a roof with an orange X, and moves on. And another. And another.",
+   "caption": "The light finds a roof with an orange X, and moves on. And another. And another."
+  },
+  {
+   "id": "L095",
+   "shot": "flares_hold",
+   "say": "You grab the three flares. But it's too far. It turns away, back south.",
+   "caption": "You grab the three flares. But it's too far. It turns away, back south."
+  },
+  {
+   "id": "L096",
+   "shot": "red_light_steeple",
+   "say": "Just before dawn, a red light comes around the church steeple. Straight toward the store.",
+   "caption": "Just before dawn, a red light comes around the church steeple. Straight toward the store.",
+   "day": "DAY 30"
+  },
+  {
+   "id": "L097",
+   "shot": "boat_bump",
+   "say": "The boat bumps against the wall below you. Someone climbs onto the loading dock. A spray can rattles.",
+   "caption": "The boat bumps against the wall below you. Someone climbs onto the loading dock. A spray can rattles."
+  },
+  {
+   "id": "L098",
+   "shot": "man_below",
+   "say": "We saw your sign. We've got water. How many of you are up there?",
+   "caption": "We saw your sign. We've got water. How many of you are up there?",
+   "who": "boatman"
+  },
+  {
+   "id": "L099",
+   "shot": "mae_grip",
+   "say": "Mae grips your sleeve.",
+   "caption": "Mae grips your sleeve."
+  },
+  {
+   "id": "L100",
+   "shot": "heli_coming",
+   "say": "And from the south, getting louder, the helicopter. Searchlight on. Coming this way.",
+   "caption": "And from the south, getting louder, the helicopter. Searchlight on. Coming this way."
+  },
+  {
+   "id": "L101",
+   "shot": "flare_hand",
+   "say": "You have three flares in your hand.",
+   "caption": "You have three flares in your hand."
+  },
+  {
+   "id": "L102",
+   "shot": "choice_split",
+   "say": "Light one, and the helicopter sees you. So do the men right below you.",
+   "caption": "Light one, and the helicopter sees you. So do the men right below you."
+  },
+  {
+   "id": "L103",
+   "shot": "roof_x_shadow",
+   "say": "Stay hidden, and they paint their X over your HELP sign, and the helicopter flies on.",
+   "caption": "Stay hidden, and they paint their X over your HELP sign, and the helicopter flies on."
+  },
+  {
+   "id": "L104",
+   "shot": "choice_card",
+   "say": "Do you light the flare, or stay hidden? Comment below.",
+   "caption": "Do you light the flare, or stay hidden? Comment below."
+  }
+ ]
+}

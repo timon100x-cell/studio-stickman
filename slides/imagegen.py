@@ -28,7 +28,8 @@ def prompt_for(style, shot, fmt):
         style = {**style, **style["looks"][look]}
     who = style["steff_gown"] if shot.get("outfit") == "gown" else style["steff"]
     framing = "Vertical 9:16 frame." if fmt == "short" else "Wide 16:9 frame."
-    return f"{framing} {style['style']} {who} {style['others']} Scene: {shot['scene']}"
+    # scene and camera first (owner, Nov 5: Grok follows the start of a prompt best), then the fixed style text
+    return f"Scene: {shot['scene']} Camera: {framing} {style['style']} {who} {style['others']}"
 
 
 def generate(prompt, key, model):

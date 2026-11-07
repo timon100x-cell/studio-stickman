@@ -58,3 +58,7 @@ not generated. A script line with `"day": "DAY 3"` gets the black card in a 2 s 
 `"cuts": [[word_index, "shot"]]` on a line switches image mid-line (one image per sentence).
 Test: `story/test-docu` (the approved zombie first-hour Short re-cut 16:9 in this edit).
 `--edit shorts|docu` and `--captions gsap|plain|none` override the shots.json setting.
+
+**Progress bars** (owner, Nov 5, zombie farm): a shots.json entry with `"bars": [["DEFENSE", 45], ["WATER", 40], ["ENERGY", 5], ["FOOD", 35]]`
+(and optional `"bars_title": "DAY 10"`) keeps its Grok image and gets a progress panel drawn on top in code, top-left
+(`bars` card in slides/cards.html). Ask Grok to keep the top-left quarter empty.

@@ -147,12 +147,19 @@ def chatterbox(lines, speaker, seed_bump=0):
     jobs = []
     for ln in lines:
         who = speaker(ln)
+        wav, txt = ROOT / f"build/takes/cb_{ln['id']}.wav", ROOT / f"build/takes/cb_{ln['id']}.txt"
+        # first pass: reuse a take already spoken for exactly this text (a re-run after a crash skips ~1 h of Chatterbox)
+        if seed_bump == 0 and wav.exists() and txt.exists() and txt.read_text() == ln["say"]:
+            continue
         jobs.append({"text": ln["say"], "out": f"build/takes/cb_{ln['id']}.wav", "ref": who["ref"],
                      "exaggeration": who.get("exaggeration", 0.85), "cfg": who.get("cfg", 0.3),
                      "seed": who.get("seed", 7) + 101 * seed_bump})
     job_file = TAKES / "cb_jobs.json"
     job_file.write_text(json.dumps(jobs, indent=1))
-    subprocess.run([str(py), "-I", str(ROOT / "tools/chatterbox_say.py"), str(job_file)], check=True)
+    if jobs:
+        subprocess.run([str(py), "-I", str(ROOT / "tools/chatterbox_say.py"), str(job_file)], check=True)
+    for ln in lines:
+        (ROOT / f"build/takes/cb_{ln['id']}.txt").write_text(ln["say"])
 
 
 def speak(line, who, tts, script):
@@ -160,7 +167,7 @@ def speak(line, who, tts, script):
     if who.get("engine") == "chatterbox":
         samples, sr = sf.read(TAKES / f"cb_{line['id']}.wav", dtype="float32")
     else:
-        samples, sr = tts.create(line["say"], voice=who.get("voice", script["voice"]), speed=who.get("speed", script["speed"]), lang="en-us")
+        samples, sr = tts.create(line["say"], voice=who.get("voice") or script.get("voice", "am_onyx"), speed=who.get("speed") or script.get("speed", 1.1), lang="en-us")
     samples = np.asarray(samples, dtype=np.float32)
     chain = ",".join(c for c in (who.get("fx"), f"atempo={who['tempo']}" if who.get("tempo", 1) != 1 else None) if c)
     if chain:

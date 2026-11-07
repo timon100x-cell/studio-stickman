@@ -180,6 +180,7 @@ def main():
     ap.add_argument("--timeline", default=str(ROOT / "build/timeline.json"))
     ap.add_argument("--audio", default=str(ROOT / "build/voice.wav"))
     ap.add_argument("--images")
+    ap.add_argument("--size", help="override the frame size, e.g. 2560x1440 for a sharper YouTube upload")
     ap.add_argument("--fake-timing", action="store_true")
     ap.add_argument("--from", dest="t_from", type=float, default=0.0)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
@@ -193,7 +194,7 @@ def main():
 
     ep = (ROOT / a.episode).resolve()
     name = ep.name
-    size = SIZES[a.format]
+    size = tuple(int(v) for v in a.size.split("x")) if a.size else SIZES[a.format]
     out_dir = ROOT / "build/slides" / name
     images = Path(a.images) if a.images else out_dir / "images"
     work = out_dir / f"work-{a.format}"
@@ -210,6 +211,13 @@ def main():
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]
 
     cuts = shot_cuts(tl, t0, t1)
+    # a shot with "bars" (bird's-eye progress views) becomes a "bars" card: its picture with the progress panel on top
+    for k, (s, shot, e) in enumerate(cuts):
+        entry = shots.get(shot) if isinstance(shot, str) else None
+        if isinstance(entry, dict) and "bars" in entry and "card" not in entry:
+            img = find_image(images, shot)
+            cuts[k] = (s, {"card": "bars", "img": str(img.resolve()) if img else "", "bars": entry["bars"],
+                           "title": entry.get("bars_title", ""), "text": shot}, e)
     # a shot is a code card if it is a card spec itself (DAY cards) or its shots.json entry has "card"
     specs = {}
     for _, shot, _ in cuts:
@@ -218,7 +226,7 @@ def main():
             specs[card_name(spec)] = spec
     card_png = draw_cards(list(specs.values()), work, size)
 
-    missing, parts = [], []
+    missing, parts, small, checked = [], [], [], set()
     for k, (s, shot, e) in enumerate(cuts):
         spec = shot if isinstance(shot, dict) else (shots.get(shot) if "card" in (shots.get(shot) or {}) else None)
         if spec is not None:
@@ -228,6 +236,15 @@ def main():
             print(f"{s:7.2f}-{e:7.2f}  [card] {shot}", flush=True)
             continue
         img = find_image(images, shot)
+        if img is not None and shot not in checked:
+            checked.add(shot)
+            try:
+                from PIL import Image
+                iw, ih = Image.open(img).size
+                if iw < size[0] or ih < size[1]:
+                    small.append(f"{shot} {iw}x{ih}")
+            except ImportError:
+                pass
         if img is None:
             missing.append(shot)
             img = work / f"missing-{shot}.png"
@@ -264,6 +281,9 @@ def main():
     cmd += (["-c:a", "aac", "-b:a", "192k", "-shortest"] if use_audio else ["-an"])
     subprocess.run(cmd + [str(out)], check=True)
     print(f"wrote {out.relative_to(ROOT)}  ({edit} edit, {len(cuts)} shots, {t1 - t0:.1f}s{', no audio' if not use_audio else ''})")
+    if small:
+        print(f"WARNING: {len(small)} image(s) smaller than the {size[0]}x{size[1]} frame, they will look soft "
+              f"(upscale with tools/upscale.py): {', '.join(small)}")
     if missing:
         print(f"MISSING images for {len(set(missing))} shot(s): {', '.join(sorted(set(missing)))}")
     return 0

@@ -1,0 +1,605 @@
+{
+ "_about": "Zombie farm long-form (16:9 docu edit). Bird's-eye views share one base picture (aerial_d1) edited in Grok; \"bars\" draws the DEFENSE/WATER/ENERGY/FOOD progress panel over them in code (slides/cards.html bars).",
+ "_look": "docu",
+ "_edit": "docu",
+ "aerial_d1": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day one, a calm grey morning: nothing is built yet. The metal gate stands wide open, the cows graze in the far field right against the trees, a pickup truck in the yard. Tiny Steff stands in the yard looking up.",
+  "bars_title": "DAY 1",
+  "bars": [
+   [
+    "DEFENSE",
+    5
+   ],
+   [
+    "WATER",
+    15
+   ],
+   [
+    "ENERGY",
+    0
+   ],
+   [
+    "FOOD",
+    20
+   ]
+  ]
+ },
+ "family_porch": {
+  "scene": "The farmhouse porch on a grey morning, the barn and silo behind. Steff stands on the steps holding a hunting rifle pointed at the ground, with Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) beside him, Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) holding her hand and Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) on her hip. Everyone looks toward the forest. Wide shot."
+ },
+ "cows_stare": {
+  "scene": "The cow field on an overcast afternoon: nine black-and-white cows standing perfectly still in a row, all turned the same way, staring at the dark pine treeline. Grass uneaten. Steff small by the fence behind them, looking at the cows."
+ },
+ "kitchen_radio": {
+  "scene": "A warm, cluttered farmhouse kitchen in the evening: wooden table, old stove, kids' drawings on the fridge, a window onto the dark yard. Steff and Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) lean over a small old radio on the counter, listening hard. The ceiling light is on."
+ },
+ "radio_close": {
+  "scene": "Close-up of the old radio on the kitchen counter, its dial light dead, the kitchen behind it suddenly dark, only blue dusk light from the window. Steff's round white face at the edge of the frame, staring at it."
+ },
+ "kids_table": {
+  "scene": "The same farmhouse kitchen, now lit only by two candles on the table. Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) sits at the table pointing at the dead radio, Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) crouches beside her smiling a forced smile, Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) watches. Steff stands in the doorway behind them.",
+  "same_as": "kitchen_radio"
+ },
+ "gate_chain": {
+  "scene": "Dusk at the end of the farm's dirt road: Steff swings the metal farm gate shut and wraps a heavy chain around it with a padlock. The pickup truck behind him with its headlights on, pine forest on both sides of the road."
+ },
+ "card_supplies1": {
+  "card": "supplies",
+  "title": "SUPPLIES · DAY 1",
+  "rows": [
+   {
+    "label": "Bullets",
+    "icon": "bullet",
+    "have": 11,
+    "of": 11,
+    "value": "11"
+   },
+   {
+    "label": "Canned food",
+    "icon": "can",
+    "have": 6,
+    "of": 6,
+    "value": "2 weeks"
+   },
+   {
+    "label": "Water",
+    "icon": "bucket",
+    "have": 0,
+    "of": 4,
+    "value": "pump dead"
+   }
+  ],
+  "note": "4 people"
+ },
+ "well_pump": {
+  "scene": "The round stone well in the farmyard by day, with a small electric pump box and a dead cable on it. Steff stands over it with an empty bucket, looking down the dark hole."
+ },
+ "card_cowwater": {
+  "card": "fact",
+  "icon": "bucket",
+  "title": "50 GALLONS",
+  "text": "What one dairy cow drinks in a day. You have nine."
+ },
+ "barn_handpump": {
+  "scene": "Inside the big red barn, dusty light through the boards: Steff drags an old rusty cast-iron hand water pump out from under tarps and junk, a toolbox open on the floor."
+ },
+ "pump_water": {
+  "scene": "The stone well at sunset, now with the old cast-iron hand pump bolted on top. Steff, exhausted, works the handle; clear water gushes into a bucket. Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) kneels by the bucket drinking from cupped hands."
+ },
+ "garden_dig": {
+  "scene": "Behind the farmhouse on a sunny morning: the lawn being turned into a vegetable garden. Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) digs rows with a spade, Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) digs beside her with a tiny shovel. Fresh dark soil, seed packets on an upturned bucket."
+ },
+ "seed_close": {
+  "scene": "Close-up of a wooden table on the porch: a sack of seed potatoes, a jar of dried beans, and three paper packets of radish seeds with red radish pictures (no readable words). Steff's white hands sorting them."
+ },
+ "card_radish": {
+  "card": "fact",
+  "icon": "clock",
+  "title": "25 DAYS",
+  "text": "Radishes: the fastest food from seed to plate."
+ },
+ "chickens": {
+  "scene": "A wooden chicken coop with a small fenced run: twelve brown hens pecking. Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) stands at the fence pointing at the hens one by one, counting on her fingers. A basket of eggs at her feet."
+ },
+ "cows_barn": {
+  "scene": "Steff leads the nine black-and-white cows in a line from the far field toward the big red barn, the dark pine forest right behind the field. Grey sky."
+ },
+ "brother_car": {
+  "scene": "Day, the farm's dirt road seen from the chained gate: a dented, dusty blue car racing toward the gate, honking, one headlight broken. Steff stands at the gate with the rifle."
+ },
+ "brother_gate": {
+  "scene": "At the chained metal gate: Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) and Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) stand outside it, dirty and exhausted, holding nothing, their dented car behind them. Steff faces them through the bars."
+ },
+ "brother_hug": {
+  "scene": "The metal gate open: Steff pulls Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) into a tight hug inside the gate, Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) right behind them, the dented car on the road."
+ },
+ "steff_math": {
+  "scene": "The farmyard: in the background Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) hugs Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket); in the foreground Steff stands apart, staring at the pantry shelves through the open kitchen door, worried."
+ },
+ "card_supplies3": {
+  "card": "supplies",
+  "title": "SUPPLIES · DAY 3",
+  "rows": [
+   {
+    "label": "Canned food",
+    "icon": "can",
+    "have": 4,
+    "of": 6,
+    "value": "9 days"
+   }
+  ],
+  "note": "6 people now"
+ },
+ "living_room_beds": {
+  "scene": "A small farmhouse living room at night, lamp-lit: an old couch, kids' toys on the rug, a family photo on the wall. Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) and Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) lie in blankets on the floor between the couch and the toys."
+ },
+ "road_figure": {
+  "scene": "Afternoon, the farm's dirt road seen from the gate: far away, a single lone figure walking slowly up the road toward the farm, between the pine trees."
+ },
+ "figure_close": {
+  "scene": "On the dirt road: one of the infected (grey-green stickmen with blank pale eyes and torn dirty clothes, no gore) walking toward the camera with one shoe missing, head hanging to the side, arms loose. Pine trees behind."
+ },
+ "claire_window": {
+  "scene": "Inside the farmhouse looking out through a window at the road: Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) pulls Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) and Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) away from the glass."
+ },
+ "steff_rifle": {
+  "scene": "At the chained gate: Steff aims the hunting rifle at the infected stickman walking up the road, then starts to lower it. Over-the-shoulder view."
+ },
+ "card_gunshot": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "OVER 1 MILE",
+  "text": "How far a rifle shot can be heard."
+ },
+ "pitchfork": {
+  "scene": "At the gate, low angle: Steff stands just inside the metal gate gripping a pitchfork with both hands, waiting, as the infected stickman reaches the bars."
+ },
+ "pitchfork_after": {
+  "scene": "Steff sits alone in the long grass by the gate, the pitchfork lying beside him, staring at nothing. A shape lies still on the road beyond the gate, covered with a tarp. Late afternoon light."
+ },
+ "chain_cut": {
+  "scene": "Night, close-up of the metal farm gate in a flashlight beam: the heavy chain hangs loose, one link cleanly sliced through by bolt cutters. Steff's hand holding the cut link."
+ },
+ "forest_edge": {
+  "scene": "Steff stands at the edge of the dark pine forest by day, small against the tall trees, looking into the shadows."
+ },
+ "plan_paper": {
+  "scene": "Steff kneels on the porch over a big sheet of paper with a hand-drawn map of the farm: a circle drawn around the house, barn, well and garden (only lines and shapes, no words or numbers). A tape measure and a pencil."
+ },
+ "card_wall": {
+  "card": "fact",
+  "icon": "clock",
+  "title": "900 LOGS",
+  "text": "240 meters of wall. At 60 logs a day: 15 days."
+ },
+ "chainsaw": {
+  "scene": "The forest edge: Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) cuts a pine tree with a chainsaw, sawdust flying; Steff on a green tractor drags a chain of logs toward the farm."
+ },
+ "card_chainsaw": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "110 DECIBELS",
+  "text": "A chainsaw. As loud as a rock concert."
+ },
+ "treeline_shapes": {
+  "scene": "The forest edge, logging site: four infected (grey-green stickmen with blank pale eyes and torn dirty clothes, no gore) lurch out of the trees toward the camera, the chainsaw lying running on a stump in the foreground."
+ },
+ "tractor_run": {
+  "scene": "Steff runs behind the green tractor for cover, rifle in hand; four infected stickmen coming across the stumps. Far in the background, the farmhouse."
+ },
+ "rifle_fire": {
+  "scene": "Steff aims the rifle over the tractor hood and fires, muzzle flash; two infected stickmen falling in the distance."
+ },
+ "pitchfork_two": {
+  "scene": "Steff with his back against the huge tractor wheel, pitchfork in his hands, one infected stickman lunging around the wheel at him. Close, dramatic, no gore."
+ },
+ "aerial_d5": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day five: the gate is closed with a chain, a planted vegetable garden behind the house, a SHORT stretch of new palisade wall next to the gate (about one tenth of a circle), a pile of cut logs and a green tractor at the forest edge, a few stumps. Cows now in the barn paddock. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
+  "same_as": "aerial_d1",
+  "bars_title": "DAY 5",
+  "bars": [
+   [
+    "DEFENSE",
+    20
+   ],
+   [
+    "WATER",
+    40
+   ],
+   [
+    "ENERGY",
+    0
+   ],
+   [
+    "FOOD",
+    30
+   ]
+  ]
+ },
+ "chickens_count": {
+  "scene": "Evening at the chicken coop: Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) stands with two fingers up, counting the hens, frowning. Steff crouches beside her.",
+  "same_as": "chickens"
+ },
+ "pickup_road": {
+  "scene": "The pickup truck driving away from the farm down the dirt road, Steff at the wheel, Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) in the passenger seat."
+ },
+ "rifle_handover": {
+  "scene": "On the porch: Steff hands the hunting rifle to Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan); he holds a hammer in his other hand. The pickup waits."
+ },
+ "town_street": {
+  "scene": "A small-town main street, abandoned: car doors hanging open, a lone shoe in the middle of the road, broken shop windows, papers blowing. Grey light. Steff and Owen small, walking down the middle."
+ },
+ "pawn_shop": {
+  "scene": "Inside a wrecked sporting goods store: knocked-over shelves, empty gun racks on the wall. Steff pulls a crossbow out from under a fallen shelf."
+ },
+ "card_crossbow": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "300 FEET PER SECOND",
+  "text": "Almost silent. Every bolt can be shot again."
+ },
+ "feed_store": {
+  "scene": "Outside a farm feed store: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) load the pickup with sacks of chicken feed, red fuel cans and a big roll of fishing line."
+ },
+ "store_window": {
+  "scene": "From inside the feed store, looking out through a dirty window: an infected stickman pressing its hands flat against the glass. Steff in the foreground, turning."
+ },
+ "truck_drive": {
+  "scene": "The pickup driving fast out of town, loaded with sacks and fuel cans, infected stickmen staggering after it in the dust."
+ },
+ "cans_line": {
+  "scene": "The pine forest edge: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) string fishing line from tree to tree at knee height, empty tin cans hanging on it."
+ },
+ "cans_close": {
+  "scene": "Close-up of a fishing line strung between pine trunks with empty tin cans hanging from it, the farm out of focus behind."
+ },
+ "hens_ten": {
+  "scene": "The farmhouse kitchen by candlelight: Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) stands in the doorway crying, holding up both hands, Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) kneeling to her.",
+  "same_as": "kids_table"
+ },
+ "coop_feathers": {
+  "scene": "The chicken coop at dusk: the coop door shut with its outside latch closed; clean straw, no feathers, no blood. Steff crouches, examining the latch with a flashlight."
+ },
+ "aerial_d10": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day ten: the palisade wall now runs ONE THIRD of the way around the house, barn, well and garden, with a wide gap still open; a line of tiny tin cans on string runs through the edge of the forest; the pickup truck in the yard. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
+  "same_as": "aerial_d5",
+  "bars_title": "DAY 10",
+  "bars": [
+   [
+    "DEFENSE",
+    45
+   ],
+   [
+    "WATER",
+    40
+   ],
+   [
+    "ENERGY",
+    5
+   ],
+   [
+    "FOOD",
+    35
+   ]
+  ]
+ },
+ "card_wallchart": {
+  "card": "chart",
+  "icon": "clock",
+  "title": "WALL BUILT (LOGS OF 900)",
+  "points": [
+   [
+    "Day 4",
+    0,
+    "0"
+   ],
+   [
+    "Day 6",
+    60,
+    "60"
+   ],
+   [
+    "Day 8",
+    150,
+    "150"
+   ],
+   [
+    "Day 10",
+    300,
+    "300"
+   ]
+  ],
+  "note": "Plan for Day 10: 360. Built: 300 of 900."
+ },
+ "cans_rattle": {
+  "scene": "Night, 2 AM, blue moonlight: the tin cans on the fishing line in the forest shaking, dark shapes moving between the trees behind them."
+ },
+ "cans_rattle_more": {
+  "scene": "Night, wide view of the forest edge: the whole line of tin cans jerking and swinging, many shapes in the trees."
+ },
+ "gap_wall": {
+  "scene": "Night: the unfinished palisade wall with a wide gap, infected stickmen shambling out of the forest toward the gap. Seen from inside the farmyard. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "crossbow_night": {
+  "scene": "Night at the gap in the palisade wall: Steff aims the crossbow out into the dark; behind him Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) holds a flashlight with both hands, its beam lighting grey-green faces. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "card_count11": {
+  "card": "count",
+  "title": "AT THE GAP · DAY 11",
+  "groups": [
+   {
+    "n": 12,
+    "label": "Night of Day 11"
+   }
+  ]
+ },
+ "fight_gap": {
+  "scene": "Night, the gap in the palisade wall: Steff with the crossbow and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) with an axe, side by side, holding back infected stickmen. Dramatic flashlight light, no gore. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "dead_cow": {
+  "scene": "Dawn, the muddy farmyard by the barn: one black-and-white cow lying still in the mud, Steff standing over it, exhausted. Mist."
+ },
+ "steff_tired": {
+  "scene": "Close-up of Steff sitting on an upturned bucket at dawn, red-eyed, the rifle across his knees, seven loose bullets in his open hand."
+ },
+ "school_roof": {
+  "scene": "A small-town school's flat roof covered in solar panels, Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) climbing onto it from a ladder. Empty playground below."
+ },
+ "panels_unbolt": {
+  "scene": "On the school roof: Steff unbolts a solar panel while Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) lowers another one down to the pickup on a rope."
+ },
+ "card_solar": {
+  "card": "fact",
+  "icon": "freezer",
+  "title": "1 kWh A DAY",
+  "text": "One solar panel. Enough to run a freezer."
+ },
+ "barn_panels": {
+  "scene": "The big red barn: four solar panels now on its roof, a cable running to an old chest freezer inside the open barn door; Steff stands proudly by the freezer."
+ },
+ "cans_one": {
+  "scene": "Night, close-up of a single tin can on the fishing line in the forest, swinging once. Darkness all around."
+ },
+ "line_cut": {
+  "scene": "Early morning in the forest: Steff holds up the two ends of the fishing line, cleanly cut, cans lying on the ground."
+ },
+ "footprint": {
+  "scene": "Close-up of a small sneaker footprint in the mud next to the cut fishing line, Steff's boot beside it for size."
+ },
+ "steff_woods": {
+  "scene": "Steff stands at the forest edge in morning mist with the rifle, staring into the trees; somewhere deep in the trees, a faint small figure, barely visible."
+ },
+ "silo_tower": {
+  "scene": "The tall old grey grain silo: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) building a wooden lookout platform with a railing on its top, a ladder up the side. Low angle."
+ },
+ "card_horizon": {
+  "card": "fact",
+  "icon": "head",
+  "title": "7 MILES",
+  "text": "How far you see from 30 feet up."
+ },
+ "tower_view": {
+  "scene": "Over-the-shoulder from the silo lookout: Steff with binoculars looking out over miles of hills, forest and a far highway under a big sky."
+ },
+ "aerial_d19": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day nineteen: the palisade wall is now a COMPLETE closed circle around the house, barn, well, garden and coop; a wooden lookout platform on top of the silo; four solar panels on the barn roof; tin-can lines in the forest. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
+  "same_as": "aerial_d10",
+  "bars_title": "DAY 19",
+  "bars": [
+   [
+    "DEFENSE",
+    75
+   ],
+   [
+    "WATER",
+    45
+   ],
+   [
+    "ENERGY",
+    50
+   ],
+   [
+    "FOOD",
+    45
+   ]
+  ]
+ },
+ "steff_wall_hand": {
+  "scene": "Inside the finished palisade wall, golden evening light: Steff walks along it, one hand trailing over the tree trunks. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "highway_herd": {
+  "scene": "View from the silo lookout at dusk: on a far highway, a huge slow herd of infected stickmen walking in one direction, filling the road."
+ },
+ "card_herd": {
+  "card": "count",
+  "title": "ON THE HIGHWAY · DAY 20",
+  "groups": [
+   {
+    "n": 36,
+    "label": "x6 = about 200"
+   }
+  ]
+ },
+ "lights_out": {
+  "scene": "The farmhouse kitchen: Steff blows out the last candle, the room going dark, blue moonlight from the window.",
+  "same_as": "kids_table"
+ },
+ "card_candle": {
+  "card": "fact",
+  "icon": "candle",
+  "title": "OVER 1 MILE",
+  "text": "How far one candle can be seen on a dark night."
+ },
+ "ivy_cry": {
+  "scene": "The dark farmhouse living room at night: Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) sitting up in a blanket, crying, mouth open.",
+  "same_as": "living_room_beds"
+ },
+ "claire_sing": {
+  "scene": "The dark living room: Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) holds Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) tight against her, singing softly into her hair; moonlight through the window shows the far highway full of shapes.",
+  "same_as": "living_room_beds"
+ },
+ "herd_pass": {
+  "scene": "Night, the farmhouse living room, everyone awake in the dark: Steff by the window, Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat), Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket), Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) and the kids huddled, all silent.",
+  "same_as": "living_room_beds"
+ },
+ "tower_binocs": {
+  "scene": "Day, from the silo lookout: Steff with binoculars; far below at the edge of the trees, a tiny figure."
+ },
+ "boy_hen": {
+  "scene": "Binocular view (round black edges) of the boy (a very thin stickman boy about 12, dirty grey hoodie, worn white sneakers) at the forest edge, holding a brown hen under his arm, staring back."
+ },
+ "boy_run": {
+  "scene": "The forest edge: the thin boy in the grey hoodie running back into the trees with the hen, looking over his shoulder."
+ },
+ "steff_lowers": {
+  "scene": "On the silo lookout: Steff slowly lowering the hunting rifle, staring toward the trees."
+ },
+ "noah_ask": {
+  "scene": "A kids' bedroom at night, a small lamp: Steff sits on the bed, Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) under the covers asking him something, looking up."
+ },
+ "living_room_crowded": {
+  "scene": "The farmhouse living room by day, crowded and messy: blankets on the floor, Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) and Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) squeezed among the toys, the kids climbing over them.",
+  "same_as": "living_room_beds"
+ },
+ "cabin_build": {
+  "scene": "Inside the palisade wall next to the red barn: Steff and Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) build a small log cabin from leftover logs, the walls half up. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "card_cabin": {
+  "card": "fact",
+  "icon": "door",
+  "title": "60 LOGS",
+  "text": "A small log cabin. You have 80 left over."
+ },
+ "cabin_done": {
+  "scene": "Evening: the small finished log cabin next to the barn, a warm light in its window; Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) hangs a curtain, smiling."
+ },
+ "barrels": {
+  "scene": "The red barn: Steff connecting the barn gutters to six big blue plastic rain barrels lined up along the wall."
+ },
+ "card_rain": {
+  "card": "fact",
+  "icon": "bucket",
+  "title": "1,200 GALLONS",
+  "text": "1 inch of rain on this barn roof."
+ },
+ "rain_barrels": {
+  "scene": "Morning after rain: six blue rain barrels overflowing by the barn, puddles everywhere, wet shining roof."
+ },
+ "radish_pull": {
+  "scene": "The full green vegetable garden: Steff pulls a small red radish from the soil; Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) next to him eating radishes, Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) holding a bunch."
+ },
+ "aerial_d27": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day twenty-seven: the complete palisade wall, the silo lookout, solar panels, PLUS a new small log cabin next to the barn inside the wall, six blue rain barrels along the barn, and a lush green vegetable garden. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
+  "same_as": "aerial_d19",
+  "bars_title": "DAY 27",
+  "bars": [
+   [
+    "DEFENSE",
+    90
+   ],
+   [
+    "WATER",
+    85
+   ],
+   [
+    "ENERGY",
+    55
+   ],
+   [
+    "FOOD",
+    65
+   ]
+  ]
+ },
+ "aerial_d30": {
+  "scene": "Straight-down bird's-eye drone view, high above, of a small family farm in rolling green hills, hemmed in by a dark pine forest: a white two-storey farmhouse with a porch, a big red barn, a tall old grey grain silo, a round stone well in the yard, a muddy farmyard, a fenced cow field with nine black-and-white cows, and a dirt road that runs to a metal farm gate. Keep the TOP-LEFT quarter of the picture as plain open field or forest with nothing important in it (a progress panel is drawn there later). Day thirty at dawn: the same finished fortified farm (complete palisade wall, silo lookout, solar panels, cabin, blue rain barrels, green garden), cool early morning light and a little mist in the forest. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire.",
+  "same_as": "aerial_d27",
+  "bars_title": "DAY 30",
+  "bars": [
+   [
+    "DEFENSE",
+    95
+   ],
+   [
+    "WATER",
+    90
+   ],
+   [
+    "ENERGY",
+    60
+   ],
+   [
+    "FOOD",
+    70
+   ]
+  ]
+ },
+ "cans_all": {
+  "scene": "Extra-wide panoramic view at night, camera low and far back: one super long line of fishing line strung along the whole forest edge, stretching from the far left of the frame to the far right and fading into the distance, with hundreds of tin cans hanging from it. Every can is jerking and swinging at once (small motion lines around them), moonlight glinting on the metal. Behind the line, between the dark pine trunks, countless grey-green infected shapes pushing through. The farm's palisade wall small in the far background. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "tower_night": {
+  "scene": "Night, from the silo lookout: the huge herd of infected stickmen pouring out of the forest toward the palisade wall, moonlit. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "card_count28": {
+  "card": "count",
+  "title": "AT THE WALL · DAY 28",
+  "groups": [
+   {
+    "n": 12,
+    "label": "Day 11"
+   },
+   {
+    "n": 36,
+    "label": "Day 28: 100+"
+   }
+  ]
+ },
+ "cellar_family": {
+  "scene": "A stone farmhouse cellar lit by a lantern: Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan) and Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket) hold Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) and Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) at the bottom of the steps, the cellar door shut above them."
+ },
+ "wall_hands": {
+  "scene": "Night, inside the palisade wall: grey-green hands pushing through the gaps between the tree trunks, the tree trunks bending inward. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "crossbow_tower": {
+  "scene": "Night, the silo lookout: Steff shooting the crossbow downward, Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat) beside him handing him bolts, the herd below."
+ },
+ "wall_holds": {
+  "scene": "Dawn: the palisade wall still standing, scratched and dented, mist, silence. Steff and Owen asleep against the silo railing. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "steff_count_bullets": {
+  "scene": "Close-up of Steff's open white hand holding just two bullets, the rifle beside him."
+ },
+ "cut_line_again": {
+  "scene": "Morning on the north side of the forest: a cut fishing line, cans scattered, a trail of trampled mud leading out of the trees. Steff kneeling."
+ },
+ "gate_dawn": {
+  "scene": "Dawn, mist, seen from inside the farmyard: the high wooden palisade gate shudders as someone bangs on it from outside, the chain and padlock rattling, dust falling from the crossbeam. Steff runs toward it with the rifle. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "boy_gate": {
+  "scene": "Camera OUTSIDE the farm, standing on the dirt road a few meters behind the visitors and looking at the gate: in front of the closed high wooden gate stands the boy (a very thin stickman boy about 12, dirty grey hoodie, worn white sneakers) with bolt cutters hanging from his belt, holding up his mother (a thin, exhausted stickman woman with long dark hair, her left forearm wrapped in a dark, blood-soaked bandage), who can barely stand. Above the sharp tips of the palisade, on the platform of the guard tower just inside the wall next to the gate, Steff leans over the railing looking down at them, the hunting rifle in his hands. Dawn mist on the road. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "boy_line": {
+  "scene": "Camera OUTSIDE the farm, standing on the dirt road low and close beside the visitors and looking at the gate: the boy (a very thin stickman boy about 12, dirty grey hoodie, worn white sneakers) in the foreground, seen from the side, looking UP and pleading, eyes wet, one hand pressed flat against the wooden gate. High above him, over the pointed palisade tips, Steff looks down from the guard tower platform. Morning mist. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "tower_far": {
+  "scene": "From the guard tower platform at dawn, looking out over the palisade and down the dirt road: far away, about a mile out, a second herd of infected stickmen follows the trail toward the farm, small but many. The boy and his mother small at the gate below. Steff's back and cap in the foreground. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "mom_arm": {
+  "scene": "Close-up at eye level of his mother (a thin, exhausted stickman woman with long dark hair, her left forearm wrapped in a dark, blood-soaked bandage) sitting slumped on the muddy ground right in front of the wooden palisade gate, holding her bandaged forearm against her chest, the bandage soaked dark red, face pale and sweating, staring at nothing. Only her in the frame, the gate planks and mist behind her. No Steff in this picture. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "noah_window": {
+  "scene": "Outside the palisade at dawn: the thin boy waves from the dirt road in front of the shut high wooden gate; up on the guard tower platform, Steff with the crossbow and Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) waving down at him."
+ },
+ "steff_gate_hand": {
+  "scene": "Dawn, inside the palisade at the high wooden gate: Steff stands with one hand on the chain and padlock, the rifle in the other hand; the guard tower next to him; behind him on the farmhouse porch Claire (Steff's wife: a stickman woman with a long brown ponytail and a green knitted cardigan), Owen (Steff's brother: a stickman with a short dark beard and a grey hoodie, no hat), Beth (Owen's wife: a stickman woman with curly red hair and a denim jacket), Noah (a small stickman boy aged 5 with messy blond hair and a red t-shirt) and Ivy (a tiny stickman girl aged 3 with two short pigtails and a yellow dress) watch, frozen. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "choice_split": {
+  "scene": "Split image down the middle. LEFT half: the high wooden palisade gate swung open, the boy and his bandaged mother stepping inside, Steff holding the door. RIGHT half: the same gate shut and chained, the boy's hands pressed against the wooden trunks, and the second herd coming out of the mist behind him. The finished palisade wall (whole pine trunks about 3 meters tall, standing straight up side by side, sharp pointed tops) has one HIGH WOODEN GATE in it: two heavy doors made of the same upright pointed pine trunks, held shut by a thick wooden crossbeam and a heavy chain with a padlock. Right next to the gate, INSIDE the wall, stands a wooden guard tower on four log legs with a ladder and a railed platform higher than the wall, so you can look over the wall at whoever is in front of the gate. The palisade wall is a fort wall, NOT a fence: whole pine tree trunks with the bark on, about 3 meters tall, each one standing straight up and buried in the ground, packed tightly side by side with no gaps, tops cut to sharp points. No horizontal rails, no planks, no wire."
+ },
+ "choice_card": {
+  "card": "fact",
+  "icon": "door",
+  "title": "OPEN THE GATE or KEEP IT SHUT?",
+  "text": "Comment below."
+ }
+}
