@@ -19,3 +19,14 @@ Only shots where a face is big enough to see and the moment is quiet. Code-made,
 | 13 | hatch_bend | the hatch lock bending | fast breathe | the vote's pressure |
 
 Not moving: wide shots, the lot and crowds, cards, the helicopter, close-ups of hands and objects (pins, mirror, phone).
+
+## What was built (Nov 7, tools/micromove.py + moves.json)
+Some approved shots came back from Grok without a face, so they got the closest small motion that fits:
+- desk_coffee: the writing hand moves (no face in the shot).
+- radio_cut, radio_close: the radio's red light blinks (close-up of the radio, no Steff).
+- door_click: Ron's hand presses on the door (only his hand is in the shot).
+- hinges: a slow, faint light change (only the door is in the shot).
+- keys_hand: the hands and bag rise and fall with breathing.
+- hatch_bend: the hatch lid rattles.
+- ron_talk: blinks twice, breathes, small head tilt. ron_box: breathes. ron_turns: one blink, then still.
+- suv_sleep: slow breathing. hatch_lock: heavy breathing. rain_drink: breathing and one blink.

@@ -54,7 +54,7 @@ def fake_timeline(script):
 
 
 def find_image(images, shot):
-    for ext in (".png", ".jpg", ".jpeg", ".webp"):
+    for ext in (".mp4", ".png", ".jpg", ".jpeg", ".webp"):  # a <shot>.mp4 (small movements, tools/micromove.py) beats the still
         p = images / f"{shot}{ext}"
         if p.exists():
             return p
@@ -73,6 +73,12 @@ def segment(img, out, dur, size, move):
     """One shot: the image fills the frame (cropped to fit) and slowly moves for `dur` seconds ("still" = no move)."""
     w, h = size
     n = max(1, round(dur * FPS))
+    if str(img).endswith(".mp4"):
+        # a short moving clip of the still (blink/breathe): loop it to the shot length, same framing as a still
+        vf = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,fps={FPS},format=yuv420p"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(img), "-vf", vf,
+                        "-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)], check=True)
+        return
     if move == "still":
         vf = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,format=yuv420p"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-vf", vf,

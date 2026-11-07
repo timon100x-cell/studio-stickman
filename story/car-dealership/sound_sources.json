@@ -1,0 +1,118 @@
+{
+ "_doc": "Mixkit picks for story/car-dealership/sound.json (download: python3 -I tools/mixkit.py sync story/car-dealership/sound_sources.json). Music from incompetech.com (Kevin MacLeod, CC BY 4.0) and sfx/alert_tone, sfx/car_alarm made locally with ffmpeg.",
+ "sfx/car_alarm": {
+  "id": 1005,
+  "type": "sfx",
+  "title": "Alert alarm"
+ },
+ "sfx/car_door": {
+  "id": 1564,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/chair": {
+  "id": 1016,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/door_key": {
+  "id": 2842,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/glass_hammer": {
+  "id": 759,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/glass_sweep": {
+  "id": 172,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/heli_close": {
+  "id": 2704,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/heli_far": {
+  "id": 2715,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/keys": {
+  "id": 1558,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/keys_click": {
+  "id": 2838,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/knock_wood": {
+  "id": 197,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/metal_door": {
+  "id": 201,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/metal_hammer": {
+  "id": 833,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/metal_hit": {
+  "id": 2980,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/metal_plate": {
+  "id": 3158,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/office_phone": {
+  "id": 1350,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/pen": {
+  "id": 2367,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/radio_static": {
+  "id": 2561,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/rain": {
+  "id": 2393,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/shut_lock": {
+  "id": 2849,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/sip": {
+  "id": 153,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/truck_keys": {
+  "id": 1625,
+  "type": "sfx",
+  "title": ""
+ },
+ "sfx/water_flow": {
+  "id": 3126,
+  "type": "sfx",
+  "title": ""
+ }
+}
