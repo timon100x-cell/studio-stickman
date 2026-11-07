@@ -1,4 +1,81 @@
 {
+ "music/clean_soul": {
+  "file": "clean_soul.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Clean Soul",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3"
+ },
+ "music/comfortable_mystery": {
+  "file": "comfortable_mystery.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Comfortable Mystery",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3"
+ },
+ "music/country_radio": {
+  "file": "country_radio.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Hillbilly Swing",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hillbilly%20Swing.mp3"
+ },
+ "music/darkest_child": {
+  "file": "darkest_child.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Darkest Child",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest%20Child.mp3"
+ },
+ "music/gathering_darkness": {
+  "file": "gathering_darkness.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Gathering Darkness",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gathering%20Darkness.mp3"
+ },
+ "music/healing": {
+  "file": "healing.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Healing",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Healing.mp3"
+ },
+ "music/lasting_hope": {
+  "file": "lasting_hope.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Lasting Hope",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lasting%20Hope.mp3"
+ },
+ "music/lightless_dawn": {
+  "file": "lightless_dawn.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Lightless Dawn",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lightless%20Dawn.mp3"
+ },
+ "music/long_note_four": {
+  "file": "long_note_four.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Long Note Four",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Long%20Note%20Four.mp3"
+ },
+ "music/night_vigil": {
+  "file": "night_vigil.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Night Vigil",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20Vigil.mp3"
+ },
+ "music/ossuary_6_air": {
+  "file": "ossuary_6_air.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Ossuary 6 - Air",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3"
+ },
  "music/tension_drone": {
   "file": "tension_drone.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -6,6 +83,27 @@
   "title": "Dark cinematic room tone",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/3081/3081.wav"
+ },
+ "music/the_descent": {
+  "file": "the_descent.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "The Descent",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Descent.mp3"
+ },
+ "music/unseen_horrors": {
+  "file": "unseen_horrors.mp3",
+  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
+  "title": "Unseen Horrors",
+  "type": "music",
+  "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Unseen%20Horrors.mp3"
+ },
+ "sfx/alert_tone": {
+  "file": "alert_tone.wav",
+  "licence": "Made in-house with ffmpeg (no third-party rights)",
+  "title": "Two-tone alert beep (853 + 960 Hz)",
+  "type": "sfx",
+  "url": "local"
  },
  "sfx/bag_drop_soft": {
   "file": "bag_drop_soft.wav",
@@ -41,11 +139,26 @@
  },
  "sfx/car_alarm": {
   "file": "car_alarm.wav",
-  "licence": "Mixkit Free License (https://mixkit.co/license/)",
-  "mixkit_id": 1005,
-  "title": "Alert alarm",
+  "licence": "Made in-house with ffmpeg (no third-party rights)",
+  "title": "Car alarm siren sweep",
   "type": "sfx",
-  "url": "https://assets.mixkit.co/active_storage/sfx/1005/1005.wav"
+  "url": "local"
+ },
+ "sfx/car_door": {
+  "file": "car_door.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1564,
+  "title": "Car door slam",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1564/1564.wav"
+ },
+ "sfx/chair": {
+  "file": "chair.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1016,
+  "title": "Chair seat wood squeak",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1016/1016.wav"
  },
  "sfx/city_screams": {
   "file": "city_screams.wav",
@@ -62,6 +175,14 @@
   "title": "Train door close",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1638/1638.wav"
+ },
+ "sfx/door_key": {
+  "file": "door_key.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2842,
+  "title": "Door key in door lock",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2842/2842.wav"
  },
  "sfx/door_knock": {
   "file": "door_knock.wav",
@@ -119,6 +240,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav"
  },
+ "sfx/glass_hammer": {
+  "file": "glass_hammer.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 759,
+  "title": "Glass break with hammer thud",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/759/759.wav"
+ },
+ "sfx/glass_sweep": {
+  "file": "glass_sweep.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 172,
+  "title": "Sweeping glass debris",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/172/172.wav"
+ },
  "sfx/heartbeat": {
   "file": "heartbeat.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -134,6 +271,22 @@
   "title": "Footsteps on heels on the pavement",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/542/542.wav"
+ },
+ "sfx/heli_close": {
+  "file": "heli_close.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2704,
+  "title": "Helicopter propellers in the sky",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2704/2704.wav"
+ },
+ "sfx/heli_far": {
+  "file": "heli_far.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2715,
+  "title": "Helicopter flying far away",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2715/2715.wav"
  },
  "sfx/intercom_chime": {
   "file": "intercom_chime.wav",
@@ -151,6 +304,62 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1446/1446.wav"
  },
+ "sfx/keys": {
+  "file": "keys.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1558,
+  "title": "Keys moving",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1558/1558.wav"
+ },
+ "sfx/keys_click": {
+  "file": "keys_click.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2838,
+  "title": "Keys moving and clicking",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2838/2838.wav"
+ },
+ "sfx/knock_wood": {
+  "file": "knock_wood.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 197,
+  "title": "Knocking on a thick wooden door",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/197/197.wav"
+ },
+ "sfx/metal_door": {
+  "file": "metal_door.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 201,
+  "title": "Prison metal door close",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/201/201.wav"
+ },
+ "sfx/metal_hammer": {
+  "file": "metal_hammer.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 833,
+  "title": "Metal hammer hit",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/833/833.wav"
+ },
+ "sfx/metal_hit": {
+  "file": "metal_hit.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2980,
+  "title": "Factory metal hard hit",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2980/2980.wav"
+ },
+ "sfx/metal_plate": {
+  "file": "metal_plate.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3158,
+  "title": "Thin metal plate drop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3158/3158.wav"
+ },
  "sfx/mountain_wind": {
   "file": "mountain_wind.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -159,6 +368,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1267/1267.wav"
  },
+ "sfx/office_phone": {
+  "file": "office_phone.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1350,
+  "title": "Office telephone ring",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1350/1350.wav"
+ },
  "sfx/owl_far": {
   "file": "owl_far.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -166,6 +383,14 @@
   "title": "Owl in a forest",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2466/2466.wav"
+ },
+ "sfx/pen": {
+  "file": "pen.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2367,
+  "title": "Writing with a pen on paper",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2367/2367.wav"
  },
  "sfx/phone_buzz": {
   "file": "phone_buzz.wav",
@@ -182,6 +407,30 @@
   "title": "Heavy electric shockwave impact",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2599/2599.wav"
+ },
+ "sfx/radio_static": {
+  "file": "radio_static.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2561,
+  "title": "Radio static fx",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2561/2561.wav"
+ },
+ "sfx/rain": {
+  "file": "rain.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2393,
+  "title": "Light rain loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2393/2393.wav"
+ },
+ "sfx/rain_car": {
+  "file": "rain_car.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1248,
+  "title": "",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1248/1248.wav"
  },
  "sfx/reveal_hit": {
   "file": "reveal_hit.wav",
@@ -222,6 +471,22 @@
   "title": "Wooden floorboard creak",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/337/337.wav"
+ },
+ "sfx/shut_lock": {
+  "file": "shut_lock.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2849,
+  "title": "Shut and lock",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2849/2849.wav"
+ },
+ "sfx/sip": {
+  "file": "sip.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 153,
+  "title": "Mouth sipping a hot small drink",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/153/153.wav"
  },
  "sfx/siren_far": {
   "file": "siren_far.wav",
@@ -270,6 +535,22 @@
   "title": "Train passenger passing by rattle",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
+ },
+ "sfx/truck_keys": {
+  "file": "truck_keys.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1625,
+  "title": "Truck keys",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1625/1625.wav"
+ },
+ "sfx/water_flow": {
+  "file": "water_flow.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 3126,
+  "title": "Water flowing ambience loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/3126/3126.wav"
  },
  "sfx/water_running": {
   "file": "water_running.wav",

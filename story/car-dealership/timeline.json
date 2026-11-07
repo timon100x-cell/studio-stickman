@@ -1,0 +1,9988 @@
+{
+ "title": "ZOMBIE OUTBREAK: 5 DAYS LOCKED IN A CAR DEALERSHIP",
+ "episode": 1,
+ "choice": [
+  "JUMP FOR THE TRUCK",
+  "WAIT FOR THE HELICOPTER"
+ ],
+ "duration": 532.719,
+ "lines": [
+  {
+   "id": "L001",
+   "shot": "showroom_empty",
+   "caption": "Everybody went home at six. You stayed, because a big sale closes tomorrow and the paperwork isn't done.",
+   "say": "Everybody went home at six. You stayed, because a big sale closes tomorrow and the paperwork isn't done.",
+   "start": 0.28,
+   "end": 7.28,
+   "words": [
+    {
+     "text": "Everybody",
+     "start": 0.28,
+     "end": 0.7,
+     "key": false
+    },
+    {
+     "text": "went",
+     "start": 0.7,
+     "end": 1.02,
+     "key": false
+    },
+    {
+     "text": "home",
+     "start": 1.02,
+     "end": 1.3,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 1.3,
+     "end": 1.5,
+     "key": false
+    },
+    {
+     "text": "six.",
+     "start": 1.5,
+     "end": 1.8,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 2.52,
+     "end": 2.64,
+     "key": false
+    },
+    {
+     "text": "stayed,",
+     "start": 2.64,
+     "end": 2.98,
+     "key": false
+    },
+    {
+     "text": "because",
+     "start": 3.36,
+     "end": 3.62,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 3.62,
+     "end": 3.78,
+     "key": false
+    },
+    {
+     "text": "big",
+     "start": 3.78,
+     "end": 4.0,
+     "key": false
+    },
+    {
+     "text": "sale",
+     "start": 4.0,
+     "end": 4.38,
+     "key": false
+    },
+    {
+     "text": "closes",
+     "start": 4.38,
+     "end": 4.86,
+     "key": false
+    },
+    {
+     "text": "tomorrow",
+     "start": 4.86,
+     "end": 5.24,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 5.24,
+     "end": 5.82,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 5.82,
+     "end": 5.94,
+     "key": false
+    },
+    {
+     "text": "paperwork",
+     "start": 5.94,
+     "end": 6.38,
+     "key": false
+    },
+    {
+     "text": "isn't",
+     "start": 6.38,
+     "end": 6.9,
+     "key": false
+    },
+    {
+     "text": "done.",
+     "start": 6.9,
+     "end": 7.1,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L002",
+   "shot": "desk_coffee",
+   "caption": "Cold coffee, country music on the radio, and your cowboy hat on the desk at Ridgeway Motors, a small truck dealership outside town.",
+   "say": "Cold coffee, country music on the radio, and your cowboy hat on the desk at Ridgeway Motors, a small truck dealership outside town.",
+   "start": 7.56,
+   "end": 16.49,
+   "words": [
+    {
+     "text": "Cold",
+     "start": 7.56,
+     "end": 7.96,
+     "key": false
+    },
+    {
+     "text": "coffee,",
+     "start": 7.96,
+     "end": 8.4,
+     "key": false
+    },
+    {
+     "text": "country",
+     "start": 8.86,
+     "end": 9.08,
+     "key": false
+    },
+    {
+     "text": "music",
+     "start": 9.08,
+     "end": 9.5,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 9.5,
+     "end": 9.72,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 9.72,
+     "end": 9.86,
+     "key": false
+    },
+    {
+     "text": "radio,",
+     "start": 9.86,
+     "end": 10.3,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 10.76,
+     "end": 10.9,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 10.9,
+     "end": 11.06,
+     "key": false
+    },
+    {
+     "text": "cowboy",
+     "start": 11.06,
+     "end": 11.48,
+     "key": false
+    },
+    {
+     "text": "hat",
+     "start": 11.48,
+     "end": 11.8,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 11.8,
+     "end": 12.0,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 12.0,
+     "end": 12.14,
+     "key": false
+    },
+    {
+     "text": "desk",
+     "start": 12.14,
+     "end": 12.5,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 12.5,
+     "end": 12.74,
+     "key": false
+    },
+    {
+     "text": "Ridgeway",
+     "start": 12.74,
+     "end": 13.24,
+     "key": false
+    },
+    {
+     "text": "Motors,",
+     "start": 13.24,
+     "end": 13.62,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 14.14,
+     "end": 14.26,
+     "key": false
+    },
+    {
+     "text": "small",
+     "start": 14.26,
+     "end": 14.6,
+     "key": false
+    },
+    {
+     "text": "truck",
+     "start": 14.6,
+     "end": 14.9,
+     "key": false
+    },
+    {
+     "text": "dealership",
+     "start": 14.9,
+     "end": 15.38,
+     "key": false
+    },
+    {
+     "text": "outside",
+     "start": 15.38,
+     "end": 15.86,
+     "key": false
+    },
+    {
+     "text": "town.",
+     "start": 15.86,
+     "end": 16.32,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L003",
+   "shot": "truck_bow",
+   "caption": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer.",
+   "say": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer.",
+   "start": 16.77,
+   "end": 23.33,
+   "words": [
+    {
+     "text": "Outside",
+     "start": 16.77,
+     "end": 17.25,
+     "key": false
+    },
+    {
+     "text": "sits",
+     "start": 17.25,
+     "end": 17.55,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 17.55,
+     "end": 17.79,
+     "key": false
+    },
+    {
+     "text": "truck",
+     "start": 17.79,
+     "end": 18.03,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 18.03,
+     "end": 18.25,
+     "key": false
+    },
+    {
+     "text": "sold.",
+     "start": 18.25,
+     "end": 18.63,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 19.13,
+     "end": 19.25,
+     "key": false
+    },
+    {
+     "text": "black",
+     "start": 19.25,
+     "end": 19.53,
+     "key": false
+    },
+    {
+     "text": "pickup",
+     "start": 19.53,
+     "end": 20.01,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 20.01,
+     "end": 20.25,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 20.25,
+     "end": 20.39,
+     "key": false
+    },
+    {
+     "text": "red",
+     "start": 20.39,
+     "end": 20.63,
+     "key": false
+    },
+    {
+     "text": "bow",
+     "start": 20.63,
+     "end": 20.97,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 20.97,
+     "end": 21.23,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 21.23,
+     "end": 21.35,
+     "key": false
+    },
+    {
+     "text": "hood,",
+     "start": 21.35,
+     "end": 21.69,
+     "key": false
+    },
+    {
+     "text": "filled",
+     "start": 21.97,
+     "end": 22.27,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 22.27,
+     "end": 22.49,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 22.49,
+     "end": 22.67,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 22.67,
+     "end": 22.81,
+     "key": false
+    },
+    {
+     "text": "customer.",
+     "start": 22.81,
+     "end": 23.13,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L004",
+   "shot": "card_fuel",
+   "caption": "That's not normal. A new car on a lot usually has under ten liters in the tank. This one has ninety-eight.",
+   "say": "That's not normal. A new car on a lot usually has under ten liters in the tank. This one has ninety-eight.",
+   "start": 23.61,
+   "end": 30.79,
+   "words": [
+    {
+     "text": "That's",
+     "start": 23.61,
+     "end": 23.91,
+     "key": false
+    },
+    {
+     "text": "not",
+     "start": 23.91,
+     "end": 24.09,
+     "key": false
+    },
+    {
+     "text": "normal.",
+     "start": 24.09,
+     "end": 24.55,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 25.01,
+     "end": 25.21,
+     "key": false
+    },
+    {
+     "text": "new",
+     "start": 25.21,
+     "end": 25.37,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 25.37,
+     "end": 25.67,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 25.67,
+     "end": 25.85,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 25.85,
+     "end": 25.99,
+     "key": false
+    },
+    {
+     "text": "lot",
+     "start": 25.99,
+     "end": 26.23,
+     "key": false
+    },
+    {
+     "text": "usually",
+     "start": 26.23,
+     "end": 26.69,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 26.69,
+     "end": 27.01,
+     "key": false
+    },
+    {
+     "text": "under",
+     "start": 27.01,
+     "end": 27.23,
+     "key": false
+    },
+    {
+     "text": "ten",
+     "start": 27.23,
+     "end": 27.55,
+     "key": false
+    },
+    {
+     "text": "liters",
+     "start": 27.55,
+     "end": 27.95,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 27.95,
+     "end": 28.09,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 28.09,
+     "end": 28.21,
+     "key": false
+    },
+    {
+     "text": "tank.",
+     "start": 28.21,
+     "end": 28.53,
+     "key": false
+    },
+    {
+     "text": "This",
+     "start": 29.13,
+     "end": 29.29,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 29.29,
+     "end": 29.53,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 29.53,
+     "end": 29.87,
+     "key": false
+    },
+    {
+     "text": "ninety-eight.",
+     "start": 29.87,
+     "end": 30.67,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L005",
+   "shot": "office_keybox",
+   "caption": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof.",
+   "say": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof.",
+   "start": 31.07,
+   "end": 39.64,
+   "words": [
+    {
+     "text": "Forty",
+     "start": 31.07,
+     "end": 31.43,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 31.43,
+     "end": 31.75,
+     "key": false
+    },
+    {
+     "text": "keys",
+     "start": 31.75,
+     "end": 32.23,
+     "key": false
+    },
+    {
+     "text": "hang",
+     "start": 32.23,
+     "end": 32.77,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 32.77,
+     "end": 32.95,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 32.95,
+     "end": 33.05,
+     "key": false
+    },
+    {
+     "text": "steel",
+     "start": 33.05,
+     "end": 33.39,
+     "key": false
+    },
+    {
+     "text": "box",
+     "start": 33.39,
+     "end": 33.75,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 33.75,
+     "end": 33.99,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 33.99,
+     "end": 34.11,
+     "key": false
+    },
+    {
+     "text": "manager's",
+     "start": 34.11,
+     "end": 34.59,
+     "key": false
+    },
+    {
+     "text": "office,",
+     "start": 34.59,
+     "end": 34.93,
+     "key": false
+    },
+    {
+     "text": "each",
+     "start": 35.03,
+     "end": 35.51,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 35.51,
+     "end": 35.77,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 35.77,
+     "end": 35.87,
+     "key": false
+    },
+    {
+     "text": "remote.",
+     "start": 35.87,
+     "end": 36.25,
+     "key": false
+    },
+    {
+     "text": "So",
+     "start": 37.01,
+     "end": 37.09,
+     "key": false
+    },
+    {
+     "text": "do",
+     "start": 37.09,
+     "end": 37.23,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 37.23,
+     "end": 37.39,
+     "key": false
+    },
+    {
+     "text": "keys",
+     "start": 37.39,
+     "end": 37.65,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 37.65,
+     "end": 37.93,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 37.93,
+     "end": 38.07,
+     "key": false
+    },
+    {
+     "text": "front",
+     "start": 38.07,
+     "end": 38.27,
+     "key": false
+    },
+    {
+     "text": "doors",
+     "start": 38.27,
+     "end": 38.71,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 38.71,
+     "end": 39.13,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 39.13,
+     "end": 39.23,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 39.23,
+     "end": 39.43,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L006",
+   "shot": "office_door",
+   "caption": "The office door locks by itself when it closes. Only the manager carries that key.",
+   "say": "The office door locks by itself when it closes. Only the manager carries that key.",
+   "start": 39.92,
+   "end": 45.34,
+   "words": [
+    {
+     "text": "The",
+     "start": 39.92,
+     "end": 40.08,
+     "key": false
+    },
+    {
+     "text": "office",
+     "start": 40.08,
+     "end": 40.38,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 40.38,
+     "end": 40.7,
+     "key": false
+    },
+    {
+     "text": "locks",
+     "start": 40.7,
+     "end": 41.04,
+     "key": false
+    },
+    {
+     "text": "by",
+     "start": 41.04,
+     "end": 41.32,
+     "key": false
+    },
+    {
+     "text": "itself",
+     "start": 41.32,
+     "end": 41.72,
+     "key": false
+    },
+    {
+     "text": "when",
+     "start": 41.72,
+     "end": 42.06,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 42.06,
+     "end": 42.2,
+     "key": false
+    },
+    {
+     "text": "closes.",
+     "start": 42.2,
+     "end": 42.6,
+     "key": false
+    },
+    {
+     "text": "Only",
+     "start": 43.22,
+     "end": 43.46,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 43.46,
+     "end": 43.68,
+     "key": false
+    },
+    {
+     "text": "manager",
+     "start": 43.68,
+     "end": 44.06,
+     "key": false
+    },
+    {
+     "text": "carries",
+     "start": 44.06,
+     "end": 44.62,
+     "key": false
+    },
+    {
+     "text": "that",
+     "start": 44.62,
+     "end": 44.94,
+     "key": false
+    },
+    {
+     "text": "key.",
+     "start": 44.94,
+     "end": 45.2,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L007",
+   "shot": "radio_cut",
+   "caption": "At ten past ten, the song on the radio stops in the middle of a line. A long beep. An emergency alert.",
+   "say": "At ten past ten, the song on the radio stops in the middle of a line. A long beep. An emergency alert.",
+   "start": 45.62,
+   "end": 53.09,
+   "words": [
+    {
+     "text": "At",
+     "start": 45.62,
+     "end": 45.8,
+     "key": false
+    },
+    {
+     "text": "ten",
+     "start": 45.8,
+     "end": 46.08,
+     "key": false
+    },
+    {
+     "text": "past",
+     "start": 46.08,
+     "end": 46.4,
+     "key": false
+    },
+    {
+     "text": "ten,",
+     "start": 46.4,
+     "end": 46.8,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 47.22,
+     "end": 47.3,
+     "key": false
+    },
+    {
+     "text": "song",
+     "start": 47.3,
+     "end": 47.52,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 47.52,
+     "end": 47.74,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 47.74,
+     "end": 47.84,
+     "key": false
+    },
+    {
+     "text": "radio",
+     "start": 47.84,
+     "end": 48.22,
+     "key": false
+    },
+    {
+     "text": "stops",
+     "start": 48.22,
+     "end": 48.64,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 48.64,
+     "end": 48.94,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 48.94,
+     "end": 49.02,
+     "key": false
+    },
+    {
+     "text": "middle",
+     "start": 49.02,
+     "end": 49.2,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 49.2,
+     "end": 49.38,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 49.38,
+     "end": 49.5,
+     "key": false
+    },
+    {
+     "text": "line.",
+     "start": 49.5,
+     "end": 49.8,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 50.42,
+     "end": 50.58,
+     "key": false
+    },
+    {
+     "text": "long",
+     "start": 50.58,
+     "end": 50.86,
+     "key": false
+    },
+    {
+     "text": "beep.",
+     "start": 50.86,
+     "end": 51.42,
+     "key": false
+    },
+    {
+     "text": "An",
+     "start": 51.76,
+     "end": 51.84,
+     "key": false
+    },
+    {
+     "text": "emergency",
+     "start": 51.82,
+     "end": 52.3,
+     "key": false
+    },
+    {
+     "text": "alert.",
+     "start": 52.3,
+     "end": 52.88,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L008",
+   "shot": "door_ron",
+   "caption": "At that exact moment, the front door opens. It's your manager, Ron, still in his shirt and tie.",
+   "say": "At that exact moment, the front door opens. It's your manager, Ron, still in his shirt and tie.",
+   "start": 53.37,
+   "end": 59.9,
+   "words": [
+    {
+     "text": "At",
+     "start": 53.37,
+     "end": 53.51,
+     "key": false
+    },
+    {
+     "text": "that",
+     "start": 53.51,
+     "end": 53.73,
+     "key": false
+    },
+    {
+     "text": "exact",
+     "start": 53.73,
+     "end": 54.13,
+     "key": false
+    },
+    {
+     "text": "moment,",
+     "start": 54.13,
+     "end": 54.51,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 54.81,
+     "end": 54.89,
+     "key": false
+    },
+    {
+     "text": "front",
+     "start": 54.89,
+     "end": 55.11,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 55.11,
+     "end": 55.39,
+     "key": false
+    },
+    {
+     "text": "opens.",
+     "start": 55.39,
+     "end": 55.89,
+     "key": false
+    },
+    {
+     "text": "It's",
+     "start": 56.55,
+     "end": 56.73,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 56.73,
+     "end": 56.85,
+     "key": false
+    },
+    {
+     "text": "manager,",
+     "start": 56.85,
+     "end": 57.33,
+     "key": false
+    },
+    {
+     "text": "Ron,",
+     "start": 57.83,
+     "end": 57.91,
+     "key": false
+    },
+    {
+     "text": "still",
+     "start": 58.33,
+     "end": 58.49,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 58.49,
+     "end": 58.67,
+     "key": false
+    },
+    {
+     "text": "his",
+     "start": 58.67,
+     "end": 58.83,
+     "key": false
+    },
+    {
+     "text": "shirt",
+     "start": 58.83,
+     "end": 59.13,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 59.13,
+     "end": 59.39,
+     "key": false
+    },
+    {
+     "text": "tie.",
+     "start": 59.39,
+     "end": 59.71,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L009",
+   "shot": "radio_down",
+   "caption": "You turn the radio down to say hi. So you never hear what the alert says.",
+   "say": "You turn the radio down to say hi. So you never hear what the alert says.",
+   "start": 60.18,
+   "end": 64.77,
+   "words": [
+    {
+     "text": "You",
+     "start": 60.18,
+     "end": 60.3,
+     "key": false
+    },
+    {
+     "text": "turn",
+     "start": 60.3,
+     "end": 60.56,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 60.56,
+     "end": 60.7,
+     "key": false
+    },
+    {
+     "text": "radio",
+     "start": 60.7,
+     "end": 61.08,
+     "key": false
+    },
+    {
+     "text": "down",
+     "start": 61.08,
+     "end": 61.4,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 61.4,
+     "end": 61.64,
+     "key": false
+    },
+    {
+     "text": "say",
+     "start": 61.64,
+     "end": 61.86,
+     "key": false
+    },
+    {
+     "text": "hi.",
+     "start": 61.86,
+     "end": 62.2,
+     "key": false
+    },
+    {
+     "text": "So",
+     "start": 62.66,
+     "end": 62.84,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 62.84,
+     "end": 62.94,
+     "key": false
+    },
+    {
+     "text": "never",
+     "start": 62.94,
+     "end": 63.16,
+     "key": false
+    },
+    {
+     "text": "hear",
+     "start": 63.16,
+     "end": 63.5,
+     "key": false
+    },
+    {
+     "text": "what",
+     "start": 63.5,
+     "end": 63.76,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 63.76,
+     "end": 63.92,
+     "key": false
+    },
+    {
+     "text": "alert",
+     "start": 63.92,
+     "end": 64.2,
+     "key": false
+    },
+    {
+     "text": "says.",
+     "start": 64.2,
+     "end": 64.56,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L010",
+   "shot": "ron_lock",
+   "caption": "Ron locks the glass doors behind him, like always, and clips the key ring back on his belt.",
+   "say": "Ron locks the glass doors behind him, like always, and clips the key ring back on his belt.",
+   "start": 65.05,
+   "end": 70.98,
+   "words": [
+    {
+     "text": "Ron",
+     "start": 65.05,
+     "end": 65.31,
+     "key": false
+    },
+    {
+     "text": "locks",
+     "start": 65.31,
+     "end": 65.59,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 65.59,
+     "end": 65.79,
+     "key": false
+    },
+    {
+     "text": "glass",
+     "start": 65.79,
+     "end": 66.05,
+     "key": false
+    },
+    {
+     "text": "doors",
+     "start": 66.05,
+     "end": 66.45,
+     "key": false
+    },
+    {
+     "text": "behind",
+     "start": 66.45,
+     "end": 66.93,
+     "key": false
+    },
+    {
+     "text": "him,",
+     "start": 66.93,
+     "end": 67.25,
+     "key": false
+    },
+    {
+     "text": "like",
+     "start": 67.59,
+     "end": 67.71,
+     "key": false
+    },
+    {
+     "text": "always,",
+     "start": 67.71,
+     "end": 68.17,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 68.67,
+     "end": 68.79,
+     "key": false
+    },
+    {
+     "text": "clips",
+     "start": 68.79,
+     "end": 69.05,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 69.05,
+     "end": 69.25,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 69.25,
+     "end": 69.55,
+     "key": false
+    },
+    {
+     "text": "ring",
+     "start": 69.55,
+     "end": 69.87,
+     "key": false
+    },
+    {
+     "text": "back",
+     "start": 69.87,
+     "end": 70.19,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 70.19,
+     "end": 70.37,
+     "key": false
+    },
+    {
+     "text": "his",
+     "start": 70.37,
+     "end": 70.51,
+     "key": false
+    },
+    {
+     "text": "belt.",
+     "start": 70.51,
+     "end": 70.75,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L011",
+   "shot": "ron_bandage",
+   "caption": "His hand is wrapped in paper towels, and they're soaked through.",
+   "say": "His hand is wrapped in paper towels, and they're soaked through.",
+   "start": 71.26,
+   "end": 74.84,
+   "words": [
+    {
+     "text": "His",
+     "start": 71.26,
+     "end": 71.42,
+     "key": false
+    },
+    {
+     "text": "hand",
+     "start": 71.42,
+     "end": 71.78,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 71.78,
+     "end": 72.0,
+     "key": false
+    },
+    {
+     "text": "wrapped",
+     "start": 72.0,
+     "end": 72.24,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 72.24,
+     "end": 72.5,
+     "key": false
+    },
+    {
+     "text": "paper",
+     "start": 72.5,
+     "end": 72.76,
+     "key": false
+    },
+    {
+     "text": "towels,",
+     "start": 72.76,
+     "end": 73.28,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 73.64,
+     "end": 73.78,
+     "key": false
+    },
+    {
+     "text": "they're",
+     "start": 73.78,
+     "end": 74.0,
+     "key": false
+    },
+    {
+     "text": "soaked",
+     "start": 74.0,
+     "end": 74.26,
+     "key": false
+    },
+    {
+     "text": "through.",
+     "start": 74.26,
+     "end": 74.68,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L012",
+   "shot": "ron_talk",
+   "caption": "Some guy bit me at the gas station. Can you believe that?",
+   "who": "ron",
+   "say": "Some guy bit me at the gas station. Can you believe that?",
+   "start": 75.12,
+   "end": 78.14,
+   "words": [
+    {
+     "text": "Some",
+     "start": 75.12,
+     "end": 75.4,
+     "key": false
+    },
+    {
+     "text": "guy",
+     "start": 75.4,
+     "end": 75.68,
+     "key": false
+    },
+    {
+     "text": "bit",
+     "start": 75.68,
+     "end": 75.88,
+     "key": false
+    },
+    {
+     "text": "me",
+     "start": 75.88,
+     "end": 76.02,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 76.02,
+     "end": 76.12,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 76.12,
+     "end": 76.22,
+     "key": false
+    },
+    {
+     "text": "gas",
+     "start": 76.22,
+     "end": 76.44,
+     "key": false
+    },
+    {
+     "text": "station.",
+     "start": 76.44,
+     "end": 76.86,
+     "key": false
+    },
+    {
+     "text": "Can",
+     "start": 77.14,
+     "end": 77.22,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 77.2,
+     "end": 77.34,
+     "key": false
+    },
+    {
+     "text": "believe",
+     "start": 77.34,
+     "end": 77.62,
+     "key": false
+    },
+    {
+     "text": "that?",
+     "start": 77.62,
+     "end": 77.98,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L013",
+   "shot": "ron_sweat",
+   "caption": "His face is wet with sweat, and he keeps smiling at nothing. He asks you the same question three more times.",
+   "say": "His face is wet with sweat, and he keeps smiling at nothing. He asks you the same question three more times.",
+   "start": 78.42,
+   "end": 85.31,
+   "words": [
+    {
+     "text": "His",
+     "start": 78.42,
+     "end": 78.6,
+     "key": false
+    },
+    {
+     "text": "face",
+     "start": 78.6,
+     "end": 78.88,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 78.88,
+     "end": 79.1,
+     "key": false
+    },
+    {
+     "text": "wet",
+     "start": 79.1,
+     "end": 79.38,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 79.38,
+     "end": 79.6,
+     "key": false
+    },
+    {
+     "text": "sweat,",
+     "start": 79.6,
+     "end": 79.98,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 80.4,
+     "end": 80.54,
+     "key": false
+    },
+    {
+     "text": "he",
+     "start": 80.54,
+     "end": 80.66,
+     "key": false
+    },
+    {
+     "text": "keeps",
+     "start": 80.66,
+     "end": 80.9,
+     "key": false
+    },
+    {
+     "text": "smiling",
+     "start": 80.9,
+     "end": 81.42,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 81.42,
+     "end": 81.68,
+     "key": false
+    },
+    {
+     "text": "nothing.",
+     "start": 81.68,
+     "end": 81.98,
+     "key": false
+    },
+    {
+     "text": "He",
+     "start": 82.64,
+     "end": 82.76,
+     "key": false
+    },
+    {
+     "text": "asks",
+     "start": 82.76,
+     "end": 82.96,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 82.96,
+     "end": 83.14,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 83.14,
+     "end": 83.26,
+     "key": false
+    },
+    {
+     "text": "same",
+     "start": 83.26,
+     "end": 83.52,
+     "key": false
+    },
+    {
+     "text": "question",
+     "start": 83.52,
+     "end": 83.98,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 83.98,
+     "end": 84.44,
+     "key": false
+    },
+    {
+     "text": "more",
+     "start": 84.44,
+     "end": 84.7,
+     "key": false
+    },
+    {
+     "text": "times.",
+     "start": 84.7,
+     "end": 85.1,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L014",
+   "shot": "ron_box",
+   "caption": "He walks into his office and stares at the key box.",
+   "say": "He walks into his office and stares at the key box.",
+   "start": 85.59,
+   "end": 88.7,
+   "words": [
+    {
+     "text": "He",
+     "start": 85.59,
+     "end": 85.73,
+     "key": false
+    },
+    {
+     "text": "walks",
+     "start": 85.73,
+     "end": 85.93,
+     "key": false
+    },
+    {
+     "text": "into",
+     "start": 85.93,
+     "end": 86.19,
+     "key": false
+    },
+    {
+     "text": "his",
+     "start": 86.19,
+     "end": 86.37,
+     "key": false
+    },
+    {
+     "text": "office",
+     "start": 86.37,
+     "end": 86.69,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 86.69,
+     "end": 87.21,
+     "key": false
+    },
+    {
+     "text": "stares",
+     "start": 87.21,
+     "end": 87.53,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 87.53,
+     "end": 87.77,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 87.77,
+     "end": 87.89,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 87.89,
+     "end": 88.11,
+     "key": false
+    },
+    {
+     "text": "box.",
+     "start": 88.11,
+     "end": 88.45,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L015",
+   "shot": "ron_still",
+   "caption": "You ask if he needs a doctor. He doesn't answer, or move, for eleven minutes.",
+   "say": "You ask if he needs a doctor. He doesn't answer, or move, for eleven minutes.",
+   "start": 88.98,
+   "end": 93.82,
+   "words": [
+    {
+     "text": "You",
+     "start": 88.98,
+     "end": 89.12,
+     "key": false
+    },
+    {
+     "text": "ask",
+     "start": 89.12,
+     "end": 89.4,
+     "key": false
+    },
+    {
+     "text": "if",
+     "start": 89.4,
+     "end": 89.62,
+     "key": false
+    },
+    {
+     "text": "he",
+     "start": 89.62,
+     "end": 89.74,
+     "key": false
+    },
+    {
+     "text": "needs",
+     "start": 89.74,
+     "end": 89.94,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 89.94,
+     "end": 90.12,
+     "key": false
+    },
+    {
+     "text": "doctor.",
+     "start": 90.12,
+     "end": 90.42,
+     "key": false
+    },
+    {
+     "text": "He",
+     "start": 91.04,
+     "end": 91.14,
+     "key": false
+    },
+    {
+     "text": "doesn't",
+     "start": 91.14,
+     "end": 91.46,
+     "key": false
+    },
+    {
+     "text": "answer,",
+     "start": 91.46,
+     "end": 91.84,
+     "key": false
+    },
+    {
+     "text": "or",
+     "start": 92.08,
+     "end": 92.22,
+     "key": false
+    },
+    {
+     "text": "move,",
+     "start": 92.22,
+     "end": 92.52,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 92.74,
+     "end": 92.94,
+     "key": false
+    },
+    {
+     "text": "eleven",
+     "start": 92.94,
+     "end": 93.2,
+     "key": false
+    },
+    {
+     "text": "minutes.",
+     "start": 93.2,
+     "end": 93.58,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L016",
+   "shot": "ron_turn",
+   "caption": "Finally, he turns around. His eyes have gone gray.",
+   "say": "Finally, he turns around. His eyes have gone gray.",
+   "start": 94.1,
+   "end": 97.59,
+   "words": [
+    {
+     "text": "Finally,",
+     "start": 94.1,
+     "end": 94.54,
+     "key": false
+    },
+    {
+     "text": "he",
+     "start": 94.7,
+     "end": 94.8,
+     "key": false
+    },
+    {
+     "text": "turns",
+     "start": 94.8,
+     "end": 95.1,
+     "key": false
+    },
+    {
+     "text": "around.",
+     "start": 95.1,
+     "end": 95.54,
+     "key": false
+    },
+    {
+     "text": "His",
+     "start": 96.06,
+     "end": 96.16,
+     "key": false
+    },
+    {
+     "text": "eyes",
+     "start": 96.16,
+     "end": 96.54,
+     "key": false
+    },
+    {
+     "text": "have",
+     "start": 96.54,
+     "end": 96.8,
+     "key": false
+    },
+    {
+     "text": "gone",
+     "start": 96.8,
+     "end": 97.02,
+     "key": false
+    },
+    {
+     "text": "gray.",
+     "start": 97.02,
+     "end": 97.4,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L017",
+   "shot": "ron_attack",
+   "caption": "He comes at you over the desk. His teeth snap an inch from your neck.",
+   "say": "He comes at you over the desk. His teeth snap an inch from your neck.",
+   "start": 97.87,
+   "end": 102.12,
+   "words": [
+    {
+     "text": "He",
+     "start": 97.87,
+     "end": 98.01,
+     "key": false
+    },
+    {
+     "text": "comes",
+     "start": 98.01,
+     "end": 98.27,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 98.27,
+     "end": 98.47,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 98.47,
+     "end": 98.65,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 98.65,
+     "end": 98.89,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 98.89,
+     "end": 99.07,
+     "key": false
+    },
+    {
+     "text": "desk.",
+     "start": 99.07,
+     "end": 99.47,
+     "key": false
+    },
+    {
+     "text": "His",
+     "start": 99.95,
+     "end": 100.07,
+     "key": false
+    },
+    {
+     "text": "teeth",
+     "start": 100.07,
+     "end": 100.35,
+     "key": false
+    },
+    {
+     "text": "snap",
+     "start": 100.35,
+     "end": 100.83,
+     "key": false
+    },
+    {
+     "text": "an",
+     "start": 100.83,
+     "end": 101.05,
+     "key": false
+    },
+    {
+     "text": "inch",
+     "start": 101.05,
+     "end": 101.23,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 101.23,
+     "end": 101.49,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 101.49,
+     "end": 101.67,
+     "key": false
+    },
+    {
+     "text": "neck.",
+     "start": 101.67,
+     "end": 101.95,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L018",
+   "shot": "steff_chair",
+   "caption": "You shove him back with a chair, run out, and pull the door shut behind you.",
+   "say": "You shove him back with a chair, run out, and pull the door shut behind you.",
+   "start": 102.4,
+   "end": 107.099,
+   "words": [
+    {
+     "text": "You",
+     "start": 102.4,
+     "end": 102.56,
+     "key": false
+    },
+    {
+     "text": "shove",
+     "start": 102.56,
+     "end": 102.78,
+     "key": false
+    },
+    {
+     "text": "him",
+     "start": 102.78,
+     "end": 102.96,
+     "key": false
+    },
+    {
+     "text": "back",
+     "start": 102.96,
+     "end": 103.16,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 103.16,
+     "end": 103.36,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 103.36,
+     "end": 103.48,
+     "key": false
+    },
+    {
+     "text": "chair,",
+     "start": 103.48,
+     "end": 103.9,
+     "key": false
+    },
+    {
+     "text": "run",
+     "start": 104.18,
+     "end": 104.42,
+     "key": false
+    },
+    {
+     "text": "out,",
+     "start": 104.42,
+     "end": 104.76,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 105.14,
+     "end": 105.3,
+     "key": false
+    },
+    {
+     "text": "pull",
+     "start": 105.3,
+     "end": 105.5,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 105.5,
+     "end": 105.72,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 105.72,
+     "end": 105.98,
+     "key": false
+    },
+    {
+     "text": "shut",
+     "start": 105.98,
+     "end": 106.32,
+     "key": false
+    },
+    {
+     "text": "behind",
+     "start": 106.32,
+     "end": 106.72,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 106.72,
+     "end": 107.0,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L019",
+   "shot": "door_click",
+   "caption": "Click. It locks by itself.",
+   "say": "Click. It locks by itself.",
+   "start": 107.379,
+   "end": 109.219,
+   "words": [
+    {
+     "text": "Click.",
+     "start": 107.379,
+     "end": 107.719,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 107.979,
+     "end": 108.059,
+     "key": false
+    },
+    {
+     "text": "locks",
+     "start": 108.059,
+     "end": 108.279,
+     "key": false
+    },
+    {
+     "text": "by",
+     "start": 108.279,
+     "end": 108.619,
+     "key": false
+    },
+    {
+     "text": "itself.",
+     "start": 108.619,
+     "end": 108.999,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L020",
+   "shot": "ron_window",
+   "caption": "Ron slams into the office window. Behind him hang the keys to every car, the doors, and the roof.",
+   "say": "Ron slams into the office window. Behind him hang the keys to every car, the doors, and the roof.",
+   "start": 109.499,
+   "end": 116.129,
+   "words": [
+    {
+     "text": "Ron",
+     "start": 109.499,
+     "end": 109.779,
+     "key": false
+    },
+    {
+     "text": "slams",
+     "start": 109.779,
+     "end": 110.299,
+     "key": false
+    },
+    {
+     "text": "into",
+     "start": 110.299,
+     "end": 110.619,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 110.619,
+     "end": 110.779,
+     "key": false
+    },
+    {
+     "text": "office",
+     "start": 110.779,
+     "end": 111.039,
+     "key": false
+    },
+    {
+     "text": "window.",
+     "start": 111.039,
+     "end": 111.499,
+     "key": false
+    },
+    {
+     "text": "Behind",
+     "start": 112.299,
+     "end": 112.379,
+     "key": false
+    },
+    {
+     "text": "him",
+     "start": 112.379,
+     "end": 112.639,
+     "key": false
+    },
+    {
+     "text": "hang",
+     "start": 112.639,
+     "end": 112.999,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 112.999,
+     "end": 113.239,
+     "key": false
+    },
+    {
+     "text": "keys",
+     "start": 113.239,
+     "end": 113.499,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 113.499,
+     "end": 113.739,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 113.739,
+     "end": 114.039,
+     "key": false
+    },
+    {
+     "text": "car,",
+     "start": 114.039,
+     "end": 114.419,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 114.779,
+     "end": 114.859,
+     "key": false
+    },
+    {
+     "text": "doors,",
+     "start": 114.819,
+     "end": 115.179,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 115.519,
+     "end": 115.599,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 115.599,
+     "end": 115.699,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 115.699,
+     "end": 115.919,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L021",
+   "shot": "front_locked",
+   "caption": "And the front doors are locked. You're stuck in a glass box.",
+   "say": "And the front doors are locked. You're stuck in a glass box.",
+   "start": 116.409,
+   "end": 119.929,
+   "words": [
+    {
+     "text": "And",
+     "start": 116.409,
+     "end": 116.549,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 116.549,
+     "end": 116.689,
+     "key": false
+    },
+    {
+     "text": "front",
+     "start": 116.689,
+     "end": 116.849,
+     "key": false
+    },
+    {
+     "text": "doors",
+     "start": 116.849,
+     "end": 117.249,
+     "key": false
+    },
+    {
+     "text": "are",
+     "start": 117.249,
+     "end": 117.449,
+     "key": false
+    },
+    {
+     "text": "locked.",
+     "start": 117.449,
+     "end": 117.769,
+     "key": false
+    },
+    {
+     "text": "You're",
+     "start": 118.249,
+     "end": 118.409,
+     "key": false
+    },
+    {
+     "text": "stuck",
+     "start": 118.409,
+     "end": 118.689,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 118.689,
+     "end": 118.869,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 118.869,
+     "end": 118.989,
+     "key": false
+    },
+    {
+     "text": "glass",
+     "start": 118.989,
+     "end": 119.269,
+     "key": false
+    },
+    {
+     "text": "box.",
+     "start": 119.269,
+     "end": 119.689,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L022",
+   "shot": "radio_up",
+   "caption": "You turn the radio back up. The alert is still running, over and over.",
+   "say": "You turn the radio back up. The alert is still running, over and over.",
+   "start": 120.209,
+   "end": 124.729,
+   "words": [
+    {
+     "text": "You",
+     "start": 120.209,
+     "end": 120.349,
+     "key": false
+    },
+    {
+     "text": "turn",
+     "start": 120.349,
+     "end": 120.589,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 120.589,
+     "end": 120.749,
+     "key": false
+    },
+    {
+     "text": "radio",
+     "start": 120.749,
+     "end": 121.129,
+     "key": false
+    },
+    {
+     "text": "back",
+     "start": 121.129,
+     "end": 121.429,
+     "key": false
+    },
+    {
+     "text": "up.",
+     "start": 121.429,
+     "end": 121.889,
+     "key": false
+    },
+    {
+     "text": "The",
+     "start": 122.229,
+     "end": 122.329,
+     "key": false
+    },
+    {
+     "text": "alert",
+     "start": 122.329,
+     "end": 122.629,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 122.629,
+     "end": 122.869,
+     "key": false
+    },
+    {
+     "text": "still",
+     "start": 122.869,
+     "end": 123.129,
+     "key": false
+    },
+    {
+     "text": "running,",
+     "start": 123.129,
+     "end": 123.529,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 123.789,
+     "end": 124.069,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 124.069,
+     "end": 124.269,
+     "key": false
+    },
+    {
+     "text": "over.",
+     "start": 124.269,
+     "end": 124.549,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L023",
+   "shot": "radio_close",
+   "caption": "Stay indoors. Lock your doors. Do not let in anyone who has been bitten.",
+   "who": "alert",
+   "say": "Stay indoors. Lock your doors. Do not let in anyone who has been bitten.",
+   "start": 125.009,
+   "end": 130.119,
+   "words": [
+    {
+     "text": "Stay",
+     "start": 125.009,
+     "end": 125.329,
+     "key": false
+    },
+    {
+     "text": "indoors.",
+     "start": 125.329,
+     "end": 125.909,
+     "key": false
+    },
+    {
+     "text": "Lock",
+     "start": 126.509,
+     "end": 126.649,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 126.649,
+     "end": 126.889,
+     "key": false
+    },
+    {
+     "text": "doors.",
+     "start": 126.889,
+     "end": 127.389,
+     "key": false
+    },
+    {
+     "text": "Do",
+     "start": 127.889,
+     "end": 127.969,
+     "key": false
+    },
+    {
+     "text": "not",
+     "start": 127.929,
+     "end": 128.129,
+     "key": false
+    },
+    {
+     "text": "let",
+     "start": 128.129,
+     "end": 128.369,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 128.369,
+     "end": 128.529,
+     "key": false
+    },
+    {
+     "text": "anyone",
+     "start": 128.529,
+     "end": 128.989,
+     "key": false
+    },
+    {
+     "text": "who",
+     "start": 128.989,
+     "end": 129.189,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 129.189,
+     "end": 129.369,
+     "key": false
+    },
+    {
+     "text": "been",
+     "start": 129.369,
+     "end": 129.569,
+     "key": false
+    },
+    {
+     "text": "bitten.",
+     "start": 129.569,
+     "end": 129.889,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L024",
+   "shot": "phone_busy",
+   "caption": "You call nine one one. A recording says all lines are busy.",
+   "say": "You call nine one one. A recording says all lines are busy.",
+   "start": 130.399,
+   "end": 134.409,
+   "words": [
+    {
+     "text": "You",
+     "start": 130.399,
+     "end": 130.519,
+     "key": false
+    },
+    {
+     "text": "call",
+     "start": 130.519,
+     "end": 130.799,
+     "key": false
+    },
+    {
+     "text": "nine",
+     "start": 130.799,
+     "end": 131.119,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 131.119,
+     "end": 131.379,
+     "key": false
+    },
+    {
+     "text": "one.",
+     "start": 131.379,
+     "end": 131.719,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 132.119,
+     "end": 132.239,
+     "key": false
+    },
+    {
+     "text": "recording",
+     "start": 132.239,
+     "end": 132.679,
+     "key": false
+    },
+    {
+     "text": "says",
+     "start": 132.679,
+     "end": 132.999,
+     "key": false
+    },
+    {
+     "text": "all",
+     "start": 132.999,
+     "end": 133.339,
+     "key": false
+    },
+    {
+     "text": "lines",
+     "start": 133.339,
+     "end": 133.779,
+     "key": false
+    },
+    {
+     "text": "are",
+     "start": 133.779,
+     "end": 133.999,
+     "key": false
+    },
+    {
+     "text": "busy.",
+     "start": 133.999,
+     "end": 134.179,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L025",
+   "shot": "lot_shapes",
+   "caption": "Around midnight, the first shapes walk in from the highway, straight up to the glass, looking in at the lights.",
+   "say": "Around midnight, the first shapes walk in from the highway, straight up to the glass, looking in at the lights.",
+   "start": 134.689,
+   "end": 140.999,
+   "words": [
+    {
+     "text": "Around",
+     "start": 134.689,
+     "end": 135.049,
+     "key": false
+    },
+    {
+     "text": "midnight,",
+     "start": 135.049,
+     "end": 135.489,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 135.949,
+     "end": 136.029,
+     "key": false
+    },
+    {
+     "text": "first",
+     "start": 136.029,
+     "end": 136.289,
+     "key": false
+    },
+    {
+     "text": "shapes",
+     "start": 136.289,
+     "end": 136.669,
+     "key": false
+    },
+    {
+     "text": "walk",
+     "start": 136.669,
+     "end": 137.009,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 137.009,
+     "end": 137.229,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 137.229,
+     "end": 137.369,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 137.369,
+     "end": 137.509,
+     "key": false
+    },
+    {
+     "text": "highway,",
+     "start": 137.509,
+     "end": 137.889,
+     "key": false
+    },
+    {
+     "text": "straight",
+     "start": 138.349,
+     "end": 138.629,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 138.629,
+     "end": 138.829,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 138.829,
+     "end": 138.989,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 138.989,
+     "end": 139.089,
+     "key": false
+    },
+    {
+     "text": "glass,",
+     "start": 139.089,
+     "end": 139.389,
+     "key": false
+    },
+    {
+     "text": "looking",
+     "start": 139.829,
+     "end": 140.009,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 140.009,
+     "end": 140.229,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 140.229,
+     "end": 140.389,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 140.389,
+     "end": 140.509,
+     "key": false
+    },
+    {
+     "text": "lights.",
+     "start": 140.509,
+     "end": 140.749,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L026",
+   "shot": "card_shiftlock",
+   "caption": "You need to block the doors. Every automatic car has a tiny shift lock release slot by the gear lever. Hold the brake, push a pen in, and the car rolls in neutral, no key needed.",
+   "say": "You need to block the doors. Every automatic car has a tiny shift lock release slot by the gear lever. Hold the brake, push a pen in, and the car rolls in neutral, no key needed.",
+   "start": 141.279,
+   "end": 153.399,
+   "words": [
+    {
+     "text": "You",
+     "start": 141.279,
+     "end": 141.419,
+     "key": false
+    },
+    {
+     "text": "need",
+     "start": 141.419,
+     "end": 141.559,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 141.559,
+     "end": 141.719,
+     "key": false
+    },
+    {
+     "text": "block",
+     "start": 141.719,
+     "end": 141.919,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 141.919,
+     "end": 142.139,
+     "key": false
+    },
+    {
+     "text": "doors.",
+     "start": 142.139,
+     "end": 142.559,
+     "key": false
+    },
+    {
+     "text": "Every",
+     "start": 143.219,
+     "end": 143.399,
+     "key": false
+    },
+    {
+     "text": "automatic",
+     "start": 143.399,
+     "end": 143.839,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 143.839,
+     "end": 144.319,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 144.319,
+     "end": 144.559,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 144.559,
+     "end": 144.779,
+     "key": false
+    },
+    {
+     "text": "tiny",
+     "start": 144.779,
+     "end": 145.039,
+     "key": false
+    },
+    {
+     "text": "shift",
+     "start": 145.039,
+     "end": 145.479,
+     "key": false
+    },
+    {
+     "text": "lock",
+     "start": 145.479,
+     "end": 145.759,
+     "key": false
+    },
+    {
+     "text": "release",
+     "start": 145.759,
+     "end": 146.119,
+     "key": false
+    },
+    {
+     "text": "slot",
+     "start": 146.119,
+     "end": 146.579,
+     "key": false
+    },
+    {
+     "text": "by",
+     "start": 146.579,
+     "end": 146.859,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 146.859,
+     "end": 147.039,
+     "key": false
+    },
+    {
+     "text": "gear",
+     "start": 147.039,
+     "end": 147.299,
+     "key": false
+    },
+    {
+     "text": "lever.",
+     "start": 147.299,
+     "end": 147.599,
+     "key": false
+    },
+    {
+     "text": "Hold",
+     "start": 148.219,
+     "end": 148.499,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 148.499,
+     "end": 148.659,
+     "key": false
+    },
+    {
+     "text": "brake,",
+     "start": 148.659,
+     "end": 148.939,
+     "key": false
+    },
+    {
+     "text": "push",
+     "start": 149.319,
+     "end": 149.479,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 149.479,
+     "end": 149.659,
+     "key": false
+    },
+    {
+     "text": "pen",
+     "start": 149.659,
+     "end": 149.879,
+     "key": false
+    },
+    {
+     "text": "in,",
+     "start": 149.879,
+     "end": 150.159,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 150.519,
+     "end": 150.639,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 150.639,
+     "end": 150.759,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 150.759,
+     "end": 151.059,
+     "key": false
+    },
+    {
+     "text": "rolls",
+     "start": 151.059,
+     "end": 151.419,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 151.419,
+     "end": 151.699,
+     "key": false
+    },
+    {
+     "text": "neutral,",
+     "start": 151.699,
+     "end": 152.079,
+     "key": false
+    },
+    {
+     "text": "no",
+     "start": 152.439,
+     "end": 152.619,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 152.619,
+     "end": 152.899,
+     "key": false
+    },
+    {
+     "text": "needed.",
+     "start": 152.899,
+     "end": 153.259,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L027",
+   "shot": "push_suv",
+   "caption": "Rolling a car on a flat floor takes about the force of lifting a twenty kilo bag. You roll two SUVs nose first against the front doors.",
+   "say": "Rolling a car on a flat floor takes about the force of lifting a twenty kilo bag. You roll two SUVs nose first against the front doors.",
+   "start": 153.679,
+   "end": 163.119,
+   "words": [
+    {
+     "text": "Rolling",
+     "start": 153.679,
+     "end": 154.059,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 154.059,
+     "end": 154.279,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 154.279,
+     "end": 154.559,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 154.559,
+     "end": 154.779,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 154.779,
+     "end": 154.879,
+     "key": false
+    },
+    {
+     "text": "flat",
+     "start": 154.879,
+     "end": 155.119,
+     "key": false
+    },
+    {
+     "text": "floor",
+     "start": 155.119,
+     "end": 155.559,
+     "key": false
+    },
+    {
+     "text": "takes",
+     "start": 155.559,
+     "end": 156.079,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 156.079,
+     "end": 156.359,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 156.359,
+     "end": 156.499,
+     "key": false
+    },
+    {
+     "text": "force",
+     "start": 156.499,
+     "end": 156.799,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 156.799,
+     "end": 157.019,
+     "key": false
+    },
+    {
+     "text": "lifting",
+     "start": 157.019,
+     "end": 157.359,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 157.359,
+     "end": 157.579,
+     "key": false
+    },
+    {
+     "text": "twenty",
+     "start": 157.579,
+     "end": 157.919,
+     "key": false
+    },
+    {
+     "text": "kilo",
+     "start": 157.919,
+     "end": 158.399,
+     "key": false
+    },
+    {
+     "text": "bag.",
+     "start": 158.399,
+     "end": 158.779,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 159.519,
+     "end": 159.599,
+     "key": false
+    },
+    {
+     "text": "roll",
+     "start": 159.559,
+     "end": 159.819,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 159.819,
+     "end": 160.159,
+     "key": false
+    },
+    {
+     "text": "SUVs",
+     "start": 160.159,
+     "end": 160.899,
+     "key": false
+    },
+    {
+     "text": "nose",
+     "start": 160.899,
+     "end": 161.199,
+     "key": false
+    },
+    {
+     "text": "first",
+     "start": 161.199,
+     "end": 161.699,
+     "key": false
+    },
+    {
+     "text": "against",
+     "start": 161.699,
+     "end": 162.059,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 162.059,
+     "end": 162.319,
+     "key": false
+    },
+    {
+     "text": "front",
+     "start": 162.319,
+     "end": 162.519,
+     "key": false
+    },
+    {
+     "text": "doors.",
+     "start": 162.519,
+     "end": 162.879,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L028",
+   "shot": "suv_sleep",
+   "caption": "You switch off the lights and sleep in a display SUV, doors locked, hat over your face.",
+   "say": "You switch off the lights and sleep in a display SUV, doors locked, hat over your face.",
+   "start": 163.399,
+   "end": 169.202,
+   "words": [
+    {
+     "text": "You",
+     "start": 163.399,
+     "end": 163.519,
+     "key": false
+    },
+    {
+     "text": "switch",
+     "start": 163.519,
+     "end": 163.719,
+     "key": false
+    },
+    {
+     "text": "off",
+     "start": 163.719,
+     "end": 163.919,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 163.919,
+     "end": 164.099,
+     "key": false
+    },
+    {
+     "text": "lights",
+     "start": 164.099,
+     "end": 164.419,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 164.419,
+     "end": 164.759,
+     "key": false
+    },
+    {
+     "text": "sleep",
+     "start": 164.759,
+     "end": 165.059,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 165.059,
+     "end": 165.239,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 165.239,
+     "end": 165.339,
+     "key": false
+    },
+    {
+     "text": "display",
+     "start": 165.339,
+     "end": 165.659,
+     "key": false
+    },
+    {
+     "text": "SUV,",
+     "start": 165.659,
+     "end": 166.299,
+     "key": false
+    },
+    {
+     "text": "doors",
+     "start": 166.999,
+     "end": 167.139,
+     "key": false
+    },
+    {
+     "text": "locked,",
+     "start": 167.139,
+     "end": 167.619,
+     "key": false
+    },
+    {
+     "text": "hat",
+     "start": 168.099,
+     "end": 168.179,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 168.159,
+     "end": 168.479,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 168.479,
+     "end": 168.699,
+     "key": false
+    },
+    {
+     "text": "face.",
+     "start": 168.699,
+     "end": 168.999,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L029",
+   "shot": "dawn_glass",
+   "caption": "In the morning, there are thirty of them at the glass. They didn't leave.",
+   "day": "DAY 2",
+   "say": "In the morning, there are thirty of them at the glass. They didn't leave.",
+   "start": 171.202,
+   "end": 175.102,
+   "words": [
+    {
+     "text": "In",
+     "start": 171.202,
+     "end": 171.342,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 171.342,
+     "end": 171.442,
+     "key": false
+    },
+    {
+     "text": "morning,",
+     "start": 171.442,
+     "end": 171.782,
+     "key": false
+    },
+    {
+     "text": "there",
+     "start": 172.062,
+     "end": 172.162,
+     "key": false
+    },
+    {
+     "text": "are",
+     "start": 172.162,
+     "end": 172.342,
+     "key": false
+    },
+    {
+     "text": "thirty",
+     "start": 172.342,
+     "end": 172.722,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 172.722,
+     "end": 172.902,
+     "key": false
+    },
+    {
+     "text": "them",
+     "start": 172.902,
+     "end": 173.022,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 173.022,
+     "end": 173.142,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 173.142,
+     "end": 173.262,
+     "key": false
+    },
+    {
+     "text": "glass.",
+     "start": 173.262,
+     "end": 173.562,
+     "key": false
+    },
+    {
+     "text": "They",
+     "start": 174.102,
+     "end": 174.242,
+     "key": false
+    },
+    {
+     "text": "didn't",
+     "start": 174.242,
+     "end": 174.562,
+     "key": false
+    },
+    {
+     "text": "leave.",
+     "start": 174.562,
+     "end": 174.862,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L030",
+   "shot": "card_supplies",
+   "caption": "You take stock. A water cooler jug, half full. A vending machine. Free cookies. A first aid kit from the parts shelf.",
+   "say": "You take stock. A water cooler jug, half full. A vending machine. Free cookies. A first aid kit from the parts shelf.",
+   "start": 175.382,
+   "end": 183.592,
+   "words": [
+    {
+     "text": "You",
+     "start": 175.382,
+     "end": 175.542,
+     "key": false
+    },
+    {
+     "text": "take",
+     "start": 175.542,
+     "end": 175.762,
+     "key": false
+    },
+    {
+     "text": "stock.",
+     "start": 175.762,
+     "end": 176.162,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 176.682,
+     "end": 176.802,
+     "key": false
+    },
+    {
+     "text": "water",
+     "start": 176.802,
+     "end": 177.062,
+     "key": false
+    },
+    {
+     "text": "cooler",
+     "start": 177.062,
+     "end": 177.382,
+     "key": false
+    },
+    {
+     "text": "jug,",
+     "start": 177.382,
+     "end": 177.842,
+     "key": false
+    },
+    {
+     "text": "half",
+     "start": 177.942,
+     "end": 178.102,
+     "key": false
+    },
+    {
+     "text": "full.",
+     "start": 178.102,
+     "end": 178.482,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 178.982,
+     "end": 179.062,
+     "key": false
+    },
+    {
+     "text": "vending",
+     "start": 179.042,
+     "end": 179.322,
+     "key": false
+    },
+    {
+     "text": "machine.",
+     "start": 179.322,
+     "end": 179.862,
+     "key": false
+    },
+    {
+     "text": "Free",
+     "start": 180.302,
+     "end": 180.462,
+     "key": false
+    },
+    {
+     "text": "cookies.",
+     "start": 180.462,
+     "end": 180.902,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 181.482,
+     "end": 181.622,
+     "key": false
+    },
+    {
+     "text": "first",
+     "start": 181.622,
+     "end": 181.862,
+     "key": false
+    },
+    {
+     "text": "aid",
+     "start": 181.862,
+     "end": 182.142,
+     "key": false
+    },
+    {
+     "text": "kit",
+     "start": 182.142,
+     "end": 182.462,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 182.462,
+     "end": 182.682,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 182.682,
+     "end": 182.842,
+     "key": false
+    },
+    {
+     "text": "parts",
+     "start": 182.842,
+     "end": 183.062,
+     "key": false
+    },
+    {
+     "text": "shelf.",
+     "start": 183.062,
+     "end": 183.402,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L031",
+   "shot": "card_water",
+   "caption": "The jug holds about nine liters. You need two and a half a day. That's under four days.",
+   "say": "The jug holds about nine liters. You need two and a half a day. That's under four days.",
+   "start": 183.872,
+   "end": 189.462,
+   "words": [
+    {
+     "text": "The",
+     "start": 183.872,
+     "end": 184.012,
+     "key": false
+    },
+    {
+     "text": "jug",
+     "start": 184.012,
+     "end": 184.312,
+     "key": false
+    },
+    {
+     "text": "holds",
+     "start": 184.312,
+     "end": 184.732,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 184.732,
+     "end": 185.052,
+     "key": false
+    },
+    {
+     "text": "nine",
+     "start": 185.052,
+     "end": 185.432,
+     "key": false
+    },
+    {
+     "text": "liters.",
+     "start": 185.432,
+     "end": 185.992,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 186.392,
+     "end": 186.472,
+     "key": false
+    },
+    {
+     "text": "need",
+     "start": 186.452,
+     "end": 186.652,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 186.652,
+     "end": 186.932,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 186.932,
+     "end": 187.072,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 187.072,
+     "end": 187.152,
+     "key": false
+    },
+    {
+     "text": "half",
+     "start": 187.132,
+     "end": 187.352,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 187.352,
+     "end": 187.492,
+     "key": false
+    },
+    {
+     "text": "day.",
+     "start": 187.492,
+     "end": 187.732,
+     "key": false
+    },
+    {
+     "text": "That's",
+     "start": 188.132,
+     "end": 188.392,
+     "key": false
+    },
+    {
+     "text": "under",
+     "start": 188.392,
+     "end": 188.552,
+     "key": false
+    },
+    {
+     "text": "four",
+     "start": 188.552,
+     "end": 188.892,
+     "key": false
+    },
+    {
+     "text": "days.",
+     "start": 188.892,
+     "end": 189.192,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L032",
+   "shot": "vending",
+   "caption": "One hit of a tire iron opens the vending machine. About four thousand calories of candy bars and chips.",
+   "say": "One hit of a tire iron opens the vending machine. About four thousand calories of candy bars and chips.",
+   "start": 189.742,
+   "end": 197.012,
+   "words": [
+    {
+     "text": "One",
+     "start": 189.742,
+     "end": 190.042,
+     "key": false
+    },
+    {
+     "text": "hit",
+     "start": 190.042,
+     "end": 190.322,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 190.322,
+     "end": 190.522,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 190.522,
+     "end": 190.602,
+     "key": false
+    },
+    {
+     "text": "tire",
+     "start": 190.602,
+     "end": 190.922,
+     "key": false
+    },
+    {
+     "text": "iron",
+     "start": 190.922,
+     "end": 191.382,
+     "key": false
+    },
+    {
+     "text": "opens",
+     "start": 191.382,
+     "end": 192.022,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 192.022,
+     "end": 192.262,
+     "key": false
+    },
+    {
+     "text": "vending",
+     "start": 192.262,
+     "end": 192.582,
+     "key": false
+    },
+    {
+     "text": "machine.",
+     "start": 192.582,
+     "end": 193.102,
+     "key": false
+    },
+    {
+     "text": "About",
+     "start": 193.682,
+     "end": 193.882,
+     "key": false
+    },
+    {
+     "text": "four",
+     "start": 193.882,
+     "end": 194.202,
+     "key": false
+    },
+    {
+     "text": "thousand",
+     "start": 194.202,
+     "end": 194.582,
+     "key": false
+    },
+    {
+     "text": "calories",
+     "start": 194.582,
+     "end": 195.182,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 195.182,
+     "end": 195.462,
+     "key": false
+    },
+    {
+     "text": "candy",
+     "start": 195.462,
+     "end": 195.862,
+     "key": false
+    },
+    {
+     "text": "bars",
+     "start": 195.862,
+     "end": 196.222,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 196.222,
+     "end": 196.482,
+     "key": false
+    },
+    {
+     "text": "chips.",
+     "start": 196.482,
+     "end": 196.782,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L033",
+   "shot": "ron_follow",
+   "caption": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof.",
+   "say": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof.",
+   "start": 197.292,
+   "end": 206.582,
+   "words": [
+    {
+     "text": "Ron",
+     "start": 197.292,
+     "end": 197.572,
+     "key": false
+    },
+    {
+     "text": "follows",
+     "start": 197.572,
+     "end": 198.052,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 198.052,
+     "end": 198.292,
+     "key": false
+    },
+    {
+     "text": "along",
+     "start": 198.292,
+     "end": 198.512,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 198.512,
+     "end": 198.772,
+     "key": false
+    },
+    {
+     "text": "office",
+     "start": 198.772,
+     "end": 199.072,
+     "key": false
+    },
+    {
+     "text": "window",
+     "start": 199.072,
+     "end": 199.472,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 199.472,
+     "end": 199.852,
+     "key": false
+    },
+    {
+     "text": "time",
+     "start": 199.852,
+     "end": 200.192,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 200.192,
+     "end": 200.412,
+     "key": false
+    },
+    {
+     "text": "pass.",
+     "start": 200.412,
+     "end": 200.712,
+     "key": false
+    },
+    {
+     "text": "And",
+     "start": 201.472,
+     "end": 201.552,
+     "key": false
+    },
+    {
+     "text": "without",
+     "start": 201.552,
+     "end": 201.772,
+     "key": false
+    },
+    {
+     "text": "those",
+     "start": 201.772,
+     "end": 202.092,
+     "key": false
+    },
+    {
+     "text": "keys,",
+     "start": 202.092,
+     "end": 202.452,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 202.912,
+     "end": 203.092,
+     "key": false
+    },
+    {
+     "text": "can't",
+     "start": 203.092,
+     "end": 203.412,
+     "key": false
+    },
+    {
+     "text": "open",
+     "start": 203.412,
+     "end": 203.672,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 203.672,
+     "end": 203.852,
+     "key": false
+    },
+    {
+     "text": "door,",
+     "start": 203.852,
+     "end": 204.152,
+     "key": false
+    },
+    {
+     "text": "start",
+     "start": 204.472,
+     "end": 204.812,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 204.812,
+     "end": 204.992,
+     "key": false
+    },
+    {
+     "text": "car,",
+     "start": 204.992,
+     "end": 205.332,
+     "key": false
+    },
+    {
+     "text": "or",
+     "start": 205.632,
+     "end": 205.772,
+     "key": false
+    },
+    {
+     "text": "reach",
+     "start": 205.772,
+     "end": 205.972,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 205.972,
+     "end": 206.232,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 206.232,
+     "end": 206.412,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L034",
+   "shot": "hinges",
+   "caption": "That's when you notice the hinges on the office door. They're on your side.",
+   "say": "That's when you notice the hinges on the office door. They're on your side.",
+   "start": 206.862,
+   "end": 211.112,
+   "words": [
+    {
+     "text": "That's",
+     "start": 206.862,
+     "end": 207.182,
+     "key": false
+    },
+    {
+     "text": "when",
+     "start": 207.182,
+     "end": 207.282,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 207.282,
+     "end": 207.382,
+     "key": false
+    },
+    {
+     "text": "notice",
+     "start": 207.382,
+     "end": 207.702,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 207.702,
+     "end": 207.942,
+     "key": false
+    },
+    {
+     "text": "hinges",
+     "start": 207.942,
+     "end": 208.242,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 208.242,
+     "end": 208.522,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 208.522,
+     "end": 208.642,
+     "key": false
+    },
+    {
+     "text": "office",
+     "start": 208.642,
+     "end": 208.962,
+     "key": false
+    },
+    {
+     "text": "door.",
+     "start": 208.962,
+     "end": 209.362,
+     "key": false
+    },
+    {
+     "text": "They're",
+     "start": 209.902,
+     "end": 210.142,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 210.142,
+     "end": 210.282,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 210.282,
+     "end": 210.482,
+     "key": false
+    },
+    {
+     "text": "side.",
+     "start": 210.482,
+     "end": 210.862,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L035",
+   "shot": "card_hinge",
+   "caption": "If the hinges are on your side, the lock doesn't matter. Tap the three pins up, and the door lifts right out.",
+   "say": "If the hinges are on your side, the lock doesn't matter. Tap the three pins up, and the door lifts right out.",
+   "start": 211.392,
+   "end": 218.352,
+   "words": [
+    {
+     "text": "If",
+     "start": 211.392,
+     "end": 211.552,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 211.552,
+     "end": 211.692,
+     "key": false
+    },
+    {
+     "text": "hinges",
+     "start": 211.692,
+     "end": 212.012,
+     "key": false
+    },
+    {
+     "text": "are",
+     "start": 212.012,
+     "end": 212.332,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 212.332,
+     "end": 212.492,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 212.492,
+     "end": 212.672,
+     "key": false
+    },
+    {
+     "text": "side,",
+     "start": 212.672,
+     "end": 213.052,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 213.392,
+     "end": 213.472,
+     "key": false
+    },
+    {
+     "text": "lock",
+     "start": 213.472,
+     "end": 213.672,
+     "key": false
+    },
+    {
+     "text": "doesn't",
+     "start": 213.672,
+     "end": 214.132,
+     "key": false
+    },
+    {
+     "text": "matter.",
+     "start": 214.132,
+     "end": 214.512,
+     "key": false
+    },
+    {
+     "text": "Tap",
+     "start": 215.292,
+     "end": 215.372,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 215.332,
+     "end": 215.552,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 215.552,
+     "end": 215.792,
+     "key": false
+    },
+    {
+     "text": "pins",
+     "start": 215.792,
+     "end": 216.152,
+     "key": false
+    },
+    {
+     "text": "up,",
+     "start": 216.152,
+     "end": 216.472,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 216.832,
+     "end": 216.912,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 216.912,
+     "end": 217.032,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 217.032,
+     "end": 217.252,
+     "key": false
+    },
+    {
+     "text": "lifts",
+     "start": 217.252,
+     "end": 217.612,
+     "key": false
+    },
+    {
+     "text": "right",
+     "start": 217.612,
+     "end": 217.912,
+     "key": false
+    },
+    {
+     "text": "out.",
+     "start": 217.912,
+     "end": 218.212,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L036",
+   "shot": "bay_tools",
+   "caption": "You get a screwdriver and a hammer from the service bay. But Ron is right behind that door.",
+   "say": "You get a screwdriver and a hammer from the service bay. But Ron is right behind that door.",
+   "start": 218.632,
+   "end": 224.392,
+   "words": [
+    {
+     "text": "You",
+     "start": 218.632,
+     "end": 218.752,
+     "key": false
+    },
+    {
+     "text": "get",
+     "start": 218.752,
+     "end": 218.892,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 218.892,
+     "end": 219.012,
+     "key": false
+    },
+    {
+     "text": "screwdriver",
+     "start": 219.012,
+     "end": 219.632,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 219.632,
+     "end": 220.132,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 220.132,
+     "end": 220.272,
+     "key": false
+    },
+    {
+     "text": "hammer",
+     "start": 220.272,
+     "end": 220.492,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 220.492,
+     "end": 220.772,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 220.772,
+     "end": 220.912,
+     "key": false
+    },
+    {
+     "text": "service",
+     "start": 220.912,
+     "end": 221.252,
+     "key": false
+    },
+    {
+     "text": "bay.",
+     "start": 221.252,
+     "end": 221.592,
+     "key": false
+    },
+    {
+     "text": "But",
+     "start": 222.152,
+     "end": 222.272,
+     "key": false
+    },
+    {
+     "text": "Ron",
+     "start": 222.272,
+     "end": 222.552,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 222.552,
+     "end": 222.932,
+     "key": false
+    },
+    {
+     "text": "right",
+     "start": 222.932,
+     "end": 223.252,
+     "key": false
+    },
+    {
+     "text": "behind",
+     "start": 223.252,
+     "end": 223.692,
+     "key": false
+    },
+    {
+     "text": "that",
+     "start": 223.692,
+     "end": 223.972,
+     "key": false
+    },
+    {
+     "text": "door.",
+     "start": 223.972,
+     "end": 224.232,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L037",
+   "shot": "desk_phone",
+   "caption": "You pick up the phone on the sales desk and dial the office. Extension one.",
+   "say": "You pick up the phone on the sales desk and dial the office. Extension one.",
+   "start": 224.672,
+   "end": 229.772,
+   "words": [
+    {
+     "text": "You",
+     "start": 224.672,
+     "end": 224.792,
+     "key": false
+    },
+    {
+     "text": "pick",
+     "start": 224.792,
+     "end": 224.952,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 224.952,
+     "end": 225.092,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 225.092,
+     "end": 225.252,
+     "key": false
+    },
+    {
+     "text": "phone",
+     "start": 225.252,
+     "end": 225.512,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 225.512,
+     "end": 225.712,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 225.712,
+     "end": 225.852,
+     "key": false
+    },
+    {
+     "text": "sales",
+     "start": 225.852,
+     "end": 226.132,
+     "key": false
+    },
+    {
+     "text": "desk",
+     "start": 226.132,
+     "end": 226.592,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 226.592,
+     "end": 227.032,
+     "key": false
+    },
+    {
+     "text": "dial",
+     "start": 227.032,
+     "end": 227.332,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 227.332,
+     "end": 227.612,
+     "key": false
+    },
+    {
+     "text": "office.",
+     "start": 227.612,
+     "end": 228.072,
+     "key": false
+    },
+    {
+     "text": "Extension",
+     "start": 228.632,
+     "end": 229.012,
+     "key": false
+    },
+    {
+     "text": "one.",
+     "start": 229.012,
+     "end": 229.572,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L038",
+   "shot": "office_ring",
+   "caption": "On the far side of the office, Ron's desk phone rings. Ron shuffles over to it.",
+   "say": "On the far side of the office, Ron's desk phone rings. Ron shuffles over to it.",
+   "start": 230.052,
+   "end": 235.502,
+   "words": [
+    {
+     "text": "On",
+     "start": 230.052,
+     "end": 230.192,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 230.192,
+     "end": 230.312,
+     "key": false
+    },
+    {
+     "text": "far",
+     "start": 230.312,
+     "end": 230.552,
+     "key": false
+    },
+    {
+     "text": "side",
+     "start": 230.552,
+     "end": 230.792,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 230.792,
+     "end": 230.952,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 230.952,
+     "end": 231.052,
+     "key": false
+    },
+    {
+     "text": "office,",
+     "start": 231.052,
+     "end": 231.412,
+     "key": false
+    },
+    {
+     "text": "Ron's",
+     "start": 231.932,
+     "end": 232.192,
+     "key": false
+    },
+    {
+     "text": "desk",
+     "start": 232.192,
+     "end": 232.432,
+     "key": false
+    },
+    {
+     "text": "phone",
+     "start": 232.432,
+     "end": 232.772,
+     "key": false
+    },
+    {
+     "text": "rings.",
+     "start": 232.772,
+     "end": 233.192,
+     "key": false
+    },
+    {
+     "text": "Ron",
+     "start": 233.832,
+     "end": 234.172,
+     "key": false
+    },
+    {
+     "text": "shuffles",
+     "start": 234.172,
+     "end": 234.772,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 234.772,
+     "end": 235.032,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 235.032,
+     "end": 235.272,
+     "key": false
+    },
+    {
+     "text": "it.",
+     "start": 235.272,
+     "end": 235.412,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L039",
+   "shot": "pins_out",
+   "caption": "One pin. Two pins. Three.",
+   "say": "One pin. Two pins. Three.",
+   "start": 235.782,
+   "end": 238.002,
+   "words": [
+    {
+     "text": "One",
+     "start": 235.782,
+     "end": 236.082,
+     "key": false
+    },
+    {
+     "text": "pin.",
+     "start": 236.082,
+     "end": 236.322,
+     "key": false
+    },
+    {
+     "text": "Two",
+     "start": 236.682,
+     "end": 236.822,
+     "key": false
+    },
+    {
+     "text": "pins.",
+     "start": 236.822,
+     "end": 237.242,
+     "key": false
+    },
+    {
+     "text": "Three.",
+     "start": 237.542,
+     "end": 237.802,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L040",
+   "shot": "door_off",
+   "caption": "You lift the door away, step inside, and sweep every key off the hooks into a parts bag. Forty car keys, and every key to the building.",
+   "say": "You lift the door away, step inside, and sweep every key off the hooks into a parts bag. Forty car keys, and every key to the building.",
+   "start": 238.282,
+   "end": 247.442,
+   "words": [
+    {
+     "text": "You",
+     "start": 238.282,
+     "end": 238.422,
+     "key": false
+    },
+    {
+     "text": "lift",
+     "start": 238.422,
+     "end": 238.622,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 238.622,
+     "end": 238.802,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 238.802,
+     "end": 239.022,
+     "key": false
+    },
+    {
+     "text": "away,",
+     "start": 239.022,
+     "end": 239.462,
+     "key": false
+    },
+    {
+     "text": "step",
+     "start": 239.842,
+     "end": 240.022,
+     "key": false
+    },
+    {
+     "text": "inside,",
+     "start": 240.022,
+     "end": 240.582,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 241.082,
+     "end": 241.162,
+     "key": false
+    },
+    {
+     "text": "sweep",
+     "start": 241.142,
+     "end": 241.402,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 241.402,
+     "end": 241.782,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 241.782,
+     "end": 242.022,
+     "key": false
+    },
+    {
+     "text": "off",
+     "start": 242.022,
+     "end": 242.222,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 242.222,
+     "end": 242.422,
+     "key": false
+    },
+    {
+     "text": "hooks",
+     "start": 242.422,
+     "end": 242.622,
+     "key": false
+    },
+    {
+     "text": "into",
+     "start": 242.622,
+     "end": 242.902,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 242.902,
+     "end": 243.102,
+     "key": false
+    },
+    {
+     "text": "parts",
+     "start": 243.102,
+     "end": 243.402,
+     "key": false
+    },
+    {
+     "text": "bag.",
+     "start": 243.402,
+     "end": 243.842,
+     "key": false
+    },
+    {
+     "text": "Forty",
+     "start": 244.682,
+     "end": 244.882,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 244.882,
+     "end": 245.222,
+     "key": false
+    },
+    {
+     "text": "keys,",
+     "start": 245.222,
+     "end": 245.602,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 246.062,
+     "end": 246.202,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 246.202,
+     "end": 246.462,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 246.462,
+     "end": 246.702,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 246.702,
+     "end": 246.882,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 246.882,
+     "end": 246.982,
+     "key": false
+    },
+    {
+     "text": "building.",
+     "start": 246.982,
+     "end": 247.182,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L041",
+   "shot": "ron_turns",
+   "caption": "The ringing stops. Ron turns around.",
+   "say": "The ringing stops. Ron turns around.",
+   "start": 247.722,
+   "end": 250.452,
+   "words": [
+    {
+     "text": "The",
+     "start": 247.722,
+     "end": 247.862,
+     "key": false
+    },
+    {
+     "text": "ringing",
+     "start": 247.862,
+     "end": 248.102,
+     "key": false
+    },
+    {
+     "text": "stops.",
+     "start": 248.102,
+     "end": 248.622,
+     "key": false
+    },
+    {
+     "text": "Ron",
+     "start": 249.182,
+     "end": 249.362,
+     "key": false
+    },
+    {
+     "text": "turns",
+     "start": 249.362,
+     "end": 249.822,
+     "key": false
+    },
+    {
+     "text": "around.",
+     "start": 249.822,
+     "end": 250.242,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L042",
+   "shot": "run_bay",
+   "caption": "You run for the service bay, with him right behind you.",
+   "say": "You run for the service bay, with him right behind you.",
+   "start": 250.732,
+   "end": 254.052,
+   "words": [
+    {
+     "text": "You",
+     "start": 250.732,
+     "end": 250.892,
+     "key": false
+    },
+    {
+     "text": "run",
+     "start": 250.892,
+     "end": 251.152,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 251.152,
+     "end": 251.392,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 251.392,
+     "end": 251.532,
+     "key": false
+    },
+    {
+     "text": "service",
+     "start": 251.532,
+     "end": 251.852,
+     "key": false
+    },
+    {
+     "text": "bay,",
+     "start": 251.852,
+     "end": 252.212,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 252.532,
+     "end": 252.732,
+     "key": false
+    },
+    {
+     "text": "him",
+     "start": 252.732,
+     "end": 252.952,
+     "key": false
+    },
+    {
+     "text": "right",
+     "start": 252.952,
+     "end": 253.272,
+     "key": false
+    },
+    {
+     "text": "behind",
+     "start": 253.272,
+     "end": 253.692,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 253.692,
+     "end": 253.972,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L043",
+   "shot": "bay_lock",
+   "caption": "The fourth key fits. You lock the steel bay door between you.",
+   "say": "The fourth key fits. You lock the steel bay door between you.",
+   "start": 254.332,
+   "end": 258.302,
+   "words": [
+    {
+     "text": "The",
+     "start": 254.332,
+     "end": 254.492,
+     "key": false
+    },
+    {
+     "text": "fourth",
+     "start": 254.492,
+     "end": 254.812,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 254.812,
+     "end": 255.172,
+     "key": false
+    },
+    {
+     "text": "fits.",
+     "start": 255.172,
+     "end": 255.592,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 256.132,
+     "end": 256.232,
+     "key": false
+    },
+    {
+     "text": "lock",
+     "start": 256.232,
+     "end": 256.412,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 256.412,
+     "end": 256.632,
+     "key": false
+    },
+    {
+     "text": "steel",
+     "start": 256.632,
+     "end": 256.932,
+     "key": false
+    },
+    {
+     "text": "bay",
+     "start": 256.932,
+     "end": 257.252,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 257.252,
+     "end": 257.532,
+     "key": false
+    },
+    {
+     "text": "between",
+     "start": 257.532,
+     "end": 257.952,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 257.952,
+     "end": 258.232,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L044",
+   "shot": "ron_loose",
+   "caption": "Now Ron walks the dark showroom. And your water jug is out there with him.",
+   "say": "Now Ron walks the dark showroom. And your water jug is out there with him.",
+   "start": 258.582,
+   "end": 263.248,
+   "words": [
+    {
+     "text": "Now",
+     "start": 258.582,
+     "end": 258.862,
+     "key": false
+    },
+    {
+     "text": "Ron",
+     "start": 258.862,
+     "end": 259.182,
+     "key": false
+    },
+    {
+     "text": "walks",
+     "start": 259.182,
+     "end": 259.562,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 259.562,
+     "end": 259.822,
+     "key": false
+    },
+    {
+     "text": "dark",
+     "start": 259.822,
+     "end": 260.062,
+     "key": false
+    },
+    {
+     "text": "showroom.",
+     "start": 260.062,
+     "end": 260.702,
+     "key": false
+    },
+    {
+     "text": "And",
+     "start": 261.062,
+     "end": 261.142,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 261.142,
+     "end": 261.302,
+     "key": false
+    },
+    {
+     "text": "water",
+     "start": 261.302,
+     "end": 261.622,
+     "key": false
+    },
+    {
+     "text": "jug",
+     "start": 261.622,
+     "end": 261.942,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 261.942,
+     "end": 262.162,
+     "key": false
+    },
+    {
+     "text": "out",
+     "start": 262.162,
+     "end": 262.422,
+     "key": false
+    },
+    {
+     "text": "there",
+     "start": 262.422,
+     "end": 262.722,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 262.722,
+     "end": 262.942,
+     "key": false
+    },
+    {
+     "text": "him.",
+     "start": 262.942,
+     "end": 263.122,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L045",
+   "shot": "bay_inside",
+   "caption": "The bay is all yours. It has a hose, a customer's pickup on the lift, and a ladder to the roof hatch.",
+   "say": "The bay is all yours. It has a hose, a customer's pickup on the lift, and a ladder to the roof hatch.",
+   "start": 263.528,
+   "end": 270.059,
+   "words": [
+    {
+     "text": "The",
+     "start": 263.528,
+     "end": 263.648,
+     "key": false
+    },
+    {
+     "text": "bay",
+     "start": 263.648,
+     "end": 263.888,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 263.888,
+     "end": 264.108,
+     "key": false
+    },
+    {
+     "text": "all",
+     "start": 264.108,
+     "end": 264.308,
+     "key": false
+    },
+    {
+     "text": "yours.",
+     "start": 264.308,
+     "end": 264.748,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 265.348,
+     "end": 265.428,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 265.368,
+     "end": 265.528,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 265.528,
+     "end": 265.728,
+     "key": false
+    },
+    {
+     "text": "hose,",
+     "start": 265.728,
+     "end": 266.148,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 266.508,
+     "end": 266.608,
+     "key": false
+    },
+    {
+     "text": "customer's",
+     "start": 266.608,
+     "end": 267.188,
+     "key": false
+    },
+    {
+     "text": "pickup",
+     "start": 267.188,
+     "end": 267.448,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 267.448,
+     "end": 267.708,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 267.708,
+     "end": 267.868,
+     "key": false
+    },
+    {
+     "text": "lift,",
+     "start": 267.868,
+     "end": 268.148,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 268.448,
+     "end": 268.528,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 268.528,
+     "end": 268.668,
+     "key": false
+    },
+    {
+     "text": "ladder",
+     "start": 268.668,
+     "end": 268.928,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 268.928,
+     "end": 269.168,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 269.168,
+     "end": 269.308,
+     "key": false
+    },
+    {
+     "text": "roof",
+     "start": 269.308,
+     "end": 269.548,
+     "key": false
+    },
+    {
+     "text": "hatch.",
+     "start": 269.548,
+     "end": 269.848,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L046",
+   "shot": "card_taps",
+   "caption": "You fill every jug you can find. When the power goes, water towers keep the taps running for a day or two. Then they run dry.",
+   "say": "You fill every jug you can find. When the power goes, water towers keep the taps running for a day or two. Then they run dry.",
+   "start": 270.339,
+   "end": 278.859,
+   "words": [
+    {
+     "text": "You",
+     "start": 270.339,
+     "end": 270.479,
+     "key": false
+    },
+    {
+     "text": "fill",
+     "start": 270.479,
+     "end": 270.719,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 270.719,
+     "end": 271.099,
+     "key": false
+    },
+    {
+     "text": "jug",
+     "start": 271.099,
+     "end": 271.439,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 271.439,
+     "end": 271.679,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 271.679,
+     "end": 271.879,
+     "key": false
+    },
+    {
+     "text": "find.",
+     "start": 271.879,
+     "end": 272.259,
+     "key": false
+    },
+    {
+     "text": "When",
+     "start": 272.779,
+     "end": 272.899,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 272.899,
+     "end": 273.039,
+     "key": false
+    },
+    {
+     "text": "power",
+     "start": 273.039,
+     "end": 273.299,
+     "key": false
+    },
+    {
+     "text": "goes,",
+     "start": 273.299,
+     "end": 273.819,
+     "key": false
+    },
+    {
+     "text": "water",
+     "start": 274.259,
+     "end": 274.399,
+     "key": false
+    },
+    {
+     "text": "towers",
+     "start": 274.399,
+     "end": 274.879,
+     "key": false
+    },
+    {
+     "text": "keep",
+     "start": 274.879,
+     "end": 275.119,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 275.119,
+     "end": 275.279,
+     "key": false
+    },
+    {
+     "text": "taps",
+     "start": 275.279,
+     "end": 275.599,
+     "key": false
+    },
+    {
+     "text": "running",
+     "start": 275.599,
+     "end": 275.979,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 275.979,
+     "end": 276.279,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 276.279,
+     "end": 276.379,
+     "key": false
+    },
+    {
+     "text": "day",
+     "start": 276.379,
+     "end": 276.499,
+     "key": false
+    },
+    {
+     "text": "or",
+     "start": 276.499,
+     "end": 276.679,
+     "key": false
+    },
+    {
+     "text": "two.",
+     "start": 276.679,
+     "end": 277.019,
+     "key": false
+    },
+    {
+     "text": "Then",
+     "start": 277.499,
+     "end": 277.659,
+     "key": false
+    },
+    {
+     "text": "they",
+     "start": 277.659,
+     "end": 277.919,
+     "key": false
+    },
+    {
+     "text": "run",
+     "start": 277.919,
+     "end": 278.159,
+     "key": false
+    },
+    {
+     "text": "dry.",
+     "start": 278.159,
+     "end": 278.599,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L047",
+   "shot": "washer_jugs",
+   "caption": "They're old washer fluid jugs. That fluid has methanol in it, which can blind you, so you rinse each one three times.",
+   "say": "They're old washer fluid jugs. That fluid has methanol in it, which can blind you, so you rinse each one three times.",
+   "start": 279.139,
+   "end": 286.879,
+   "words": [
+    {
+     "text": "They're",
+     "start": 279.139,
+     "end": 279.399,
+     "key": false
+    },
+    {
+     "text": "old",
+     "start": 279.399,
+     "end": 279.599,
+     "key": false
+    },
+    {
+     "text": "washer",
+     "start": 279.599,
+     "end": 280.039,
+     "key": false
+    },
+    {
+     "text": "fluid",
+     "start": 280.039,
+     "end": 280.439,
+     "key": false
+    },
+    {
+     "text": "jugs.",
+     "start": 280.439,
+     "end": 281.059,
+     "key": false
+    },
+    {
+     "text": "That",
+     "start": 281.479,
+     "end": 281.679,
+     "key": false
+    },
+    {
+     "text": "fluid",
+     "start": 281.679,
+     "end": 282.079,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 282.079,
+     "end": 282.339,
+     "key": false
+    },
+    {
+     "text": "methanol",
+     "start": 282.339,
+     "end": 282.919,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 282.919,
+     "end": 283.059,
+     "key": false
+    },
+    {
+     "text": "it,",
+     "start": 283.059,
+     "end": 283.399,
+     "key": false
+    },
+    {
+     "text": "which",
+     "start": 283.479,
+     "end": 283.639,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 283.639,
+     "end": 283.839,
+     "key": false
+    },
+    {
+     "text": "blind",
+     "start": 283.839,
+     "end": 284.179,
+     "key": false
+    },
+    {
+     "text": "you,",
+     "start": 284.179,
+     "end": 284.539,
+     "key": false
+    },
+    {
+     "text": "so",
+     "start": 284.799,
+     "end": 284.979,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 284.979,
+     "end": 285.099,
+     "key": false
+    },
+    {
+     "text": "rinse",
+     "start": 285.099,
+     "end": 285.319,
+     "key": false
+    },
+    {
+     "text": "each",
+     "start": 285.319,
+     "end": 285.719,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 285.719,
+     "end": 285.999,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 285.999,
+     "end": 286.259,
+     "key": false
+    },
+    {
+     "text": "times.",
+     "start": 286.259,
+     "end": 286.639,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L048",
+   "shot": "hatch_climb",
+   "caption": "In the afternoon, you find the roof key and climb up through the hatch.",
+   "say": "In the afternoon, you find the roof key and climb up through the hatch.",
+   "start": 287.159,
+   "end": 291.157,
+   "words": [
+    {
+     "text": "In",
+     "start": 287.159,
+     "end": 287.299,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 287.299,
+     "end": 287.419,
+     "key": false
+    },
+    {
+     "text": "afternoon,",
+     "start": 287.419,
+     "end": 287.899,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 288.339,
+     "end": 288.499,
+     "key": false
+    },
+    {
+     "text": "find",
+     "start": 288.499,
+     "end": 288.739,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 288.739,
+     "end": 288.899,
+     "key": false
+    },
+    {
+     "text": "roof",
+     "start": 288.899,
+     "end": 289.099,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 289.099,
+     "end": 289.419,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 289.419,
+     "end": 289.739,
+     "key": false
+    },
+    {
+     "text": "climb",
+     "start": 289.739,
+     "end": 290.019,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 290.019,
+     "end": 290.259,
+     "key": false
+    },
+    {
+     "text": "through",
+     "start": 290.259,
+     "end": 290.519,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 290.519,
+     "end": 290.699,
+     "key": false
+    },
+    {
+     "text": "hatch.",
+     "start": 290.699,
+     "end": 290.899,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L049",
+   "shot": "roof_view",
+   "caption": "From up here, you see smoke over the gas station, an empty highway, and about eighty of them between the cars.",
+   "say": "From up here, you see smoke over the gas station, an empty highway, and about eighty of them between the cars.",
+   "start": 291.437,
+   "end": 298.457,
+   "words": [
+    {
+     "text": "From",
+     "start": 291.437,
+     "end": 291.597,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 291.597,
+     "end": 291.797,
+     "key": false
+    },
+    {
+     "text": "here,",
+     "start": 291.797,
+     "end": 292.197,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 292.417,
+     "end": 292.497,
+     "key": false
+    },
+    {
+     "text": "see",
+     "start": 292.437,
+     "end": 292.637,
+     "key": false
+    },
+    {
+     "text": "smoke",
+     "start": 292.637,
+     "end": 293.037,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 293.037,
+     "end": 293.357,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 293.357,
+     "end": 293.517,
+     "key": false
+    },
+    {
+     "text": "gas",
+     "start": 293.517,
+     "end": 293.797,
+     "key": false
+    },
+    {
+     "text": "station,",
+     "start": 293.797,
+     "end": 294.277,
+     "key": false
+    },
+    {
+     "text": "an",
+     "start": 294.697,
+     "end": 294.837,
+     "key": false
+    },
+    {
+     "text": "empty",
+     "start": 294.837,
+     "end": 295.197,
+     "key": false
+    },
+    {
+     "text": "highway,",
+     "start": 295.197,
+     "end": 295.597,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 296.117,
+     "end": 296.237,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 296.237,
+     "end": 296.457,
+     "key": false
+    },
+    {
+     "text": "eighty",
+     "start": 296.457,
+     "end": 296.817,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 296.817,
+     "end": 297.057,
+     "key": false
+    },
+    {
+     "text": "them",
+     "start": 297.057,
+     "end": 297.277,
+     "key": false
+    },
+    {
+     "text": "between",
+     "start": 297.277,
+     "end": 297.657,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 297.657,
+     "end": 297.877,
+     "key": false
+    },
+    {
+     "text": "cars.",
+     "start": 297.877,
+     "end": 298.197,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L050",
+   "shot": "truck_view",
+   "caption": "The black pickup is parked right below you. Its key is in your bag. But to reach it, you'd have to walk through all of them.",
+   "say": "The black pickup is parked right below you. Its key is in your bag. But to reach it, you'd have to walk through all of them.",
+   "start": 298.737,
+   "end": 306.317,
+   "words": [
+    {
+     "text": "The",
+     "start": 298.737,
+     "end": 298.857,
+     "key": false
+    },
+    {
+     "text": "black",
+     "start": 298.857,
+     "end": 299.137,
+     "key": false
+    },
+    {
+     "text": "pickup",
+     "start": 299.137,
+     "end": 299.557,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 299.557,
+     "end": 299.777,
+     "key": false
+    },
+    {
+     "text": "parked",
+     "start": 299.777,
+     "end": 300.137,
+     "key": false
+    },
+    {
+     "text": "right",
+     "start": 300.137,
+     "end": 300.497,
+     "key": false
+    },
+    {
+     "text": "below",
+     "start": 300.497,
+     "end": 300.857,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 300.857,
+     "end": 301.317,
+     "key": false
+    },
+    {
+     "text": "Its",
+     "start": 301.637,
+     "end": 301.757,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 301.757,
+     "end": 302.057,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 302.057,
+     "end": 302.277,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 302.277,
+     "end": 302.437,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 302.437,
+     "end": 302.617,
+     "key": false
+    },
+    {
+     "text": "bag.",
+     "start": 302.617,
+     "end": 303.037,
+     "key": false
+    },
+    {
+     "text": "But",
+     "start": 303.537,
+     "end": 303.657,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 303.657,
+     "end": 303.777,
+     "key": false
+    },
+    {
+     "text": "reach",
+     "start": 303.777,
+     "end": 303.957,
+     "key": false
+    },
+    {
+     "text": "it,",
+     "start": 303.957,
+     "end": 304.277,
+     "key": false
+    },
+    {
+     "text": "you'd",
+     "start": 304.577,
+     "end": 304.697,
+     "key": false
+    },
+    {
+     "text": "have",
+     "start": 304.697,
+     "end": 304.817,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 304.817,
+     "end": 304.977,
+     "key": false
+    },
+    {
+     "text": "walk",
+     "start": 304.977,
+     "end": 305.197,
+     "key": false
+    },
+    {
+     "text": "through",
+     "start": 305.197,
+     "end": 305.497,
+     "key": false
+    },
+    {
+     "text": "all",
+     "start": 305.497,
+     "end": 305.837,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 305.837,
+     "end": 305.997,
+     "key": false
+    },
+    {
+     "text": "them.",
+     "start": 305.997,
+     "end": 306.197,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L051",
+   "shot": "card_sos",
+   "caption": "You need to be seen from the air. Three of anything means help, and letters for a pilot should be at least three meters tall.",
+   "say": "You need to be seen from the air. Three of anything means help, and letters for a pilot should be at least three meters tall.",
+   "start": 306.597,
+   "end": 313.617,
+   "words": [
+    {
+     "text": "You",
+     "start": 306.597,
+     "end": 306.737,
+     "key": false
+    },
+    {
+     "text": "need",
+     "start": 306.737,
+     "end": 306.917,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 306.917,
+     "end": 307.057,
+     "key": false
+    },
+    {
+     "text": "be",
+     "start": 307.057,
+     "end": 307.197,
+     "key": false
+    },
+    {
+     "text": "seen",
+     "start": 307.197,
+     "end": 307.517,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 307.517,
+     "end": 307.777,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 307.777,
+     "end": 307.917,
+     "key": false
+    },
+    {
+     "text": "air.",
+     "start": 307.917,
+     "end": 308.237,
+     "key": false
+    },
+    {
+     "text": "Three",
+     "start": 308.877,
+     "end": 308.957,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 308.917,
+     "end": 309.037,
+     "key": false
+    },
+    {
+     "text": "anything",
+     "start": 309.037,
+     "end": 309.317,
+     "key": false
+    },
+    {
+     "text": "means",
+     "start": 309.317,
+     "end": 309.697,
+     "key": false
+    },
+    {
+     "text": "help,",
+     "start": 309.697,
+     "end": 310.077,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 310.457,
+     "end": 310.637,
+     "key": false
+    },
+    {
+     "text": "letters",
+     "start": 310.637,
+     "end": 310.917,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 310.917,
+     "end": 311.177,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 311.177,
+     "end": 311.297,
+     "key": false
+    },
+    {
+     "text": "pilot",
+     "start": 311.297,
+     "end": 311.617,
+     "key": false
+    },
+    {
+     "text": "should",
+     "start": 311.617,
+     "end": 311.977,
+     "key": false
+    },
+    {
+     "text": "be",
+     "start": 311.977,
+     "end": 312.117,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 312.117,
+     "end": 312.237,
+     "key": false
+    },
+    {
+     "text": "least",
+     "start": 312.237,
+     "end": 312.377,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 312.377,
+     "end": 312.737,
+     "key": false
+    },
+    {
+     "text": "meters",
+     "start": 312.737,
+     "end": 313.057,
+     "key": false
+    },
+    {
+     "text": "tall.",
+     "start": 313.057,
+     "end": 313.457,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L052",
+   "shot": "sos_lay",
+   "caption": "The bay has a stack of white car covers. It takes two hours, but you lay them out on the black roof in three giant letters. S, O, S.",
+   "say": "The bay has a stack of white car covers. It takes two hours, but you lay them out on the black roof in three giant letters. S, O, S.",
+   "start": 313.897,
+   "end": 322.967,
+   "words": [
+    {
+     "text": "The",
+     "start": 313.897,
+     "end": 314.037,
+     "key": false
+    },
+    {
+     "text": "bay",
+     "start": 314.037,
+     "end": 314.237,
+     "key": false
+    },
+    {
+     "text": "has",
+     "start": 314.237,
+     "end": 314.457,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 314.457,
+     "end": 314.597,
+     "key": false
+    },
+    {
+     "text": "stack",
+     "start": 314.597,
+     "end": 314.937,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 314.937,
+     "end": 315.137,
+     "key": false
+    },
+    {
+     "text": "white",
+     "start": 315.137,
+     "end": 315.397,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 315.397,
+     "end": 315.737,
+     "key": false
+    },
+    {
+     "text": "covers.",
+     "start": 315.737,
+     "end": 316.137,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 316.537,
+     "end": 316.737,
+     "key": false
+    },
+    {
+     "text": "takes",
+     "start": 316.737,
+     "end": 316.937,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 316.937,
+     "end": 317.237,
+     "key": false
+    },
+    {
+     "text": "hours,",
+     "start": 317.237,
+     "end": 317.677,
+     "key": false
+    },
+    {
+     "text": "but",
+     "start": 317.937,
+     "end": 318.157,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 318.157,
+     "end": 318.297,
+     "key": false
+    },
+    {
+     "text": "lay",
+     "start": 318.297,
+     "end": 318.457,
+     "key": false
+    },
+    {
+     "text": "them",
+     "start": 318.457,
+     "end": 318.637,
+     "key": false
+    },
+    {
+     "text": "out",
+     "start": 318.637,
+     "end": 318.857,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 318.857,
+     "end": 319.037,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 319.037,
+     "end": 319.137,
+     "key": false
+    },
+    {
+     "text": "black",
+     "start": 319.137,
+     "end": 319.377,
+     "key": false
+    },
+    {
+     "text": "roof",
+     "start": 319.377,
+     "end": 319.697,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 319.697,
+     "end": 319.917,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 319.917,
+     "end": 320.277,
+     "key": false
+    },
+    {
+     "text": "giant",
+     "start": 320.277,
+     "end": 320.717,
+     "key": false
+    },
+    {
+     "text": "letters.",
+     "start": 320.717,
+     "end": 321.177,
+     "key": false
+    },
+    {
+     "text": "S,",
+     "start": 321.757,
+     "end": 322.037,
+     "key": false
+    },
+    {
+     "text": "O,",
+     "start": 322.057,
+     "end": 322.397,
+     "key": false
+    },
+    {
+     "text": "S.",
+     "start": 322.477,
+     "end": 322.797,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L053",
+   "shot": "power_out",
+   "caption": "At noon on day three, the power goes out. By evening, the hose coughs out its last drop.",
+   "day": "DAY 3",
+   "say": "At noon on day three, the power goes out. By evening, the hose coughs out its last drop.",
+   "start": 324.967,
+   "end": 330.917,
+   "words": [
+    {
+     "text": "At",
+     "start": 324.967,
+     "end": 325.147,
+     "key": false
+    },
+    {
+     "text": "noon",
+     "start": 325.147,
+     "end": 325.387,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 325.387,
+     "end": 325.627,
+     "key": false
+    },
+    {
+     "text": "day",
+     "start": 325.627,
+     "end": 325.807,
+     "key": false
+    },
+    {
+     "text": "three,",
+     "start": 325.807,
+     "end": 326.207,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 326.547,
+     "end": 326.627,
+     "key": false
+    },
+    {
+     "text": "power",
+     "start": 326.607,
+     "end": 326.887,
+     "key": false
+    },
+    {
+     "text": "goes",
+     "start": 326.887,
+     "end": 327.147,
+     "key": false
+    },
+    {
+     "text": "out.",
+     "start": 327.147,
+     "end": 327.547,
+     "key": false
+    },
+    {
+     "text": "By",
+     "start": 328.047,
+     "end": 328.227,
+     "key": false
+    },
+    {
+     "text": "evening,",
+     "start": 328.227,
+     "end": 328.587,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 328.887,
+     "end": 328.967,
+     "key": false
+    },
+    {
+     "text": "hose",
+     "start": 328.947,
+     "end": 329.327,
+     "key": false
+    },
+    {
+     "text": "coughs",
+     "start": 329.327,
+     "end": 329.787,
+     "key": false
+    },
+    {
+     "text": "out",
+     "start": 329.787,
+     "end": 329.907,
+     "key": false
+    },
+    {
+     "text": "its",
+     "start": 329.907,
+     "end": 330.107,
+     "key": false
+    },
+    {
+     "text": "last",
+     "start": 330.107,
+     "end": 330.407,
+     "key": false
+    },
+    {
+     "text": "drop.",
+     "start": 330.407,
+     "end": 330.787,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L054",
+   "shot": "card_count",
+   "caption": "Day one, one. Night one, thirty. Day two, eighty. Day three, a hundred and sixty.",
+   "say": "Day one, one. Night one, thirty. Day two, eighty. Day three, a hundred and sixty.",
+   "start": 331.197,
+   "end": 336.757,
+   "words": [
+    {
+     "text": "Day",
+     "start": 331.197,
+     "end": 331.377,
+     "key": false
+    },
+    {
+     "text": "one,",
+     "start": 331.377,
+     "end": 331.677,
+     "key": false
+    },
+    {
+     "text": "one.",
+     "start": 331.837,
+     "end": 331.977,
+     "key": false
+    },
+    {
+     "text": "Night",
+     "start": 332.277,
+     "end": 332.557,
+     "key": false
+    },
+    {
+     "text": "one,",
+     "start": 332.557,
+     "end": 332.857,
+     "key": false
+    },
+    {
+     "text": "thirty.",
+     "start": 332.877,
+     "end": 333.177,
+     "key": false
+    },
+    {
+     "text": "Day",
+     "start": 333.837,
+     "end": 333.917,
+     "key": false
+    },
+    {
+     "text": "two,",
+     "start": 333.897,
+     "end": 334.197,
+     "key": false
+    },
+    {
+     "text": "eighty.",
+     "start": 334.377,
+     "end": 334.477,
+     "key": false
+    },
+    {
+     "text": "Day",
+     "start": 335.077,
+     "end": 335.177,
+     "key": false
+    },
+    {
+     "text": "three,",
+     "start": 335.177,
+     "end": 335.517,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 335.657,
+     "end": 335.737,
+     "key": false
+    },
+    {
+     "text": "hundred",
+     "start": 335.717,
+     "end": 335.957,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 335.957,
+     "end": 336.217,
+     "key": false
+    },
+    {
+     "text": "sixty.",
+     "start": 336.217,
+     "end": 336.497,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L055",
+   "shot": "heli_far",
+   "caption": "Late that afternoon, you hear rotor blades. A helicopter, far away, low over the highway.",
+   "say": "Late that afternoon, you hear rotor blades. A helicopter, far away, low over the highway.",
+   "start": 337.037,
+   "end": 343.227,
+   "words": [
+    {
+     "text": "Late",
+     "start": 337.037,
+     "end": 337.297,
+     "key": false
+    },
+    {
+     "text": "that",
+     "start": 337.297,
+     "end": 337.577,
+     "key": false
+    },
+    {
+     "text": "afternoon,",
+     "start": 337.577,
+     "end": 338.057,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 338.517,
+     "end": 338.597,
+     "key": false
+    },
+    {
+     "text": "hear",
+     "start": 338.577,
+     "end": 338.817,
+     "key": false
+    },
+    {
+     "text": "rotor",
+     "start": 338.817,
+     "end": 339.197,
+     "key": false
+    },
+    {
+     "text": "blades.",
+     "start": 339.197,
+     "end": 339.657,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 340.257,
+     "end": 340.377,
+     "key": false
+    },
+    {
+     "text": "helicopter,",
+     "start": 340.377,
+     "end": 340.777,
+     "key": false
+    },
+    {
+     "text": "far",
+     "start": 340.777,
+     "end": 341.317,
+     "key": false
+    },
+    {
+     "text": "away,",
+     "start": 341.317,
+     "end": 341.717,
+     "key": false
+    },
+    {
+     "text": "low",
+     "start": 341.937,
+     "end": 342.217,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 342.217,
+     "end": 342.557,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 342.557,
+     "end": 342.697,
+     "key": false
+    },
+    {
+     "text": "highway.",
+     "start": 342.697,
+     "end": 342.977,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L056",
+   "shot": "mirror_pry",
+   "caption": "You rip the driver's side mirror off the customer's pickup and run up the ladder. That mirror is flat, so it throws a clean flash.",
+   "say": "You rip the driver's side mirror off the customer's pickup and run up the ladder. That mirror is flat, so it throws a clean flash.",
+   "start": 343.507,
+   "end": 351.887,
+   "words": [
+    {
+     "text": "You",
+     "start": 343.507,
+     "end": 343.647,
+     "key": false
+    },
+    {
+     "text": "rip",
+     "start": 343.647,
+     "end": 343.827,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 343.827,
+     "end": 344.027,
+     "key": false
+    },
+    {
+     "text": "driver's",
+     "start": 344.027,
+     "end": 344.527,
+     "key": false
+    },
+    {
+     "text": "side",
+     "start": 344.527,
+     "end": 344.787,
+     "key": false
+    },
+    {
+     "text": "mirror",
+     "start": 344.787,
+     "end": 345.127,
+     "key": false
+    },
+    {
+     "text": "off",
+     "start": 345.127,
+     "end": 345.407,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 345.407,
+     "end": 345.607,
+     "key": false
+    },
+    {
+     "text": "customer's",
+     "start": 345.607,
+     "end": 346.087,
+     "key": false
+    },
+    {
+     "text": "pickup",
+     "start": 346.087,
+     "end": 346.427,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 346.427,
+     "end": 346.967,
+     "key": false
+    },
+    {
+     "text": "run",
+     "start": 346.967,
+     "end": 347.207,
+     "key": false
+    },
+    {
+     "text": "up",
+     "start": 347.207,
+     "end": 347.387,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 347.387,
+     "end": 347.567,
+     "key": false
+    },
+    {
+     "text": "ladder.",
+     "start": 347.567,
+     "end": 347.867,
+     "key": false
+    },
+    {
+     "text": "That",
+     "start": 348.527,
+     "end": 348.767,
+     "key": false
+    },
+    {
+     "text": "mirror",
+     "start": 348.767,
+     "end": 349.047,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 349.047,
+     "end": 349.307,
+     "key": false
+    },
+    {
+     "text": "flat,",
+     "start": 349.307,
+     "end": 349.687,
+     "key": false
+    },
+    {
+     "text": "so",
+     "start": 349.927,
+     "end": 350.227,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 350.227,
+     "end": 350.327,
+     "key": false
+    },
+    {
+     "text": "throws",
+     "start": 350.327,
+     "end": 350.607,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 350.607,
+     "end": 350.847,
+     "key": false
+    },
+    {
+     "text": "clean",
+     "start": 350.847,
+     "end": 351.227,
+     "key": false
+    },
+    {
+     "text": "flash.",
+     "start": 351.227,
+     "end": 351.667,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L057",
+   "shot": "card_mirror",
+   "caption": "On a sunny day, a mirror flash can be seen more than ten kilometers away. You aim it through a V of two fingers.",
+   "say": "On a sunny day, a mirror flash can be seen more than ten kilometers away. You aim it through a V of two fingers.",
+   "start": 352.167,
+   "end": 359.267,
+   "words": [
+    {
+     "text": "On",
+     "start": 352.167,
+     "end": 352.287,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 352.287,
+     "end": 352.447,
+     "key": false
+    },
+    {
+     "text": "sunny",
+     "start": 352.447,
+     "end": 352.647,
+     "key": false
+    },
+    {
+     "text": "day,",
+     "start": 352.647,
+     "end": 353.047,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 353.427,
+     "end": 353.507,
+     "key": false
+    },
+    {
+     "text": "mirror",
+     "start": 353.467,
+     "end": 353.727,
+     "key": false
+    },
+    {
+     "text": "flash",
+     "start": 353.727,
+     "end": 354.127,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 354.127,
+     "end": 354.387,
+     "key": false
+    },
+    {
+     "text": "be",
+     "start": 354.387,
+     "end": 354.507,
+     "key": false
+    },
+    {
+     "text": "seen",
+     "start": 354.507,
+     "end": 354.687,
+     "key": false
+    },
+    {
+     "text": "more",
+     "start": 354.687,
+     "end": 354.947,
+     "key": false
+    },
+    {
+     "text": "than",
+     "start": 354.947,
+     "end": 355.167,
+     "key": false
+    },
+    {
+     "text": "ten",
+     "start": 355.167,
+     "end": 355.447,
+     "key": false
+    },
+    {
+     "text": "kilometers",
+     "start": 355.447,
+     "end": 355.867,
+     "key": false
+    },
+    {
+     "text": "away.",
+     "start": 355.867,
+     "end": 356.407,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 357.127,
+     "end": 357.207,
+     "key": false
+    },
+    {
+     "text": "aim",
+     "start": 357.187,
+     "end": 357.327,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 357.327,
+     "end": 357.527,
+     "key": false
+    },
+    {
+     "text": "through",
+     "start": 357.527,
+     "end": 357.727,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 357.727,
+     "end": 357.907,
+     "key": false
+    },
+    {
+     "text": "V",
+     "start": 357.907,
+     "end": 358.147,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 358.147,
+     "end": 358.407,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 358.407,
+     "end": 358.647,
+     "key": false
+    },
+    {
+     "text": "fingers.",
+     "start": 358.647,
+     "end": 359.047,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L058",
+   "shot": "heli_away",
+   "caption": "The helicopter keeps going. It doesn't turn.",
+   "say": "The helicopter keeps going. It doesn't turn.",
+   "start": 359.547,
+   "end": 362.447,
+   "words": [
+    {
+     "text": "The",
+     "start": 359.547,
+     "end": 359.707,
+     "key": false
+    },
+    {
+     "text": "helicopter",
+     "start": 359.707,
+     "end": 360.167,
+     "key": false
+    },
+    {
+     "text": "keeps",
+     "start": 360.167,
+     "end": 360.627,
+     "key": false
+    },
+    {
+     "text": "going.",
+     "start": 360.627,
+     "end": 361.087,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 361.467,
+     "end": 361.567,
+     "key": false
+    },
+    {
+     "text": "doesn't",
+     "start": 361.567,
+     "end": 361.927,
+     "key": false
+    },
+    {
+     "text": "turn.",
+     "start": 361.927,
+     "end": 362.207,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L059",
+   "shot": "phone_charge",
+   "caption": "That night, you charge your phone from that same pickup, key turned one click, and try nine one one again. Still busy. You never start the engine.",
+   "say": "That night, you charge your phone from that same pickup, key turned one click, and try nine one one again. Still busy. You never start the engine.",
+   "start": 362.727,
+   "end": 371.937,
+   "words": [
+    {
+     "text": "That",
+     "start": 362.727,
+     "end": 362.907,
+     "key": false
+    },
+    {
+     "text": "night,",
+     "start": 362.907,
+     "end": 363.107,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 363.107,
+     "end": 363.327,
+     "key": false
+    },
+    {
+     "text": "charge",
+     "start": 363.327,
+     "end": 363.627,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 363.627,
+     "end": 363.887,
+     "key": false
+    },
+    {
+     "text": "phone",
+     "start": 363.887,
+     "end": 364.247,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 364.247,
+     "end": 364.487,
+     "key": false
+    },
+    {
+     "text": "that",
+     "start": 364.487,
+     "end": 364.687,
+     "key": false
+    },
+    {
+     "text": "same",
+     "start": 364.687,
+     "end": 364.987,
+     "key": false
+    },
+    {
+     "text": "pickup,",
+     "start": 364.987,
+     "end": 365.487,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 365.927,
+     "end": 366.027,
+     "key": false
+    },
+    {
+     "text": "turned",
+     "start": 366.027,
+     "end": 366.367,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 366.367,
+     "end": 366.647,
+     "key": false
+    },
+    {
+     "text": "click,",
+     "start": 366.647,
+     "end": 367.007,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 367.367,
+     "end": 367.507,
+     "key": false
+    },
+    {
+     "text": "try",
+     "start": 367.507,
+     "end": 367.747,
+     "key": false
+    },
+    {
+     "text": "nine",
+     "start": 367.747,
+     "end": 368.127,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 368.127,
+     "end": 368.347,
+     "key": false
+    },
+    {
+     "text": "one",
+     "start": 368.347,
+     "end": 368.507,
+     "key": false
+    },
+    {
+     "text": "again.",
+     "start": 368.507,
+     "end": 368.807,
+     "key": false
+    },
+    {
+     "text": "Still",
+     "start": 369.427,
+     "end": 369.727,
+     "key": false
+    },
+    {
+     "text": "busy.",
+     "start": 369.727,
+     "end": 370.067,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 370.487,
+     "end": 370.607,
+     "key": false
+    },
+    {
+     "text": "never",
+     "start": 370.607,
+     "end": 370.827,
+     "key": false
+    },
+    {
+     "text": "start",
+     "start": 370.827,
+     "end": 371.207,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 371.207,
+     "end": 371.407,
+     "key": false
+    },
+    {
+     "text": "engine.",
+     "start": 371.407,
+     "end": 371.687,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L060",
+   "shot": "card_co",
+   "caption": "A running engine can fill a closed garage with deadly carbon monoxide in about ten minutes.",
+   "say": "A running engine can fill a closed garage with deadly carbon monoxide in about ten minutes.",
+   "start": 372.217,
+   "end": 378.337,
+   "words": [
+    {
+     "text": "A",
+     "start": 372.217,
+     "end": 372.377,
+     "key": false
+    },
+    {
+     "text": "running",
+     "start": 372.377,
+     "end": 372.657,
+     "key": false
+    },
+    {
+     "text": "engine",
+     "start": 372.657,
+     "end": 373.057,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 373.057,
+     "end": 373.497,
+     "key": false
+    },
+    {
+     "text": "fill",
+     "start": 373.497,
+     "end": 373.717,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 373.717,
+     "end": 373.857,
+     "key": false
+    },
+    {
+     "text": "closed",
+     "start": 373.857,
+     "end": 374.217,
+     "key": false
+    },
+    {
+     "text": "garage",
+     "start": 374.217,
+     "end": 374.657,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 374.657,
+     "end": 375.257,
+     "key": false
+    },
+    {
+     "text": "deadly",
+     "start": 375.257,
+     "end": 375.677,
+     "key": false
+    },
+    {
+     "text": "carbon",
+     "start": 375.677,
+     "end": 376.117,
+     "key": false
+    },
+    {
+     "text": "monoxide",
+     "start": 376.117,
+     "end": 376.817,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 376.817,
+     "end": 377.257,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 377.257,
+     "end": 377.517,
+     "key": false
+    },
+    {
+     "text": "ten",
+     "start": 377.517,
+     "end": 377.837,
+     "key": false
+    },
+    {
+     "text": "minutes.",
+     "start": 377.837,
+     "end": 378.117,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L061",
+   "shot": "glass_crack",
+   "caption": "At two in the morning, a long, thin crack echoes from the showroom.",
+   "say": "At two in the morning, a long, thin crack echoes from the showroom.",
+   "start": 378.617,
+   "end": 382.767,
+   "words": [
+    {
+     "text": "At",
+     "start": 378.617,
+     "end": 378.797,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 378.797,
+     "end": 379.017,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 379.017,
+     "end": 379.137,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 379.137,
+     "end": 379.237,
+     "key": false
+    },
+    {
+     "text": "morning,",
+     "start": 379.237,
+     "end": 379.597,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 380.097,
+     "end": 380.197,
+     "key": false
+    },
+    {
+     "text": "long,",
+     "start": 380.197,
+     "end": 380.497,
+     "key": false
+    },
+    {
+     "text": "thin",
+     "start": 380.657,
+     "end": 380.977,
+     "key": false
+    },
+    {
+     "text": "crack",
+     "start": 380.977,
+     "end": 381.397,
+     "key": false
+    },
+    {
+     "text": "echoes",
+     "start": 381.397,
+     "end": 381.817,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 381.817,
+     "end": 382.117,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 382.117,
+     "end": 382.277,
+     "key": false
+    },
+    {
+     "text": "showroom.",
+     "start": 382.277,
+     "end": 382.677,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L062",
+   "shot": "card_glass",
+   "caption": "Showroom glass is tempered, about four times stronger than normal glass. But when it breaks, the whole pane drops at once.",
+   "say": "Showroom glass is tempered, about four times stronger than normal glass. But when it breaks, the whole pane drops at once.",
+   "start": 383.047,
+   "end": 391.197,
+   "words": [
+    {
+     "text": "Showroom",
+     "start": 383.047,
+     "end": 383.547,
+     "key": false
+    },
+    {
+     "text": "glass",
+     "start": 383.547,
+     "end": 383.867,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 383.867,
+     "end": 384.127,
+     "key": false
+    },
+    {
+     "text": "tempered,",
+     "start": 384.127,
+     "end": 384.527,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 385.007,
+     "end": 385.227,
+     "key": false
+    },
+    {
+     "text": "four",
+     "start": 385.227,
+     "end": 385.607,
+     "key": false
+    },
+    {
+     "text": "times",
+     "start": 385.607,
+     "end": 385.987,
+     "key": false
+    },
+    {
+     "text": "stronger",
+     "start": 385.987,
+     "end": 386.387,
+     "key": false
+    },
+    {
+     "text": "than",
+     "start": 386.387,
+     "end": 386.747,
+     "key": false
+    },
+    {
+     "text": "normal",
+     "start": 386.747,
+     "end": 387.167,
+     "key": false
+    },
+    {
+     "text": "glass.",
+     "start": 387.167,
+     "end": 387.627,
+     "key": false
+    },
+    {
+     "text": "But",
+     "start": 388.167,
+     "end": 388.367,
+     "key": false
+    },
+    {
+     "text": "when",
+     "start": 388.367,
+     "end": 388.487,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 388.487,
+     "end": 388.627,
+     "key": false
+    },
+    {
+     "text": "breaks,",
+     "start": 388.627,
+     "end": 388.907,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 389.367,
+     "end": 389.447,
+     "key": false
+    },
+    {
+     "text": "whole",
+     "start": 389.407,
+     "end": 389.647,
+     "key": false
+    },
+    {
+     "text": "pane",
+     "start": 389.647,
+     "end": 390.087,
+     "key": false
+    },
+    {
+     "text": "drops",
+     "start": 390.087,
+     "end": 390.467,
+     "key": false
+    },
+    {
+     "text": "at",
+     "start": 390.467,
+     "end": 390.727,
+     "key": false
+    },
+    {
+     "text": "once.",
+     "start": 390.727,
+     "end": 390.987,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L063",
+   "shot": "glass_break",
+   "caption": "And it does.",
+   "say": "And it does.",
+   "start": 391.477,
+   "end": 392.417,
+   "words": [
+    {
+     "text": "And",
+     "start": 391.477,
+     "end": 391.697,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 391.697,
+     "end": 391.817,
+     "key": false
+    },
+    {
+     "text": "does.",
+     "start": 391.817,
+     "end": 392.117,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L064",
+   "shot": "glass_floor",
+   "caption": "Thousands of tiny glass cubes slide across the floor. Then come the feet.",
+   "say": "Thousands of tiny glass cubes slide across the floor. Then come the feet.",
+   "start": 392.697,
+   "end": 397.787,
+   "words": [
+    {
+     "text": "Thousands",
+     "start": 392.697,
+     "end": 393.097,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 393.097,
+     "end": 393.377,
+     "key": false
+    },
+    {
+     "text": "tiny",
+     "start": 393.377,
+     "end": 393.737,
+     "key": false
+    },
+    {
+     "text": "glass",
+     "start": 393.737,
+     "end": 394.077,
+     "key": false
+    },
+    {
+     "text": "cubes",
+     "start": 394.077,
+     "end": 394.537,
+     "key": false
+    },
+    {
+     "text": "slide",
+     "start": 394.537,
+     "end": 395.037,
+     "key": false
+    },
+    {
+     "text": "across",
+     "start": 395.037,
+     "end": 395.337,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 395.337,
+     "end": 395.557,
+     "key": false
+    },
+    {
+     "text": "floor.",
+     "start": 395.557,
+     "end": 395.877,
+     "key": false
+    },
+    {
+     "text": "Then",
+     "start": 396.537,
+     "end": 396.757,
+     "key": false
+    },
+    {
+     "text": "come",
+     "start": 396.757,
+     "end": 397.157,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 397.157,
+     "end": 397.357,
+     "key": false
+    },
+    {
+     "text": "feet.",
+     "start": 397.357,
+     "end": 397.617,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L065",
+   "shot": "bay_bang",
+   "caption": "Within a minute, they're hitting the bay door, and the steel starts to bend.",
+   "say": "Within a minute, they're hitting the bay door, and the steel starts to bend.",
+   "start": 398.067,
+   "end": 402.277,
+   "words": [
+    {
+     "text": "Within",
+     "start": 398.067,
+     "end": 398.327,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 398.327,
+     "end": 398.487,
+     "key": false
+    },
+    {
+     "text": "minute,",
+     "start": 398.487,
+     "end": 398.707,
+     "key": false
+    },
+    {
+     "text": "they're",
+     "start": 398.987,
+     "end": 399.127,
+     "key": false
+    },
+    {
+     "text": "hitting",
+     "start": 399.127,
+     "end": 399.327,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 399.327,
+     "end": 399.587,
+     "key": false
+    },
+    {
+     "text": "bay",
+     "start": 399.587,
+     "end": 399.847,
+     "key": false
+    },
+    {
+     "text": "door,",
+     "start": 399.847,
+     "end": 400.207,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 400.547,
+     "end": 400.727,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 400.727,
+     "end": 400.827,
+     "key": false
+    },
+    {
+     "text": "steel",
+     "start": 400.827,
+     "end": 401.207,
+     "key": false
+    },
+    {
+     "text": "starts",
+     "start": 401.207,
+     "end": 401.587,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 401.587,
+     "end": 401.867,
+     "key": false
+    },
+    {
+     "text": "bend.",
+     "start": 401.867,
+     "end": 402.067,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L066",
+   "shot": "grab",
+   "caption": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the bag of keys.",
+   "say": "You grab two water jugs, a car cover, the first aid kit, a bag of chips, and the bag of keys.",
+   "start": 402.557,
+   "end": 408.957,
+   "words": [
+    {
+     "text": "You",
+     "start": 402.557,
+     "end": 402.717,
+     "key": false
+    },
+    {
+     "text": "grab",
+     "start": 402.717,
+     "end": 402.977,
+     "key": false
+    },
+    {
+     "text": "two",
+     "start": 402.977,
+     "end": 403.317,
+     "key": false
+    },
+    {
+     "text": "water",
+     "start": 403.317,
+     "end": 403.657,
+     "key": false
+    },
+    {
+     "text": "jugs,",
+     "start": 403.657,
+     "end": 404.117,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 404.397,
+     "end": 404.557,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 404.557,
+     "end": 404.817,
+     "key": false
+    },
+    {
+     "text": "cover,",
+     "start": 404.817,
+     "end": 405.137,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 405.477,
+     "end": 405.597,
+     "key": false
+    },
+    {
+     "text": "first",
+     "start": 405.597,
+     "end": 405.897,
+     "key": false
+    },
+    {
+     "text": "aid",
+     "start": 405.897,
+     "end": 406.157,
+     "key": false
+    },
+    {
+     "text": "kit,",
+     "start": 406.157,
+     "end": 406.437,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 406.737,
+     "end": 406.837,
+     "key": false
+    },
+    {
+     "text": "bag",
+     "start": 406.837,
+     "end": 407.017,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 407.017,
+     "end": 407.177,
+     "key": false
+    },
+    {
+     "text": "chips,",
+     "start": 407.177,
+     "end": 407.517,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 407.857,
+     "end": 407.937,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 407.937,
+     "end": 408.017,
+     "key": false
+    },
+    {
+     "text": "bag",
+     "start": 408.017,
+     "end": 408.217,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 408.217,
+     "end": 408.397,
+     "key": false
+    },
+    {
+     "text": "keys.",
+     "start": 408.397,
+     "end": 408.677,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L067",
+   "shot": "hatch_lock",
+   "caption": "You climb the ladder and lock the hatch behind you. Below you, the bay door gives way.",
+   "say": "You climb the ladder and lock the hatch behind you. Below you, the bay door gives way.",
+   "start": 409.237,
+   "end": 414.797,
+   "words": [
+    {
+     "text": "You",
+     "start": 409.237,
+     "end": 409.377,
+     "key": false
+    },
+    {
+     "text": "climb",
+     "start": 409.377,
+     "end": 409.637,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 409.637,
+     "end": 409.837,
+     "key": false
+    },
+    {
+     "text": "ladder",
+     "start": 409.837,
+     "end": 410.117,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 410.117,
+     "end": 410.517,
+     "key": false
+    },
+    {
+     "text": "lock",
+     "start": 410.517,
+     "end": 410.697,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 410.697,
+     "end": 410.877,
+     "key": false
+    },
+    {
+     "text": "hatch",
+     "start": 410.877,
+     "end": 411.157,
+     "key": false
+    },
+    {
+     "text": "behind",
+     "start": 411.157,
+     "end": 411.597,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 411.597,
+     "end": 412.157,
+     "key": false
+    },
+    {
+     "text": "Below",
+     "start": 412.557,
+     "end": 412.697,
+     "key": false
+    },
+    {
+     "text": "you,",
+     "start": 412.697,
+     "end": 413.097,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 413.417,
+     "end": 413.497,
+     "key": false
+    },
+    {
+     "text": "bay",
+     "start": 413.477,
+     "end": 413.737,
+     "key": false
+    },
+    {
+     "text": "door",
+     "start": 413.737,
+     "end": 414.017,
+     "key": false
+    },
+    {
+     "text": "gives",
+     "start": 414.017,
+     "end": 414.297,
+     "key": false
+    },
+    {
+     "text": "way.",
+     "start": 414.297,
+     "end": 414.637,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L068",
+   "shot": "roof_dawn",
+   "caption": "Dawn on the roof. The showroom below you is packed.",
+   "day": "DAY 4",
+   "say": "Dawn on the roof. The showroom below you is packed.",
+   "start": 416.797,
+   "end": 419.947,
+   "words": [
+    {
+     "text": "Dawn",
+     "start": 416.797,
+     "end": 417.137,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 417.137,
+     "end": 417.337,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 417.337,
+     "end": 417.457,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 417.457,
+     "end": 417.717,
+     "key": false
+    },
+    {
+     "text": "The",
+     "start": 418.177,
+     "end": 418.257,
+     "key": false
+    },
+    {
+     "text": "showroom",
+     "start": 418.257,
+     "end": 418.697,
+     "key": false
+    },
+    {
+     "text": "below",
+     "start": 418.697,
+     "end": 419.017,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 419.017,
+     "end": 419.257,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 419.257,
+     "end": 419.397,
+     "key": false
+    },
+    {
+     "text": "packed.",
+     "start": 419.397,
+     "end": 419.717,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L069",
+   "shot": "ron_crowd",
+   "caption": "Near the front of the crowd, still in his tie, is Ron.",
+   "say": "Near the front of the crowd, still in his tie, is Ron.",
+   "start": 420.227,
+   "end": 423.762,
+   "words": [
+    {
+     "text": "Near",
+     "start": 420.227,
+     "end": 420.467,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 420.467,
+     "end": 420.667,
+     "key": false
+    },
+    {
+     "text": "front",
+     "start": 420.667,
+     "end": 420.867,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 420.867,
+     "end": 421.047,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 421.047,
+     "end": 421.167,
+     "key": false
+    },
+    {
+     "text": "crowd,",
+     "start": 421.167,
+     "end": 421.567,
+     "key": false
+    },
+    {
+     "text": "still",
+     "start": 422.047,
+     "end": 422.167,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 422.167,
+     "end": 422.327,
+     "key": false
+    },
+    {
+     "text": "his",
+     "start": 422.327,
+     "end": 422.467,
+     "key": false
+    },
+    {
+     "text": "tie,",
+     "start": 422.467,
+     "end": 422.847,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 423.207,
+     "end": 423.307,
+     "key": false
+    },
+    {
+     "text": "Ron.",
+     "start": 423.307,
+     "end": 423.547,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L070",
+   "shot": "water_left",
+   "caption": "Three liters of water left. Not much more than a day.",
+   "say": "Three liters of water left. Not much more than a day.",
+   "start": 424.042,
+   "end": 427.602,
+   "words": [
+    {
+     "text": "Three",
+     "start": 424.042,
+     "end": 424.362,
+     "key": false
+    },
+    {
+     "text": "liters",
+     "start": 424.362,
+     "end": 424.842,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 424.842,
+     "end": 425.022,
+     "key": false
+    },
+    {
+     "text": "water",
+     "start": 425.022,
+     "end": 425.302,
+     "key": false
+    },
+    {
+     "text": "left.",
+     "start": 425.302,
+     "end": 425.762,
+     "key": false
+    },
+    {
+     "text": "Not",
+     "start": 426.222,
+     "end": 426.342,
+     "key": false
+    },
+    {
+     "text": "much",
+     "start": 426.342,
+     "end": 426.602,
+     "key": false
+    },
+    {
+     "text": "more",
+     "start": 426.602,
+     "end": 426.882,
+     "key": false
+    },
+    {
+     "text": "than",
+     "start": 426.882,
+     "end": 427.082,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 427.082,
+     "end": 427.222,
+     "key": false
+    },
+    {
+     "text": "day.",
+     "start": 427.222,
+     "end": 427.442,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L071",
+   "shot": "clouds",
+   "caption": "In the afternoon, the sky over the hills turns dark. Rain.",
+   "say": "In the afternoon, the sky over the hills turns dark. Rain.",
+   "start": 427.882,
+   "end": 432.052,
+   "words": [
+    {
+     "text": "In",
+     "start": 427.882,
+     "end": 428.022,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 428.022,
+     "end": 428.162,
+     "key": false
+    },
+    {
+     "text": "afternoon,",
+     "start": 428.162,
+     "end": 428.622,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 429.042,
+     "end": 429.122,
+     "key": false
+    },
+    {
+     "text": "sky",
+     "start": 429.122,
+     "end": 429.462,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 429.462,
+     "end": 429.722,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 429.722,
+     "end": 429.862,
+     "key": false
+    },
+    {
+     "text": "hills",
+     "start": 429.862,
+     "end": 430.082,
+     "key": false
+    },
+    {
+     "text": "turns",
+     "start": 430.082,
+     "end": 430.462,
+     "key": false
+    },
+    {
+     "text": "dark.",
+     "start": 430.462,
+     "end": 431.062,
+     "key": false
+    },
+    {
+     "text": "Rain.",
+     "start": 431.522,
+     "end": 431.762,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L072",
+   "shot": "card_rain",
+   "caption": "A car cover spreads about ten square meters. A short, hard shower can drop five millimeters of rain. Caught in a cover, that's fifty liters.",
+   "say": "A car cover spreads about ten square meters. A short, hard shower can drop five millimeters of rain. Caught in a cover, that's fifty liters.",
+   "start": 432.332,
+   "end": 441.832,
+   "words": [
+    {
+     "text": "A",
+     "start": 432.332,
+     "end": 432.492,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 432.492,
+     "end": 432.712,
+     "key": false
+    },
+    {
+     "text": "cover",
+     "start": 432.712,
+     "end": 433.032,
+     "key": false
+    },
+    {
+     "text": "spreads",
+     "start": 433.032,
+     "end": 433.392,
+     "key": false
+    },
+    {
+     "text": "about",
+     "start": 433.392,
+     "end": 433.732,
+     "key": false
+    },
+    {
+     "text": "ten",
+     "start": 433.732,
+     "end": 434.072,
+     "key": false
+    },
+    {
+     "text": "square",
+     "start": 434.072,
+     "end": 434.432,
+     "key": false
+    },
+    {
+     "text": "meters.",
+     "start": 434.432,
+     "end": 434.872,
+     "key": false
+    },
+    {
+     "text": "A",
+     "start": 435.452,
+     "end": 435.612,
+     "key": false
+    },
+    {
+     "text": "short,",
+     "start": 435.612,
+     "end": 435.932,
+     "key": false
+    },
+    {
+     "text": "hard",
+     "start": 436.392,
+     "end": 436.512,
+     "key": false
+    },
+    {
+     "text": "shower",
+     "start": 436.512,
+     "end": 436.892,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 436.892,
+     "end": 437.152,
+     "key": false
+    },
+    {
+     "text": "drop",
+     "start": 437.152,
+     "end": 437.412,
+     "key": false
+    },
+    {
+     "text": "five",
+     "start": 437.412,
+     "end": 437.852,
+     "key": false
+    },
+    {
+     "text": "millimeters",
+     "start": 437.852,
+     "end": 438.412,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 438.412,
+     "end": 438.652,
+     "key": false
+    },
+    {
+     "text": "rain.",
+     "start": 438.652,
+     "end": 438.952,
+     "key": false
+    },
+    {
+     "text": "Caught",
+     "start": 439.732,
+     "end": 439.812,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 439.792,
+     "end": 439.972,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 439.972,
+     "end": 440.092,
+     "key": false
+    },
+    {
+     "text": "cover,",
+     "start": 440.092,
+     "end": 440.392,
+     "key": false
+    },
+    {
+     "text": "that's",
+     "start": 440.792,
+     "end": 441.032,
+     "key": false
+    },
+    {
+     "text": "fifty",
+     "start": 441.032,
+     "end": 441.252,
+     "key": false
+    },
+    {
+     "text": "liters.",
+     "start": 441.252,
+     "end": 441.732,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L073",
+   "shot": "rain_catch",
+   "caption": "You tie the cover's corners to the vent pipes and let the middle sag into your jugs.",
+   "say": "You tie the cover's corners to the vent pipes and let the middle sag into your jugs.",
+   "start": 442.112,
+   "end": 447.271,
+   "words": [
+    {
+     "text": "You",
+     "start": 442.112,
+     "end": 442.252,
+     "key": false
+    },
+    {
+     "text": "tie",
+     "start": 442.252,
+     "end": 442.512,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 442.512,
+     "end": 442.732,
+     "key": false
+    },
+    {
+     "text": "cover's",
+     "start": 442.732,
+     "end": 443.172,
+     "key": false
+    },
+    {
+     "text": "corners",
+     "start": 443.172,
+     "end": 443.532,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 443.532,
+     "end": 443.792,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 443.792,
+     "end": 443.912,
+     "key": false
+    },
+    {
+     "text": "vent",
+     "start": 443.912,
+     "end": 444.132,
+     "key": false
+    },
+    {
+     "text": "pipes",
+     "start": 444.132,
+     "end": 444.572,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 444.572,
+     "end": 445.132,
+     "key": false
+    },
+    {
+     "text": "let",
+     "start": 445.132,
+     "end": 445.292,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 445.292,
+     "end": 445.452,
+     "key": false
+    },
+    {
+     "text": "middle",
+     "start": 445.452,
+     "end": 445.692,
+     "key": false
+    },
+    {
+     "text": "sag",
+     "start": 445.692,
+     "end": 446.132,
+     "key": false
+    },
+    {
+     "text": "into",
+     "start": 446.132,
+     "end": 446.472,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 446.472,
+     "end": 446.712,
+     "key": false
+    },
+    {
+     "text": "jugs.",
+     "start": 446.712,
+     "end": 447.112,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L074",
+   "shot": "rain_drink",
+   "caption": "You drink straight from the cover, hat off, face up.",
+   "say": "You drink straight from the cover, hat off, face up.",
+   "start": 447.551,
+   "end": 450.531,
+   "words": [
+    {
+     "text": "You",
+     "start": 447.551,
+     "end": 447.711,
+     "key": false
+    },
+    {
+     "text": "drink",
+     "start": 447.711,
+     "end": 447.911,
+     "key": false
+    },
+    {
+     "text": "straight",
+     "start": 447.911,
+     "end": 448.231,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 448.231,
+     "end": 448.431,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 448.431,
+     "end": 448.571,
+     "key": false
+    },
+    {
+     "text": "cover,",
+     "start": 448.571,
+     "end": 448.851,
+     "key": false
+    },
+    {
+     "text": "hat",
+     "start": 449.371,
+     "end": 449.451,
+     "key": false
+    },
+    {
+     "text": "off,",
+     "start": 449.411,
+     "end": 449.751,
+     "key": false
+    },
+    {
+     "text": "face",
+     "start": 449.951,
+     "end": 450.111,
+     "key": false
+    },
+    {
+     "text": "up.",
+     "start": 450.111,
+     "end": 450.431,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L075",
+   "shot": "roof_edge",
+   "caption": "When the rain stops, you sit down on the edge of the roof, right on the bag of keys.",
+   "say": "When the rain stops, you sit down on the edge of the roof, right on the bag of keys.",
+   "start": 450.811,
+   "end": 455.911,
+   "words": [
+    {
+     "text": "When",
+     "start": 450.811,
+     "end": 450.951,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 450.951,
+     "end": 451.051,
+     "key": false
+    },
+    {
+     "text": "rain",
+     "start": 451.051,
+     "end": 451.291,
+     "key": false
+    },
+    {
+     "text": "stops,",
+     "start": 451.291,
+     "end": 451.751,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 452.211,
+     "end": 452.291,
+     "key": false
+    },
+    {
+     "text": "sit",
+     "start": 452.291,
+     "end": 452.491,
+     "key": false
+    },
+    {
+     "text": "down",
+     "start": 452.491,
+     "end": 452.811,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 452.811,
+     "end": 453.031,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 453.031,
+     "end": 453.151,
+     "key": false
+    },
+    {
+     "text": "edge",
+     "start": 453.151,
+     "end": 453.351,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 453.351,
+     "end": 453.551,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 453.551,
+     "end": 453.671,
+     "key": false
+    },
+    {
+     "text": "roof,",
+     "start": 453.671,
+     "end": 453.951,
+     "key": false
+    },
+    {
+     "text": "right",
+     "start": 454.351,
+     "end": 454.571,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 454.571,
+     "end": 454.791,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 454.791,
+     "end": 454.931,
+     "key": false
+    },
+    {
+     "text": "bag",
+     "start": 454.931,
+     "end": 455.151,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 455.151,
+     "end": 455.371,
+     "key": false
+    },
+    {
+     "text": "keys.",
+     "start": 455.371,
+     "end": 455.651,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L076",
+   "shot": "alarm_go",
+   "caption": "And down on the lot, a car alarm goes off.",
+   "say": "And down on the lot, a car alarm goes off.",
+   "start": 456.191,
+   "end": 459.111,
+   "words": [
+    {
+     "text": "And",
+     "start": 456.191,
+     "end": 456.371,
+     "key": false
+    },
+    {
+     "text": "down",
+     "start": 456.371,
+     "end": 456.631,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 456.631,
+     "end": 456.831,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 456.831,
+     "end": 456.951,
+     "key": false
+    },
+    {
+     "text": "lot,",
+     "start": 456.951,
+     "end": 457.211,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 457.611,
+     "end": 457.711,
+     "key": false
+    },
+    {
+     "text": "car",
+     "start": 457.711,
+     "end": 458.031,
+     "key": false
+    },
+    {
+     "text": "alarm",
+     "start": 458.031,
+     "end": 458.391,
+     "key": false
+    },
+    {
+     "text": "goes",
+     "start": 458.391,
+     "end": 458.691,
+     "key": false
+    },
+    {
+     "text": "off.",
+     "start": 458.691,
+     "end": 458.991,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L077",
+   "shot": "heads_turn",
+   "caption": "Every head on the lot turns.",
+   "say": "Every head on the lot turns.",
+   "start": 459.391,
+   "end": 461.351,
+   "words": [
+    {
+     "text": "Every",
+     "start": 459.391,
+     "end": 459.691,
+     "key": false
+    },
+    {
+     "text": "head",
+     "start": 459.691,
+     "end": 460.051,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 460.051,
+     "end": 460.391,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 460.391,
+     "end": 460.531,
+     "key": false
+    },
+    {
+     "text": "lot",
+     "start": 460.531,
+     "end": 460.731,
+     "key": false
+    },
+    {
+     "text": "turns.",
+     "start": 460.731,
+     "end": 461.071,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L078",
+   "shot": "crowd_walk",
+   "caption": "They walk to it. All of them. Away from you.",
+   "say": "They walk to it. All of them. Away from you.",
+   "start": 461.631,
+   "end": 464.521,
+   "words": [
+    {
+     "text": "They",
+     "start": 461.631,
+     "end": 461.811,
+     "key": false
+    },
+    {
+     "text": "walk",
+     "start": 461.811,
+     "end": 462.031,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 462.031,
+     "end": 462.271,
+     "key": false
+    },
+    {
+     "text": "it.",
+     "start": 462.271,
+     "end": 462.431,
+     "key": false
+    },
+    {
+     "text": "All",
+     "start": 462.671,
+     "end": 462.851,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 462.851,
+     "end": 463.011,
+     "key": false
+    },
+    {
+     "text": "them.",
+     "start": 463.011,
+     "end": 463.251,
+     "key": false
+    },
+    {
+     "text": "Away",
+     "start": 463.631,
+     "end": 463.851,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 463.851,
+     "end": 464.191,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 464.191,
+     "end": 464.411,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L079",
+   "shot": "keys_hand",
+   "caption": "You open the bag. You sat on a panic button.",
+   "say": "You open the bag. You sat on a panic button.",
+   "start": 464.801,
+   "end": 467.791,
+   "words": [
+    {
+     "text": "You",
+     "start": 464.801,
+     "end": 464.961,
+     "key": false
+    },
+    {
+     "text": "open",
+     "start": 464.961,
+     "end": 465.321,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 465.321,
+     "end": 465.521,
+     "key": false
+    },
+    {
+     "text": "bag.",
+     "start": 465.521,
+     "end": 465.921,
+     "key": false
+    },
+    {
+     "text": "You",
+     "start": 466.361,
+     "end": 466.441,
+     "key": false
+    },
+    {
+     "text": "sat",
+     "start": 466.441,
+     "end": 466.661,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 466.661,
+     "end": 466.821,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 466.821,
+     "end": 466.941,
+     "key": false
+    },
+    {
+     "text": "panic",
+     "start": 466.941,
+     "end": 467.221,
+     "key": false
+    },
+    {
+     "text": "button.",
+     "start": 467.221,
+     "end": 467.561,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L080",
+   "shot": "turn_line",
+   "caption": "They go wherever the noise is.",
+   "say": "They go wherever the noise is.",
+   "start": 468.071,
+   "end": 469.979,
+   "words": [
+    {
+     "text": "They",
+     "start": 468.071,
+     "end": 468.231,
+     "key": false
+    },
+    {
+     "text": "go",
+     "start": 468.231,
+     "end": 468.451,
+     "key": false
+    },
+    {
+     "text": "wherever",
+     "start": 468.451,
+     "end": 468.811,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 468.811,
+     "end": 469.251,
+     "key": false
+    },
+    {
+     "text": "noise",
+     "start": 469.251,
+     "end": 469.531,
+     "key": false
+    },
+    {
+     "text": "is.",
+     "start": 469.531,
+     "end": 469.831,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L081",
+   "shot": "forty_fobs",
+   "caption": "And you're sitting on forty alarms.",
+   "say": "And you're sitting on forty alarms.",
+   "start": 470.259,
+   "end": 472.359,
+   "words": [
+    {
+     "text": "And",
+     "start": 470.259,
+     "end": 470.419,
+     "key": false
+    },
+    {
+     "text": "you're",
+     "start": 470.419,
+     "end": 470.679,
+     "key": false
+    },
+    {
+     "text": "sitting",
+     "start": 470.679,
+     "end": 470.839,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 470.839,
+     "end": 471.139,
+     "key": false
+    },
+    {
+     "text": "forty",
+     "start": 471.139,
+     "end": 471.639,
+     "key": false
+    },
+    {
+     "text": "alarms.",
+     "start": 471.639,
+     "end": 472.099,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L082",
+   "shot": "heli_back",
+   "caption": "On the fifth morning, the helicopter comes back. It circles your SOS twice.",
+   "day": "DAY 5",
+   "say": "On the fifth morning, the helicopter comes back. It circles your SOS twice.",
+   "start": 474.359,
+   "end": 479.559,
+   "words": [
+    {
+     "text": "On",
+     "start": 474.359,
+     "end": 474.519,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 474.519,
+     "end": 474.659,
+     "key": false
+    },
+    {
+     "text": "fifth",
+     "start": 474.659,
+     "end": 474.839,
+     "key": false
+    },
+    {
+     "text": "morning,",
+     "start": 474.839,
+     "end": 475.299,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 475.719,
+     "end": 475.799,
+     "key": false
+    },
+    {
+     "text": "helicopter",
+     "start": 475.759,
+     "end": 476.139,
+     "key": false
+    },
+    {
+     "text": "comes",
+     "start": 476.139,
+     "end": 476.559,
+     "key": false
+    },
+    {
+     "text": "back.",
+     "start": 476.559,
+     "end": 476.959,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 477.459,
+     "end": 477.619,
+     "key": false
+    },
+    {
+     "text": "circles",
+     "start": 477.619,
+     "end": 477.999,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 477.999,
+     "end": 478.279,
+     "key": false
+    },
+    {
+     "text": "SOS",
+     "start": 478.279,
+     "end": 478.779,
+     "key": false
+    },
+    {
+     "text": "twice.",
+     "start": 478.779,
+     "end": 479.279,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L083",
+   "shot": "heli_speaker",
+   "caption": "We see you. Stay on the roof. We will come back for you.",
+   "who": "pilot",
+   "say": "We see you. Stay on the roof. We will come back for you.",
+   "start": 479.839,
+   "end": 482.639,
+   "words": [
+    {
+     "text": "We",
+     "start": 479.839,
+     "end": 479.999,
+     "key": false
+    },
+    {
+     "text": "see",
+     "start": 479.999,
+     "end": 480.239,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 480.239,
+     "end": 480.459,
+     "key": false
+    },
+    {
+     "text": "Stay",
+     "start": 480.499,
+     "end": 480.739,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 480.739,
+     "end": 480.919,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 480.919,
+     "end": 481.039,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 481.039,
+     "end": 481.219,
+     "key": false
+    },
+    {
+     "text": "We",
+     "start": 481.539,
+     "end": 481.619,
+     "key": false
+    },
+    {
+     "text": "will",
+     "start": 481.559,
+     "end": 481.679,
+     "key": false
+    },
+    {
+     "text": "come",
+     "start": 481.679,
+     "end": 481.879,
+     "key": false
+    },
+    {
+     "text": "back",
+     "start": 481.879,
+     "end": 482.119,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 482.119,
+     "end": 482.319,
+     "key": false
+    },
+    {
+     "text": "you.",
+     "start": 482.319,
+     "end": 482.499,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L084",
+   "shot": "heli_leaves",
+   "caption": "Then it flies off toward town, and half the dead follow the sound.",
+   "say": "Then it flies off toward town, and half the dead follow the sound.",
+   "start": 482.919,
+   "end": 487.049,
+   "words": [
+    {
+     "text": "Then",
+     "start": 482.919,
+     "end": 483.079,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 483.079,
+     "end": 483.239,
+     "key": false
+    },
+    {
+     "text": "flies",
+     "start": 483.239,
+     "end": 483.519,
+     "key": false
+    },
+    {
+     "text": "off",
+     "start": 483.519,
+     "end": 483.799,
+     "key": false
+    },
+    {
+     "text": "toward",
+     "start": 483.799,
+     "end": 484.099,
+     "key": false
+    },
+    {
+     "text": "town,",
+     "start": 484.099,
+     "end": 484.539,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 485.019,
+     "end": 485.159,
+     "key": false
+    },
+    {
+     "text": "half",
+     "start": 485.159,
+     "end": 485.379,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 485.379,
+     "end": 485.599,
+     "key": false
+    },
+    {
+     "text": "dead",
+     "start": 485.599,
+     "end": 485.879,
+     "key": false
+    },
+    {
+     "text": "follow",
+     "start": 485.879,
+     "end": 486.259,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 486.259,
+     "end": 486.519,
+     "key": false
+    },
+    {
+     "text": "sound.",
+     "start": 486.519,
+     "end": 486.859,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L085",
+   "shot": "hatch_shake",
+   "caption": "But the other half heard it too. Under your feet, the roof hatch starts to shake.",
+   "say": "But the other half heard it too. Under your feet, the roof hatch starts to shake.",
+   "start": 487.329,
+   "end": 492.229,
+   "words": [
+    {
+     "text": "But",
+     "start": 487.329,
+     "end": 487.449,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 487.449,
+     "end": 487.569,
+     "key": false
+    },
+    {
+     "text": "other",
+     "start": 487.569,
+     "end": 487.789,
+     "key": false
+    },
+    {
+     "text": "half",
+     "start": 487.789,
+     "end": 488.069,
+     "key": false
+    },
+    {
+     "text": "heard",
+     "start": 488.069,
+     "end": 488.329,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 488.329,
+     "end": 488.509,
+     "key": false
+    },
+    {
+     "text": "too.",
+     "start": 488.509,
+     "end": 488.829,
+     "key": false
+    },
+    {
+     "text": "Under",
+     "start": 489.449,
+     "end": 489.629,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 489.629,
+     "end": 489.829,
+     "key": false
+    },
+    {
+     "text": "feet,",
+     "start": 489.829,
+     "end": 490.209,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 490.529,
+     "end": 490.609,
+     "key": false
+    },
+    {
+     "text": "roof",
+     "start": 490.609,
+     "end": 490.849,
+     "key": false
+    },
+    {
+     "text": "hatch",
+     "start": 490.849,
+     "end": 491.149,
+     "key": false
+    },
+    {
+     "text": "starts",
+     "start": 491.149,
+     "end": 491.509,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 491.509,
+     "end": 491.789,
+     "key": false
+    },
+    {
+     "text": "shake.",
+     "start": 491.789,
+     "end": 492.029,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L086",
+   "shot": "truck_below",
+   "caption": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is in your bag.",
+   "say": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is in your bag.",
+   "start": 492.509,
+   "end": 499.569,
+   "words": [
+    {
+     "text": "Below",
+     "start": 492.509,
+     "end": 492.729,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 492.729,
+     "end": 492.949,
+     "key": false
+    },
+    {
+     "text": "roof",
+     "start": 492.949,
+     "end": 493.149,
+     "key": false
+    },
+    {
+     "text": "edge",
+     "start": 493.149,
+     "end": 493.509,
+     "key": false
+    },
+    {
+     "text": "sits",
+     "start": 493.509,
+     "end": 493.929,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 493.929,
+     "end": 494.149,
+     "key": false
+    },
+    {
+     "text": "black",
+     "start": 494.149,
+     "end": 494.369,
+     "key": false
+    },
+    {
+     "text": "pickup",
+     "start": 494.369,
+     "end": 494.789,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 494.789,
+     "end": 495.029,
+     "key": false
+    },
+    {
+     "text": "its",
+     "start": 495.029,
+     "end": 495.189,
+     "key": false
+    },
+    {
+     "text": "red",
+     "start": 495.189,
+     "end": 495.449,
+     "key": false
+    },
+    {
+     "text": "bow.",
+     "start": 495.449,
+     "end": 495.829,
+     "key": false
+    },
+    {
+     "text": "Ninety-eight",
+     "start": 496.629,
+     "end": 497.169,
+     "key": false
+    },
+    {
+     "text": "liters.",
+     "start": 497.169,
+     "end": 497.649,
+     "key": false
+    },
+    {
+     "text": "Its",
+     "start": 498.089,
+     "end": 498.229,
+     "key": false
+    },
+    {
+     "text": "key",
+     "start": 498.229,
+     "end": 498.549,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 498.549,
+     "end": 498.789,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 498.789,
+     "end": 498.929,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 498.929,
+     "end": 499.109,
+     "key": false
+    },
+    {
+     "text": "bag.",
+     "start": 499.109,
+     "end": 499.409,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L087",
+   "shot": "ron_truck",
+   "caption": "And Ron is standing next to the driver's door.",
+   "say": "And Ron is standing next to the driver's door.",
+   "start": 499.849,
+   "end": 502.799,
+   "words": [
+    {
+     "text": "And",
+     "start": 499.849,
+     "end": 500.029,
+     "key": false
+    },
+    {
+     "text": "Ron",
+     "start": 500.029,
+     "end": 500.309,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 500.309,
+     "end": 500.689,
+     "key": false
+    },
+    {
+     "text": "standing",
+     "start": 500.689,
+     "end": 501.069,
+     "key": false
+    },
+    {
+     "text": "next",
+     "start": 501.069,
+     "end": 501.549,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 501.549,
+     "end": 501.809,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 501.809,
+     "end": 501.929,
+     "key": false
+    },
+    {
+     "text": "driver's",
+     "start": 501.929,
+     "end": 502.429,
+     "key": false
+    },
+    {
+     "text": "door.",
+     "start": 502.429,
+     "end": 502.669,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L088",
+   "shot": "card_jump",
+   "caption": "It's a three meter drop to the cab roof. That can break an ankle. Land with your knees bent and roll forward.",
+   "say": "It's a three meter drop to the cab roof. That can break an ankle. Land with your knees bent and roll forward.",
+   "start": 503.079,
+   "end": 510.349,
+   "words": [
+    {
+     "text": "It's",
+     "start": 503.079,
+     "end": 503.279,
+     "key": false
+    },
+    {
+     "text": "a",
+     "start": 503.279,
+     "end": 503.419,
+     "key": false
+    },
+    {
+     "text": "three",
+     "start": 503.419,
+     "end": 503.699,
+     "key": false
+    },
+    {
+     "text": "meter",
+     "start": 503.699,
+     "end": 503.939,
+     "key": false
+    },
+    {
+     "text": "drop",
+     "start": 503.939,
+     "end": 504.339,
+     "key": false
+    },
+    {
+     "text": "to",
+     "start": 504.339,
+     "end": 504.579,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 504.579,
+     "end": 504.719,
+     "key": false
+    },
+    {
+     "text": "cab",
+     "start": 504.719,
+     "end": 504.919,
+     "key": false
+    },
+    {
+     "text": "roof.",
+     "start": 504.919,
+     "end": 505.219,
+     "key": false
+    },
+    {
+     "text": "That",
+     "start": 505.639,
+     "end": 505.839,
+     "key": false
+    },
+    {
+     "text": "can",
+     "start": 505.839,
+     "end": 506.019,
+     "key": false
+    },
+    {
+     "text": "break",
+     "start": 506.019,
+     "end": 506.259,
+     "key": false
+    },
+    {
+     "text": "an",
+     "start": 506.259,
+     "end": 506.459,
+     "key": false
+    },
+    {
+     "text": "ankle.",
+     "start": 506.459,
+     "end": 506.879,
+     "key": false
+    },
+    {
+     "text": "Land",
+     "start": 507.699,
+     "end": 507.779,
+     "key": false
+    },
+    {
+     "text": "with",
+     "start": 507.739,
+     "end": 507.999,
+     "key": false
+    },
+    {
+     "text": "your",
+     "start": 507.999,
+     "end": 508.179,
+     "key": false
+    },
+    {
+     "text": "knees",
+     "start": 508.179,
+     "end": 508.519,
+     "key": false
+    },
+    {
+     "text": "bent",
+     "start": 508.519,
+     "end": 508.959,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 508.959,
+     "end": 509.319,
+     "key": false
+    },
+    {
+     "text": "roll",
+     "start": 509.319,
+     "end": 509.619,
+     "key": false
+    },
+    {
+     "text": "forward.",
+     "start": 509.619,
+     "end": 510.079,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L089",
+   "shot": "fobs_plan",
+   "caption": "Set off the alarms on the far side of the lot, and they'll walk away from the truck. But every alarm calls more of them, from all over town.",
+   "say": "Set off the alarms on the far side of the lot, and they'll walk away from the truck. But every alarm calls more of them, from all over town.",
+   "start": 510.629,
+   "end": 519.209,
+   "words": [
+    {
+     "text": "Set",
+     "start": 510.629,
+     "end": 510.869,
+     "key": false
+    },
+    {
+     "text": "off",
+     "start": 510.869,
+     "end": 511.029,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 511.029,
+     "end": 511.229,
+     "key": false
+    },
+    {
+     "text": "alarms",
+     "start": 511.229,
+     "end": 511.629,
+     "key": false
+    },
+    {
+     "text": "on",
+     "start": 511.629,
+     "end": 511.909,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 511.909,
+     "end": 512.049,
+     "key": false
+    },
+    {
+     "text": "far",
+     "start": 512.049,
+     "end": 512.289,
+     "key": false
+    },
+    {
+     "text": "side",
+     "start": 512.289,
+     "end": 512.589,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 512.589,
+     "end": 512.769,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 512.769,
+     "end": 512.869,
+     "key": false
+    },
+    {
+     "text": "lot,",
+     "start": 512.869,
+     "end": 513.129,
+     "key": false
+    },
+    {
+     "text": "and",
+     "start": 513.569,
+     "end": 513.689,
+     "key": false
+    },
+    {
+     "text": "they'll",
+     "start": 513.689,
+     "end": 513.869,
+     "key": false
+    },
+    {
+     "text": "walk",
+     "start": 513.869,
+     "end": 514.049,
+     "key": false
+    },
+    {
+     "text": "away",
+     "start": 514.049,
+     "end": 514.369,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 514.369,
+     "end": 514.609,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 514.609,
+     "end": 514.749,
+     "key": false
+    },
+    {
+     "text": "truck.",
+     "start": 514.749,
+     "end": 515.069,
+     "key": false
+    },
+    {
+     "text": "But",
+     "start": 515.809,
+     "end": 515.909,
+     "key": false
+    },
+    {
+     "text": "every",
+     "start": 515.909,
+     "end": 516.169,
+     "key": false
+    },
+    {
+     "text": "alarm",
+     "start": 516.169,
+     "end": 516.569,
+     "key": false
+    },
+    {
+     "text": "calls",
+     "start": 516.569,
+     "end": 517.009,
+     "key": false
+    },
+    {
+     "text": "more",
+     "start": 517.009,
+     "end": 517.369,
+     "key": false
+    },
+    {
+     "text": "of",
+     "start": 517.369,
+     "end": 517.509,
+     "key": false
+    },
+    {
+     "text": "them,",
+     "start": 517.509,
+     "end": 517.729,
+     "key": false
+    },
+    {
+     "text": "from",
+     "start": 517.929,
+     "end": 518.109,
+     "key": false
+    },
+    {
+     "text": "all",
+     "start": 518.109,
+     "end": 518.389,
+     "key": false
+    },
+    {
+     "text": "over",
+     "start": 518.389,
+     "end": 518.669,
+     "key": false
+    },
+    {
+     "text": "town.",
+     "start": 518.669,
+     "end": 518.949,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L090",
+   "shot": "hatch_bend",
+   "caption": "The hatch lock is bending. The helicopter said it would come back. It didn't say when.",
+   "say": "The hatch lock is bending. The helicopter said it would come back. It didn't say when.",
+   "start": 519.489,
+   "end": 524.659,
+   "words": [
+    {
+     "text": "The",
+     "start": 519.489,
+     "end": 519.649,
+     "key": false
+    },
+    {
+     "text": "hatch",
+     "start": 519.649,
+     "end": 519.969,
+     "key": false
+    },
+    {
+     "text": "lock",
+     "start": 519.969,
+     "end": 520.269,
+     "key": false
+    },
+    {
+     "text": "is",
+     "start": 520.269,
+     "end": 520.469,
+     "key": false
+    },
+    {
+     "text": "bending.",
+     "start": 520.469,
+     "end": 520.869,
+     "key": false
+    },
+    {
+     "text": "The",
+     "start": 521.509,
+     "end": 521.589,
+     "key": false
+    },
+    {
+     "text": "helicopter",
+     "start": 521.569,
+     "end": 521.929,
+     "key": false
+    },
+    {
+     "text": "said",
+     "start": 521.929,
+     "end": 522.329,
+     "key": false
+    },
+    {
+     "text": "it",
+     "start": 522.329,
+     "end": 522.469,
+     "key": false
+    },
+    {
+     "text": "would",
+     "start": 522.469,
+     "end": 522.589,
+     "key": false
+    },
+    {
+     "text": "come",
+     "start": 522.589,
+     "end": 522.829,
+     "key": false
+    },
+    {
+     "text": "back.",
+     "start": 522.829,
+     "end": 523.189,
+     "key": false
+    },
+    {
+     "text": "It",
+     "start": 523.609,
+     "end": 523.689,
+     "key": false
+    },
+    {
+     "text": "didn't",
+     "start": 523.689,
+     "end": 523.969,
+     "key": false
+    },
+    {
+     "text": "say",
+     "start": 523.969,
+     "end": 524.209,
+     "key": false
+    },
+    {
+     "text": "when.",
+     "start": 524.209,
+     "end": 524.489,
+     "key": false
+    }
+   ]
+  },
+  {
+   "id": "L091",
+   "shot": "card_vote",
+   "caption": "Do you jump for the truck, or wait for the helicopter? Tell me in the comments.",
+   "say": "Do you jump for the truck, or wait for the helicopter? Tell me in the comments.",
+   "start": 524.939,
+   "end": 529.519,
+   "words": [
+    {
+     "text": "Do",
+     "start": 524.939,
+     "end": 525.079,
+     "key": false
+    },
+    {
+     "text": "you",
+     "start": 525.079,
+     "end": 525.299,
+     "key": false
+    },
+    {
+     "text": "jump",
+     "start": 525.299,
+     "end": 525.459,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 525.459,
+     "end": 525.679,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 525.679,
+     "end": 525.819,
+     "key": false
+    },
+    {
+     "text": "truck,",
+     "start": 525.819,
+     "end": 526.099,
+     "key": false
+    },
+    {
+     "text": "or",
+     "start": 526.419,
+     "end": 526.639,
+     "key": false
+    },
+    {
+     "text": "wait",
+     "start": 526.639,
+     "end": 526.899,
+     "key": false
+    },
+    {
+     "text": "for",
+     "start": 526.899,
+     "end": 527.139,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 527.139,
+     "end": 527.259,
+     "key": false
+    },
+    {
+     "text": "helicopter?",
+     "start": 527.259,
+     "end": 527.699,
+     "key": false
+    },
+    {
+     "text": "Tell",
+     "start": 528.379,
+     "end": 528.519,
+     "key": false
+    },
+    {
+     "text": "me",
+     "start": 528.519,
+     "end": 528.699,
+     "key": false
+    },
+    {
+     "text": "in",
+     "start": 528.699,
+     "end": 528.819,
+     "key": false
+    },
+    {
+     "text": "the",
+     "start": 528.819,
+     "end": 528.979,
+     "key": false
+    },
+    {
+     "text": "comments.",
+     "start": 528.979,
+     "end": 529.259,
+     "key": false
+    }
+   ]
+  }
+ ]
+}

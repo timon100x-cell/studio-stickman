@@ -1,0 +1,131 @@
+{
+ "_doc": "Mixkit picks for story/car-dealership/sound.json (download: python3 -I tools/mixkit.py sync story/car-dealership/sound_sources.json). Music from incompetech.com (Kevin MacLeod, CC BY 4.0) and sfx/alert_tone, sfx/car_alarm made locally with ffmpeg.",
+ "sfx/car_alarm": {
+  "id": null,
+  "type": "sfx",
+  "title": "Car alarm siren sweep",
+  "local": "made with ffmpeg"
+ },
+ "sfx/car_door": {
+  "id": 1564,
+  "type": "sfx",
+  "title": "Car door slam"
+ },
+ "sfx/chair": {
+  "id": 1016,
+  "type": "sfx",
+  "title": "Chair seat wood squeak"
+ },
+ "sfx/door_key": {
+  "id": 2842,
+  "type": "sfx",
+  "title": "Door key in door lock"
+ },
+ "sfx/glass_hammer": {
+  "id": 759,
+  "type": "sfx",
+  "title": "Glass break with hammer thud"
+ },
+ "sfx/glass_sweep": {
+  "id": 172,
+  "type": "sfx",
+  "title": "Sweeping glass debris"
+ },
+ "sfx/heli_close": {
+  "id": 2704,
+  "type": "sfx",
+  "title": "Helicopter propellers in the sky"
+ },
+ "sfx/heli_far": {
+  "id": 2715,
+  "type": "sfx",
+  "title": "Helicopter flying far away"
+ },
+ "sfx/keys": {
+  "id": 1558,
+  "type": "sfx",
+  "title": "Keys moving"
+ },
+ "sfx/keys_click": {
+  "id": 2838,
+  "type": "sfx",
+  "title": "Keys moving and clicking"
+ },
+ "sfx/knock_wood": {
+  "id": 197,
+  "type": "sfx",
+  "title": "Knocking on a thick wooden door"
+ },
+ "sfx/metal_door": {
+  "id": 201,
+  "type": "sfx",
+  "title": "Prison metal door close"
+ },
+ "sfx/metal_hammer": {
+  "id": 833,
+  "type": "sfx",
+  "title": "Metal hammer hit"
+ },
+ "sfx/metal_hit": {
+  "id": 2980,
+  "type": "sfx",
+  "title": "Factory metal hard hit"
+ },
+ "sfx/metal_plate": {
+  "id": 3158,
+  "type": "sfx",
+  "title": "Thin metal plate drop"
+ },
+ "sfx/office_phone": {
+  "id": 1350,
+  "type": "sfx",
+  "title": "Office telephone ring"
+ },
+ "sfx/pen": {
+  "id": 2367,
+  "type": "sfx",
+  "title": "Writing with a pen on paper"
+ },
+ "sfx/radio_static": {
+  "id": 2561,
+  "type": "sfx",
+  "title": "Radio static fx"
+ },
+ "sfx/rain": {
+  "id": 2393,
+  "type": "sfx",
+  "title": "Light rain loop"
+ },
+ "sfx/shut_lock": {
+  "id": 2849,
+  "type": "sfx",
+  "title": "Shut and lock"
+ },
+ "sfx/sip": {
+  "id": 153,
+  "type": "sfx",
+  "title": "Mouth sipping a hot small drink"
+ },
+ "sfx/truck_keys": {
+  "id": 1625,
+  "type": "sfx",
+  "title": "Truck keys"
+ },
+ "sfx/water_flow": {
+  "id": 3126,
+  "type": "sfx",
+  "title": "Water flowing ambience loop"
+ },
+ "sfx/alert_tone": {
+  "id": null,
+  "type": "sfx",
+  "title": "Emergency alert tone",
+  "local": "made with ffmpeg"
+ },
+ "music/country_radio": {
+  "id": null,
+  "type": "music",
+  "title": "Hillbilly Swing (Kevin MacLeod, incompetech.com, CC BY 4.0)",
+  "local": "incompetech"
+ }
+}

@@ -1,0 +1,3 @@
+Attach the NEW image 13 (radio_static) and use Grok's edit.
+
+Edit image 13. A red light now blinks on the radio, and Steff's face appears beside it with wide dot eyes. Keep the same room, camera angle, lighting and drawing style.

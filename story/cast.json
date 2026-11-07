@@ -36,5 +36,48 @@
     "speed": 1.0,
     "fx": "asetrate=24000*1.12,aresample=24000,atempo=0.893",
     "note": "little girl at the door (first-hour test): af_bella pitched up 1.12, same as the Broadcast girl without the radio filter"
+  },
+  "lewis": {
+    "voice": "bm_lewis",
+    "lang": "en-gb",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.88,aresample=24000,atempo=1.136,bass=g=3:f=110",
+    "note": "'Lewis deep', picked by timon 2026-11-06 (sample D in /mnt/project-files/stuck-in-the-sky/voice-samples/). Kokoro bm_lewis pitched down 0.88 with a little bass. Use as narrator with script \"narrator_cast\": \"lewis\"."
+  },
+  "alert": {
+    "voice": "am_michael",
+    "speed": 0.92,
+    "fx": "highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "note": "emergency alert broadcast on the work radio (wind turbine)"
+  },
+  "dale": {
+    "voice": "am_adam",
+    "speed": 1.0,
+    "fx": "highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "note": "Dale, Steff's climbing partner, over the radio (wind turbine)"
+  },
+  "nora": {
+    "voice": "af_sarah",
+    "speed": 0.95,
+    "fx": "asetrate=24000*0.95,aresample=24000,atempo=1.0526,highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "note": "Nora, veteran tech on turbine 31, over the radio, a bit lower and older"
+  },
+  "eli": {
+    "voice": "am_echo",
+    "speed": 1.05,
+    "fx": "highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "note": "Eli, 22, new tech on turbine 7, over the radio"
+  },
+  "ron": {
+    "voice": "am_eric",
+    "speed": 0.9,
+    "fx": "asetrate=24000*0.95,aresample=24000,atempo=1.0526",
+    "note": "Ron, the dealership manager, bitten, talking in person (car dealership). Slightly lower and slow."
+  },
+  "pilot": {
+    "voice": "am_liam",
+    "speed": 0.95,
+    "fx": "highpass=f=500,lowpass=f=3000,acompressor=threshold=0.15:ratio=4,volume=1.4",
+    "note": "helicopter crew through a megaphone (car dealership)."
   }
 }

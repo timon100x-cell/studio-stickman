@@ -1,0 +1,621 @@
+{
+ "_doc": "Car dealership long-form. timon's rule: no scary stingers, only things Steff does or uses; music follows the mood, never loud; DAY cards silent. Music: Kevin MacLeod (incompetech.com, CC BY 4.0). SFX: Mixkit (sound_sources.json); alert_tone + car_alarm made with ffmpeg.",
+ "voice_fx": {},
+ "music": {
+  "gain_db": -13,
+  "fade_in": 1.0,
+  "fade_out": 3.0,
+  "duck_db": 3,
+  "dips": [
+   {
+    "at": {
+     "line": "L029"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L053"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L068"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L082"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   }
+  ],
+  "tracks": [
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "t": 0
+    },
+    "to": {
+     "cut": "L007"
+    },
+    "xfade": 2.5,
+    "trim_db": -8
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L007"
+    },
+    "to": {
+     "cut": "L022"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L022"
+    },
+    "to": {
+     "cut": "L029"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L029"
+    },
+    "to": {
+     "cut": "L034"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/gathering_darkness",
+    "from": {
+     "cut": "L034"
+    },
+    "to": {
+     "cut": "L045"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/lasting_hope",
+    "from": {
+     "cut": "L045"
+    },
+    "to": {
+     "cut": "L053"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/ossuary_6_air",
+    "from": {
+     "cut": "L053"
+    },
+    "to": {
+     "cut": "L061"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/the_descent",
+    "from": {
+     "cut": "L061"
+    },
+    "to": {
+     "cut": "L068"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/darkest_child",
+    "from": {
+     "cut": "L068"
+    },
+    "to": {
+     "cut": "L071"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/healing",
+    "from": {
+     "cut": "L071"
+    },
+    "to": {
+     "cut": "L076"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/comfortable_mystery",
+    "from": {
+     "cut": "L076"
+    },
+    "to": {
+     "cut": "L082"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/lightless_dawn",
+    "from": {
+     "cut": "L082"
+    },
+    "to": {
+     "cut": "L086"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/long_note_four",
+    "from": {
+     "cut": "L086"
+    },
+    "to": {
+     "end": true
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   }
+  ]
+ },
+ "beds": [
+  {
+   "file": "music/country_radio",
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "word": [
+     "L007",
+     "stops"
+    ]
+   },
+   "gain_db": -22,
+   "fade": 0.05,
+   "fx": "phone"
+  },
+  {
+   "file": "sfx/office_phone",
+   "from": {
+    "word": [
+     "L038",
+     "rings"
+    ]
+   },
+   "to": {
+    "word": [
+     "L041",
+     "stops"
+    ]
+   },
+   "gain_db": -26,
+   "fade": 0.05,
+   "fx": "behind_door"
+  },
+  {
+   "file": "sfx/water_flow",
+   "from": {
+    "line": "L046"
+   },
+   "to": {
+    "line": "L047"
+   },
+   "gain_db": -30,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/heli_far",
+   "from": {
+    "word": [
+     "L055",
+     "rotor"
+    ]
+   },
+   "to": {
+    "cut": "L059"
+   },
+   "gain_db": -30,
+   "fade": 2.0
+  },
+  {
+   "file": "sfx/rain",
+   "from": {
+    "word": [
+     "L071",
+     "Rain"
+    ]
+   },
+   "to": {
+    "cut": "L075"
+   },
+   "gain_db": -26,
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/heli_close",
+   "from": {
+    "line": "L082"
+   },
+   "to": {
+    "word": [
+     "L084",
+     "follow"
+    ]
+   },
+   "gain_db": -26,
+   "fade": 2.0
+  },
+  {
+   "file": "sfx/heli_far",
+   "from": {
+    "word": [
+     "L084",
+     "follow"
+    ]
+   },
+   "to": {
+    "cut": "L085"
+   },
+   "gain_db": -30,
+   "fade": 1.5
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/pen",
+   "at": {
+    "line": "L001"
+   },
+   "gain_db": -24,
+   "offset": 2.0
+  },
+  {
+   "sfx": "sfx/sip",
+   "at": {
+    "line": "L002"
+   },
+   "gain_db": -28,
+   "offset": 0.3
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "word": [
+     "L007",
+     "stops"
+    ]
+   },
+   "gain_db": -28
+  },
+  {
+   "sfx": "sfx/alert_tone",
+   "at": {
+    "word": [
+     "L007",
+     "beep"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/door_key",
+   "at": {
+    "line": "L008"
+   },
+   "gain_db": -22,
+   "offset": 0.6
+  },
+  {
+   "sfx": "sfx/door_key",
+   "at": {
+    "line": "L010"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/keys",
+   "at": {
+    "word": [
+     "L010",
+     "clips"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/chair",
+   "at": {
+    "line": "L018"
+   },
+   "gain_db": -18,
+   "offset": 0.2
+  },
+  {
+   "sfx": "sfx/shut_lock",
+   "at": {
+    "line": "L019"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/knock_wood",
+   "at": {
+    "line": "L020"
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/knock_wood",
+   "at": {
+    "line": "L020"
+   },
+   "gain_db": -20,
+   "fx": "behind_door",
+   "offset": 0.5
+  },
+  {
+   "sfx": "sfx/alert_tone",
+   "at": {
+    "line": "L022"
+   },
+   "gain_db": -30,
+   "fx": "phone",
+   "offset": 1.2
+  },
+  {
+   "sfx": "sfx/car_door",
+   "at": {
+    "line": "L028"
+   },
+   "gain_db": -22,
+   "offset": 1.5
+  },
+  {
+   "sfx": "sfx/glass_hammer",
+   "at": {
+    "line": "L032"
+   },
+   "gain_db": -16,
+   "offset": 0.5
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "word": [
+     "L039",
+     "One"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "word": [
+     "L039",
+     "Two"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "word": [
+     "L039",
+     "Three"
+    ]
+   },
+   "gain_db": -15
+  },
+  {
+   "sfx": "sfx/keys_click",
+   "at": {
+    "word": [
+     "L040",
+     "sweep"
+    ]
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/keys_click",
+   "at": {
+    "word": [
+     "L040",
+     "sweep"
+    ]
+   },
+   "gain_db": -20,
+   "offset": 0.35
+  },
+  {
+   "sfx": "sfx/metal_door",
+   "at": {
+    "word": [
+     "L043",
+     "lock"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/metal_plate",
+   "at": {
+    "word": [
+     "L048",
+     "climb"
+    ]
+   },
+   "gain_db": -24
+  },
+  {
+   "sfx": "sfx/metal_plate",
+   "at": {
+    "word": [
+     "L056",
+     "rip"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/truck_keys",
+   "at": {
+    "word": [
+     "L059",
+     "key"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/glass_hammer",
+   "at": {
+    "line": "L063"
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/glass_sweep",
+   "at": {
+    "line": "L064"
+   },
+   "gain_db": -16,
+   "offset": 0.3
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L065"
+   },
+   "gain_db": -20,
+   "fx": "behind_door",
+   "offset": 1.2
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L065"
+   },
+   "gain_db": -18,
+   "fx": "behind_door",
+   "offset": 2.0
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L065"
+   },
+   "gain_db": -18,
+   "fx": "behind_door",
+   "offset": 2.9
+  },
+  {
+   "sfx": "sfx/metal_door",
+   "at": {
+    "word": [
+     "L067",
+     "lock"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "word": [
+     "L067",
+     "gives"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/car_alarm",
+   "at": {
+    "word": [
+     "L076",
+     "alarm"
+    ]
+   },
+   "gain_db": -28,
+   "fx": "far",
+   "until": {
+    "line": "L079"
+   }
+  },
+  {
+   "sfx": "sfx/keys_click",
+   "at": {
+    "word": [
+     "L079",
+     "open"
+    ]
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "word": [
+     "L085",
+     "shake"
+    ]
+   },
+   "gain_db": -22,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "word": [
+     "L085",
+     "shake"
+    ]
+   },
+   "gain_db": -22,
+   "fx": "behind_door",
+   "offset": 0.7
+  },
+  {
+   "sfx": "sfx/metal_plate",
+   "at": {
+    "line": "L090"
+   },
+   "gain_db": -22,
+   "offset": 0.3
+  }
+ ]
+}

@@ -11,6 +11,8 @@ Quick checks (no network, no models):
   sound    every cue ref (line/cut/word) resolves, every sound has a Mixkit source and a licence record
   slides   every story/*/shots.json episode: script shots exist, image prompt or valid info card, same_as targets,
            mid-line cuts inside the line, DAY card text; the long-form docu look + card page exist
+  prompts  slides/PROMPTING.md rules for looks with a "v2" block: positive character lines (no "no X"/"never"),
+           new-picture prompts <= 220 words, edit prompts <= 90 words (WARN)
   repo     no secrets in tracked files, .gitignore covers build/models/venv/audio, no huge committed files
 Full (uses the normal tools, writes only under build/harness/ except voice, which is the normal build/ input):
   voice    tools/voice.py: every line heard back cleanly (0 flagged), total length 55-75 s
@@ -335,8 +337,9 @@ def check_slides(rep, shot_files=None):
                     cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
             elif not v.get("scene"):
                 probs.append(f"{rel(sf)} {k}: no scene text for the image prompt")
-            if v.get("same_as") and v["same_as"] not in shots:
-                probs.append(f"{rel(sf)} {k}: same_as '{v['same_as']}' is not a shot")
+            for f_ in ("same_as", "same_place"):
+                if v.get(f_) and v[f_] not in shots:
+                    probs.append(f"{rel(sf)} {k}: {f_} '{v[f_]}' is not a shot")
         if not (ep / "script.json").exists():
             continue
         for ln in json.loads((ep / "script.json").read_text())["lines"]:
@@ -362,7 +365,41 @@ def quick(rep, ep, film):
     script = check_script(rep, ep / "script.json", film, ROOT / "story/cast.json")
     check_sound(rep, ep, script, ROOT / "assets/audio/sources.json")
     check_slides(rep)
+    check_prompts(rep)
     return script
+
+
+NEGATION = re.compile(r"\b(no|never|not|without|don't|isn't)\b", re.I)
+NEW_MAX, EDIT_MAX = 220, 90  # words; xAI's guide: 4-6 sentences, edits = only the change + one keep sentence
+
+
+def check_prompts(rep, style=None, shot_files=None):
+    """Grok prompt rules (slides/PROMPTING.md) for every look with a "v2" block."""
+    A = "prompts"
+    sys.path.insert(0, str(ROOT / "slides"))
+    from imagegen import edit_prompt, prompt_for  # noqa: E402
+    style = style or json.loads((ROOT / "slides/style.json").read_text())
+    neg, long_ = [], []
+    for name, look in style.get("looks", {}).items():
+        for k, v in look.get("v2", {}).items():
+            if k not in ("_about", "tail") and NEGATION.search(v):
+                neg.append(f"looks.{name}.v2.{k}: '{NEGATION.search(v).group(0)}' (say what you want instead)")
+    for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
+        shots = json.loads(sf.read_text())
+        look = shots.get("_look")
+        if not (look and style.get("looks", {}).get(look, {}).get("v2")):
+            continue
+        items = [(k, v) for k, v in shots.items() if not k.startswith("_") and "card" not in v]
+        number = {k: i for i, (k, _) in enumerate(items, 1)}
+        for k, v in items:
+            if v.get("same_as"):
+                n, cap, kind = len(edit_prompt(v, number.get(v["same_as"], 0)).split()), EDIT_MAX, "edit"
+            else:
+                n, cap, kind = len(prompt_for(style, {"look": look, **v}, "long").split()), NEW_MAX, "new picture"
+            if n > cap:
+                long_.append(f"{rel(sf)} {k}: {kind} prompt {n} words (max {cap})")
+    rep.check(A, "character lines in v2 looks use positive words", neg)
+    rep.check(A, f"prompts are short (new <= {NEW_MAX} words, edits <= {EDIT_MAX})", long_, warn=True)
 
 
 # ---------------------------------------------------------------- full pipeline
@@ -588,6 +625,16 @@ def redteam(rep, ep, film):
             check_slides(r, [e2 / "shots.json"])
             hit = [x for x in r.failed() if expect.lower() in x[2].lower()]
             (rep.ok if hit else rep.fail)(A, f"broken input caught: {title}", hit[0][3][:120] if hit else "the harness did NOT notice")
+    # Grok prompt rules: a "never X" creeping back into Steff's line must be caught
+    st = json.loads((ROOT / "slides/style.json").read_text())
+    v2 = next((lk for lk in st.get("looks", {}).values() if lk.get("v2")), None)
+    if v2:
+        v2["v2"]["steff"] += " His hat is never backwards."
+        r = Report()
+        check_prompts(r, st, [])
+        hit = [x for x in r.failed() if "positive words" in x[2]]
+        (rep.ok if hit else rep.fail)("prompts", "broken input caught: 'never' in Steff's prompt line",
+                                     hit[0][3][:120] if hit else "the harness did NOT notice")
     shutil.rmtree(tmp)
 
 

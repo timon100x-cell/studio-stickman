@@ -1,0 +1,597 @@
+{
+ "_about": "Car dealership zombie long-form (16:9 docu edit). Steff in his cowboy look throughout. Ron the manager: white dress shirt, dark blue tie, grey trousers; infected from the attack on. Shots with same_as are Grok edits of that image; same_place = new angle with that image as the place reference.",
+ "_look": "docu_cowboy",
+ "_edit": "docu",
+ "showroom_empty": {
+  "scene": "Wide view of a small-town truck dealership showroom: tall glass walls, two shiny display SUVs on a grey tile floor, sales desks with computers, a water cooler, a vending machine, and the manager's glass-walled office at the back, empty and dark. Far away at one sales desk Steff sits alone, small, writing under a desk lamp.",
+  "light": "one warm desk lamp, everything else dark blue night",
+  "camera": "wide shot from the front corner of the showroom",
+  "redo2": "cd-01-showroom_empty_v2"
+ },
+ "desk_coffee": {
+  "scene": "Close-up of a sales desk at night: a paper coffee cup, a small black radio, a brown leather cowboy hat lying next to a tall stack of paper contracts, and a white stick hand holding a pen.",
+  "cast": [],
+  "light": "warm desk lamp",
+  "camera": "close-up from above the desk"
+ },
+ "coffee_grab": {
+  "scene": "Steff stands at a small coffee machine next to the water cooler in the night showroom, pouring fresh coffee into a paper cup; his empty lit desk behind him in the middle of the floor.",
+  "same_place": "showroom_empty",
+  "light": "one warm desk lamp, everything else dark blue night",
+  "camera": "medium shot from the side",
+  "redo2": "cd-02b-coffee_grab"
+ },
+ "truck_bow": {
+  "scene": "A black pickup truck with a big red bow on its hood, parked alone in front of a glowing glass car showroom at night, rows of new cars behind it under tall lot lights.",
+  "light": "cold lot lights and the warm glow of the showroom",
+  "camera": "wide shot from the lot, at eye level"
+ },
+ "card_fuel": {
+  "card": "fact",
+  "icon": "can",
+  "title": "98 LITERS",
+  "text": "A new car on a lot has under 10 liters. Your customer's truck is full."
+ },
+ "office_keybox": {
+  "scene": "Close-up of an open steel key box on an office wall: forty car keys with black remotes hanging on hooks in neat rows, and a few big brass keys on a separate hook. The keys are the brightest thing in the picture.",
+  "cast": [],
+  "light": "desk lamp",
+  "camera": "close-up, straight on"
+ },
+ "office_door": {
+  "scene": "The manager's office seen from the dark showroom: glass walls, a solid wooden door with a silver handle and three silver hinges on the showroom side, a desk with a phone inside, and a steel key box on the back wall.",
+  "cast": [],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium-wide shot from the showroom floor"
+ },
+ "radio_cut": {
+  "scene": "Close-up of a small black radio on a sales desk next to a paper coffee cup, its little red light glowing.",
+  "cast": [],
+  "light": "the red light and a warm desk lamp",
+  "camera": "close-up at desk level"
+ },
+ "door_ron": {
+  "scene": "Night: Ron (a stickman in his fifties with short grey hair, a white dress shirt, a dark blue tie, grey trousers, black shoes and a key ring on his belt) steps in through the glass front doors of a car showroom from the dark lot, smiling, one hand wrapped in paper towels.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium shot from inside, facing the doors",
+  "redo2": "cd-07-door_ron_v2"
+ },
+ "radio_down": {
+  "scene": "Steff sits at his sales desk at night, turning down the knob of a small black radio and looking up toward the front doors with a friendly smile.",
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium shot",
+  "redo2": "cd-08-radio_down_v2"
+ },
+ "ron_lock": {
+  "scene": "Close-up of a stick hand turning a key in the lock of a glass door, a key ring on a chain clipped to a man's belt and grey trousers.",
+  "cast": [],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "close-up at waist height"
+ },
+ "ron_bandage": {
+  "scene": "Close-up of Ron's hand wrapped in white paper towels soaked through with a dark stain, held against his white dress shirt and dark blue tie.",
+  "cast": [],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "close-up"
+ },
+ "ron_talk": {
+  "scene": "Ron (a stickman in his fifties with short grey hair, a white dress shirt, a dark blue tie, grey trousers, black shoes and a key ring on his belt) stands in the dark showroom holding up his wrapped hand, smiling too wide, his eyes a little glassy.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium shot at eye level",
+  "redo2": "cd-11-ron_talk_v2"
+ },
+ "ron_sweat": {
+  "scene": "Drops of sweat now run down Ron's face and his smile is stiff, his eyes staring past the camera at nothing.",
+  "same_as": "ron_talk",
+  "change": "Drops of sweat now run down Ron's face and his smile is stiff, his eyes staring past the camera at nothing.",
+  "redo2": "cd-12-ron_sweat_v2"
+ },
+ "ron_box": {
+  "scene": "Ron (a stickman in his fifties with short grey hair, a white dress shirt, a dark blue tie, grey trousers, black shoes and a key ring on his belt) now stands inside the office, his back turned, staring at the key box.",
+  "same_as": "office_door",
+  "change": "Ron (a stickman in his fifties with short grey hair, a white dress shirt, a dark blue tie, grey trousers, black shoes and a key ring on his belt) now stands inside the office, his back turned, staring at the key box.",
+  "cast": [
+   "Ron"
+  ]
+ },
+ "ron_still": {
+  "scene": "Ron now stands motionless inside facing the key box with his back turned, and Steff leans in through the open office door.",
+  "same_as": "office_door",
+  "change": "Ron now stands motionless inside facing the key box with his back turned, and Steff leans in through the open office door.",
+  "cast": [
+   "Steff",
+   "Ron"
+  ]
+ },
+ "ron_turn": {
+  "scene": "Close-up of Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) turned around inside his office, staring straight ahead.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "dim desk lamp from below, cold shadows",
+  "camera": "close-up of his face and shoulders"
+ },
+ "ron_attack": {
+  "scene": "Inside a small manager's office at night: Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) lunges over the desk with both arms out, papers flying, as Steff falls back against the glass wall.",
+  "cast": [
+   "Steff",
+   "Ron"
+  ],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "side view, medium shot"
+ },
+ "steff_chair": {
+  "scene": "Steff runs out of a glass-walled office into the dark showroom, pulling the wooden door shut behind him, a toppled office chair inside.",
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium shot from the showroom"
+ },
+ "door_click": {
+  "scene": "Close-up of a closed wooden office door's silver handle and lock, a grey-green hand pressed against the glass wall beside it.",
+  "cast": [],
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "close-up"
+ },
+ "ron_window": {
+  "scene": "Infected Ron, grey-green head and torn white shirt, now presses both hands and his face against the office glass wall; the key box hangs open behind him.",
+  "same_as": "office_door",
+  "change": "Infected Ron, grey-green head and torn white shirt, now presses both hands and his face against the office glass wall; the key box hangs open behind him.",
+  "cast": [
+   "Ron"
+  ]
+ },
+ "front_locked": {
+  "scene": "Steff pulls hard on the handles of locked glass front doors of a car showroom at night, the dark empty lot outside.",
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "medium shot from inside",
+  "redo2": "cd-20-front_locked_v3"
+ },
+ "radio_up": {
+  "scene": "Steff now leans close to the radio, turning the knob up, his face worried.",
+  "same_as": "radio_down",
+  "change": "Steff now leans close to the radio, turning the knob up, his face worried.",
+  "redo2": "cd-21-radio_up_v2"
+ },
+ "radio_close": {
+  "scene": "The red light now blinks brightly and lights up the coffee cup.",
+  "same_as": "radio_cut",
+  "change": "The red light now blinks brightly and lights up the coffee cup."
+ },
+ "phone_busy": {
+  "scene": "Steff now holds his phone to his ear, frowning, the radio beside him.",
+  "same_as": "radio_down",
+  "change": "Steff now holds his phone to his ear, frowning, the radio beside him.",
+  "redo2": "cd-23-phone_busy_v2"
+ },
+ "lot_shapes": {
+  "scene": "View from inside a dark car showroom through the tall glass wall: across the lot under tall lot lights, five infected stickmen in torn jeans, hoodies and work shirts, bare heads walk slowly toward the glass.",
+  "light": "cold lot lights outside, dark inside",
+  "camera": "eye level, from behind the glass"
+ },
+ "card_shiftlock": {
+  "card": "fact",
+  "icon": "car",
+  "title": "SHIFT LOCK RELEASE",
+  "text": "A small slot by the gear lever. Hold the brake, push a pen in: neutral, no key."
+ },
+ "push_suv": {
+  "scene": "Steff leans hard against the back of a shiny display SUV, pushing it across the tile floor toward the glass front doors of the dark showroom; another SUV already blocks the doors.",
+  "light": "night, warm desk lamp light against cool blue darkness",
+  "camera": "wide shot from the side",
+  "redo2": "cd-25-push_suv_v3"
+ },
+ "suv_sleep": {
+  "scene": "Inside a dark SUV at night: Steff lies on the back seat, his brown cowboy hat over his face, the empty showroom dim beyond the windows.",
+  "light": "faint blue light through the windows",
+  "camera": "from the front seats looking back"
+ },
+ "dawn_glass": {
+  "scene": "View from inside a small-town truck dealership showroom: tall glass walls, two shiny display SUVs on a grey tile floor, sales desks with computers, a water cooler, a vending machine, and the manager's glass-walled office at the back: thirty infected stickmen in torn jeans, hoodies and work shirts, bare heads press against the tall glass walls, two SUVs pushed against the front doors.",
+  "cast": [],
+  "light": "grey morning light",
+  "camera": "wide shot from the back of the showroom",
+  "redo2": "cd-27-dawn_glass_v3"
+ },
+ "card_supplies": {
+  "card": "supplies",
+  "title": "SUPPLIES · DAY 2",
+  "rows": [
+   {
+    "label": "Water",
+    "icon": "jug",
+    "have": 1,
+    "of": 1,
+    "value": "9 liters"
+   },
+   {
+    "label": "Food",
+    "icon": "can",
+    "have": 2,
+    "of": 2,
+    "value": "vending machine, cookies"
+   }
+  ],
+  "note": "First aid kit · tire iron · phone"
+ },
+ "card_water": {
+  "card": "fact",
+  "icon": "jug",
+  "title": "2.5 LITERS A DAY",
+  "text": "What you need. Your 9 liters last under four days."
+ },
+ "vending": {
+  "scene": "Steff smashes the glass front of a vending machine with a tire iron, candy bars and bags of chips spilling out.",
+  "light": "grey morning light",
+  "camera": "medium shot"
+ },
+ "ron_follow": {
+  "scene": "Grey morning light. Infected Ron presses against the office glass, his head turned to the left as if following someone.",
+  "same_as": "office_door",
+  "change": "Grey morning light. Infected Ron presses against the office glass, his head turned to the left as if following someone.",
+  "light": "grey morning light",
+  "cast": [
+   "Ron"
+  ],
+  "redo2": "cd-29-ron_follow_v2"
+ },
+ "hinges": {
+  "scene": "Close-up of the three silver hinges on the outside of a closed wooden office door. The hinges are the brightest thing in the picture.",
+  "cast": [],
+  "light": "grey morning light",
+  "camera": "close-up"
+ },
+ "card_hinge": {
+  "card": "fact",
+  "icon": "door",
+  "title": "HINGES ON YOUR SIDE?",
+  "text": "Then the lock doesn't matter. Tap the three pins up and lift the door out."
+ },
+ "bay_tools": {
+  "scene": "Wide view of the dealership's service bay: concrete floor, a red pickup sitting low on a two-post car lift, a coiled green water hose, a stack of folded white car covers, red tool cabinets, a steel ladder bolted to the wall up to a square roof hatch, a grey steel door to the showroom. Steff, small, takes a screwdriver and a hammer from a red tool cabinet.",
+  "light": "white work lights",
+  "camera": "wide shot from the corner"
+ },
+ "desk_phone": {
+  "scene": "Steff stands at a sales desk in a car showroom by day, holding a desk phone to his ear and pressing a button, watching the office at the back.",
+  "light": "grey daylight",
+  "camera": "medium shot",
+  "redo2": "cd-32-desk_phone_v3"
+ },
+ "office_ring": {
+  "scene": "Grey daylight. Infected Ron shuffles toward the desk phone on the far side of the office, his back to the door.",
+  "same_as": "office_door",
+  "change": "Grey daylight. Infected Ron shuffles toward the desk phone on the far side of the office, his back to the door.",
+  "light": "grey daylight",
+  "cast": [
+   "Ron"
+  ]
+ },
+ "pins_out": {
+  "scene": "Close-up of a white stick hand holding a screwdriver under a silver door hinge and tapping it with a hammer, the hinge pin sliding up.",
+  "cast": [],
+  "light": "grey daylight",
+  "camera": "close-up"
+ },
+ "door_off": {
+  "scene": "Inside a manager's office: the wooden door leans off its hinges against the wall, and Steff sweeps car keys from an open steel key box into a canvas bag.",
+  "light": "grey daylight",
+  "camera": "medium shot",
+  "redo2": "cd-35-door_off_v2"
+ },
+ "ron_turns": {
+  "scene": "Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) by his desk, the phone receiver dangling on its cord, turning his head toward the camera.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "grey daylight",
+  "camera": "medium close-up"
+ },
+ "run_bay": {
+  "scene": "Steff runs across a car showroom with a canvas bag toward a grey steel door, Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) a few steps behind him.",
+  "cast": [
+   "Steff",
+   "Ron"
+  ],
+  "light": "grey daylight",
+  "camera": "wide shot from the side"
+ },
+ "bay_lock": {
+  "scene": "Steff stands with his back against the grey steel door of a service bay, turning a key in its lock, breathing hard, a canvas bag at his feet.",
+  "same_place": "bay_tools",
+  "light": "white work lights",
+  "camera": "medium shot"
+ },
+ "ron_loose": {
+  "scene": "Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) stands alone in the middle of a dim car showroom next to the water cooler, the glass walls crowded with infected stickmen in torn jeans, hoodies and work shirts, bare heads outside.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "grey evening light",
+  "camera": "wide shot"
+ },
+ "bay_inside": {
+  "scene": "Steff is gone and the bay stands empty.",
+  "same_as": "bay_tools",
+  "change": "Steff is gone and the bay stands empty."
+ },
+ "card_taps": {
+  "card": "fact",
+  "icon": "bucket",
+  "title": "1-2 DAYS",
+  "text": "How long water towers keep the taps running after the power goes."
+ },
+ "washer_jugs": {
+  "scene": "Steff now kneels by the green hose, rinsing empty blue plastic jugs.",
+  "same_as": "bay_tools",
+  "change": "Steff now kneels by the green hose, rinsing empty blue plastic jugs."
+ },
+ "hatch_climb": {
+  "scene": "Steff climbs a steel ladder and pushes open a square roof hatch above him, daylight pouring down.",
+  "light": "bright daylight from the hatch",
+  "camera": "from below, looking up"
+ },
+ "roof_view": {
+  "scene": "View from high above a car dealership lot, as if from a drone: rows of new pickups and SUVs small as toys, about eighty infected stickmen in torn jeans, hoodies and work shirts, bare heads standing between them, an empty highway, and far away grey smoke rising over a gas station.",
+  "cast": [],
+  "light": "hazy afternoon light, muted dusty colours",
+  "camera": "high drone view"
+ },
+ "truck_view": {
+  "scene": "Looking straight down from a roof edge at a black pickup truck with a red bow on its hood, parked right against the building wall, a dozen infected stickmen in torn jeans, hoodies and work shirts, bare heads standing around it.",
+  "cast": [],
+  "light": "hazy afternoon light",
+  "camera": "top-down view"
+ },
+ "card_sos": {
+  "card": "fact",
+  "icon": "head",
+  "title": "3 METERS TALL",
+  "text": "Letters a pilot can read. Three of anything means help."
+ },
+ "sos_lay": {
+  "scene": "High view of a flat black roof: three giant letters S O S laid out in white car covers, and Steff, small, pulling the last cover straight.",
+  "light": "late afternoon sun",
+  "camera": "high drone view"
+ },
+ "power_out": {
+  "scene": "Every lamp is dark; the only light is grey daylight from the open roof hatch, and Steff is gone.",
+  "same_as": "bay_tools",
+  "change": "Every lamp is dark; the only light is grey daylight from the open roof hatch, and Steff is gone.",
+  "light": "grey daylight from the roof hatch"
+ },
+ "card_count": {
+  "card": "fact",
+  "icon": "dead",
+  "title": "1 · 30 · 80 · 160",
+  "text": "Day one, night one, day two, day three."
+ },
+ "heli_far": {
+  "scene": "A small helicopter far away in a pale sky, flying low over an empty highway, beyond a car lot.",
+  "cast": [],
+  "light": "sunny afternoon",
+  "camera": "wide shot"
+ },
+ "mirror_pry": {
+  "scene": "Steff wrenches the driver's side mirror off a red pickup sitting low on a car lift.",
+  "same_place": "bay_tools",
+  "light": "grey daylight from the roof hatch",
+  "camera": "medium shot"
+ },
+ "card_mirror": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "10+ KM",
+  "text": "How far a mirror flash can be seen on a sunny day. Aim it through a V of two fingers."
+ },
+ "heli_away": {
+  "scene": "The helicopter is smaller now, flying away to the right.",
+  "same_as": "heli_far",
+  "change": "The helicopter is smaller now, flying away to the right."
+ },
+ "phone_charge": {
+  "scene": "Inside a pickup cab at night: Steff in the driver's seat, his phone plugged into the dashboard with a cable, the key in the ignition, the dashboard lights glowing.",
+  "light": "soft dashboard glow in the dark",
+  "camera": "from the passenger seat",
+  "redo2": "cd-50-phone_charge_v2"
+ },
+ "card_co": {
+  "card": "fact",
+  "icon": "clock",
+  "title": "10 MINUTES",
+  "text": "A running engine can fill a closed garage with deadly carbon monoxide."
+ },
+ "glass_crack": {
+  "scene": "Close-up of a tall showroom glass pane at night with one long thin crack across it, grey-green hands pressed flat on the outside.",
+  "cast": [],
+  "light": "cold lot lights",
+  "camera": "close-up"
+ },
+ "card_glass": {
+  "card": "fact",
+  "icon": "bell",
+  "title": "4x STRONGER",
+  "text": "Tempered glass. When it breaks, the whole pane comes down at once."
+ },
+ "glass_break": {
+  "scene": "A tall showroom glass wall collapses into thousands of tiny glass cubes at night as a crowd of infected stickmen in torn jeans, hoodies and work shirts, bare heads pushes through.",
+  "cast": [],
+  "light": "cold lot lights",
+  "camera": "wide shot from inside"
+ },
+ "glass_floor": {
+  "scene": "Low view across a showroom tile floor covered in small glass cubes, dozens of grey-green legs in torn jeans walking in.",
+  "cast": [],
+  "light": "cold lot lights",
+  "camera": "low angle at floor level"
+ },
+ "bay_bang": {
+  "scene": "Night: the grey steel door now bends inward at the top, and Steff backs away clutching a canvas bag.",
+  "same_as": "bay_tools",
+  "change": "Night: the grey steel door now bends inward at the top, and Steff backs away clutching a canvas bag.",
+  "light": "one flashlight on the floor",
+  "redo2": "cd-54-bay_bang_v2"
+ },
+ "grab": {
+  "scene": "Steff at the foot of a steel ladder, a white car cover over one shoulder, two blue jugs, a first aid kit and a canvas bag in his arms.",
+  "same_place": "bay_tools",
+  "light": "one flashlight on the floor",
+  "camera": "medium shot",
+  "redo2": "cd-55-grab_v2"
+ },
+ "hatch_lock": {
+  "scene": "On a flat black roof at night, Steff kneels by a square steel roof hatch, locking it with a key.",
+  "light": "moonlight",
+  "camera": "medium shot"
+ },
+ "roof_dawn": {
+  "scene": "Steff sits on a flat black roof at dawn, back against a grey vent pipe, two blue jugs and a canvas bag beside him.",
+  "light": "pale cold dawn",
+  "camera": "medium-wide shot"
+ },
+ "ron_crowd": {
+  "scene": "Looking down through a shattered showroom wall at a crowd of infected stickmen in torn jeans, hoodies and work shirts, bare heads packing the showroom; at the front stands Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers).",
+  "cast": [
+   "Ron"
+  ],
+  "light": "pale dawn",
+  "camera": "high angle"
+ },
+ "water_left": {
+  "scene": "Close-up of two blue plastic jugs on a black roof, one nearly empty, the other a third full.",
+  "cast": [],
+  "light": "pale morning light",
+  "camera": "close-up"
+ },
+ "clouds": {
+  "scene": "Dark rain clouds over low hills beyond a car lot, a grey curtain of rain moving closer.",
+  "cast": [],
+  "light": "stormy afternoon",
+  "camera": "wide shot"
+ },
+ "card_rain": {
+  "card": "fact",
+  "icon": "bucket",
+  "title": "50 LITERS",
+  "text": "10 square meters of car cover in 5 mm of rain."
+ },
+ "rain_catch": {
+  "scene": "In heavy rain on a flat black roof, Steff ties the corners of a white car cover to grey vent pipes, the middle sagging into two blue jugs.",
+  "light": "grey rain light",
+  "camera": "medium-wide shot"
+ },
+ "rain_drink": {
+  "scene": "Steff now holds his cowboy hat in one hand and drinks from the sagging cover, face up to the rain.",
+  "same_as": "rain_catch",
+  "change": "Steff now holds his cowboy hat in one hand and drinks from the sagging cover, face up to the rain."
+ },
+ "roof_edge": {
+  "scene": "Steff sits on the edge of a flat black roof after rain, soaked, a canvas bag under him, the car lot below.",
+  "light": "wet evening light",
+  "camera": "medium shot from behind and to the side",
+  "redo2": "cd-63-roof_edge_v2"
+ },
+ "alarm_go": {
+  "scene": "A red sedan in the far corner of a car lot at dusk, its headlights and hazard lights flashing.",
+  "cast": [],
+  "light": "dusk, the flashing orange lights",
+  "camera": "wide shot"
+ },
+ "heads_turn": {
+  "scene": "A crowd of infected stickmen in torn jeans, hoodies and work shirts, bare heads on a car lot at dusk, every head turned to the right toward a flashing orange light.",
+  "cast": [],
+  "light": "dusk",
+  "camera": "wide shot at eye level"
+ },
+ "crowd_walk": {
+  "scene": "The crowd now walks away to the right toward the light, backs to the camera.",
+  "same_as": "heads_turn",
+  "change": "The crowd now walks away to the right toward the light, backs to the camera."
+ },
+ "keys_hand": {
+  "scene": "Close-up of white stick hands holding open a canvas bag full of black car key remotes, one remote's red button pressed down.",
+  "cast": [],
+  "light": "dusk",
+  "camera": "close-up from above"
+ },
+ "turn_line": {
+  "scene": "Steff now holds up one car key remote, staring at it.",
+  "same_as": "roof_edge",
+  "change": "Steff now holds up one car key remote, staring at it.",
+  "redo2": "cd-68-turn_line_v2"
+ },
+ "forty_fobs": {
+  "scene": "Close-up of an open canvas bag on a black roof, full of black car key remotes, their red buttons catching the light. The remotes are the brightest thing in the picture.",
+  "cast": [],
+  "light": "dusk",
+  "camera": "close-up"
+ },
+ "heli_back": {
+  "scene": "A helicopter circles low over a flat black roof with three giant white letters S O S made of car covers, a car lot around it.",
+  "cast": [],
+  "light": "clear morning",
+  "camera": "high drone view",
+  "redo2": "cd-70-heli_back_v3"
+ },
+ "heli_speaker": {
+  "scene": "A rescue helicopter hovering close in the morning sky, its side door open, a crew member in a green flight suit and white helmet leaning out with a megaphone.",
+  "cast": [
+   "crew"
+  ],
+  "light": "clear morning",
+  "camera": "medium shot from a roof, looking up"
+ },
+ "heli_leaves": {
+  "scene": "A helicopter flies away over a highway toward a town, a long line of infected stickmen in torn jeans, hoodies and work shirts, bare heads walking after it below.",
+  "cast": [],
+  "light": "morning",
+  "camera": "wide shot"
+ },
+ "hatch_shake": {
+  "scene": "Close-up of a square steel roof hatch on a black roof, its lid bulging upward, bolts rattling.",
+  "cast": [],
+  "light": "morning",
+  "camera": "close-up"
+ },
+ "truck_below": {
+  "scene": "Morning light. Fewer infected now stand around the truck.",
+  "same_as": "truck_view",
+  "change": "Morning light. Fewer infected now stand around the truck.",
+  "light": "morning"
+ },
+ "ron_truck": {
+  "scene": "Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) stands beside the driver's door of a black pickup truck with a red bow on its hood.",
+  "cast": [
+   "Ron"
+  ],
+  "light": "morning",
+  "camera": "medium shot from above"
+ },
+ "card_jump": {
+  "card": "fact",
+  "icon": "head",
+  "title": "3 METERS",
+  "text": "Enough to break an ankle. Land with bent knees and roll forward."
+ },
+ "fobs_plan": {
+  "scene": "Morning. Steff now holds a car key remote out toward the far side of the lot, his other hand on the bag.",
+  "same_as": "roof_edge",
+  "change": "Morning. Steff now holds a car key remote out toward the far side of the lot, his other hand on the bag.",
+  "light": "morning"
+ },
+ "hatch_bend": {
+  "scene": "One corner of the lid now bends upward and a grey-green hand reaches through the gap.",
+  "same_as": "hatch_shake",
+  "change": "One corner of the lid now bends upward and a grey-green hand reaches through the gap."
+ },
+ "card_vote": {
+  "card": "fact",
+  "icon": "head",
+  "title": "JUMP FOR THE TRUCK  or  WAIT FOR THE HELICOPTER?",
+  "text": "Tell me in the comments."
+ }
+}

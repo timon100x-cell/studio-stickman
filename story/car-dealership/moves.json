@@ -1,0 +1,302 @@
+{
+ "_doc": "Small movements (timon approved the list with the script, Nov 6). Coordinates in 1920x1080 image pixels. Shots with no face got the closest small motion that fits (see movement.md). Made by tools/micromove.py.",
+ "desk_coffee": {
+  "ops": [
+   {
+    "op": "wiggle",
+    "ellipse": [
+     1585,
+     700,
+     200,
+     170
+    ],
+    "amp": [
+     5,
+     2.5
+    ],
+    "freq": 2.0
+   }
+  ],
+  "dur": 10
+ },
+ "radio_cut": {
+  "ops": [
+   {
+    "op": "pulse",
+    "center": [
+     960,
+     661
+    ],
+    "r": 34,
+    "color": [
+     255,
+     50,
+     35
+    ],
+    "period": 1.0
+   }
+  ],
+  "dur": 8
+ },
+ "ron_talk": {
+  "ops": [
+   {
+    "op": "blink",
+    "eyes": [
+     [
+      905,
+      311,
+      46,
+      44
+     ],
+     [
+      1025,
+      309,
+      46,
+      44
+     ]
+    ],
+    "times": [
+     0.8,
+     2.5
+    ]
+   },
+   {
+    "op": "breathe",
+    "box": [
+     900,
+     450,
+     1120,
+     760
+    ],
+    "amp": 4,
+    "period": 5.0
+   },
+   {
+    "op": "tilt",
+    "ellipse": [
+     968,
+     235,
+     200,
+     185
+    ],
+    "pivot": [
+     968,
+     450
+    ],
+    "deg": 1.0,
+    "period": 10
+   }
+  ],
+  "dur": 4
+ },
+ "ron_box": {
+  "ops": [
+   {
+    "op": "breathe",
+    "box": [
+     1190,
+     440,
+     1360,
+     730
+    ],
+    "amp": 3,
+    "period": 5.0
+   }
+  ],
+  "dur": 4
+ },
+ "door_click": {
+  "ops": [
+   {
+    "op": "wiggle",
+    "ellipse": [
+     900,
+     420,
+     230,
+     300
+    ],
+    "amp": [
+     4,
+     2
+    ],
+    "freq": 1.0
+   }
+  ],
+  "dur": 3
+ },
+ "radio_close": {
+  "ops": [
+   {
+    "op": "pulse",
+    "center": [
+     955,
+     653
+    ],
+    "r": 38,
+    "color": [
+     255,
+     50,
+     35
+    ],
+    "period": 1.0
+   }
+  ],
+  "dur": 6
+ },
+ "suv_sleep": {
+  "ops": [
+   {
+    "op": "breathe",
+    "ellipse": [
+     800,
+     700,
+     270,
+     160
+    ],
+    "amp": 5,
+    "period": 5.0
+   }
+  ],
+  "dur": 7
+ },
+ "hinges": {
+  "ops": [
+   {
+    "op": "pulse",
+    "center": [
+     600,
+     300
+    ],
+    "r": 420,
+    "color": [
+     40,
+     45,
+     55
+    ],
+    "period": 5.0,
+    "strength": 0.25
+   }
+  ],
+  "dur": 5
+ },
+ "ron_turns": {
+  "ops": [
+   {
+    "op": "blink",
+    "eyes": [
+     [
+      853,
+      352,
+      50,
+      50
+     ],
+     [
+      1067,
+      344,
+      50,
+      50
+     ]
+    ],
+    "times": [
+     0.6
+    ]
+   }
+  ],
+  "dur": 4
+ },
+ "hatch_lock": {
+  "ops": [
+   {
+    "op": "breathe",
+    "box": [
+     850,
+     150,
+     1400,
+     760
+    ],
+    "amp": 7,
+    "period": 2.5
+   }
+  ],
+  "dur": 6
+ },
+ "rain_drink": {
+  "ops": [
+   {
+    "op": "breathe",
+    "box": [
+     280,
+     290,
+     680,
+     560
+    ],
+    "amp": 4,
+    "period": 5.0
+   },
+   {
+    "op": "blink",
+    "eyes": [
+     [
+      476,
+      156,
+      15,
+      15
+     ]
+    ],
+    "times": [
+     1.6
+    ]
+   }
+  ],
+  "dur": 4
+ },
+ "keys_hand": {
+  "ops": [
+   {
+    "op": "breathe",
+    "ellipse": [
+     960,
+     700,
+     950,
+     520
+    ],
+    "amp": 4,
+    "period": 5.0
+   }
+  ],
+  "dur": 4
+ },
+ "hatch_bend": {
+  "ops": [
+   {
+    "op": "shake",
+    "ellipse": [
+     960,
+     330,
+     820,
+     300
+    ],
+    "amp": 3,
+    "rate": 14
+   }
+  ],
+  "dur": 6
+ },
+ "bay_bang": {
+  "ops": [
+   {
+    "op": "shake",
+    "ellipse": [
+     752,
+     515,
+     90,
+     270
+    ],
+    "amp": 4,
+    "rate": 14
+   }
+  ],
+  "dur": 4
+ }
+}

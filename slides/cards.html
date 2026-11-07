@@ -72,6 +72,10 @@ const ICON = {
   door: (s = 1) => `<svg width="${50*s}" height="${80*s}" viewBox="0 0 50 80"><rect x="4" y="3" width="42" height="74" rx="2" fill="#8a5a36" ${O}/>
     <rect x="11" y="10" width="28" height="26" fill="none" stroke="#6a4224" stroke-width="2"/><rect x="11" y="42" width="28" height="28" fill="none" stroke="#6a4224" stroke-width="2"/>
     <circle cx="38" cy="40" r="3" fill="#e2b33c" ${O}/></svg>`,
+  car: (s = 1) => `<svg width="${96*s}" height="${56*s}" viewBox="0 0 96 56"><path d="M6 38v-8q0-5 6-6l12-2 10-12q3-3 8-3h22q5 0 8 4l9 11 8 2q5 1 5 6v8q0 4-4 4H10q-4 0-4-4z" fill="#d8dde3" ${O}/>
+    <path d="M37 21l7-9h11v9z M60 21v-9h6l7 9z" fill="#7fb2d6" ${O}/>
+    <circle cx="25" cy="44" r="8" fill="#2b2b30" ${O}/><circle cx="25" cy="44" r="3" fill="#9aa0a8"/>
+    <circle cx="73" cy="44" r="8" fill="#2b2b30" ${O}/><circle cx="73" cy="44" r="3" fill="#9aa0a8"/></svg>`,
 };
 const icon = (name, s) => (ICON[name] || ICON.head)(s);
 const esc = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
