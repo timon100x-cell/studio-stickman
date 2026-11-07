@@ -5,13 +5,21 @@
  "showroom_empty": {
   "scene": "Wide view of a small-town truck dealership showroom: tall glass walls, two shiny display SUVs on a grey tile floor, sales desks with computers, a water cooler, a vending machine, and the manager's glass-walled office at the back, empty and dark. Far away at one sales desk Steff sits alone, small, writing under a desk lamp.",
   "light": "one warm desk lamp, everything else dark blue night",
-  "camera": "wide shot from the front corner of the showroom"
+  "camera": "wide shot from the front corner of the showroom",
+  "redo2": "cd-01-showroom_empty_v2"
  },
  "desk_coffee": {
   "scene": "Close-up of a sales desk at night: a paper coffee cup, a small black radio, a brown leather cowboy hat lying next to a tall stack of paper contracts, and a white stick hand holding a pen.",
   "cast": [],
   "light": "warm desk lamp",
   "camera": "close-up from above the desk"
+ },
+ "coffee_grab": {
+  "scene": "Steff stands at a small coffee machine next to the water cooler in the night showroom, pouring fresh coffee into a paper cup; his empty lit desk behind him in the middle of the floor.",
+  "same_place": "showroom_empty",
+  "light": "one warm desk lamp, everything else dark blue night",
+  "camera": "medium shot from the side",
+  "redo2": "cd-02b-coffee_grab"
  },
  "truck_bow": {
   "scene": "A black pickup truck with a big red bow on its hood, parked alone in front of a glowing glass car showroom at night, rows of new cars behind it under tall lot lights.",
@@ -48,12 +56,14 @@
    "Ron"
   ],
   "light": "night, warm desk lamp light against cool blue darkness",
-  "camera": "medium shot from inside, facing the doors"
+  "camera": "medium shot from inside, facing the doors",
+  "redo2": "cd-07-door_ron_v2"
  },
  "radio_down": {
   "scene": "Steff sits at his sales desk at night, turning down the knob of a small black radio and looking up toward the front doors with a friendly smile.",
   "light": "night, warm desk lamp light against cool blue darkness",
-  "camera": "medium shot"
+  "camera": "medium shot",
+  "redo2": "cd-08-radio_down_v2"
  },
  "ron_lock": {
   "scene": "Close-up of a stick hand turning a key in the lock of a glass door, a key ring on a chain clipped to a man's belt and grey trousers.",
@@ -73,12 +83,14 @@
    "Ron"
   ],
   "light": "night, warm desk lamp light against cool blue darkness",
-  "camera": "medium shot at eye level"
+  "camera": "medium shot at eye level",
+  "redo2": "cd-11-ron_talk_v2"
  },
  "ron_sweat": {
   "scene": "Drops of sweat now run down Ron's face and his smile is stiff, his eyes staring past the camera at nothing.",
   "same_as": "ron_talk",
-  "change": "Drops of sweat now run down Ron's face and his smile is stiff, his eyes staring past the camera at nothing."
+  "change": "Drops of sweat now run down Ron's face and his smile is stiff, his eyes staring past the camera at nothing.",
+  "redo2": "cd-12-ron_sweat_v2"
  },
  "ron_box": {
   "scene": "Ron (a stickman in his fifties with short grey hair, a white dress shirt, a dark blue tie, grey trousers, black shoes and a key ring on his belt) now stands inside the office, his back turned, staring at the key box.",
@@ -136,12 +148,14 @@
  "front_locked": {
   "scene": "Steff pulls hard on the handles of locked glass front doors of a car showroom at night, the dark empty lot outside.",
   "light": "night, warm desk lamp light against cool blue darkness",
-  "camera": "medium shot from inside"
+  "camera": "medium shot from inside",
+  "redo2": "cd-20-front_locked_v3"
  },
  "radio_up": {
   "scene": "Steff now leans close to the radio, turning the knob up, his face worried.",
   "same_as": "radio_down",
-  "change": "Steff now leans close to the radio, turning the knob up, his face worried."
+  "change": "Steff now leans close to the radio, turning the knob up, his face worried.",
+  "redo2": "cd-21-radio_up_v2"
  },
  "radio_close": {
   "scene": "The red light now blinks brightly and lights up the coffee cup.",
@@ -151,7 +165,8 @@
  "phone_busy": {
   "scene": "Steff now holds his phone to his ear, frowning, the radio beside him.",
   "same_as": "radio_down",
-  "change": "Steff now holds his phone to his ear, frowning, the radio beside him."
+  "change": "Steff now holds his phone to his ear, frowning, the radio beside him.",
+  "redo2": "cd-23-phone_busy_v2"
  },
  "lot_shapes": {
   "scene": "View from inside a dark car showroom through the tall glass wall: across the lot under tall lot lights, five infected stickmen in torn jeans, hoodies and work shirts, bare heads walk slowly toward the glass.",
@@ -160,14 +175,15 @@
  },
  "card_shiftlock": {
   "card": "fact",
-  "icon": "door",
+  "icon": "car",
   "title": "SHIFT LOCK RELEASE",
   "text": "A small slot by the gear lever. Hold the brake, push a pen in: neutral, no key."
  },
  "push_suv": {
   "scene": "Steff leans hard against the back of a shiny display SUV, pushing it across the tile floor toward the glass front doors of the dark showroom; another SUV already blocks the doors.",
   "light": "night, warm desk lamp light against cool blue darkness",
-  "camera": "wide shot from the side"
+  "camera": "wide shot from the side",
+  "redo2": "cd-25-push_suv_v3"
  },
  "suv_sleep": {
   "scene": "Inside a dark SUV at night: Steff lies on the back seat, his brown cowboy hat over his face, the empty showroom dim beyond the windows.",
@@ -178,7 +194,8 @@
   "scene": "View from inside a small-town truck dealership showroom: tall glass walls, two shiny display SUVs on a grey tile floor, sales desks with computers, a water cooler, a vending machine, and the manager's glass-walled office at the back: thirty infected stickmen in torn jeans, hoodies and work shirts, bare heads press against the tall glass walls, two SUVs pushed against the front doors.",
   "cast": [],
   "light": "grey morning light",
-  "camera": "wide shot from the back of the showroom"
+  "camera": "wide shot from the back of the showroom",
+  "redo2": "cd-27-dawn_glass_v3"
  },
  "card_supplies": {
   "card": "supplies",
@@ -219,7 +236,8 @@
   "light": "grey morning light",
   "cast": [
    "Ron"
-  ]
+  ],
+  "redo2": "cd-29-ron_follow_v2"
  },
  "hinges": {
   "scene": "Close-up of the three silver hinges on the outside of a closed wooden office door. The hinges are the brightest thing in the picture.",
@@ -241,7 +259,8 @@
  "desk_phone": {
   "scene": "Steff stands at a sales desk in a car showroom by day, holding a desk phone to his ear and pressing a button, watching the office at the back.",
   "light": "grey daylight",
-  "camera": "medium shot"
+  "camera": "medium shot",
+  "redo2": "cd-32-desk_phone_v3"
  },
  "office_ring": {
   "scene": "Grey daylight. Infected Ron shuffles toward the desk phone on the far side of the office, his back to the door.",
@@ -261,7 +280,8 @@
  "door_off": {
   "scene": "Inside a manager's office: the wooden door leans off its hinges against the wall, and Steff sweeps car keys from an open steel key box into a canvas bag.",
   "light": "grey daylight",
-  "camera": "medium shot"
+  "camera": "medium shot",
+  "redo2": "cd-35-door_off_v2"
  },
  "ron_turns": {
   "scene": "Ron, now infected (a stickman with a grey-green head and pale blank eyes, his white dress shirt torn and stained, a loose dark blue tie, grey trousers) by his desk, the phone receiver dangling on its cord, turning his head toward the camera.",
@@ -376,7 +396,8 @@
  "phone_charge": {
   "scene": "Inside a pickup cab at night: Steff in the driver's seat, his phone plugged into the dashboard with a cable, the key in the ignition, the dashboard lights glowing.",
   "light": "soft dashboard glow in the dark",
-  "camera": "from the passenger seat"
+  "camera": "from the passenger seat",
+  "redo2": "cd-50-phone_charge_v2"
  },
  "card_co": {
   "card": "fact",
@@ -412,13 +433,15 @@
   "scene": "Night: the grey steel door now bends inward at the top, and Steff backs away clutching a canvas bag.",
   "same_as": "bay_tools",
   "change": "Night: the grey steel door now bends inward at the top, and Steff backs away clutching a canvas bag.",
-  "light": "one flashlight on the floor"
+  "light": "one flashlight on the floor",
+  "redo2": "cd-54-bay_bang_v2"
  },
  "grab": {
   "scene": "Steff at the foot of a steel ladder, a white car cover over one shoulder, two blue jugs, a first aid kit and a canvas bag in his arms.",
   "same_place": "bay_tools",
   "light": "one flashlight on the floor",
-  "camera": "medium shot"
+  "camera": "medium shot",
+  "redo2": "cd-55-grab_v2"
  },
  "hatch_lock": {
   "scene": "On a flat black roof at night, Steff kneels by a square steel roof hatch, locking it with a key.",
@@ -469,7 +492,8 @@
  "roof_edge": {
   "scene": "Steff sits on the edge of a flat black roof after rain, soaked, a canvas bag under him, the car lot below.",
   "light": "wet evening light",
-  "camera": "medium shot from behind and to the side"
+  "camera": "medium shot from behind and to the side",
+  "redo2": "cd-63-roof_edge_v2"
  },
  "alarm_go": {
   "scene": "A red sedan in the far corner of a car lot at dusk, its headlights and hazard lights flashing.",
@@ -497,7 +521,8 @@
  "turn_line": {
   "scene": "Steff now holds up one car key remote, staring at it.",
   "same_as": "roof_edge",
-  "change": "Steff now holds up one car key remote, staring at it."
+  "change": "Steff now holds up one car key remote, staring at it.",
+  "redo2": "cd-68-turn_line_v2"
  },
  "forty_fobs": {
   "scene": "Close-up of an open canvas bag on a black roof, full of black car key remotes, their red buttons catching the light. The remotes are the brightest thing in the picture.",
@@ -509,7 +534,8 @@
   "scene": "A helicopter circles low over a flat black roof with three giant white letters S O S made of car covers, a car lot around it.",
   "cast": [],
   "light": "clear morning",
-  "camera": "high drone view"
+  "camera": "high drone view",
+  "redo2": "cd-70-heli_back_v3"
  },
  "heli_speaker": {
   "scene": "A rescue helicopter hovering close in the morning sky, its side door open, a crew member in a green flight suit and white helmet leaning out with a megaphone.",

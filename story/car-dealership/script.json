@@ -7,7 +7,7 @@
   "JUMP FOR THE TRUCK",
   "WAIT FOR THE HELICOPTER"
  ],
- "words": 1510,
+ "words": 1495,
  "lines": [
   {
    "id": "L001",
@@ -22,28 +22,16 @@
    "caption": "Cold coffee, country music on the radio, and your cowboy hat on the desk at Ridgeway Motors, a small truck dealership outside town."
   },
   {
+   "id": "L002b",
+   "shot": "coffee_grab",
+   "say": "The coffee's gone cold, so you walk over to the machine by the water cooler and pour a fresh cup.",
+   "caption": "The coffee's gone cold, so you walk over to the machine by the water cooler and pour a fresh cup."
+  },
+  {
    "id": "L003",
    "shot": "truck_bow",
    "say": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer.",
    "caption": "Outside sits the truck you sold. A black pickup with a red bow on the hood, filled up for the customer."
-  },
-  {
-   "id": "L004",
-   "shot": "card_fuel",
-   "say": "That's not normal. A new car on a lot usually has under ten liters in the tank. This one has ninety-eight.",
-   "caption": "That's not normal. A new car on a lot usually has under ten liters in the tank. This one has ninety-eight."
-  },
-  {
-   "id": "L005",
-   "shot": "office_keybox",
-   "say": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof.",
-   "caption": "Forty car keys hang in a steel box in the manager's office, each with a remote. So do the keys to the front doors and the roof."
-  },
-  {
-   "id": "L006",
-   "shot": "office_door",
-   "say": "The office door locks by itself when it closes. Only the manager carries that key.",
-   "caption": "The office door locks by itself when it closes. Only the manager carries that key."
   },
   {
    "id": "L007",
@@ -207,8 +195,14 @@
   {
    "id": "L033",
    "shot": "ron_follow",
-   "say": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof.",
-   "caption": "Ron follows you along the office window every time you pass. And without those keys, you can't open a door, start a car, or reach the roof."
+   "say": "Ron follows you along the office window every time you pass. Behind him, in a steel box on the wall, hang the keys you need.",
+   "caption": "Ron follows you along the office window every time you pass. Behind him, in a steel box on the wall, hang the keys you need."
+  },
+  {
+   "id": "L005",
+   "shot": "office_keybox",
+   "say": "Forty car keys, each with a remote, plus the keys to the front doors and the roof. Without them, you can't open a door, start a car, or get out.",
+   "caption": "Forty car keys, each with a remote, plus the keys to the front doors and the roof. Without them, you can't open a door, start a car, or get out."
   },
   {
    "id": "L034",
@@ -529,8 +523,8 @@
   {
    "id": "L086",
    "shot": "truck_below",
-   "say": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is in your bag.",
-   "caption": "Below the roof edge sits the black pickup with its red bow. Ninety-eight liters. Its key is in your bag."
+   "say": "Below the roof edge sits the black pickup with its red bow and a full tank. Its key is in your bag.",
+   "caption": "Below the roof edge sits the black pickup with its red bow and a full tank. Its key is in your bag."
   },
   {
    "id": "L087",
