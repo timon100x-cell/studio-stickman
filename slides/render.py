@@ -69,6 +69,9 @@ def placeholder(path, shot, size):
                     str(path)], check=True)
 
 
+CRF = 18  # --crf; lower = higher quality (uploads: 12)
+
+
 def segment(img, out, dur, size, move):
     """One shot: the image fills the frame (cropped to fit) and slowly moves for `dur` seconds ("still" = no move)."""
     w, h = size
@@ -77,12 +80,12 @@ def segment(img, out, dur, size, move):
         # a short moving clip of the still (blink/breathe): loop it to the shot length, same framing as a still
         vf = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,fps={FPS},format=yuv420p"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(img), "-vf", vf,
-                        "-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)], check=True)
+                        "-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), str(out)], check=True)
         return
     if move == "still":
         vf = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},setsar=1,format=yuv420p"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-vf", vf,
-                        "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-tune", "stillimage",
+                        "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), "-tune", "stillimage",
                         str(out)], check=True)
         return
     z = {"in": "1.0+0.10*on/{n}", "out": "1.10-0.10*on/{n}", "in_up": "1.0+0.12*on/{n}"}.get(move, "1.10").format(n=n)
@@ -93,7 +96,7 @@ def segment(img, out, dur, size, move):
     vf = (f"scale={2 * w}:{2 * h}:force_original_aspect_ratio=increase,crop={2 * w}:{2 * h},"
           f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={w}x{h}:fps={FPS},setsar=1,format=yuv420p")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(img), "-vf", vf, "-frames:v", str(n),
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)], check=True)
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), str(out)], check=True)
 
 
 def ass_time(s):
@@ -186,6 +189,7 @@ def main():
     ap.add_argument("--timeline", default=str(ROOT / "build/timeline.json"))
     ap.add_argument("--audio", default=str(ROOT / "build/voice.wav"))
     ap.add_argument("--images")
+    ap.add_argument("--crf", type=int, default=18, help="x264 quality (18 default; 12 for the high-bitrate upload)")
     ap.add_argument("--fake-timing", action="store_true")
     ap.add_argument("--from", dest="t_from", type=float, default=0.0)
     ap.add_argument("--to", dest="t_to", type=float, default=None)
@@ -198,6 +202,8 @@ def main():
     a = ap.parse_args()
 
     ep = (ROOT / a.episode).resolve()
+    global CRF
+    CRF = a.crf
     name = ep.name
     size = SIZES[a.format]
     out_dir = ROOT / "build/slides" / name
@@ -266,7 +272,7 @@ def main():
         cmd += ["-ss", str(t0), "-t", str(t1 - t0), "-i", str(audio)]
         if caps != "plain":
             picture += ["-map", f"{audio_idx}:a"]
-    cmd += picture + ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+    cmd += picture + ["-c:v", "libx264", "-preset", "medium", "-crf", str(CRF), "-pix_fmt", "yuv420p", "-r", str(FPS)]
     cmd += (["-c:a", "aac", "-b:a", "192k", "-shortest"] if use_audio else ["-an"])
     subprocess.run(cmd + [str(out)], check=True)
     print(f"wrote {out.relative_to(ROOT)}  ({edit} edit, {len(cuts)} shots, {t1 - t0:.1f}s{', no audio' if not use_audio else ''})")
