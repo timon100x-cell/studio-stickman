@@ -37,7 +37,7 @@ BANNED = ["creepy", "scary", "terrifying", "eerie", "suddenly", "horrifying", "s
 SECRET = [
     (r"AKIA[0-9A-Z]{16}", "AWS key"), (r"gh[pousr]_[A-Za-z0-9]{30,}", "GitHub token"),
     (r"sk-[A-Za-z0-9_-]{20,}", "API key (sk-)"), (r"hf_[A-Za-z0-9]{30,}", "Hugging Face token"),
-    (r"AIza[0-9A-Za-z_-]{35}", "Google API key"), (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "private key"),
+    (r"AIza[0-9A-Za-z_-]{35}", "Google API key"), (r"xai-[A-Za-z0-9]{20,}", "xAI (Grok) API key"), (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "private key"),
     (r"(?i)(password|passwd|secret|api_key|token)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]", "hard-coded password/token"),
 ]
 
@@ -304,7 +304,7 @@ def check_repo(rep):
                 hits.append(f"{f}: {what}")
     rep.check(A, "no passwords, tokens or keys in committed files", sorted(set(hits)))
     gi = (ROOT / ".gitignore").read_text() if (ROOT / ".gitignore").exists() else ""
-    need = ["node_modules/", ".venv/", "models/", "build/", "assets/audio/*"]
+    need = ["node_modules/", ".venv/", ".venv-cb/", "models/", "build/", "assets/audio/*"]
     rep.check(A, ".gitignore keeps build output, models and downloads out of git", [f"missing {n}" for n in need if n not in gi])
     rep.check(A, "no huge files committed", big, warn=True)
     tracked_env = [f for f in files if re.search(r"(^|/)\.env|credentials|\.pem$|id_rsa", f)]
@@ -376,6 +376,8 @@ def run(cmd, timeout, log):
 
 def full(rep, ep, film, clip, skip_voice=False):
     A = "voice"
+    deps = json.loads((ROOT / "package.json").read_text()).get("dependencies", {})
+    rep.check(A, "node packages installed (npm install)", [d for d in deps if not (ROOT / "node_modules" / d).exists()])
     if not (ROOT / "models/kokoro-v1.0.onnx").exists():
         rep.fail(A, "voice models present", "no models/kokoro-v1.0.onnx (see README Run)")
         return
