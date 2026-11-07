@@ -78,7 +78,16 @@ What went wrong, why, and the rule that prevents it. Owner's rule: **simpler bea
 python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --split   # list + one .txt per prompt
 python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --old      # previous long prompts (A/B)
 python3 -I slides/grok_handoff.py import  --episode story/<ep> --format long FILE...    # files + size warnings
+python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --names cd --split --world  # world sheet batch only
+python3 -I tools/linesheet.py --episode story/<ep> --images build/slides/<ep>/images    # check sheets: picture + line + neighbours
 ```
+
+## World sheet (Nov 7)
+Every recurring place, prop and side character gets ONE fixed description and ONE base picture in shots.json `"_world"`
+(see the top of slides/grok_handoff.py). Make and approve those first; every later prompt attaches the base pictures and
+repeats the fixed text. Things that drifted in the dealership without it: the building outside (4 versions), the radio (3),
+the key bag (3 colours), the roof hatch (2), zombie Ron (2 faces). Outdoor places always name the landscape. Use a fresh
+prompt (not an edit) to move a character to another spot: an edit that moves someone can redraw the whole room.
 
 ## Lessons from the car dealership renders (Nov 6)
 - A character drawn at a desk in one shot can come back as a tiny "ghost" in later shots of the same place. Say "nobody sits at any desk, Steff appears only once".

@@ -53,9 +53,10 @@ def prompt_v2(style, shot, fmt):
     """Scene first, then only the people in the shot, then light, camera, and a short style ending (~100-150 words).
     Words are positive ("a brown cowboy hat"), never "no X": naming a banned thing plants it."""
     scene = shot["scene"]
-    parts = [sentence(scene[0].upper() + scene[1:])]
+    parts = [sentence(scene[0].upper() + scene[1:]) + world_text(shot, style.get("_world"))]
     if has_steff(shot):
         parts.append(style.get(f"steff_{shot['outfit']}", style["steff"]) if shot.get("outfit") else style["steff"])
+        parts.append("Steff appears only once in the picture.")  # dealership, Nov 6: a tiny "ghost" Steff at a desk
     others = [c for c in shot.get("cast", []) if c.lower() != "steff"]
     if others or "stickm" in re.sub(r"infected stickm[ae]n", "", scene.lower()):
         parts.append(style["others"])
@@ -69,15 +70,32 @@ def prompt_v2(style, shot, fmt):
     return " ".join(parts)
 
 
-def edit_prompt(shot, number):
+def edit_prompt(shot, number, world=None):
     """Grok edit of an earlier image: lead with the change, one sentence on what stays, nothing else.
-    A full prompt here makes Grok restage the room (xAI prompting guide)."""
+    A full prompt here makes Grok restage the room (xAI prompting guide).
+    `number` is an image number (old lists) or a Drive file name like "cd-05-office_door" (the bot finds files by name).
+    `world` = shots.json "_world": the fixed look of each place/prop/person the shot lists in "world" is repeated,
+    because an edit that does not repeat a character's look can swap the person (dealership, Nov 6)."""
     change = sentence(shot.get("change") or shot["scene"])
+    change += world_text(shot, world, edit=True)
     light = " Light: " + sentence(shot["light"]) if shot.get("light") else ""
     keep = shot.get("keep", "Keep the same room, camera angle, lighting and drawing style.")
     if shot.get("light"):
         keep = keep.replace(" lighting and", "")
-    return f"Edit image {number}. {change}{light} {keep}"
+    label = f"image {number}" if isinstance(number, int) else f"of {number}"
+    return f"Edit {label}. {change}{light} {keep}"
+
+
+def world_text(shot, world, edit=False):
+    """The fixed descriptions from the world sheet (shots.json "_world") for the items this shot lists in "world".
+    In an edit only people and props are repeated (the room comes from the attached picture)."""
+    out = []
+    for key in shot.get("world", []):
+        item = (world or {}).get(key)
+        if not item or (edit and item.get("kind") == "place"):
+            continue
+        out.append(sentence(item["desc"]))
+    return (" " + " ".join(out)) if out else ""
 
 
 def ref_sheet_prompt(style, outfit=None):

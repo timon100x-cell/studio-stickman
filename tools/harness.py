@@ -379,13 +379,22 @@ def check_prompts(rep, style=None, shot_files=None):
     sys.path.insert(0, str(ROOT / "slides"))
     from imagegen import edit_prompt, prompt_for  # noqa: E402
     style = style or json.loads((ROOT / "slides/style.json").read_text())
-    neg, long_ = [], []
+    neg, long_, worldbad = [], [], []
     for name, look in style.get("looks", {}).items():
         for k, v in look.get("v2", {}).items():
             if k not in ("_about", "tail") and NEGATION.search(v):
                 neg.append(f"looks.{name}.v2.{k}: '{NEGATION.search(v).group(0)}' (say what you want instead)")
     for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
         shots = json.loads(sf.read_text())
+        world = shots.get("_world", {})  # world sheet (slides/grok_handoff.py): every base and every "world" key must exist
+        for wk, w in world.items():
+            if w.get("base") not in shots:
+                worldbad.append(f"{rel(sf)} _world.{wk}: base shot '{w.get('base')}' is not in shots.json")
+            if not w.get("desc"):
+                worldbad.append(f"{rel(sf)} _world.{wk}: no desc")
+        for k, v in shots.items():
+            if isinstance(v, dict) and not k.startswith("_"):
+                worldbad += [f"{rel(sf)} {k}: world '{x}' is not in _world" for x in v.get("world", []) if x not in world]
         look = shots.get("_look")
         if not (look and style.get("looks", {}).get(look, {}).get("v2")):
             continue
@@ -395,10 +404,11 @@ def check_prompts(rep, style=None, shot_files=None):
             if v.get("same_as"):
                 n, cap, kind = len(edit_prompt(v, number.get(v["same_as"], 0)).split()), EDIT_MAX, "edit"
             else:
-                n, cap, kind = len(prompt_for(style, {"look": look, **v}, "long").split()), NEW_MAX, "new picture"
+                n, cap, kind = len(prompt_for({**style, "_world": world}, {"look": look, **v}, "long").split()), NEW_MAX, "new picture"
             if n > cap:
                 long_.append(f"{rel(sf)} {k}: {kind} prompt {n} words (max {cap})")
     rep.check(A, "character lines in v2 looks use positive words", neg)
+    rep.check(A, "world sheet: every base picture and world item exists", worldbad)
     rep.check(A, f"prompts are short (new <= {NEW_MAX} words, edits <= {EDIT_MAX})", long_, warn=True)
 
 
@@ -635,6 +645,17 @@ def redteam(rep, ep, film):
         hit = [x for x in r.failed() if "positive words" in x[2]]
         (rep.ok if hit else rep.fail)("prompts", "broken input caught: 'never' in Steff's prompt line",
                                      hit[0][3][:120] if hit else "the harness did NOT notice")
+    # world sheet: a shot that lists a place the world sheet does not have must be caught
+    e2 = tmp / "world_typo"
+    e2.mkdir()
+    (e2 / "shots.json").write_text(json.dumps({"_world": {"shop": {"kind": "place", "base": "a", "desc": "a shop"}},
+                                               "a": {"scene": "a shop", "world": ["shop"]},
+                                               "b": {"scene": "the shop again", "world": ["shopp"]}}))
+    r = Report()
+    check_prompts(r, st, [e2 / "shots.json"])
+    hit = [x for x in r.failed() if "world sheet" in x[2]]
+    (rep.ok if hit else rep.fail)("prompts", "broken input caught: shot points at a world item that does not exist",
+                                 hit[0][3][:120] if hit else "the harness did NOT notice")
     shutil.rmtree(tmp)
 
 

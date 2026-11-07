@@ -28,3 +28,21 @@ art style family, our own story and characters, darker mood is fine; never copy 
 - `--format long` picks the docu edit and the `docu` image look by default. Full guide: slides/README.md ("Docu edit").
 - Grok prompts follow `slides/PROMPTING.md` (scene first, ~100-150 words, short edits, Steff reference sheet, 16:9 at 1080p).
 - Images come from the owner's Grok app (numbered prompt list, `slides/grok_handoff.py`); they usually upload them in REVERSE order.
+
+## Long-form workflow (owner's OK Nov 7 2026, after the car dealership review)
+The dealership lost a day to ~42 image redos found only after the first render. The gates stay the same; inside them:
+1. **Script gate:** before showing the script, run EVERY check without being asked (storytelling guide checklist,
+   slopcheck, story tools: beta readers, editors, humanizer, continuity, fact check). Explain mechanics (keys, locks)
+   only when the story needs them. Send with it: the small-movements list, 2-3 thumbnail scene ideas with their text,
+   and 3 title ideas (first person, no "N days"). Thumbnail style: big 2-line text white + yellow, thick black outline,
+   red rounded label, big scared face on one side.
+2. **World sheet first:** in shots.json, a `"_world"` block with one fixed description + base shot for every recurring
+   place (incl. the building OUTSIDE with its lot and landscape), prop (radio, bag, hatch...) and side character (human
+   AND infected look); every shot lists what it shows in `"world"`. Upload ONLY that batch first
+   (`slides/grok_handoff.py prompts --world --names <prefix> --split`), check it, get the owner's OK, then the rest
+   (the full list attaches the base pictures and repeats the fixed descriptions). Thumbnail Grok prompts go in the same batch.
+3. **Image check against the story:** `tools/linesheet.py` sheets (every picture in story order with its voice line
+   and neighbours) + its 5-point checklist, never just picture vs prompt. Send these sheets instead of a plain contact sheet.
+4. **Upscale while images arrive:** `tools/upscale.py <images> <images-up> --watch` runs in the background during checks.
+5. **Preview cut gate:** before the final render, `slides/render.py ... --preview` (half size, raw images, number + line on
+   screen, a few minutes). The owner watches it on the phone and lists fixes by number. Final render only after that OK.
