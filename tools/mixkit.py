@@ -70,7 +70,7 @@ def main(argv):
         wanted = json.loads(Path(argv[1] if len(argv) > 1 else ROOT / "story/sound_sources.json").read_text())
         failed = []
         for name, s in wanted.items():
-            if name.startswith("_"):
+            if name.startswith("_") or s.get("id") is None:  # "_doc" or a local / non-Mixkit sound
                 continue
             try:
                 get(s["id"], name, s.get("title", ""), music=s.get("type", "sfx") == "music")
