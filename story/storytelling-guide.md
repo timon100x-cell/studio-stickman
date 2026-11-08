@@ -135,6 +135,25 @@ MrBallen holds the payoff to the very end. Our "payoff" is the choice, so:
   them. Explanation is for Day 5-6.
 - Never let the thing win or lose completely before the final day.
 
+## 12. Shots that pull the viewer in (Nov 8 2026)
+Picture order matters as much as the words. Full research with examples: the "Immersive storytelling guide for
+Steff videos" doc (Nov 8), camera table in `slides/PROMPTING.md` ("Camera angles").
+
+- **Pick the angle by what the sentence is about:** the place (wide), an action (hands), a feeling (face), an
+  object (object close-up). Never two shots of the same size in a row: wide to close always reads as fresh.
+- **Through Steff's eyes (POV):** the picture shows what Steff sees, as if the viewer is Steff (his hands on the
+  door, the view through the peephole). Use it on the big moments where it fits, not in every scene; every video
+  should have several. It fits "you" narration best.
+- **Event, then reaction:** on the big moments, the thing (glass cracks), then a close-up of Steff's face reacting.
+  Not every scene needs one; every video should have some.
+- **Plant objects in the picture:** the first time a story object appears (keys, radio, pin) it gets its own
+  close-up, so the payoff later feels earned.
+- **Keep the viewer oriented:** a map card when we first enter the place and whenever Steff plans a move.
+- **Problems open and close on a card:** a problem card ("PROBLEM: WATER") at the start, a gauge or fact card at the fix.
+- **Rhythm:** about 3-4 s per picture in calm, split sentences (`cuts`) so pictures change every 1.5-2 s in danger.
+- **New place = wide first; known place = straight to the detail; scares start close and go wide to reveal.**
+- **End every scene on a question** and every part on a cliffhanger shot (small wrong detail, one beat of black, reveal).
+
 ---
 
 ## Pre-gate checklist (run on every script before showing it)
@@ -159,6 +178,15 @@ MrBallen holds the payoff to the very end. Our "payoff" is the choice, so:
 16. `beta-reader-panel` skill on the script: where does a viewer get bored or lost? Fix the first such spot.
 17. Series episodes: check against the earlier days' scripts with `series-continuity` / `continuity-editor`
     (no broken facts, every promise from earlier days still open or paid off).
+
+**Shot pass** (long-form and Shorts, on `shots.json` at the script gate):
+
+18. Every shot has a `"camera"`; no two shots in a row have the same size.
+19. The video has several POV shots and reaction close-ups, placed on its biggest moments (not needed in every scene).
+20. Every story object that pays off later gets its own object close-up the first time it appears.
+21. A map card on entering the place and each time Steff plans a move (long-form).
+22. Each survival problem opens with a problem card and ends with a gauge or fact card (long-form).
+23. Danger scenes split sentences so pictures change every 1.5-2 s; each part ends on a cliffhanger shot.
 
 ---
 
