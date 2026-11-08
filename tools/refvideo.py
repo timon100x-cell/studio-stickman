@@ -26,8 +26,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
 STOP = set("""a an the and or but so if then than that this these those it its it's is are was were be been being am
 to of in on at by for from with without into onto over under up down out off again once here there when where why how
 all any both each few more most other some such no nor not only own same too very can will just don't do does did
@@ -38,6 +36,7 @@ FONT_DIRS = ("/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu", "/us
 
 
 def font(size, bold=False):
+    from PIL import ImageFont  # only the picture sheet needs Pillow (CI runs the selftest without it)
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     for d in FONT_DIRS:
         if (Path(d) / name).exists():
@@ -196,6 +195,7 @@ def loudness(video):
 
 def contact_sheet(video, shots, out, cols=6, tw=320, max_frames=72):
     """One frame from the middle of each shot, with its number and start time."""
+    from PIL import Image, ImageDraw
     pick = shots if len(shots) <= max_frames else [shots[round(i * (len(shots) - 1) / (max_frames - 1))]
                                                    for i in range(max_frames)]
     tiles = []
