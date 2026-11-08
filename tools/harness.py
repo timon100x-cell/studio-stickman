@@ -313,7 +313,7 @@ def check_repo(rep):
     rep.check(A, "no .env / key files committed", tracked_env)
 
 
-CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count"}
+CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count", "map"}
 
 
 def card_icons():
@@ -324,8 +324,9 @@ def card_icons():
 
 
 def used_icons(v):
-    """Every icon name a card spec asks for (icon, icons, rows[].icon, marks[].icon)."""
-    names = [v.get("icon")] + list(v.get("icons", [])) + [r.get("icon") for r in v.get("rows", []) + v.get("marks", [])]
+    """Every icon name a card spec asks for (icon, icons, rows[].icon, marks[].icon, map pins[].icon)."""
+    names = [v.get("icon")] + list(v.get("icons", [])) + \
+        [r.get("icon") for r in v.get("rows", []) + v.get("marks", []) + v.get("pins", []) if isinstance(r, dict)]
     return [n for n in names if n]
 
 
@@ -351,6 +352,8 @@ def check_slides(rep, shot_files=None):
             if "card" in v:
                 if v["card"] not in CARD_TYPES:
                     cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
+                if v["card"] == "map" and v.get("plan") not in shots.get("_maps", {}):
+                    cards.append(f"{rel(sf)} {k}: map plan '{v.get('plan')}' is not in shots.json _maps")
                 for ic in used_icons(v):
                     if icons and ic not in icons:  # an unknown icon would silently draw a plain head
                         cards.append(f"{rel(sf)} {k}: unknown icon '{ic}' (cards.html has: {', '.join(sorted(icons))})")
@@ -651,7 +654,11 @@ def redteam(rep, ep, film):
         def s_icon(sc, sh):
             next(v for v in sh.values() if isinstance(v, dict) and v.get("card") == "fact")["icon"] = "bel"
 
+        def s_map(sc, sh):
+            sh["map_typo"] = {"card": "map", "plan": "grund", "title": "WHERE YOU ARE"}
+
         for title, fn, expect in [("mid-line cut past the end of the line", s_cut, "cuts and DAY"),
+                                  ("map card names a place that is not in _maps", s_map, "known card types and icons"),
                                   ("unknown info card type", s_card, "known card types"),
                                   ("info card icon name with a typo", s_icon, "known card types and icons"),
                                   ("script shot missing from shots.json", s_missing, "every shot has"),

@@ -22,6 +22,8 @@ Long-form videos use the slides pipeline in the **docu edit**, modelled on the o
 art style family, our own story and characters, darker mood is fine; never copy the reference hero's yellow beanie):
 - One still image per sentence (about 3-4 s), images do NOT move, hard cuts, NO captions.
 - The same room comes back with Steff in a new pose: in shots.json `"same_as": "<shot>"`, and the owner uses Grok's edit on that image.
+- Map cards (owner's OK Nov 8 2026): 3-4 blueprint floor plans per long-form showing where Steff is, where he must go and
+  the key items; each place is drawn once in shots.json `"_maps"` with every exit (slides/README.md "Map cards").
 - Code-drawn cards between scenes (`slides/cards.html`): dark blueprint info cards with ink-style icons (owner's pick
   Nov 8 2026: supplies, fact, chart, tower, count) and silent DAY cards on the next scene's picture, darkened
   (`"day": "DAY 3"` on a script line).

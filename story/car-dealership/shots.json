@@ -604,5 +604,217 @@
    "heli"
   ],
   "arrows": true
+ },
+ "_maps": {
+  "ground": {
+   "name": "RIDGEWAY MOTORS",
+   "areas": [
+    { "rect": [180, 270, 1000, 500], "fill": "floor" },
+    { "rect": [770, 270, 410, 500], "fill": "hatch" }
+   ],
+   "cars": [
+    { "from": [250, 880], "step": [82, 0], "n": 12 },
+    { "from": [1290, 330], "step": [0, 58], "n": 4 },
+    { "from": [1380, 330], "step": [0, 58], "n": 4 },
+    { "from": [1290, 770], "step": [0, 54], "n": 3 },
+    { "from": [1380, 770], "step": [0, 54], "n": 3 }
+   ],
+   "road": {
+    "y": 930,
+    "h": 62,
+    "x0": 120,
+    "x1": 1450,
+    "label": "HIGHWAY"
+   },
+   "walls": [
+    { "d": "M180 270H1180V770H1090M880 770H770", "kind": "solid" },
+    { "d": "M180 270V470", "kind": "solid" },
+    { "id": "front", "d": "M180 470V770H430M530 770H770", "kind": "glass" },
+    { "id": "office", "d": "M410 270V470H360", "kind": "glass" },
+    { "id": "office", "d": "M300 470H180", "kind": "glass" },
+    { "id": "steel", "d": "M770 270V350M770 420V770", "kind": "steel" },
+    { "d": "M880 770H1090", "kind": "faint" }
+   ],
+   "doors": [
+    { "id": "office", "leaf": "M300 470V410", "swing": "M300 470A60 60 0 0 1 360 410" },
+    { "id": "steel", "leaf": "M770 420H840", "swing": "M770 420A70 70 0 0 1 840 350" },
+    { "id": "front", "leaf": "M430 770l50 -8M530 770l-50 -8", "glass": true }
+   ],
+   "things": [
+    { "kind": "box", "at": [575, 588], "w": 150, "h": 56 },
+    { "kind": "box", "at": [715, 305], "w": 70, "h": 40 },
+    { "kind": "box", "at": [362, 300], "w": 64, "h": 40 },
+    { "kind": "box", "at": [200, 325], "w": 16, "h": 70, "color": "#9fbcd8" },
+    { "kind": "car", "at": [440, 720], "color": "#ece3cd", "when": "barricade" },
+    { "kind": "car", "at": [570, 720], "color": "#ece3cd", "when": "barricade" },
+    { "kind": "car", "at": [330, 640], "unless": "barricade" },
+    { "kind": "car", "at": [640, 690], "unless": "barricade" },
+    { "kind": "lift", "at": [935, 565], "w": 170, "h": 110 },
+    { "kind": "pickup", "at": [935, 565], "color": "#a8392c" },
+    { "kind": "hose", "at": [1130, 620] },
+    { "kind": "hatch", "at": [1131, 321], "id": "hatch" },
+    { "kind": "pickup", "at": [1255, 640], "rot": 90, "bow": true }
+   ],
+   "labels": [
+    { "t": "OFFICE", "at": [295, 300], "size": 24, "color": "cream" },
+    { "t": "SHOWROOM", "at": [590, 330], "size": 28, "color": "cream" },
+    { "t": "SERVICE BAY", "at": [975, 715], "size": 28, "color": "cream" },
+    { "t": "LOT", "at": [1335, 290], "size": 24, "color": "cream" },
+    { "t": "SALES DESK", "at": [575, 596], "size": 16 },
+    { "t": "VENDING", "at": [715, 345], "size": 15 },
+    { "t": "LIFT", "at": [935, 645], "size": 15 },
+    { "t": "HOSE", "at": [1130, 668], "size": 15 },
+    { "t": "ROOF HATCH", "at": [1088, 380], "size": 15, "color": "cream", "anchor": "end", "id": "hatch" },
+    { "t": "STEEL DOOR", "at": [780, 470], "size": 18, "color": "cream", "id": "steel" },
+    { "t": "FRONT DOORS", "at": [480, 800], "size": 18, "color": "cream" },
+    { "t": "ROLL-UP DOOR", "at": [985, 805], "size": 18, "color": "cream" },
+    { "t": "PICKUP · 98 L", "at": [1255, 728], "size": 16, "color": "cream", "unless": "roof" }
+   ]
+  },
+  "roof": {
+   "name": "RIDGEWAY MOTORS",
+   "areas": [
+    { "rect": [180, 270, 1000, 500], "fill": "roof" }
+   ],
+   "cars": [
+    { "from": [250, 880], "step": [82, 0], "n": 12 },
+    { "from": [1290, 330], "step": [0, 58], "n": 4 },
+    { "from": [1380, 330], "step": [0, 58], "n": 4 },
+    { "from": [1290, 770], "step": [0, 54], "n": 3 },
+    { "from": [1380, 770], "step": [0, 54], "n": 3 }
+   ],
+   "road": {
+    "y": 930,
+    "h": 62,
+    "x0": 120,
+    "x1": 1450,
+    "label": "HIGHWAY"
+   },
+   "walls": [
+    { "d": "M410 270V470H180M770 270V770", "kind": "faint" }
+   ],
+   "things": [
+    { "kind": "bigtext", "at": [745, 610], "t": "SOS" },
+    { "kind": "hatch", "at": [1131, 321], "id": "hatch", "ladder": false },
+    { "kind": "pickup", "at": [1255, 640], "rot": 90, "bow": true }
+   ],
+   "labels": [
+    { "t": "OFFICE BELOW", "at": [300, 300], "size": 15, "color": "rgba(190,215,240,.45)" },
+    { "t": "BAY BELOW", "at": [975, 740], "size": 15, "color": "rgba(190,215,240,.45)" },
+    { "t": "HATCH", "at": [1088, 400], "size": 16, "color": "cream", "anchor": "end", "id": "hatch" },
+    { "t": "3 M DROP", "at": [1255, 728], "size": 18, "color": "cream" }
+   ]
+  }
+ },
+ "map_day1": {
+  "card": "map",
+  "plan": "ground",
+  "title": "THE KEYS ARE IN THERE. [WITH RON.]",
+  "sub": "DAY 1 · 11:40 PM",
+  "show": [
+   "barricade"
+  ],
+  "pins": [
+   { "is": "you", "at": [600, 470] },
+   { "is": "enemy", "at": [335, 375], "label": "RON" },
+   { "is": "item", "icon": "key", "at": [245, 335], "label": "ALL KEYS", "legend": "EVERY KEY" },
+   { "is": "lock", "at": [375, 500] },
+   { "is": "lock", "at": [480, 690] },
+   { "is": "lock", "at": [1060, 770], "scale": 0.7 },
+   { "is": "lock", "at": [1131, 321], "scale": 0.6 },
+   { "is": "dead", "at": [[260, 832], [360, 840], [470, 830], [580, 842], [690, 832]] },
+   { "is": "text", "t": "?", "at": [478, 400] }
+  ],
+  "routes": [
+   "M545 455 C 500 430, 440 410, 400 395"
+  ],
+  "legend": {
+   "enemy": "RON (TURNED)"
+  }
+ },
+ "map_day2": {
+  "card": "map",
+  "plan": "ground",
+  "title": "PHONE. PINS. KEYS. [RUN.]",
+  "sub": "DAY 2 · THE PLAN",
+  "show": [
+   "barricade"
+  ],
+  "pins": [
+   { "is": "you", "at": [600, 470] },
+   { "is": "enemy", "at": [360, 365] },
+   { "is": "item", "icon": "key", "at": [235, 335], "legend": "EVERY KEY" },
+   { "is": "icon", "icon": "phone", "at": [420, 330], "scale": 0.3 },
+   { "is": "lock", "at": [1060, 770], "scale": 0.7 },
+   { "is": "lock", "at": [1131, 321], "scale": 0.6 },
+   { "is": "dead", "at": [[230, 832], [300, 842], [370, 830], [440, 842], [520, 832], [600, 842], [690, 832]] },
+   { "is": "step", "n": 1, "at": [560, 380] },
+   { "is": "step", "n": 2, "at": [250, 525] },
+   { "is": "step", "n": 3, "at": [205, 400] },
+   { "is": "step", "n": 4, "at": [700, 520] }
+  ],
+  "routes": [
+   "M540 470 C 440 470, 360 480, 318 485",
+   "M292 462 C 270 430, 255 400, 245 372",
+   "M262 362 C 300 430, 300 500, 380 515 C 540 540, 690 430, 752 392"
+  ],
+  "legend": {
+   "you": "YOU, AT THE DESK",
+   "enemy": "RON, AT HIS PHONE",
+   "step": "STEPS 1-4",
+   "route": "YOUR ROUTE"
+  }
+ },
+ "map_day3": {
+  "card": "map",
+  "plan": "ground",
+  "title": "THE GLASS IS GONE. [GO UP.]",
+  "sub": "DAY 3 · 2:00 AM",
+  "set": {
+   "front": "broken",
+   "steel": "danger"
+  },
+  "pins": [
+   { "is": "you", "at": [1000, 450] },
+   { "is": "enemy", "at": [600, 380], "label": "RON" },
+   { "is": "lock", "at": [1060, 770], "scale": 0.7 },
+   { "is": "dead", "at": [[230, 560], [300, 600], [380, 560], [450, 640], [520, 700], [600, 640], [680, 580], [720, 420], [700, 500], [620, 470], [540, 450], [460, 500], [260, 700], [360, 700], [640, 740], [710, 700], [230, 832], [330, 842], [450, 832], [560, 842], [690, 832]] },
+   { "is": "text", "t": "BENDING", "at": [835, 515], "size": 20, "color": "red" }
+  ],
+  "routes": [
+   "M1040 430 C 1080 400, 1110 380, 1128 360"
+  ],
+  "legend": {
+   "enemy": "RON (LOOSE)",
+   "dead": "THE DEAD (INSIDE)",
+   "broken": "BROKEN GLASS",
+   "route": "LADDER TO THE ROOF"
+  }
+ },
+ "map_day5": {
+  "card": "map",
+  "plan": "roof",
+  "title": "JUMP? [OR WAIT?]",
+  "sub": "DAY 5 · THE ROOF",
+  "set": {
+   "hatch": "danger"
+  },
+  "pins": [
+   { "is": "you", "at": [1085, 620] },
+   { "is": "enemy", "at": [1335, 600], "label": "RON" },
+   { "is": "shake", "at": [1131, 321] },
+   { "is": "item", "icon": "key", "at": [1020, 560], "legend": "KEYS IN YOUR BAG", "scale": 0.3 },
+   { "is": "dead", "at": [[1340, 730], [1335, 520], [1430, 690], [1300, 850], [1420, 880], [900, 830], [760, 845], [1010, 840]] },
+   { "is": "alarm", "at": [330, 880], "label": "SET OFF ALARMS HERE?" },
+   { "is": "icon", "icon": "heli", "at": [1290, 150], "label": "TOWARD TOWN" }
+  ],
+  "routes": [
+   "M1150 625 C 1190 625, 1205 632, 1222 640"
+  ],
+  "legend": {
+   "you": "YOU, ON THE ROOF",
+   "enemy": "RON, AT THE TRUCK",
+   "route": "THE JUMP"
+  }
  }
 }
