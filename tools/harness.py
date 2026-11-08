@@ -320,7 +320,7 @@ def check_slides(rep, shot_files=None):
     """Every slides episode (story/*/shots.json): shots exist, cards are valid, DAY cards and mid-line cuts make sense."""
     A = "slides"
     style = json.loads((ROOT / "slides/style.json").read_text())
-    probs, cards, n = [], [], 0
+    probs, cards, badname, n = [], [], [], 0
     for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
         ep, n = sf.parent, n + 1
         shots = json.loads(sf.read_text())
@@ -332,6 +332,8 @@ def check_slides(rep, shot_files=None):
         for k, v in shots.items():
             if k.startswith("_"):
                 continue
+            if not re.fullmatch(r"[\w-]+", k):  # shot names become image file names (slides/grok_handoff.py import)
+                badname.append(f"{rel(sf)}: '{k}'")
             if "card" in v:
                 if v["card"] not in CARD_TYPES:
                     cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
@@ -355,6 +357,7 @@ def check_slides(rep, shot_files=None):
                 probs.append(f"{rel(ep)} {ln['id']}: empty DAY card text")
     rep.check(A, f"slides episodes ({n}): every shot has an image prompt or a card, cuts and DAY cards valid", probs)
     rep.check(A, "info cards use known card types (slides/cards.html)", cards)
+    rep.check(A, "shot names are safe file names (letters, digits, _ and -)", badname)
     rep.check(A, "long-form docu look and card page are present",
               [m for m, ok in [("slides/style.json looks.docu", "docu" in style.get("looks", {})),
                                ("slides/cards.html", (ROOT / "slides/cards.html").exists()),
@@ -388,13 +391,20 @@ def check_prompts(rep, style=None, shot_files=None):
         shots = json.loads(sf.read_text())
         world = shots.get("_world", {})  # world sheet (slides/grok_handoff.py): every base and every "world" key must exist
         for wk, w in world.items():
+            if not isinstance(w, dict):
+                worldbad.append(f"{rel(sf)} _world.{wk}: must be {{\"base\": ..., \"desc\": ...}}, not {type(w).__name__}")
+                continue
             if w.get("base") not in shots:
                 worldbad.append(f"{rel(sf)} _world.{wk}: base shot '{w.get('base')}' is not in shots.json")
             if not w.get("desc"):
                 worldbad.append(f"{rel(sf)} _world.{wk}: no desc")
         for k, v in shots.items():
             if isinstance(v, dict) and not k.startswith("_"):
-                worldbad += [f"{rel(sf)} {k}: world '{x}' is not in _world" for x in v.get("world", []) if x not in world]
+                wl = v.get("world", [])
+                if not isinstance(wl, list):
+                    worldbad.append(f"{rel(sf)} {k}: world must be a list like [\"{wl}\"]")
+                    continue
+                worldbad += [f"{rel(sf)} {k}: world '{x}' is not in _world" for x in wl if x not in world]
         look = shots.get("_look")
         if not (look and style.get("looks", {}).get(look, {}).get("v2")):
             continue
@@ -655,6 +665,24 @@ def redteam(rep, ep, film):
     check_prompts(r, st, [e2 / "shots.json"])
     hit = [x for x in r.failed() if "world sheet" in x[2]]
     (rep.ok if hit else rep.fail)("prompts", "broken input caught: shot points at a world item that does not exist",
+                                 hit[0][3][:120] if hit else "the harness did NOT notice")
+    # shot names become image file names: one that climbs out of the images folder must be caught
+    e3 = tmp / "shot_badname"
+    e3.mkdir()
+    (e3 / "shots.json").write_text(json.dumps({"../../evil": {"scene": "x"}}))
+    r = Report()
+    check_slides(r, [e3 / "shots.json"])
+    hit = [x for x in r.failed() if "safe file names" in x[2]]
+    (rep.ok if hit else rep.fail)("slides", "broken input caught: shot name that would write outside the images folder",
+                                 hit[0][3][:120] if hit else "the harness did NOT notice")
+    # a malformed world sheet entry must be reported, not crash the harness
+    e4 = tmp / "world_malformed"
+    e4.mkdir()
+    (e4 / "shots.json").write_text(json.dumps({"_world": {"shop": "a shop"}, "a": {"scene": "x", "world": "shop"}}))
+    r = Report()
+    check_prompts(r, st, [e4 / "shots.json"])
+    hit = [x for x in r.failed() if "world sheet" in x[2]]
+    (rep.ok if hit else rep.fail)("prompts", "broken input caught: world sheet entry that is text instead of a list/object",
                                  hit[0][3][:120] if hit else "the harness did NOT notice")
     shutil.rmtree(tmp)
 
