@@ -59,3 +59,10 @@ not generated. A script line with `"day": "DAY 3"` gets the black card in a 2 s 
 `"cuts": [[word_index, "shot"]]` on a line switches image mid-line (one image per sentence).
 Test: `story/test-docu` (the approved zombie first-hour Short re-cut 16:9 in this edit).
 `--edit shorts|docu` and `--captions gsap|plain|none` override the shots.json setting.
+
+## Rain effects (Nov 8, owner's OK)
+`tools/rain.py` makes a looping `<shot>.mp4` with rain on top of a still; `render.py` uses it instead of the still.
+In shots.json: `"rain": "outside"` (falling rain over the whole picture) or
+`"rain": {"look": "glass", "glass": [[x0,y0,x1,y1]], "exclude": [[...]]}` (drops on a window seen from inside; boxes in
+1920x1080 pixels, `exclude` = things in front of the glass). The rain always falls the same way as the rain drawn in the
+picture (measured; `"slant"` overrides). Run: `python3 -I tools/rain.py --episode story/<ep> --images <images> --out <images>`.
