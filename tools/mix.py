@@ -6,7 +6,8 @@ library still gives a usable mix.
 
 - voice: rebuilt from build/takes/*.wav at their timeline starts; per-line fx (e.g. intercom)
 - music: looped/trimmed bed at gain_db (12-14 dB under the voice), side-chain ducked under
-  speech, plus "dips" (a drop just before the big moments)
+  speech, plus "dips" (a drop just before the big moments). If it lands outside 12-14 dB under the
+  voice (e.g. after a new narrator), it is moved to 13 dB automatically ("auto_level": false turns this off)
 - beds: looping ambiences over time ranges with fades
 - cues: one-shot sfx (or looped "until" a ref), with optional fx (intercom/phone/far/behind_door)
 - master: -14 LUFS integrated, -1.5 dBTP; then a dropout/clipping scan and a level report
@@ -203,6 +204,15 @@ def main():
             gain *= k
         music *= gain[:, None]
 
+    voiced = np.zeros(N, bool)
+    for l in tl["lines"]:
+        voiced[int(l["start"] * SR):int(l["end"] * SR)] = True
+    if m and m.get("auto_level", True) and voiced.any() and np.abs(music[voiced]).max() > 0:
+        under = rms_db(voice.mean(1)[voiced]) - rms_db(music.mean(1)[voiced])
+        if not 12 <= under <= 14:
+            print(f"music auto level: {under:.1f} dB under the voice, moved {under - 13:+.1f} dB to 13 dB")
+            music *= db(under - 13)
+
     # ---- beds (ambience ranges) ----
     beds = np.zeros((N, 2), np.float32)
     for b in snd.get("beds", []):
@@ -244,9 +254,6 @@ def main():
     print(f"library: {len(set(used))} files used, {len(set(missing))} missing")
     for name in sorted(set(missing)):
         print(f"  missing: {name}")
-    voiced = np.zeros(N, bool)
-    for l in tl["lines"]:
-        voiced[int(l["start"] * SR):int(l["end"] * SR)] = True
     if np.abs(music).max() > 0:
         print(f"music under voice: {rms_db(voice.mean(1)[voiced]) - rms_db(music.mean(1)[voiced]):.1f} dB (target 12-14)")
     # dropouts: >150 ms of near-digital-silence between first and last voice line
