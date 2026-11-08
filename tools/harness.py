@@ -389,7 +389,15 @@ def quick(rep, ep, film):
     check_sound(rep, ep, script, ROOT / "assets/audio/sources.json")
     check_slides(rep)
     check_prompts(rep)
+    check_refvideo(rep)
     return script
+
+
+def check_refvideo(rep):
+    """tools/refvideo.py reads transcripts, splits sentences and catches a copied line (its own selftest)."""
+    p = subprocess.run([sys.executable, "-I", str(ROOT / "tools/refvideo.py"), "selftest"],
+                       capture_output=True, text=True, timeout=60)
+    rep.check("tools", "reference-video tool selftest", [] if p.returncode == 0 else [(p.stderr or p.stdout)[-300:]])
 
 
 NEGATION = re.compile(r"\b(no|never|not|without|don't|isn't)\b", re.I)
