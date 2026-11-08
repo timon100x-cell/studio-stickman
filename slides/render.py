@@ -14,7 +14,7 @@ Two edits:
   docu: the long-form look from the owner's reference video (Nov 5): images do NOT move, hard cuts, no captions,
         plus code-drawn cards. DEFAULT for --format long; override per episode with "_edit" in shots.json.
 Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|day" is drawn in code
-instead of needing an image. A script line with "day": "DAY 3" gets a black DAY card in the pause before it
+instead of needing an image. A script line with "day": "DAY 3" gets a DAY card (the next scene's picture, darkened) in the pause before it
 (tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
 to another image mid-line, so long lines can show one image per sentence.
 Output: build/slides/<ep>/<format>.mp4  (Shorts 1080x1920, long-form 1920x1080, 30 fps)
@@ -182,7 +182,7 @@ def shot_cuts(tl, t0, t1):
             d0 = 0.0 if i == 0 else prev_end + 0.25
             if start - d0 < 0.8:
                 print(f"WARN {ln.get('id')}: only {start - d0:.1f}s pause for the {ln['day']} card (re-run tools/voice.py)")
-            cuts.append([d0, {"card": "day", "text": ln["day"]}])
+            cuts.append([d0, {"card": "day", "text": ln["day"], "next": ln["shot"]}])
             cuts.append([start, ln["shot"]])
         elif not cuts or cuts[-1][1] != ln["shot"]:
             cuts.append([start, ln["shot"]])
@@ -261,6 +261,12 @@ def main():
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]
 
     cuts = shot_cuts(tl, t0, t1)
+    # DAY cards show the picture of the scene that follows, darkened (owner, Nov 8); blueprint page if there is none
+    for _, shot, _ in cuts:
+        if isinstance(shot, dict) and shot.get("card") == "day" and shot.get("next"):
+            bg = find_image(images, shot["next"], stills_only=True)
+            if bg is not None:
+                shot["bg"] = bg.resolve().as_uri()
     # a shot is a code card if it is a card spec itself (DAY cards) or its shots.json entry has "card"
     specs = {}
     for _, shot, _ in cuts:

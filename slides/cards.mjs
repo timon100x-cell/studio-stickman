@@ -23,7 +23,8 @@ page.on('pageerror', e => errors.push(String(e)));
 await page.goto(pathToFileURL(resolve(here, 'cards.html')).href);
 await page.evaluate(() => document.fonts.ready);
 for (const j of jobs) {
-  await page.evaluate(([c, w, h]) => window.draw(c, w, h), [j.spec, width, height]);
+  await page.evaluate(([c, w, h]) => window.draw(c, w, h), [j.spec, width, height]);  // waits for a DAY card's picture
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   if (errors.length) { console.error('card page error:', errors.join('\n')); process.exit(1); }
   await page.screenshot({ path: resolve(j.out), type: 'png' });
 }

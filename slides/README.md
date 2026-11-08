@@ -48,14 +48,25 @@ Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google D
   In shots.json, `"same_as": "<shot>"` tells the Grok prompt list to attach that earlier image so the room stays identical.
 - **No captions.** Narration only, second person, present tense, short sentences, about 158 words a minute, a survival fact
   with a number in most scenes, two or three running mysteries, cliffhanger at the end.
-- **Cards drawn in code** (`slides/cards.html`, `slides/cards.mjs`): cream page `#f4efe8`, one bold title, simple icons,
-  short grey note. Types: `supplies` (jugs/cans that empty out), `fact` (icon + title + one line), `chart` (line chart),
-  `tower` (building diagram with markers), `count` (crowd heads per day), and black `day` cards ("DAY 3", ~1.5-2 s, silent).
+- **Cards drawn in code** (`slides/cards.html`, `slides/cards.mjs`), blueprint look (owner's pick Nov 8 2026, replaced
+  the cream cards): dark navy blueprint grid, cream bold title with the number in thumbnail yellow, pale-blue note, icons
+  drawn like our images (thick black ink, muted colours, one shaded side) with a thin cream sticker edge.
+  Types: `supplies` (jugs/cans that empty out), `fact` (icon + title + one line), `chart` (line chart), `tower`
+  (building diagram with markers), `count` (infected heads per day, `"per": 10` = one head per ten), and `day` cards.
+  - **DAY cards** ("DAY 3", ~1.5-2 s, silent) show the picture of the scene that follows, darkened, with the big title
+    on top; the blueprint page is used only when that picture is missing.
+  - Yellow text: `[word]` in a title turns yellow; otherwise a title that starts with a number gets that number yellow.
+  - `fact` extras: `"icons": ["truck","steff","heli"]` (a row, `"arrows": true` adds yellow arrows),
+    `"measure": "10+ KM"` (a blueprint measuring line between the first and last icon). A question title with
+    "  or  " (the vote card) puts "— OR —" on its own line.
+  - Icons: jerrycan, jug, can, bucket, tap, bell, clock, freezer, flame, radio, candle, door, hinge, glass, key, phone,
+    shifter, medkit, car, truck, heli, mirror, steff (cowboy hat), head, infected (`dead` = same). The harness fails on
+    an unknown icon name. New icon: add it to the ICON table in cards.html in the same ink style.
 - **Sound:** steady low drone bed, effects that match the picture (sirens), and silence under the DAY cards.
 
 How to use it: `--format long` uses the docu edit and the docu look by default (or set `"_edit"`/`"_look"` in shots.json).
 Owner, Nov 5: same concept and art style family, NOT an exact copy; own story and characters, a darker mood is fine. A shots.json entry with `"card": ...` is drawn,
-not generated. A script line with `"day": "DAY 3"` gets the black card in a 2 s pause before it (tools/voice.py leaves the pause).
+not generated. A script line with `"day": "DAY 3"` gets the DAY card in a 2 s pause before it (tools/voice.py leaves the pause).
 `"cuts": [[word_index, "shot"]]` on a line switches image mid-line (one image per sentence).
 Test: `story/test-docu` (the approved zombie first-hour Short re-cut 16:9 in this edit).
 `--edit shorts|docu` and `--captions gsap|plain|none` override the shots.json setting.
