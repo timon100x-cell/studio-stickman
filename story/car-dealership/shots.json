@@ -28,7 +28,7 @@
  },
  "card_fuel": {
   "card": "fact",
-  "icon": "can",
+  "icon": "jerrycan",
   "title": "98 LITERS",
   "text": "A new car on a lot has under 10 liters. Your customer's truck is full."
  },
@@ -175,7 +175,7 @@
  },
  "card_shiftlock": {
   "card": "fact",
-  "icon": "car",
+  "icon": "shifter",
   "title": "SHIFT LOCK RELEASE",
   "text": "A small slot by the gear lever. Hold the brake, push a pen in: neutral, no key."
  },
@@ -247,7 +247,7 @@
  },
  "card_hinge": {
   "card": "fact",
-  "icon": "door",
+  "icon": "hinge",
   "title": "HINGES ON YOUR SIDE?",
   "text": "Then the lock doesn't matter. Tap the three pins up and lift the door out."
  },
@@ -321,7 +321,7 @@
  },
  "card_taps": {
   "card": "fact",
-  "icon": "bucket",
+  "icon": "tap",
   "title": "1-2 DAYS",
   "text": "How long water towers keep the taps running after the power goes."
  },
@@ -349,7 +349,7 @@
  },
  "card_sos": {
   "card": "fact",
-  "icon": "head",
+  "icon": "steff",
   "title": "3 METERS TALL",
   "text": "Letters a pilot can read. Three of anything means help."
  },
@@ -366,7 +366,7 @@
  },
  "card_count": {
   "card": "fact",
-  "icon": "dead",
+  "icon": "infected",
   "title": "1 · 30 · 80 · 160",
   "text": "Day one, night one, day two, day three."
  },
@@ -386,7 +386,12 @@
   "card": "fact",
   "icon": "bell",
   "title": "10+ KM",
-  "text": "How far a mirror flash can be seen on a sunny day. Aim it through a V of two fingers."
+  "text": "How far a mirror flash can be seen on a sunny day. Aim it through a V of two fingers.",
+  "icons": [
+   "mirror",
+   "heli"
+  ],
+  "measure": "10+ KM"
  },
  "heli_away": {
   "scene": "The helicopter is smaller now, flying away to the right.",
@@ -413,7 +418,7 @@
  },
  "card_glass": {
   "card": "fact",
-  "icon": "bell",
+  "icon": "glass",
   "title": "4x STRONGER",
   "text": "Tempered glass. When it breaks, the whole pane comes down at once."
  },
@@ -573,7 +578,7 @@
  },
  "card_jump": {
   "card": "fact",
-  "icon": "head",
+  "icon": "steff",
   "title": "3 METERS",
   "text": "Enough to break an ankle. Land with bent knees and roll forward."
  },
@@ -591,7 +596,13 @@
  "card_vote": {
   "card": "fact",
   "icon": "head",
-  "title": "JUMP FOR THE TRUCK  or  WAIT FOR THE HELICOPTER?",
-  "text": "Tell me in the comments."
+  "title": "JUMP FOR THE [TRUCK]  or  WAIT FOR THE [HELICOPTER]?",
+  "text": "Tell me in the comments.",
+  "icons": [
+   "truck",
+   "steff",
+   "heli"
+  ],
+  "arrows": true
  }
 }

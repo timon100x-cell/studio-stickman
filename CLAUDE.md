@@ -22,8 +22,9 @@ Long-form videos use the slides pipeline in the **docu edit**, modelled on the o
 art style family, our own story and characters, darker mood is fine; never copy the reference hero's yellow beanie):
 - One still image per sentence (about 3-4 s), images do NOT move, hard cuts, NO captions.
 - The same room comes back with Steff in a new pose: in shots.json `"same_as": "<shot>"`, and the owner uses Grok's edit on that image.
-- Code-drawn cards between scenes (`slides/cards.html`): cream info cards (supplies, fact, chart, tower, count) and black
-  silent DAY cards (`"day": "DAY 3"` on a script line).
+- Code-drawn cards between scenes (`slides/cards.html`): dark blueprint info cards with ink-style icons (owner's pick
+  Nov 8 2026: supplies, fact, chart, tower, count) and silent DAY cards on the next scene's picture, darkened
+  (`"day": "DAY 3"` on a script line).
 - Narration: second person, present tense, short sentences, ~158 words a minute, a survival fact with a number in most scenes.
 - `--format long` picks the docu edit and the `docu` image look by default. Full guide: slides/README.md ("Docu edit").
 - Grok prompts follow `slides/PROMPTING.md` (scene first, ~100-150 words, short edits, Steff reference sheet, 16:9 at 1080p).

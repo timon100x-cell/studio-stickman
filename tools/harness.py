@@ -316,11 +316,25 @@ def check_repo(rep):
 CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count"}
 
 
+def card_icons():
+    """Icon names drawn by slides/cards.html (keys of its ICON table, plus aliases like ICON.dead)."""
+    src = (ROOT / "slides/cards.html").read_text()
+    block = src[src.index("const ICON = {"):src.index("\n};", src.index("const ICON = {"))]
+    return set(re.findall(r"^  (\w+): ", block, re.M)) | set(re.findall(r"^ICON\.(\w+) = ", src, re.M))
+
+
+def used_icons(v):
+    """Every icon name a card spec asks for (icon, icons, rows[].icon, marks[].icon)."""
+    names = [v.get("icon")] + list(v.get("icons", [])) + [r.get("icon") for r in v.get("rows", []) + v.get("marks", [])]
+    return [n for n in names if n]
+
+
 def check_slides(rep, shot_files=None):
     """Every slides episode (story/*/shots.json): shots exist, cards are valid, DAY cards and mid-line cuts make sense."""
     A = "slides"
     style = json.loads((ROOT / "slides/style.json").read_text())
     probs, cards, badname, n = [], [], [], 0
+    icons = card_icons() if (ROOT / "slides/cards.html").exists() else set()
     for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
         ep, n = sf.parent, n + 1
         shots = json.loads(sf.read_text())
@@ -337,6 +351,9 @@ def check_slides(rep, shot_files=None):
             if "card" in v:
                 if v["card"] not in CARD_TYPES:
                     cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
+                for ic in used_icons(v):
+                    if icons and ic not in icons:  # an unknown icon would silently draw a plain head
+                        cards.append(f"{rel(sf)} {k}: unknown icon '{ic}' (cards.html has: {', '.join(sorted(icons))})")
             elif not v.get("scene"):
                 probs.append(f"{rel(sf)} {k}: no scene text for the image prompt")
             for f_ in ("same_as", "same_place"):
@@ -356,7 +373,7 @@ def check_slides(rep, shot_files=None):
             if "day" in ln and not str(ln["day"]).strip():
                 probs.append(f"{rel(ep)} {ln['id']}: empty DAY card text")
     rep.check(A, f"slides episodes ({n}): every shot has an image prompt or a card, cuts and DAY cards valid", probs)
-    rep.check(A, "info cards use known card types (slides/cards.html)", cards)
+    rep.check(A, "info cards use known card types and icons (slides/cards.html)", cards)
     rep.check(A, "shot names are safe file names (letters, digits, _ and -)", badname)
     rep.check(A, "long-form docu look and card page are present",
               [m for m, ok in [("slides/style.json looks.docu", "docu" in style.get("looks", {})),
@@ -631,8 +648,12 @@ def redteam(rep, ep, film):
         def s_same(sc, sh):
             next(v for v in sh.values() if isinstance(v, dict) and v.get("same_as"))["same_as"] = "kitchen"
 
+        def s_icon(sc, sh):
+            next(v for v in sh.values() if isinstance(v, dict) and v.get("card") == "fact")["icon"] = "bel"
+
         for title, fn, expect in [("mid-line cut past the end of the line", s_cut, "cuts and DAY"),
                                   ("unknown info card type", s_card, "known card types"),
+                                  ("info card icon name with a typo", s_icon, "known card types and icons"),
                                   ("script shot missing from shots.json", s_missing, "every shot has"),
                                   ("same-room shot points at a shot that does not exist", s_same, "every shot has")]:
             sc, sh = json.loads((docu / "script.json").read_text()), json.loads((docu / "shots.json").read_text())
