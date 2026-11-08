@@ -73,6 +73,31 @@ What went wrong, why, and the rule that prevents it. Owner's rule: **simpler bea
 - **The Grok bot reuses results by file name.** Re-uploading a fixed prompt under the same name gives back the old image. Always give a redo a new name (`wt-NN-name_v2.txt`).
 - **Things a still can't show** ("blades start turning") don't read; show the result (wheat bending, a blur).
 
+## Camera angles (Nov 8 2026)
+Pick the angle by what the sentence is about: where are we, what is he doing, how does he feel, what matters.
+Put the words in the shot's `"camera"` field. Never two shots of the same size in a row.
+
+| Angle | Viewer feels | Use it when | `"camera"` wording |
+| --- | --- | --- | --- |
+| Extreme wide | scale, small and alone | first shot of a new place, size of the horde, the ending | extreme wide shot from far away, Steff tiny in the lower third |
+| Wide | where everything is | entering a room, exits and danger in one picture | wide shot of the whole room, eye level |
+| Medium | calm, with him | talking, planning, everyday actions | medium shot, Steff from the waist up |
+| Face close-up | his emotion is ours | the reaction right after an event | close-up of Steff's face filling the frame |
+| Hands close-up | physical, real | a task: key in a lock, taping, counting | close-up on Steff's gloved hands turning the key, his face out of frame |
+| Object close-up | "remember this" | planting and paying off a story object | close-up of the key bag on a hook, the brightest thing in the picture, nobody in frame |
+| Bird's-eye | trapped, watched | horde around the building, the layout | seen straight down from high above, as if from a drone, people small as rice grains |
+| High angle | weak, in danger | Steff cornered, hurt, giving up | high angle looking down at Steff on the floor |
+| Low angle | threat, a big task | a ladder, a zombie above, a wall | low angle from the floor looking up the ladder |
+| POV | we are Steff | looking at the danger, peephole, hatch | first-person view, Steff's hands at the bottom of the frame |
+| Over the shoulder | facing what he faces | Steff at a door, window, another person | over Steff's shoulder, his hat and back in the foreground, the door ahead |
+| Through a frame | watching or watched | danger outside, hiding | seen from outside through the cracked showroom glass |
+| Silhouette | mystery, end of a scene | night, a figure in a doorway | Steff as a black silhouette against the orange sunset window |
+| Dutch tilt | something is wrong | panic, first moment of the outbreak; once per video | camera tilted to the side, uneasy angle |
+
+Grok limits: in a view down or a POV, leave Steff's body out (hands at most), or it draws a fisheye with a giant head.
+Close-ups need the room picture attached as the place reference so the background matches. Words, numbers, maps and
+gauges are drawn in code (`slides/cards.html`), never asked of Grok.
+
 ## Commands
 ```bash
 python3 -I slides/grok_handoff.py prompts --episode story/<ep> --format long --split   # list + one .txt per prompt
