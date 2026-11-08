@@ -6,6 +6,8 @@
      DAY cards: the picture of the scene that follows, darkened, with a big "DAY 3" on top (blueprint page if no picture).
      Base design is 1920x1080; everything scales with --u. Open cards.html?demo=<card json> in a browser to see one card.
 
+     MAP cards ("card": "map"): a floor plan of the place with where you are and where you must go; see the map block below.
+
      Text: put a word in [brackets] to make it yellow, e.g. "SEEN FROM [10+ KM]". Without brackets, a title that starts
      with a number gets that number in yellow ("98 LITERS"). -->
 <html><head><meta charset="utf-8">
@@ -186,6 +188,9 @@ const ICON = {
     <path d="M106 24h18q10 0 10 10v60q0 10-10 10h-18z" fill="#8a3527"/><rect x="6" y="24" width="128" height="80" rx="10" fill="none" ${ink(5)}/>
     <path d="M60 42h20v12h12v20h-12v12h-20v-12h-12v-20h12z" fill="#f1ead8" ${ink(4)}/>`),
 };
+ICON.lock = svg(44, 54, `<path d="M10 24v-8a12 12 0 0 1 24 0v8" fill="none" ${ink(6)}/>
+    <rect x="4" y="22" width="36" height="28" rx="5" fill="#c94a3c"/><path d="M30 22h5q5 0 5 5v18q0 5-5 5h-5z" fill="#9c3528"/>
+    <rect x="4" y="22" width="36" height="28" rx="5" fill="none" ${ink(4.5)}/><rect x="19" y="30" width="6" height="11" rx="3" fill="${K}"/>`);
 ICON.dead = ICON.infected;  // older shots.json files say "dead"
 const icon = (name, s = 1) => (ICON[name] || ICON.head)(s);
 // icon scaled to fit a box (so a small head and a wide truck come out the same visual size)
@@ -302,6 +307,140 @@ const CARDS = {
     return page(`<h3>${hl(c.title)}</h3><div style="display:flex;align-items:flex-end;gap:calc(60*var(--u))">${gs.map(col).join('')}</div>
       ${n ? `<div class="note" style="font-size:calc(30*var(--u))">${esc(n)}</div>` : ''}`, c, 'HEAD COUNT', '');
   },
+};
+
+// ---------- map card: a floor plan of the place, where you are, where you must go ----------
+// The plan of each place lives once in shots.json "_maps" (render.py puts it into the card as "plan").
+// Coordinates are design pixels on the 1920x1080 card; the title sits top left, the legend on the right (x > 1480).
+//   plan: {"name":"RIDGEWAY MOTORS",
+//     "areas":[{"rect":[x,y,w,h],"fill":"floor|hatch|roof"}],
+//     "walls":[{"d":"M.. path","kind":"solid|glass|steel|faint","id":"front"}],
+//     "doors":[{"id":"office","leaf":"M.. path","swing":"M.. arc"}],
+//     "labels":[{"t":"SHOWROOM","at":[x,y],"size":28,"color":"cream|pale|glass|red|yellow","anchor":"start|middle|end","id":".."}],
+//     "things":[{"kind":"box|car|pickup|hose|hatch|lift|ring|bigtext","at":[x,y],"w":..,"h":..,"rot":0,"color":"#..",
+//                "bow":true,"t":"SOS","id":"..","when":"name","unless":"name"}],
+//     "cars":[{"from":[x,y],"step":[dx,dy],"n":12}],          (rows of parked cars, seen from above)
+//     "road":{"y":930,"h":62,"x0":120,"x1":1450,"label":"HIGHWAY"}}
+//   card: {"card":"map","plan":"ground","title":"THE KEYS ARE IN THERE. [WITH RON.]","sub":"DAY 1 · 11:40 PM",
+//     "show":["suvs_front"],                  (things with "when" appear only when named here; "unless" hides them)
+//     "set":{"front":"broken","steel":"danger"},   (wall/door/label by id: broken = red dashed, danger = red)
+//     "pins":[{"is":"you","at":[x,y]}, {"is":"enemy","at":[x,y],"label":"RON"}, {"is":"item","icon":"key","at":[x,y],"label":"ALL KEYS"},
+//             {"is":"lock","at":[x,y]}, {"is":"dead","at":[[x,y],[x,y]]}, {"is":"step","n":1,"at":[x,y]},
+//             {"is":"icon","icon":"heli","at":[x,y],"label":".."}, {"is":"alarm","at":[x,y]}, {"is":"shake","at":[x,y]},
+//             {"is":"text","t":"?","at":[x,y]}],
+//     "routes":["M.. path"],                  (yellow dashed arrows: where you must go)
+//     "legend":{"you":"YOU, AT THE DESK","route":"YOUR ROUTE"}}   (legend lists what is on the map; override any line)
+const MAPC = { cream: '#ece3cd', pale: '#9fbcd8', glass: '#8fc3ea', red: '#d4553f', yellow: '#f2c14e' };
+const mapIcon = (name, s) => { const t = icon(name, s), m = t.match(/width="([\d.]+)" height="([\d.]+)"/);
+  return t.replace('<svg ', `<svg x="${-m[1] / 2}" y="${-m[2] / 2}" `); };
+const mapLbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" class="mlbl" fill="${MAPC[o.c] || o.c || MAPC.pale}" font-size="${o.s || 22}"
+  text-anchor="${o.a || 'middle'}">${esc(t)}</text>`;
+const mapCar = (x, y, w = 74, h = 38, c = 'rgba(207,224,242,.55)', f = 'rgba(16,35,58,.6)') =>
+  `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" fill="${f}" stroke="${c}" stroke-width="3"/>
+   <rect x="${x - w / 2 + 16}" y="${y - h / 2 + 6}" width="${w * .36}" height="${h - 12}" rx="4" fill="none" stroke="${c}" stroke-width="2"/>`;
+const mapPickup = (t) => `<g transform="translate(${t.at[0]},${t.at[1]}) rotate(${t.rot || 0})" class="ink">
+  <rect x="-58" y="-28" width="116" height="56" rx="10" fill="${t.color || '#1d1d22'}" stroke="${K}" stroke-width="4"/>
+  <rect x="-50" y="-22" width="52" height="44" rx="4" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+  <rect x="8" y="-22" width="18" height="44" rx="3" fill="#7fa6c0" stroke="${K}" stroke-width="3"/>
+  ${t.bow ? `<path d="M34 -28v56" stroke="#c8352a" stroke-width="5"/><path d="M34 0l14-12v24zM34 0l-10-12v24z" fill="#c8352a" stroke="${K}" stroke-width="2.5"/>
+  <circle cx="34" cy="0" r="5" fill="#c8352a" stroke="${K}" stroke-width="2.5"/>` : ''}</g>`;
+const MAP_THING = {
+  box: t => `<rect x="${t.at[0] - t.w / 2}" y="${t.at[1] - t.h / 2}" width="${t.w}" height="${t.h}" rx="5" fill="rgba(207,224,242,.12)" stroke="${t.color || MAPC.pale}" stroke-width="3"/>`,
+  car: t => mapCar(t.at[0], t.at[1], t.w || 120, t.h || 60, t.color || MAPC.pale, t.color ? 'rgba(236,227,205,.12)' : undefined),
+  pickup: mapPickup,
+  lift: t => `<rect x="${t.at[0] - t.w / 2}" y="${t.at[1] - t.h / 2}" width="${t.w}" height="${t.h}" fill="none" stroke="${MAPC.pale}" stroke-width="3" stroke-dasharray="10 6"/>`,
+  hose: t => `<circle cx="${t.at[0]}" cy="${t.at[1]}" r="22" fill="none" stroke="${MAPC.pale}" stroke-width="5"/><circle cx="${t.at[0]}" cy="${t.at[1]}" r="9" fill="none" stroke="${MAPC.pale}" stroke-width="3"/>`,
+  ring: t => `<circle cx="${t.at[0]}" cy="${t.at[1]}" r="${t.r || 20}" fill="none" stroke="${t.color || MAPC.pale}" stroke-width="4"/>`,
+  hatch: t => { const [x, y] = t.at, w = t.w || 62, d = t.danger;
+    return `<rect x="${x - w / 2}" y="${y - w / 2}" width="${w}" height="${w}" fill="${d ? 'rgba(212,85,63,.2)' : 'rgba(242,193,78,.08)'}" stroke="${d ? MAPC.red : MAPC.cream}" stroke-width="${d ? 5 : 4}" ${d ? '' : 'stroke-dasharray="8 6"'}/>
+      ${t.ladder === false || d ? '' : `<path d="M${x - 19} ${y - 21}v44M${x + 19} ${y - 21}v44M${x - 19} ${y - 9}h38M${x - 19} ${y + 3}h38M${x - 19} ${y + 15}h38" stroke="${MAPC.cream}" stroke-width="3"/>`}`; },
+  bigtext: t => `<text x="${t.at[0]}" y="${t.at[1]}" font-family="Inter Display" font-weight="900" font-size="${t.size || 260}" fill="none"
+    stroke="rgba(236,227,205,.55)" stroke-width="5" letter-spacing="30" text-anchor="middle">${esc(t.t)}</text>`,
+};
+const MAP_LEGEND = { you: 'YOU', enemy: 'DANGER', item: 'WHAT YOU NEED', step: 'STEPS', lock: 'LOCKED', dead: 'THE DEAD',
+                     broken: 'BROKEN', route: 'WHERE YOU MUST GO' };
+CARDS.map = c => {
+  const P = c.plan || {}, set = c.set || {}, show = new Set(c.show || []);
+  if (typeof P === 'string') throw new Error(`map plan "${P}" was not filled in (render.py puts shots.json _maps.${P} here)`);
+  const st = id => id && set[id];
+  const on = t => (!t.when || show.has(t.when)) && !(t.unless && show.has(t.unless));
+  const wall = w => { const k = st(w.id) || w.kind || 'solid';
+    if (k === 'broken') return `<path d="${w.d}" fill="none" stroke="${MAPC.red}" stroke-width="5" stroke-dasharray="6 14"/>`;
+    if (k === 'glass') return `<path d="${w.d}" fill="none" stroke="${MAPC.glass}" stroke-width="10"/><path d="${w.d}" fill="none" stroke="#10233a" stroke-width="4"/>`;
+    if (k === 'faint') return `<path d="${w.d}" fill="none" stroke="rgba(190,215,240,.18)" stroke-width="3" stroke-dasharray="10 10"/>`;
+    return `<path d="${w.d}" fill="none" stroke="${k === 'danger' ? MAPC.red : MAPC.cream}" stroke-width="${k === 'steel' ? 16 : 10}" stroke-linecap="square"/>`; };
+  const door = d => { const col = st(d.id) === 'danger' ? MAPC.red : MAPC.cream;
+    return `${d.swing ? `<path d="${d.swing}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="6 6"/>` : ''}
+      ${d.leaf ? `<path d="${d.leaf}" stroke="${d.glass ? MAPC.glass : col}" stroke-width="${d.glass ? 5 : 7}" fill="none"/>` : ''}`; };
+  const area = a => { const [x, y, w, h] = a.rect;
+    const f = { floor: 'rgba(160,200,240,.06)', hatch: 'url(#mhatch)', roof: '#0b1625' }[a.fill || 'floor'] || a.fill;
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${a.fill === 'roof' ? `stroke="${MAPC.cream}" stroke-width="10"` : ''}/>`; };
+  const cars = (P.cars || []).map(r => Array.from({ length: r.n }, (_, i) => mapCar(r.from[0] + i * r.step[0], r.from[1] + i * r.step[1])).join('')).join('');
+  const R = P.road;
+  const road = R ? `<rect x="${R.x0}" y="${R.y}" width="${R.x1 - R.x0}" height="${R.h || 62}" fill="rgba(0,0,0,.25)"/>
+    <path d="M${R.x0} ${R.y + (R.h || 62) / 2}H${R.x1}" stroke="${MAPC.yellow}" stroke-width="3" stroke-dasharray="30 24" opacity=".6"/>
+    ${R.label ? mapLbl(R.x0 + 10, R.y + (R.h || 62) / 2 + 9, R.label, { a: 'start', s: 18 }) : ''}` : '';
+  const label = l => mapLbl(l.at[0], l.at[1], l.t, { s: l.size, c: st(l.id) === 'danger' ? 'red' : l.color, a: l.anchor });
+  // pins
+  const used = new Set();
+  const pin = p => { used.add(p.is); const [x, y] = Array.isArray(p.at[0]) ? [0, 0] : p.at;
+    switch (p.is) {
+      case 'you': return `<g transform="translate(${x},${y})"><circle r="74" fill="none" stroke="${MAPC.yellow}" stroke-width="3" opacity=".35"/>
+        <circle r="56" fill="rgba(242,193,78,.16)" stroke="${MAPC.yellow}" stroke-width="5"/>${mapIcon(p.icon || 'steff', .78)}
+        ${p.label !== '' ? mapLbl(0, 88, p.label || 'YOU', { c: 'yellow', s: 26 }) : ''}</g>`;
+      case 'enemy': return `<g transform="translate(${x},${y})"><circle r="40" fill="rgba(212,85,63,.18)" stroke="${MAPC.red}" stroke-width="4"/>
+        ${mapIcon(p.icon || 'infected', .85)}${p.label ? mapLbl(0, 66, p.label, { c: 'red' }) : ''}</g>`;
+      case 'item': return `<g transform="translate(${x},${y})">${mapIcon(p.icon || 'key', p.scale || .45)}${p.label ? mapLbl(0, 50, p.label, { c: 'yellow' }) : ''}</g>`;
+      case 'icon': return `<g transform="translate(${x},${y})">${mapIcon(p.icon, p.scale || .8)}${p.label ? mapLbl(0, 62, p.label, { s: 16 }) : ''}</g>`;
+      case 'lock': return `<g transform="translate(${x},${y})">${mapIcon('lock', p.scale || .8)}</g>`;
+      case 'dead': return (Array.isArray(p.at[0]) ? p.at : [p.at]).map(([a, b]) => `<g transform="translate(${a},${b})">${mapIcon('infected', .5)}</g>`).join('');
+      case 'step': return `<g transform="translate(${x},${y})"><circle r="24" fill="${MAPC.yellow}" stroke="${K}" stroke-width="4"/>
+        <text y="10" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="30" fill="${K}">${esc(p.n)}</text></g>`;
+      case 'alarm': return `<g transform="translate(${x},${y})"><path d="M-48 -26q-12 26 0 52M48 -26q12 26 0 52M-62 -38q-20 38 0 76M62 -38q20 38 0 76" fill="none" stroke="${MAPC.yellow}" stroke-width="4"/></g>
+        ${p.label ? mapLbl(x, y - 58, p.label, { c: 'yellow', s: 17 }) : ''}`;
+      case 'shake': return `<g transform="translate(${x},${y})"><path d="M-43 -43l-10-10M43 -43l10-10M-43 43l-10 10M43 43l10 10" stroke="${MAPC.red}" stroke-width="5" stroke-linecap="round"/></g>`;
+      case 'text': return `<text x="${x}" y="${y}" font-family="Inter Display" font-weight="900" font-size="${p.size || 54}" fill="${MAPC[p.color] || MAPC.yellow}"
+        stroke="${K}" stroke-width="3" paint-order="stroke" text-anchor="middle">${esc(p.t)}</text>`;
+      default: throw new Error('unknown map pin: ' + p.is);
+    } };
+  const routes = (c.routes || []).map(d => `<path d="${d}" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="13" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${MAPC.yellow}" stroke-width="7" stroke-linecap="round" stroke-dasharray="22 16" marker-end="url(#marr)"/>`).join('');
+  const pins = (c.pins || []);
+  // draw order: dead, items, locks, enemies, steps, you on top
+  const order = ['dead', 'alarm', 'shake', 'icon', 'item', 'lock', 'text', 'enemy', 'step', 'you'];
+  const pinSvg = order.map(k => pins.filter(p => p.is === k).map(pin).join('')).join('');
+  pins.filter(p => !order.includes(p.is)).forEach(pin);  // unknown pin types throw
+  if (routes) used.add('route');
+  if (Object.values(set).includes('broken')) used.add('broken');
+  // legend: one line per kind of thing on the map
+  const L = c.legend || {}, en = pins.find(p => p.is === 'enemy'), items = pins.filter(p => p.is === 'item');
+  const sw = { you: `<circle r="26" fill="rgba(242,193,78,.16)" stroke="${MAPC.yellow}" stroke-width="4"/>${mapIcon('steff', .36)}`,
+    enemy: `<circle r="26" fill="rgba(212,85,63,.18)" stroke="${MAPC.red}" stroke-width="4"/>${mapIcon(en?.icon || 'infected', .55)}`,
+    step: `<circle r="16" fill="${MAPC.yellow}" stroke="${K}" stroke-width="3"/>`, lock: mapIcon('lock', .7), dead: mapIcon('infected', .55),
+    broken: `<path d="M-26 0H26" stroke="${MAPC.red}" stroke-width="5" stroke-dasharray="6 10"/>`,
+    route: `<path d="M-28 0H24" stroke="${MAPC.yellow}" stroke-width="6" stroke-dasharray="12 8" marker-end="url(#marr)"/>` };
+  const lines = [];
+  for (const k of ['you', 'enemy', 'item', 'step', 'lock', 'dead', 'broken', 'route']) {
+    if (!used.has(k)) continue;
+    if (k === 'item') { for (const it of items) if (it.legend !== '') lines.push([mapIcon(it.icon || 'key', .3), it.legend || L.item || it.label || MAP_LEGEND.item]); }
+    else lines.push([sw[k], L[k] || (k === 'enemy' && en?.label) || MAP_LEGEND[k]]);
+  }
+  const legend = lines.length ? `<g transform="translate(1500,250)"><rect x="-20" y="-50" width="360" height="${lines.length * 78 + 40}" rx="8"
+      fill="rgba(8,18,32,.55)" stroke="rgba(190,215,240,.3)" stroke-width="2"/>${mapLbl(0, -14, 'KEY', { a: 'start', s: 20 })}
+    ${lines.map(([ic, t], i) => `<g transform="translate(36,${40 + i * 78})">${ic}</g>${mapLbl(90, 48 + i * 78, String(t).toUpperCase(), { a: 'start', s: 22, c: 'cream' })}`).join('')}</g>` : '';
+  const things = (P.things || []).filter(on).map(t => { const f = MAP_THING[t.kind]; if (!f) throw new Error('unknown map thing: ' + t.kind);
+    return f({ ...t, danger: t.danger || st(t.id) === 'danger' }); }).join('');
+  return `<div class="bp"><div class="frame"></div><div class="tag l">${esc(c.tag ?? 'SITE MAP')}</div><div class="tag r">${esc(c.tag2 ?? P.name ?? '')}</div>
+    <div style="position:absolute;left:calc(120*var(--u));top:calc(96*var(--u));z-index:3">
+      <h2 style="--h:76;text-align:left;white-space:nowrap">${hl(c.title)}</h2>
+      ${c.sub ? `<div class="mono" style="color:var(--yellow);font-size:calc(26*var(--u));margin-top:calc(14*var(--u));font-weight:800">${esc(c.sub)}</div>` : ''}</div>
+    <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;inset:0;z-index:2">
+      <defs><marker id="marr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="${MAPC.yellow}" stroke="${K}" stroke-width="1"/></marker>
+        <pattern id="mhatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V18" stroke="rgba(190,215,240,.07)" stroke-width="6"/></pattern></defs>
+      <style>.mlbl{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:2px;paint-order:stroke;stroke:#0d1d31;stroke-width:7px;stroke-linejoin:round}</style>
+      ${(P.areas || []).map(area).join('')}${cars}${road}${(P.walls || []).map(wall).join('')}${(P.doors || []).map(door).join('')}
+      ${things}${(P.labels || []).filter(on).map(label).join('')}${routes}${pinSvg}${legend}</svg></div>`;
 };
 
 // icons are drawn in viewBox px: scale every svg that has a width attr by --u

@@ -13,10 +13,12 @@ Two edits:
   shorts (default): slow zoom/pan on every image + GSAP word captions.
   docu: the long-form look from the owner's reference video (Nov 5): images do NOT move, hard cuts, no captions,
         plus code-drawn cards. DEFAULT for --format long; override per episode with "_edit" in shots.json.
-Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|day" is drawn in code
+Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|map|day" is drawn in code
 instead of needing an image. A script line with "day": "DAY 3" gets a DAY card (the next scene's picture, darkened) in the pause before it
 (tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
 to another image mid-line, so long lines can show one image per sentence.
+Map cards ("card": "map", "plan": "<place>"): a floor plan with where you are and where you must go; the plan of each
+place is written once in shots.json "_maps" (see slides/cards.html and slides/README.md "Map cards").
 Output: build/slides/<ep>/<format>.mp4  (Shorts 1080x1920, long-form 1920x1080, 30 fps)
 
 --preview (Nov 7): the quick check cut the owner watches BEFORE upscaling and the final render. Half size, fast,
@@ -204,6 +206,22 @@ def card_name(spec):
         f"-{abs(hash(json.dumps(spec, sort_keys=True))) % 10**6}"
 
 
+def card_spec(shot, shots):
+    """The card to draw for a cut, or None for a picture. DAY cards are specs already; a shots.json entry with
+    "card" is one. A map card names its place ("plan": "ground"); the plan itself is in shots.json "_maps"."""
+    if isinstance(shot, dict):
+        return shot
+    spec = shots.get(shot)
+    if not isinstance(spec, dict) or "card" not in spec:
+        return None
+    if spec["card"] == "map" and isinstance(spec.get("plan"), str):
+        plan = shots.get("_maps", {}).get(spec["plan"])
+        if plan is None:
+            sys.exit(f"{shot}: map plan '{spec['plan']}' is not in shots.json _maps")
+        spec = {**spec, "plan": plan}
+    return spec
+
+
 def draw_cards(specs, work, size):
     """Draws code cards to PNG (one browser for all). Returns {name: path}."""
     jobs, paths = [], {}
@@ -270,14 +288,14 @@ def main():
     # a shot is a code card if it is a card spec itself (DAY cards) or its shots.json entry has "card"
     specs = {}
     for _, shot, _ in cuts:
-        spec = shot if isinstance(shot, dict) else (shots.get(shot) if isinstance(shots.get(shot), dict) and "card" in shots.get(shot, {}) else None)
+        spec = card_spec(shot, shots)
         if spec is not None:
             specs[card_name(spec)] = spec
     card_png = draw_cards(list(specs.values()), work, size)
 
     missing, parts = [], []
     for k, (s, shot, e) in enumerate(cuts):
-        spec = shot if isinstance(shot, dict) else (shots.get(shot) if "card" in (shots.get(shot) or {}) else None)
+        spec = card_spec(shot, shots)
         if spec is not None:
             img, shot = card_png[card_name(spec)], spec.get("text") or spec.get("title") or spec["card"]
             segment(img, work / f"{k:04d}.mp4", e - s, size, "still")

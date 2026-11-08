@@ -61,7 +61,20 @@ Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google D
     "  or  " (the vote card) puts "— OR —" on its own line.
   - Icons: jerrycan, jug, can, bucket, tap, bell, clock, freezer, flame, radio, candle, door, hinge, glass, key, phone,
     shifter, medkit, car, truck, heli, mirror, steff (cowboy hat), head, infected (`dead` = same). The harness fails on
-    an unknown icon name. New icon: add it to the ICON table in cards.html in the same ink style.
+    an unknown icon name. New icon: add it to the ICON table in cards.html in the same ink style. `lock` = red padlock.
+  - **Map cards** (owner's OK Nov 8 2026): a blueprint floor plan of the place with where you are, where you must go
+    and what you need (keys...). Use 3-4 per long-form at the big moves: when you get trapped, when you make a plan,
+    when you must flee, and before the vote. Long-form (16:9) only.
+    - Draw each place ONCE in shots.json `"_maps"` (e.g. `"ground"`, `"roof"`): areas, walls (`solid`, `glass`, `steel`,
+      `faint`), doors (leaf + swing), things (`box`, `car`, `pickup`, `lift`, `hose`, `ring`, `hatch`, `bigtext`), labels,
+      parked car rows and the road. Every entrance and exit must be on it and match the story (no doors the story forgets).
+    - A map shot: `{"card": "map", "plan": "ground", "title": "THE KEYS ARE IN THERE. [WITH RON.]", "sub": "DAY 1 · 11:40 PM",
+      "pins": [...], "routes": ["M.. path"], "set": {"front": "broken"}, "show": ["barricade"], "legend": {...}}`.
+      Pins: `you`, `enemy`, `item` (icon + label), `lock`, `dead` (list of points), `step` (numbered), `icon`, `alarm`,
+      `shake`, `text`. `set` changes a wall, door or label by id (`broken` = red dashed, `danger` = red); `show` turns on
+      things marked `"when"`. The legend lists what is on the map by itself. Coordinates are pixels on the 1920x1080 card
+      (keep x < 1460; the legend sits on the right). Full field list: the map block in cards.html.
+    - Example: story/car-dealership/shots.json `_maps` + `map_day1`, `map_day2`, `map_day3`, `map_day5`.
 - **Sound:** steady low drone bed, effects that match the picture (sirens), and silence under the DAY cards.
 
 How to use it: `--format long` uses the docu edit and the docu look by default (or set `"_edit"`/`"_look"` in shots.json).
