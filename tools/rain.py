@@ -14,7 +14,9 @@ Two looks, each written as a short seamless loop <shot>.mp4 that slides/render.p
   python3 -I tools/rain.py --episode story/<ep> --images DIR --out DIR     (every shot with "rain" in shots.json)
 
 shots.json: "rain": "outside" or "rain": {"look": "glass", "glass": [[x0,y0,x1,y1], ...], "exclude": [[...]],
-"strength": 1.0}. Boxes are in 1920x1080 picture pixels (the image is scaled to 1920x1080 first, like micromove).
+"strength": 1.0, "slant": "auto"}. The rain falls the same way as the rain drawn in the picture
+(measured), unless "slant" gives it (sideways pixels per pixel down, + = to the right).
+Boxes are in 1920x1080 picture pixels (the image is scaled to 1920x1080 first, like micromove).
 """
 import argparse
 import json
@@ -36,6 +38,20 @@ def load(path):
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     l, t = (im.width - W) // 2, (im.height - H) // 2
     return im.crop((l, t, l + W, t + H))
+
+
+def rain_slant(img):
+    """Which way the rain already drawn in the picture falls: sideways pixels per pixel down (+ = to the right).
+    Thin bright streaks have a mostly sideways edge; the median of their angles is the rain direction.
+    Pictures with no drawn rain read close to 0 (straight down), from window frames and posts."""
+    g = img.convert("L")
+    hp = np.asarray(g, np.float32) - np.asarray(g.filter(ImageFilter.GaussianBlur(3)), np.float32)
+    gy, gx = np.gradient(hp)
+    w = gx * gx + gy * gy
+    sel = (np.abs(gx) > 2.5 * np.abs(gy)) & (w > np.percentile(w, 90))
+    if sel.sum() < 2000:
+        return 0.0
+    return float(np.clip(np.median(-gy[sel] / gx[sel]), -0.6, 0.6))
 
 
 def box_mask(boxes, feather=30):
@@ -95,7 +111,7 @@ class Streaks:
         return out
 
 
-def outside_frames(img, dur, strength, seed):
+def outside_frames(img, dur, strength, seed, slant):
     rng = np.random.default_rng(seed)
     base = np.asarray(img, np.float32)
     # rain light: a touch darker, less colour, a little blue
@@ -104,7 +120,7 @@ def outside_frames(img, dur, strength, seed):
     mist = np.asarray(Image.new("L", (W, H)), np.float32)  # flat light mist, stronger near the top
     mist = (0.07 * strength) * (1 - ys / H * 0.5)
     base = base * (1 - mist[..., None]) + 205 * mist[..., None]
-    rain = Streaks(rng, dur, strength)
+    rain = Streaks(rng, dur, strength, slant=slant)
     col = np.array([215, 222, 230], np.float32)
     for f in range(round(dur * FPS)):
         a = rain.alpha(f / FPS)[..., None]
@@ -131,7 +147,7 @@ def drop_field(cx, cy, r, dx, dy, shade, k=0.9):
     shade[y0:y1, x0:x1] = np.where(inside, rim + spot, shade[y0:y1, x0:x1])
 
 
-def glass_frames(img, dur, strength, seed, glass, exclude):
+def glass_frames(img, dur, strength, seed, glass, exclude, slant):
     rng = np.random.default_rng(seed)
     m = glass_mask(glass, exclude)
     pts_ok = glass_mask(glass, exclude, feather=0)  # drops only where the glass is clearly visible
@@ -156,7 +172,7 @@ def glass_frames(img, dur, strength, seed, glass, exclude):
                     wob=rng.uniform(0, 6.28)) for x, y, _ in spots(max(3, int(14 * area * strength)), 1, 2)]
     y_top = min(b[1] for b in glass) if glass else 0
     y_bot = max(b[3] for b in glass) if glass else H
-    far = Streaks(rng, dur, strength * 0.8, slant=0.12, layers=[(380, 40, 1, 0.18, 3, 0.5), (120, 70, 2, 0.16, 5, 1.2)])
+    far = Streaks(rng, dur, strength * 0.8, slant=slant, layers=[(380, 40, 1, 0.18, 3, 0.5), (120, 70, 2, 0.16, 5, 1.2)])
     for f in range(round(dur * FPS)):
         t = f / FPS
         dx, dy, sh = dx0.copy(), dy0.copy(), sh0.copy()
@@ -195,14 +211,17 @@ def make(image, out, spec, dur=4.0, seed=1):
     spec = {"look": spec} if isinstance(spec, str) else dict(spec)
     img = load(image)
     k = float(spec.get("strength", 1.0))
+    # same direction as the rain in the picture (owner, Nov 8); "slant" in the spec overrides
+    slant = spec.get("slant")
+    slant = rain_slant(img) if slant in (None, "auto") else float(slant)
     if spec["look"] == "outside":
-        frames = outside_frames(img, dur, k, seed)
+        frames = outside_frames(img, dur, k, seed, slant)
     elif spec["look"] == "glass":
-        frames = glass_frames(img, dur, k, seed, spec.get("glass") or [], spec.get("exclude") or [])
+        frames = glass_frames(img, dur, k, seed, spec.get("glass") or [], spec.get("exclude") or [], slant)
     else:
         raise SystemExit(f"unknown rain look {spec['look']!r} (outside or glass)")
     write(frames, Path(out))
-    print(f"wrote {out} ({spec['look']}, {dur:g}s loop)")
+    print(f"wrote {out} ({spec['look']}, {dur:g}s loop, rain slant {slant:+.2f})")
 
 
 def boxes(vals):
@@ -219,12 +238,13 @@ def main():
     ap.add_argument("--glass", nargs="*")
     ap.add_argument("--exclude", nargs="*")
     ap.add_argument("--strength", type=float, default=1.0)
+    ap.add_argument("--slant", default="auto", help="auto = match the rain drawn in the picture; or sideways px per px down")
     ap.add_argument("--dur", type=float, default=4.0)
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args()
     if a.image:
         make(a.image, a.out, {"look": a.look, "glass": boxes(a.glass), "exclude": boxes(a.exclude),
-                              "strength": a.strength}, a.dur, a.seed)
+                              "strength": a.strength, "slant": a.slant}, a.dur, a.seed)
         return
     shots = json.loads((Path(a.episode) / "shots.json").read_text())
     for name, s in shots.items():
