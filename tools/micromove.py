@@ -13,6 +13,15 @@ moves.json: {"<shot>": {"ops": [...], "dur": 10}}; all coordinates in 1920x1080 
   wiggle  {"ellipse": [...], "amp": [ax,ay], "freq": hz}       small fast motion (writing hand)
   pulse   {"center": [x,y], "r": px, "color": [r,g,b], "period": s}   a light that blinks
   shake   {"ellipse": [...], "amp": px, "rate": hz}            irregular rattle
+  New Nov 9 (timon's test list):
+  glance  {"eyes": [[cx,cy,rx,ry], ...], "amp": [ax,ay], "times": [[start,end], ...]}  dot eyes (the pupil's own
+                                                              size) look aside, then back: repainted, not stretched
+  swing   {"ellipse": [...], "pivot": [x,y], "deg": d, "period": s}  hanging thing swings from its top (keys, lamp, sign)
+  flicker {"center": [x,y], "r": px, "strength": 0.25}        lamp/candle/fire light wavers (lit pixels only)
+  steam   {"source": [x,y], "width": px, "height": px, "alpha": 0.35}  wisps rising from a cup, pot, chimney
+  dust    {"box": [x0,y0,x1,y1], "count": n, "size": px, "drift": [vx,vy], "alpha": 0.5}  specks floating in light
+  push    {"zoom": 1.05, "center": [x,y]}                     very slow camera push-in over the whole clip (no loop:
+                                                              make "dur" the shot length)
 Pick periods that divide "dur" so the loop has no seam.
 """
 import argparse
@@ -78,6 +87,33 @@ def face_colour(img, cx, cy, rx, ry):
     return tuple(int(v) for v in np.median(a[ring], axis=0))
 
 
+def ring_colour(img, cx, cy, rx, ry):
+    """Median colour all around the eye, well clear of its edge (the face behind it)."""
+    a = np.asarray(img).reshape(-1, 3)
+    r = np.sqrt(((xs - cx) / rx) ** 2 + ((ys - cy) / ry) ** 2).reshape(-1)
+    return tuple(int(v) for v in np.median(a[(r > 1.8) & (r < 2.4)], axis=0))
+
+
+def draw_glance(img, eyes, ox, oy, cols):
+    """Cover each dot eye with the face colour and redraw it moved by (ox, oy): a clean look to the side."""
+    if abs(ox) < 0.3 and abs(oy) < 0.3:
+        return img
+    img = img.copy()
+    big = 4  # draw 4x and shrink, for a soft edge
+    for (cx, cy, rx, ry), (face, dot) in zip(eyes, cols):
+        R = int(max(rx, ry) * 1.4 + max(abs(ox), abs(oy)) + 4)
+        box = (int(cx - R), int(cy - R), int(cx + R), int(cy + R))
+        patch = img.crop(box).resize(((box[2] - box[0]) * big, (box[3] - box[1]) * big), Image.LANCZOS)
+        d = ImageDraw.Draw(patch)
+        def ell(x, y, sx, sy, col):
+            x, y = (x - box[0]) * big, (y - box[1]) * big
+            d.ellipse([x - sx * big, y - sy * big, x + sx * big, y + sy * big], fill=col)
+        ell(cx, cy, rx * 1.5, ry * 1.5, face)
+        ell(cx + ox, cy + oy, rx, ry, dot)
+        img.paste(patch.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS), box[:2])
+    return img
+
+
 def draw_blink(img, eyes, f, colours):
     if f <= 0:
         return img
@@ -102,6 +138,92 @@ def draw_blink(img, eyes, f, colours):
     return img
 
 
+def flicker_level(t, dur, seed):
+    """-1..1, irregular but loops over dur: a few sines with whole cycles per clip, plus short dips."""
+    r = np.random.default_rng(100 + seed)
+    v = sum(r.uniform(0.3, 1) * math.sin(2 * math.pi * k * t / dur + r.uniform(0, 6.3))
+            for k in r.choice(np.arange(3, 40), 5, replace=False))
+    return max(-1.0, min(1.0, v / 2.2))
+
+
+def steam_field(op, dur):
+    """Precomputed: the plume's area, plus a vertically looping noise texture that scrolls up through it."""
+    sx, sy = op["source"]
+    w, h = op["width"], op["height"]
+    x0, x1, y0, y1 = int(sx - w * 1.5), int(sx + w * 1.5), int(sy - h), int(sy)
+    gx, gy = np.meshgrid(np.arange(x0, x1, dtype=np.float32), np.arange(y0, y1, dtype=np.float32))
+    u = (sy - gy) / h  # 0 at the source, 1 at the top
+    r = np.random.default_rng(3)
+    return {"box": (x0, x1, y0, y1), "gx": gx, "gy": gy, "u": u, "seeds": r.uniform(0, 6.3, (2, 6, 4))}
+
+
+def add_steam(frame, op, f, t, dur):
+    x0, x1, y0, y1 = f["box"]
+    gx, gy, u = f["gx"], f["gy"], f["u"]
+    sx = op["source"][0]
+    w = op["width"]
+    ph = 2 * math.pi * t / dur
+    dens = np.zeros_like(u)
+    for L in range(2):
+        rise = (L + 1) * ph  # whole cycles over the clip: loops
+        sd = f["seeds"][L]
+        sway = sum(.12 * w * math.sin(ph * (j + 1) + sd[j, 0]) * np.sin(u * (2 + j) + sd[j, 1]) for j in range(2))
+        spread = w * (0.35 + 0.9 * u)
+        cx = sx + sway + 0.25 * w * np.sin(6 * u - rise + sd[2, 0])
+        across = np.exp(-((gx - cx) / spread) ** 2 * 2.2)
+        wisps = sum(np.sin(2 * math.pi * (2 + j) * u - (j + 1) * rise + sd[j, 2] + (gx - sx) / (w * (0.6 + .2 * j)))
+                    for j in range(4)) / 4
+        dens += across * np.clip(0.5 + 0.9 * wisps, 0, 1)
+    fade = smooth(0.0, 0.12, u) * (1 - smooth(0.45, 1.0, u))
+    alpha = np.clip(dens * 0.5 * fade * op.get("alpha", 0.35), 0, 0.6)[..., None]
+    col = np.array(op.get("color", [235, 232, 225]), np.float32)
+    out = frame
+    yy0, yy1, xx0, xx1 = max(y0, 0), min(y1, H), max(x0, 0), min(x1, W)
+    a = alpha[yy0 - y0:yy1 - y0, xx0 - x0:xx1 - x0]
+    out[yy0:yy1, xx0:xx1] = out[yy0:yy1, xx0:xx1] * (1 - a) + col * a
+    return out
+
+
+def dust_particles(op, dur):
+    r = np.random.default_rng(11)
+    n = op.get("count", 40)
+    x0, y0, x1, y1 = op["box"]
+    life = dur / int(r.integers(1, 3))
+    return {"p0": np.c_[r.uniform(x0, x1, n), r.uniform(y0, y1, n)], "off": r.uniform(0, 1, n),
+            "life": life, "size": r.uniform(.5, 1, n) * op.get("size", 3), "box": (x0, y0, x1, y1),
+            "wob": r.uniform(0, 6.3, (n, 2))}
+
+
+def add_dust(frame, op, f, t):
+    """Each speck lives one 'life' (fades in and out), drifting slowly; the cycle repeats, so the clip loops."""
+    vx, vy = op.get("drift", [6, -4])
+    out = frame
+    for i, (x, y) in enumerate(f["p0"]):
+        ph = (t / f["life"] + f["off"][i]) % 1
+        a = math.sin(math.pi * ph) ** 2 * op.get("alpha", 0.5)
+        px = x + vx * ph * f["life"] + 6 * math.sin(2 * math.pi * ph + f["wob"][i, 0])
+        py = y + vy * ph * f["life"] + 4 * math.sin(2 * math.pi * ph * 2 + f["wob"][i, 1])
+        rad = f["size"][i]
+        R = int(rad * 3) + 1
+        ix, iy = int(px), int(py)
+        if not (R <= ix < W - R and R <= iy < H - R):
+            continue
+        yy, xx = np.mgrid[iy - R:iy + R + 1, ix - R:ix + R + 1].astype(np.float32)
+        g = np.exp(-(((xx - px) ** 2 + (yy - py) ** 2) / (2 * rad ** 2)))[..., None] * a
+        patch = out[iy - R:iy + R + 1, ix - R:ix + R + 1]
+        out[iy - R:iy + R + 1, ix - R:ix + R + 1] = patch * (1 - g) + np.array([250, 240, 215], np.float32) * g
+    return out
+
+
+def push(frame, op, p):
+    """Zoom from 1 to op['zoom'] around 'center' as p goes 0..1 (eased), keeping the frame filled."""
+    z = 1 + (op.get("zoom", 1.05) - 1) * (p * p * (3 - 2 * p) * 0.5 + p * 0.5)
+    cx, cy = op.get("center", [W / 2, H / 2])
+    sx = np.clip(cx + (xs - cx) / z, 0, W - 1.001)
+    sy = np.clip(cy + (ys - cy) / z, 0, H - 1.001)
+    return remap(frame, xs - sx, ys - sy)
+
+
 def make(shot, spec, src, out):
     base = Image.open(src).convert("RGB").resize((W, H), Image.LANCZOS)
     dur = spec.get("dur", 10.0)
@@ -111,14 +233,27 @@ def make(shot, spec, src, out):
         k = op["op"]
         if k == "breathe":
             pre.append(box_w(op["box"]) if "box" in op else ellipse_w(op["ellipse"]))
-        elif k in ("tilt", "wiggle", "shake"):
+        elif k in ("tilt", "wiggle", "shake", "swing"):
             pre.append(ellipse_w(op["ellipse"]))
+        elif k == "glance":
+            pre.append(None)
+        elif k == "flicker":
+            cx, cy = op["center"]
+            lum = np.asarray(base.convert("L"), np.float32) / 255
+            near = np.exp(-(((xs - cx) ** 2 + (ys - cy) ** 2) / (2 * op["r"] ** 2)))
+            pre.append((near * smooth(0.15, 0.6, lum))[..., None])
+        elif k == "steam":
+            pre.append(steam_field(op, dur))
+        elif k == "dust":
+            pre.append(dust_particles(op, dur))
         else:
             pre.append(None)
     blink_cols = {}
     for i, op in enumerate(ops):
         if op["op"] == "blink":
-            blink_cols[i] = [tuple(op["lid"]) if "lid" in op else face_colour(base, *e) for e in op["eyes"]]
+            blink_cols[i] = [tuple(op["lid"]) if "lid" in op else ring_colour(base, *e) for e in op["eyes"]]
+    glance_cols = {i: [(ring_colour(base, cx, cy, rx, ry), base.getpixel((int(cx), int(cy))))
+                       for cx, cy, rx, ry in op["eyes"]] for i, op in enumerate(ops) if op["op"] == "glance"}
     rng = np.random.default_rng(7)
     shake_noise = {}
     for i, op in enumerate(ops):
@@ -132,6 +267,10 @@ def make(shot, spec, src, out):
     for fi in range(N):
         t = fi / FPS
         img = base
+        for i, op in enumerate(ops):
+            if op["op"] == "glance":
+                g = sum(float(smooth(a0, a0 + 0.12, t) * (1 - smooth(b0, b0 + 0.15, t))) for a0, b0 in op["times"])
+                img = draw_glance(img, op["eyes"], g * op["amp"][0], g * op["amp"][1], glance_cols[i])
         for i, op in enumerate(ops):
             if op["op"] == "blink":
                 img = draw_blink(img, op["eyes"], lid_amount(t, op["times"]), blink_cols[i])
@@ -159,6 +298,15 @@ def make(shot, spec, src, out):
                 v = nz[j] + (nz[j + 1] - nz[j]) * (u - j)
                 dx += op["amp"] * v[0] * w
                 dy += op["amp"] * v[1] * w
+            elif k == "swing":
+                ang = math.radians(op["deg"] * math.sin(2 * math.pi * t / op.get("period", dur)))
+                px, py = xs - op["pivot"][0], ys - op["pivot"][1]
+                dx += (px * math.cos(ang) - py * math.sin(ang) - px) * w
+                dy += (px * math.sin(ang) + py * math.cos(ang) - py) * w
+            elif k == "flicker":
+                f = flicker_level(t, dur, i)
+                glow = (glow if glow is not None else 0) + a * w * (op.get("strength", 0.25) * f)
+                continue
             elif k == "pulse":
                 cx, cy = op["center"]
                 level = 0.5 + 0.5 * math.cos(2 * math.pi * t / op.get("period", 1.0))
@@ -169,6 +317,16 @@ def make(shot, spec, src, out):
         frame = remap(a, dx, dy) if (dx.any() or dy.any()) else a
         if glow is not None:
             frame = frame + glow
+        if frame is a:
+            frame = a.copy()  # never draw into the still itself
+        for i, op in enumerate(ops):
+            if op["op"] == "steam":
+                frame = add_steam(frame, op, pre[i], t, dur)
+            elif op["op"] == "dust":
+                frame = add_dust(frame, op, pre[i], t)
+        for op in ops:
+            if op["op"] == "push":
+                frame = push(frame, op, t / dur)
         ff.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close()
     ff.wait()
