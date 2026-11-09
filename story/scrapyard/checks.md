@@ -43,3 +43,19 @@ the noise draws them and does something about it" (no train); idea 3 (convoy hop
 | Fact check | Sound carries farther on still, cold mornings (a warm layer of air bends it back down): correct. The diesel line was cut for length |
 | Length | 101 lines, about 1,670 words, about 10.5 min (v1 was 9.9 min). Cut for space: 9 small lines (walking to the office, the first night, staring at the handset, a cage-gap card, the test lap, the store lot, coffee in the cab, the diesel numbers) |
 | Harness | Same expected Shorts-only flags. New voices for the voice step: DWAYNE and RADIO in story/cast.json |
+
+---
+# v3 checks (Nov 9 2026)
+
+Changes: Dwayne calls from the office, locks every door and hides in the storage room. Steff gets in with his own key and opens the storage room on Day 8 for the welder (Dwayne has turned; this is the recommended option on timon's open card). Also: diesel countdown, the Day 25 close call, Jenna's photo. New ending: the spare handset (an empty charger slot on Day 1) is held by Private Reyes, who jumped from the overrun convoy on Day 21.
+
+| Check | Result |
+|---|---|
+| AI-writing check (slopcheck) | 100/100 clean (two flagged fragments rewritten: "Dark, and quiet", "The bowl, never") |
+| Banned words | None |
+| Storytelling checklist | Plants and payoffs: 3 empty charger slots (Day 1) -> clicks from Dwayne's room (Day 2) -> Dwayne's handset (Day 8) -> "somebody has the spare" (Day 26) -> Reyes (Day 30). Soldier runs for the trees (Day 21) -> Reyes (Day 30). Diesel gauge on Days 2, 8, 13, 25, 28, 30 -> "one more lift". Jenna's photo on Days 1, 14, 21, 30 |
+| Beta readers / skeptic | "Why would Reyes know the yard?" She has watched it since Day 21 (fixed: "nine days", not "all of it"). "How does the handset keep charge?" The welder makes its own power (Day 8) |
+| Continuity | Dwayne's handset stays on the charger after Day 8, so the Day 26 clicks must come from the spare. The crane is left running with a car on the magnet on Day 25, so the engine cough drops it. The office has a key from Day 1 on |
+| Fact check | Dirt from the bottom of a nearly empty tank clogging the fuel filter: real. Toilet tank water is safe unless it has a cleaner in it |
+| Length | 109 lines, 1,754 words, about 11 min (v2: 10.5). Cut to make room: the noise fact card, the jacket lines, first flush, a few short lines |
+| Harness | The usual Shorts-only flags. Voices to add at the voice step: DWAYNE, RADIO, SOLDIER (Reyes, female) |

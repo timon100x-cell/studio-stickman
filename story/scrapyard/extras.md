@@ -6,12 +6,12 @@
 | 1 | cab_lunch | calm lunch in the cab | breathe, blink |
 | 2 | handset_close | Dwayne's last call | slow blink, small head tilt |
 | 3 | door_lock | he locks the cab and stays | heavy breathe |
-| 4 | break_dark | first night in the dark | slow breathe |
-| 5 | handset_stare | the click, staring at the handset | no blink, breathe only |
+| 4 | engine_off | the convoy is gone | slow breathe |
+| 5 | storage_wall | the click from behind the storage door | no blink, breathe only |
 | 6 | rain_drink | drinking rain | breathe, blink |
 | 7 | welder_start | the welder runs | small head tilt |
-| 8 | jacket_hold | holding Dwayne's jacket | one slow blink |
-| 9 | cab_coffee | coffee in the cab, killing zone below | breathe, blink |
+| 8 | crowbar | sitting next to Dwayne afterwards | one slow blink, slow breathe |
+| 9 | photo_dash | looking at Jenna's photo | one slow blink |
 | 10 | roof_rest | sitting on the roof, almost smiling | slow breathe |
 | 11 | crane_ready | hand on the lever, the vote | fast breathe |
 Not moving: crowds, wide yard shots, cards, close-ups of hands and objects.

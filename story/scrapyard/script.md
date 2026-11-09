@@ -1,102 +1,104 @@
 # ZOMBIE OUTBREAK: 30 DAYS BUILDING A SCRAPYARD FORTRESS
 
-Script v2 (Nov 9 2026): opening on the magnet at ground level, noise rule, convoy hope and loss, Day 28 tests every build. 101 lines, 1671 words, about 10.5 min with DAY cards.
+Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel countdown, Day 25 close call, Jenna's photo, Private Reyes ending. 109 lines, 1754 words, about 11 min.
 
 - You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm. `[magnet_swing]`
-- Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, a country song on the radio. `[cab_lunch]`
+- Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max. `[cab_lunch]`
 - The man trips. They're on him before he can get up. And they bite. `[street_bite]`
 - Now there are more. People running down Mill Road. Others running after them. Faster than they should. `[street_run]`
-- The yard speakers crackle. Somebody screams a warning, and the speaker cuts out. `[pa_speaker]`
+- The yard speakers crackle. Somebody screams a warning, then nothing. `[pa_speaker]`
 - The cab radio drops its song for a long beep. An emergency broadcast. Stay inside. Lock your doors. `[radio_alert]`
-- Then the intercom handset on your belt. It's Dwayne, from the weighbridge hut across the street. `[handset]`
-- **DWAYNE:** They're attacking people. They're biting. Save yourself, Steff. `[handset]`
+- Then the intercom handset on your belt. It's Dwayne, from the office. `[handset]`
+- **DWAYNE:** They're biting people. I'm locking myself in. Save yourself, Steff. `[handset]`
 - After that, nothing. You press the button and call his name. Nothing. `[handset_close]`
 - You lock the cab door. You don't know what else to do, so you stay. `[door_lock]`
-- You take stock. One lunch box. A ham sandwich, an apple, two cookies. And a one liter bottle of water. `[card_supplies]`
+- You take stock. A ham sandwich, an apple, two cookies. And one liter of water. `[card_supplies]`
 - A person can last about three days without water. You need two to three liters a day. You have one. `[card_water]`
 - Down at the gate, the barrier is still up. One of them walks into the yard. `[gate_open]`
 - It stops. It lifts its head toward the crane. Toward you. `[walker_turn]`
-- It walks straight to your tracks and starts climbing. `[walker_tracks]`
 - A grey hand slaps the cab window. Then a face. Its jaw hangs open. `[cab_window]`
 - You do the only thing you know. You swing the arm. `[boom_swing]`
 - The magnet hits the ground like a hammer. When it lifts, nothing gets up. `[magnet_drop]`
-- Three more come through the gate. You drive the crane at them, and the arm comes down three more times. `[yard_wide]`
+- Three more come through the gate. The arm comes down three more times. `[yard_wide]`
 - You park the crane against the gate and drop a car in front of it. Your hands won't stop shaking. `[gate_close]`
 - A steel fence, two and a half meters high, all the way round. One gate. One crane. One office. Good enough for now. `[map_yard]`
-- You climb down and run to the office. One small building: an office, a break room, a storage room, a toilet and a shower. You lock yourself in. `[office_inside]`
-- Your phone shows one bar. Every call ends in the same busy tone. `[phone_busy]`
+- You climb down and run to the office. Every door is locked from the inside. `[office_door]`
+- But every crane operator here has a key. You've never been happier to have yours. `[office_key]`
+- One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound. `[office_inside]`
+- The storage room is locked too. You knock. Dwayne? Nothing. `[storage_door]`
+- Under the door, on the grey floor, there are three drops of blood. `[blood_drops]`
+- On the wall, the handset charger has three slots. All three are empty. `[charger_rack]`
 
 ## DAY 2
 
 - In the morning, there are twelve of them at the fence, pushing. `[fence_dawn]`
-- The steel bends in, then springs back. Bends in, springs back. It won't take that forever. `[fence_bend]`
+- The steel bends in, then springs back. It won't take that forever. `[fence_bend]`
 - So you climb back into the crane and pick up a car. `[car_lift]`
-- You stack the cars two high against the fence, staggered like bricks, so no gap lines up. Noses tight at the corners. A crushed bus goes behind the gate. `[card_bp_wall]`
+- Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate. `[card_bp_wall]`
+- The crane, the welder and the truck all drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour. `[card_diesel]`
 - Every car you drop rings out like a bell. And with every one, more of them come to the fence. `[fence_more]`
-- Sound carries farthest on still, cold mornings, when a layer of warm air bends it back down to the ground. That's when the whole town can hear the yard. `[card_noise]`
-- In the break room you find a vending machine, a jar of coffee and nine cans of beans. That's about a week, if you're careful. `[card_stock]`
+- In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful. `[card_stock]`
 - By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars. `[wall_closed]`
-- That night, the intercom clicks. Once. Nobody speaks. `[handset_night]`
+- That night, the handset on your belt clicks. Once. Then again, slow, like breathing. `[handset_night]`
+- It's Dwayne's handset. And it's coming from behind the storage room door. `[storage_wall]`
 
 ## DAY 5
 
 - Your bottle has been empty for a day. Your head is pounding. `[bottle_empty]`
 - There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters. `[toilet_tank]`
-- The water in the tank comes from the same pipe as the tap. The bowl is not safe. And if the tank water is blue, leave it. `[card_toilet]`
+- Tank water comes from the same pipe as the tap, so it's safe, unless a cleaner has turned it blue. Never drink from the bowl. `[card_toilet]`
 - At noon the lights in the office die. The vending machine goes quiet. The power is gone. `[power_out]`
 - But the clouds are building. `[sky_clouds]`
 - You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit. `[card_bp_rain]`
-- One millimeter of rain on one square meter of roof is one liter. Your roof is sixty square meters. One good storm can give you six hundred liters. `[card_rain]`
-- You let the first ten minutes run off. They wash the dirt off the roof. `[first_flush]`
+- One millimeter of rain on one square meter is one liter. Sixty square meters of roof: six hundred liters a storm. `[card_rain]`
 - Then you hold your face under the pipe and drink until it hurts. `[rain_drink]`
 
 ## DAY 8
 
-- On day eight you finally open the storage room in the back. `[storage_room]`
-- Under a tarp sits an old engine-driven welder. It runs on diesel and makes its own power. `[welder_find]`
+- On day eight, you need the welder. It's in the storage room. The clicking hasn't stopped. `[storage_room]`
+- You turn your key. `[key_turn]`
+- Dwayne stands in the dark, the handset strapped to his wrist. Every time his hand jerks, it clicks. `[dwayne_turned]`
+- It isn't Dwayne anymore. You do it fast, with a crowbar. Then you sit next to him on the floor for a long time. `[crowbar]`
+- Behind him, under a tarp, sits the old welder. It runs on diesel and makes its own power. `[welder_find]`
 - You've welded since you were seventeen. You pull the cord, and it coughs, and it runs. `[welder_start]`
 - You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane. `[card_bp_office]`
-- A five millimeter steel plate weighs about forty kilos per square meter. You move them with the magnet. You weld them by hand. `[card_steel]`
-- For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. `[weld_sparks]`
+- Five millimeter steel plate weighs forty kilos a square meter. The magnet lifts it. You weld it by hand. `[card_steel]`
+- For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops. `[weld_sparks]`
 - On night eleven, one of the stacked cars slides. Five of them squeeze through the gap. `[wall_gap]`
 - They beat on the plates until dawn. The plates hold. `[plates_hold]`
 - At first light you climb through the roof hatch to the crane. One car drops on all five. Another one closes the gap. `[gap_fix]`
 
 ## DAY 13
 
-- Two cans of beans left. You're down to half a can a day, and your belt is on its last hole. `[card_food]`
+- Two cans of beans left. Your belt is on its last hole, and the diesel gauge is under half. `[card_food]`
 
 ## DAY 14
 
 - The next morning, the cab radio finds a voice. `[radio_convoy]`
 - **RADIO:** National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon. `[radio_convoy]`
-- For the first time in two weeks, you have a date. And you have a way to get there. `[calendar]`
+- For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna. `[calendar]`
 - The yard pickup sits behind the office. A white work truck with a dent in the door. `[pickup_yard]`
 - You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels. `[card_bp_truck]`
 
 ## DAY 18
 
 - Day eighteen. You open the last can and eat it cold. The convoy is three days away. You won't make it on nothing. `[can_last]`
-- The nearest supermarket is two kilometers down Mill Road. Two turns, one bridge, and nobody knows how many of them in between. `[map_town]`
-- Most supermarkets only hold about three days of stock. After two weeks, you'll get what the others left behind. `[card_stockfact]`
+- The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them. `[map_town]`
 - You lift the bus out of the gate with the magnet, drive through, and drop it back behind you. `[crane_gate]`
 - On Mill Road, the plough throws them aside like snow. `[road_plough]`
-- Inside, the shelves are half empty. You fill the truck bed with rice, canned fish, salt and peanut butter. `[store_inside]`
+- The shelves are half empty. You fill the truck with rice, canned fish and peanut butter. `[store_inside]`
 - At the checkouts, one gets you by the sleeve. You leave the sleeve behind. `[checkout_grab]`
-- By the back door, folded on a crate, you see a jacket. Grey, with Hollis Scrap on the back. `[jacket_find]`
-- Sewn on the chest, one word. Dwayne. `[jacket_name]`
-- He got this far. After the call. `[jacket_hold]`
-- You drive home loaded, faster than you should. `[drive_home]`
-- In the mirror, the road behind you fills up. The engine is calling them. They follow it all the way home. `[mirror_line]`
+- You drive home loaded. In the mirror, the road fills up. The engine is calling them, all the way home. `[mirror_line]`
 
 ## DAY 21
 
 - Day twenty-one. Noon. You sit in the zombie mobile at the gate, engine running. `[truck_gate]`
 - Three green army trucks come over the Mill Road bridge. `[convoy_bridge]`
-- They slow down. The road between the bridge and your gate is full of the dead. The ones that followed you home. `[convoy_slow]`
+- They slow down. The road is full of the dead. The ones that followed you home. `[convoy_slow]`
 - The first truck stops. Then they're on it, all over it, a hundred hands on the canvas. `[convoy_overrun]`
+- One soldier jumps from the first truck and runs for the trees by the river. `[convoy_jump]`
 - The last truck backs up over the bridge and drives away. `[convoy_leave]`
-- You turn the engine off. Nobody is coming. `[engine_off]`
+- You turn the engine off. Nobody is coming. Jenna looks back at you from the dash. `[engine_off]`
 
 ## DAY 22
 
@@ -109,10 +111,18 @@ Script v2 (Nov 9 2026): opening on the magnet at ground level, noise rule, convo
 - The alarm calls them in. The pen fills up. `[zone_alarm]`
 - And the magnet drops a car on top. Every day, the street gets a little cleaner. `[zone_drop]`
 
+## DAY 25
+
+- Day twenty-five. You're on the ground by the gate, resetting a spike board. A car hangs from the magnet, ready. `[trap_reset]`
+- The crane engine coughs. Dirt from the bottom of the diesel tank. The magnet loses power for one second. `[engine_cough]`
+- The car falls on the pen wall. The stack tips. Five of them walk into your yard. `[car_falls]`
+- Forty meters to the crane. You make it with one of them hanging from your boot. `[run_crane]`
+- You never leave a car hanging again. `[filter_fix]`
+
 ## DAY 26
 
-- On night twenty-six, the intercom clicks again. Twice this time. `[handset_night2]`
-- You press the button. Hello? Nothing. But it doesn't sound like wind anymore. `[handset_press]`
+- On night twenty-six, your handset clicks. Twice. `[handset_night2]`
+- Dwayne's handset sits on the charger, silent. Somebody has the spare. `[rack_silent]`
 
 ## DAY 28
 
@@ -121,20 +131,21 @@ Script v2 (Nov 9 2026): opening on the magnet at ground level, noise rule, convo
 - Six of them get over at the north corner and run for the office. The plates hold. `[corner_over]`
 - The spike boards fire. The pit fills. The killing zone fills three times. `[traps_fire]`
 - The last ones inside the wall come for the crane. You drive the zombie mobile through them. `[truck_plough]`
-- By night, the gauges are the best they've ever been. Water full. Food for a month. The street is quiet. `[card_gauges]`
+- By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red. `[card_gauges]`
 - You sit on the office roof and almost smile. `[roof_rest]`
 
 ## DAY 30
 
-- On the thirtieth morning, the intercom speaks. `[handset_dawn]`
-- **DWAYNE:** Steff. It's me. I've been hiding in the weighbridge hut. I watched you build all of it. `[handset_close]`
-- Across the street, in the hut by the scale, a hand waves behind the glass. `[hut_window]`
-- **DWAYNE:** Battery's almost dead. Every time I tried, they were at your gate. I'm out of water. I'm coming over. `[handset_close]`
-- Between the hut and your gate is the killing zone. The spikes. The pit. The car alarm. `[zone_between]`
-- Dwayne steps out of the hut. His left sleeve is tied off with a belt. `[dwayne_walk]`
-- His boot catches the trip wire. Every car alarm in the pen starts screaming. `[alarm_trip]`
+- On the thirtieth morning, the handset speaks. `[handset_dawn]`
+- **REYES:** Scrapyard. This is Private Reyes, from the convoy. I found your spare radio in the gate shed. I've been watching you for nine days. `[handset_close]`
+- **REYES:** The convoy is regrouping at the river. They keep a list of every survivor. I can take you there. `[handset_close]`
+- You look at the photo on the dash. Jenna. Max. `[photo_dash]`
+- **REYES:** I'm out of water. I'm coming to your gate. `[handset_close]`
+- Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm. `[zone_between]`
+- A soldier steps out of the trees. Her left sleeve is tied off with a belt. `[reyes_walk]`
+- Her boot catches the trip wire. Every car alarm in the pen starts screaming. `[alarm_trip]`
 - Down Mill Road, the dead turn their heads. `[herd_turn]`
-- Your hand is on the crane lever. A car swings in the magnet, right above him. `[crane_ready]`
-- Do you switch off the traps and let him in, or keep the gate shut? Tell me in the comments. `[card_vote]`
+- Your hand is on the crane lever. The diesel is almost gone. One more lift, maybe. `[crane_ready]`
+- Do you switch off the traps and let her in, or keep the gate shut? Tell me in the comments. `[card_vote]`
 
 **Vote:** SWITCH OFF THE TRAPS / KEEP THE GATE SHUT
