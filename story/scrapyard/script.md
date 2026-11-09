@@ -71,7 +71,7 @@ Script v4.1 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or gla
 
 ## DAY 13
 
-- Dwayne unwraps the towel. A long, straight scar, healing clean. Thirteen days, and he hasn't changed. `[dwayne_scar]`
+- Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne. `[dwayne_scar]`
 - Whatever cut him, it wasn't teeth. That night, you leave the storage room unlocked. `[unlock_night]`
 - Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half. `[card_food]`
 - That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back. `[chopper_high]`

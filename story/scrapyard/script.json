@@ -7,7 +7,7 @@
   "SWITCH OFF THE TRAPS",
   "KEEP THE GATE SHUT"
  ],
- "words": 1857,
+ "words": 1860,
  "lines": [
   {
    "id": "L001",
@@ -360,8 +360,8 @@
   {
    "id": "L058",
    "shot": "dwayne_scar",
-   "say": "Dwayne unwraps the towel. A long, straight scar, healing clean. Thirteen days, and he hasn't changed.",
-   "caption": "Dwayne unwraps the towel. A long, straight scar, healing clean. Thirteen days, and he hasn't changed.",
+   "say": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
+   "caption": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
    "day": "DAY 13"
   },
   {
