@@ -26,3 +26,20 @@
 3 days without water; 2-3 L a day; 2.5 m fence; crane ~20 L diesel an hour, 2,000 L yard tank; 240 cars; toilet tank ~6 L;
 1 mm of rain on 1 m² = 1 L, so 60 m² of roof x 10 mm = 600 L; first 10 minutes of rain run off; 5 mm plate ~40 kg/m²;
 cage gaps under 5 cm; supermarket 2 km away, holds ~3 days of stock; count card 4 / 12 / 60 / 200.
+
+---
+# v2 checks (Nov 9 2026): ground-level opening, noise rule, convoy
+
+Changes asked by timon: open on the magnet at ground level (scrapyards don't have high cranes); idea 1 as "Steff accepts
+the noise draws them and does something about it" (no train); idea 3 (convoy hope, then loss; Day 28 tests every build).
+
+| Check | Result |
+|---|---|
+| AI-writing check (slopcheck) | 100/100 clean (one flag, "It leans, and it holds", rewritten) |
+| Banned words | None |
+| Storytelling checklist | The first line shows the chase and the missing arm. The bite is at line 3. The new low point is Day 21 (the convoy), at about 70%. The turn is still on Day 30 |
+| But/therefore | The noise now links the builds: the crane and welder noise calls them, therefore the wall; the truck brings a crowd home, but that crowd blocks the convoy, therefore nobody comes, therefore traps and a killing zone that use the noise |
+| Continuity | Day 14 radio "in seven days" = Day 21. Day 18 "convoy three days away". The crowd that blocks the convoy is the one from the supermarket run. Every build gets tested on Day 28: the wall, the plates, the traps, the killing zone, the truck |
+| Fact check | Sound carries farther on still, cold mornings (a warm layer of air bends it back down): correct. The diesel line was cut for length |
+| Length | 101 lines, about 1,670 words, about 10.5 min (v1 was 9.9 min). Cut for space: 9 small lines (walking to the office, the first night, staring at the handset, a cage-gap card, the test lap, the store lot, coffee in the cab, the diesel numbers) |
+| Harness | Same expected Shorts-only flags. New voices for the voice step: DWAYNE and RADIO in story/cast.json |

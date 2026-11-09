@@ -31,6 +31,6 @@ Not moving: crowds, wide yard shots, cards, close-ups of hands and objects.
 3. The plated office inside the car wall, crowd outside; Steff's face big, welding mask pushed up. Text: "THEY CAN'T / GET IN". Label: "30 DAYS".
 
 ## Title ideas (first person)
-1. I Survived 30 Days in a Scrapyard With a Crane
+1. I Survived 30 Days in a Scrapyard With a Crane Magnet
 2. I Built a Zombie Fortress Out of a Scrapyard
 3. I Spent 30 Days Turning a Scrapyard Into a Fortress
