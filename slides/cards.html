@@ -453,6 +453,85 @@ function fit() {
 }
 
 // window.draw({card spec}, width, height): base design 1920x1080; vertical frames scale by width
+
+// ---------- blueprint card: how a build is put together (Scrapyard, Nov 9 2026) ----------
+// {"card":"blueprint","design":"carwall|rain|office|truck|traps|zone","title":"THE CAR WALL","parts":["2 cars high", ...],
+//  "measure":"2.5 M"}  A line drawing of the build with numbered markers; the numbered parts list sits on the right.
+const BPL = '#cfe0f2', BPC = '#ece3cd', BPY = '#f2c14e';
+const bln = (d, w = 4, c = BPL, extra = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const bcar = (x, y, w = 200, h = 96, side = 1) => { const cab = side > 0 ? `M${x + w * .22} ${y}l${w * .1} ${-h * .42}h${w * .36}l${w * .12} ${h * .42}`
+    : `M${x + w * .3} ${y}l${w * .12} ${-h * .42}h${w * .36}l${w * .1} ${h * .42}`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h * .6}" rx="14" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="4"/>
+    ${bln(cab, 4, BPC)}<circle cx="${x + w * .22}" cy="${y + h * .6}" r="${h * .2}" fill="#10233a" stroke="${BPC}" stroke-width="4"/>
+    <circle cx="${x + w * .78}" cy="${y + h * .6}" r="${h * .2}" fill="#10233a" stroke="${BPC}" stroke-width="4"/>`; };
+const BP_DESIGN = {
+  carwall: () => { let g = bln('M30 600H1070', 3, BPL, 'stroke-dasharray="14 10"');
+    g += `<rect x="40" y="250" width="1000" height="350" fill="url(#bmesh)" stroke="${BPL}" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>`;
+    for (let i = 0; i < 4; i++) g += bcar(50 + i * 205, 480, 200, 120);
+    for (let i = 0; i < 3; i++) g += bcar(150 + i * 205, 358, 200, 120, -1);
+    g += `<rect x="880" y="300" width="160" height="300" rx="10" fill="rgba(242,193,78,.12)" stroke="${BPY}" stroke-width="4"/>
+      ${bln('M900 340h120M900 380h120M900 420h120', 3, BPY)}`;
+    return { svg: g, at: [[350, 330], [255, 470], [60, 520], [960, 270]] }; },
+  rain: () => { let g = `<path d="M80 240L560 140L560 200L80 300Z" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="4"/>
+      <rect x="80" y="300" width="480" height="300" fill="none" stroke="${BPL}" stroke-width="3" stroke-dasharray="10 8"/>`;
+    g += bln('M40 236h80v24h-80z', 4, BPY) + bln('M60 260V360H600V420', 8, BPC);
+    g += `<rect x="540" y="420" width="140" height="170" rx="8" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="4"/>
+      <rect x="548" y="470" width="124" height="50" fill="rgba(236,227,205,.25)"/><rect x="548" y="520" width="124" height="60" fill="rgba(0,0,0,.55)"/>
+      ${bln('M680 560H760', 8, BPC)}<rect x="760" y="360" width="290" height="240" rx="6" fill="rgba(110,159,196,.18)" stroke="${BPC}" stroke-width="4"/>
+      ${bln('M760 420h290M760 480h290M760 540h290M830 360v240M905 360v240M980 360v240', 2, BPL)}
+      <rect x="760" y="470" width="290" height="130" fill="rgba(110,159,196,.35)"/>`;
+    g += [[200, 40], [300, 80], [420, 20]].map(([x, y]) => bln(`M${x} ${y}l-20 50M${x + 40} ${y + 10}l-20 50`, 3, '#6e9fc4')).join('');
+    return { svg: g, at: [[80, 210], [610, 470], [905, 330]] }; },
+  office: () => { let g = `<rect x="150" y="230" width="760" height="370" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="5"/>` + bln('M120 230H940', 6, BPC);
+    [[210, 300], [690, 300]].forEach(([x, y]) => { g += `<rect x="${x}" y="${y}" width="160" height="130" fill="#5c6b78" stroke="${BPC}" stroke-width="4"/>
+      ${bln(`M${x + 30} ${y + 50}h100`, 10, '#0b1625')}<circle cx="${x + 12}" cy="${y + 12}" r="4" fill="${BPC}"/><circle cx="${x + 148}" cy="${y + 118}" r="4" fill="${BPC}"/>`; });
+    g += `<rect x="460" y="360" width="130" height="240" fill="rgba(16,35,58,.9)" stroke="${BPC}" stroke-width="4"/>${bln('M485 360v240M515 360v240M545 360v240M570 360v240', 5, BPY)}`;
+    g += `<rect x="760" y="206" width="90" height="24" fill="rgba(242,193,78,.2)" stroke="${BPY}" stroke-width="4"/>` + bln('M790 206L860 40M820 206L890 40M800 182h34M812 152h34M824 122h34M836 92h34M848 62h34', 4, BPC);
+    g += bln('M860 40H1060', 14, BPY);
+    return { svg: g, at: [[290, 280], [370, 350], [525, 330], [805, 180]] }; },
+  truck: () => { let g = bln('M30 600H1070', 3, BPL, 'stroke-dasharray="14 10"');
+    g += `<path d="M260 420h560v130h-560z" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="5"/>
+      <path d="M520 420V300h200l80 120" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="5"/>
+      <path d="M540 410V315h170l60 95z" fill="url(#bmesh2)" stroke="${BPY}" stroke-width="4"/>`;
+    g += `<path d="M820 400l140 -30v200l-140 -20z" fill="rgba(242,193,78,.15)" stroke="${BPY}" stroke-width="5"/>` + bln('M860 392v170M900 384v186', 3, BPY);
+    [[360, 560], [720, 560]].forEach(([x, y]) => { g += `<circle cx="${x}" cy="${y}" r="44" fill="#10233a" stroke="${BPC}" stroke-width="5"/>
+      <path d="M${x - 70} ${y - 50}h140v62h-140z" fill="rgba(92,107,120,.55)" stroke="${BPC}" stroke-width="4"/>`; });
+    return { svg: g, at: [[630, 290], [960, 350], [360, 490]] }; },
+  traps: () => { let g = bln('M30 560H1070', 3, BPL, 'stroke-dasharray="14 10"');
+    g += `<rect x="60" y="500" width="260" height="40" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="4"/>`
+      + Array.from({ length: 6 }, (_, i) => `<path d="M${80 + i * 42} 500l10 -70l10 70" fill="#9fbcd8" stroke="${BPC}" stroke-width="3"/>`).join('');
+    g += `<rect x="390" y="560" width="280" height="80" fill="#0b1625"/>` + bln('M390 560v80h280v-80', 4, BPC)
+      + bln('M380 540H690', 5, BPY, 'stroke-dasharray="18 10"');
+    g += bcar(820, 480, 220, 110) + bln('M330 528C500 520 650 470 830 520', 3, BPY);
+    g += [[1060, 440], [1080, 420]].map(([x, y], i) => bln(`M${x} ${y + 40}q${12 + i * 10} -30 0 -60`, 4, BPY)).join('');
+    return { svg: g, at: [[190, 410], [530, 510], [700, 470]] }; },
+  zone: () => { let g = bln('M60 120H1040', 10, BPC) + `<rect x="470" y="104" width="160" height="32" fill="rgba(242,193,78,.2)" stroke="${BPY}" stroke-width="4"/>`;
+    const car = (x, y, v) => v ? `<rect x="${x}" y="${y}" width="56" height="104" rx="12" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="3"/>`
+      : `<rect x="${x}" y="${y}" width="104" height="56" rx="12" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="3"/>`;
+    for (let i = 0; i < 4; i++) g += car(250, 190 + i * 110, 1) + car(800, 190 + i * 110, 1);
+    for (let i = 0; i < 5; i++) if (i !== 2) g += car(320 + i * 96, 150, 0);
+    g += `<rect x="500" y="200" width="104" height="56" rx="12" fill="rgba(212,85,63,.25)" stroke="#d4553f" stroke-width="4"/>`
+      + bln('M480 190q-14 38 0 76M626 190q14 38 0 76', 4, BPY) + bln('M250 640H360M750 640H860', 3, BPL, 'stroke-dasharray="10 8"');
+    g += `<circle cx="160" cy="60" r="36" fill="rgba(242,193,78,.2)" stroke="${BPY}" stroke-width="4"/>` + bln('M160 60L520 360', 8, BPY)
+      + bln('M160 60m480 0a480 480 0 0 1 -150 350', 3, BPY, 'stroke-dasharray="16 12"');
+    return { svg: g, at: [[276, 360], [555, 610], [552, 290], [380, 250]] }; },
+};
+CARDS.blueprint = c => {
+  const D = BP_DESIGN[c.design];
+  if (!D) throw new Error('unknown blueprint design: ' + c.design);
+  const { svg, at } = D(), parts = c.parts || [];
+  const marks = parts.map((_, i) => at[i] ? `<g transform="translate(${at[i][0]},${at[i][1]})"><circle r="26" fill="${BPY}" stroke="${K}" stroke-width="4"/>
+    <text y="10" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="30" fill="${K}">${i + 1}</text></g>` : '').join('');
+  const defs = `<defs><pattern id="bmesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L24 24M24 0L0 24" stroke="${BPL}" stroke-width="1.5" opacity=".5"/></pattern>
+    <pattern id="bmesh2" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0H18M0 0V18" stroke="${BPY}" stroke-width="2"/></pattern></defs>`;
+  const list = parts.map((p, i) => `<div style="display:flex;gap:calc(18*var(--u));align-items:center">
+    <span style="flex:none;width:calc(48*var(--u));height:calc(48*var(--u));border-radius:50%;background:${BPY};color:${K};font-weight:900;font-size:calc(30*var(--u));display:grid;place-items:center">${i + 1}</span>
+    <span style="font-weight:800;font-size:calc(${parts.length > 3 ? 40 : 46}*var(--u));line-height:1.1">${hl(String(p).toUpperCase())}</span></div>`).join('');
+  return page(`<h3 style="text-align:left;align-self:stretch">${hl(c.title)}</h3>
+    <div style="display:flex;gap:calc(50*var(--u));align-items:center">
+      <svg width="1100" height="660" viewBox="0 0 1100 660">${defs}${svg}${marks}</svg>
+      <div style="display:grid;gap:calc(26*var(--u));width:calc(560*var(--u))">${list}</div></div>`, c, 'BLUEPRINT', c.measure || '');
+};
 window.draw = (c, w, h) => {
   document.documentElement.style.setProperty('--u', (w >= h ? Math.min(w / 1920, h / 1080) : w / 1290) + 'px');
   const f = CARDS[c.card];

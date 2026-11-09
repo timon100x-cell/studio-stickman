@@ -82,7 +82,7 @@
    "shot": "handset",
    "say": "They're biting people. I'm locking myself in. Save yourself, Steff.",
    "caption": "They're biting people. I'm locking myself in. Save yourself, Steff.",
-   "who": "dwayne"
+   "who": "dwayne_radio"
   },
   {
    "id": "L009",
@@ -765,7 +765,13 @@
    "id": "L107",
    "shot": "zone_between",
    "say": "Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm.",
-   "caption": "Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm."
+   "caption": "Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm.",
+   "cuts": [
+    [
+     10,
+     "map_end"
+    ]
+   ]
   },
   {
    "id": "L108",

@@ -89,7 +89,747 @@
    "desc": "Private Reyes: a young stickman soldier in an olive-green combat uniform, helmet and boots, a rifle on a sling, a belt tied tight around his left upper sleeve"
   }
  },
- "_maps": {},
+ "_maps": {
+  "yard": {
+   "name": "HOLLIS SCRAP AND METAL",
+   "areas": [
+    {
+     "rect": [
+      160,
+      280,
+      1280,
+      480
+     ],
+     "fill": "floor"
+    },
+    {
+     "rect": [
+      190,
+      310,
+      370,
+      190
+     ],
+     "fill": "hatch"
+    }
+   ],
+   "cars": [
+    {
+     "from": [
+      650,
+      350
+     ],
+     "step": [
+      84,
+      0
+     ],
+     "n": 9
+    },
+    {
+     "from": [
+      1010,
+      690
+     ],
+     "step": [
+      84,
+      0
+     ],
+     "n": 5
+    },
+    {
+     "from": [
+      230,
+      640
+     ],
+     "step": [
+      0,
+      48
+     ],
+     "n": 2
+    }
+   ],
+   "road": {
+    "y": 900,
+    "h": 56,
+    "x0": 120,
+    "x1": 1450,
+    "label": "MILL ROAD"
+   },
+   "walls": [
+    {
+     "id": "fence",
+     "d": "M700 760H160V280H1440V760H900",
+     "kind": "solid"
+    },
+    {
+     "id": "bld",
+     "d": "M190 310H560V500H310M260 500H190V310",
+     "kind": "solid"
+    },
+    {
+     "id": "bld",
+     "d": "M380 310V350M380 390V450M380 400H560",
+     "kind": "solid"
+    }
+   ],
+   "doors": [
+    {
+     "id": "gate",
+     "leaf": "M700 760H900"
+    },
+    {
+     "id": "office",
+     "leaf": "M260 500V450",
+     "swing": "M260 500A50 50 0 0 0 310 450"
+    },
+    {
+     "id": "storage",
+     "leaf": "M380 350L420 360"
+    }
+   ],
+   "things": [
+    {
+     "kind": "box",
+     "at": [
+      900,
+      540
+     ],
+     "w": 120,
+     "h": 84,
+     "color": "#f2c14e"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      1090,
+      470
+     ],
+     "r": 30,
+     "color": "#f2c14e"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      900,
+      540
+     ],
+     "r": 300,
+     "color": "rgba(242,193,78,.28)"
+    },
+    {
+     "kind": "pickup",
+     "at": [
+      1250,
+      610
+     ],
+     "color": "#d8d8d8",
+     "unless": "truck"
+    },
+    {
+     "kind": "pickup",
+     "at": [
+      1250,
+      610
+     ],
+     "color": "#7d858c",
+     "when": "truck"
+    },
+    {
+     "kind": "box",
+     "at": [
+      172,
+      520
+     ],
+     "w": 18,
+     "h": 470,
+     "color": "#ece3cd",
+     "when": "wall"
+    },
+    {
+     "kind": "box",
+     "at": [
+      800,
+      292
+     ],
+     "w": 1250,
+     "h": 18,
+     "color": "#ece3cd",
+     "when": "wall"
+    },
+    {
+     "kind": "box",
+     "at": [
+      1428,
+      520
+     ],
+     "w": 18,
+     "h": 470,
+     "color": "#ece3cd",
+     "when": "wall"
+    },
+    {
+     "kind": "box",
+     "at": [
+      430,
+      748
+     ],
+     "w": 520,
+     "h": 18,
+     "color": "#ece3cd",
+     "when": "wall"
+    },
+    {
+     "kind": "box",
+     "at": [
+      1170,
+      748
+     ],
+     "w": 520,
+     "h": 18,
+     "color": "#ece3cd",
+     "when": "wall"
+    },
+    {
+     "kind": "box",
+     "at": [
+      800,
+      738
+     ],
+     "w": 200,
+     "h": 26,
+     "color": "#f2c14e",
+     "when": "wall"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      620,
+      460
+     ],
+     "r": 28,
+     "when": "rain"
+    },
+    {
+     "kind": "hatch",
+     "at": [
+      530,
+      470
+     ],
+     "w": 34,
+     "ladder": false,
+     "when": "plates"
+    },
+    {
+     "kind": "box",
+     "at": [
+      680,
+      825
+     ],
+     "w": 26,
+     "h": 120,
+     "color": "#ece3cd",
+     "when": "pen"
+    },
+    {
+     "kind": "box",
+     "at": [
+      920,
+      825
+     ],
+     "w": 26,
+     "h": 120,
+     "color": "#ece3cd",
+     "when": "pen"
+    },
+    {
+     "kind": "car",
+     "at": [
+      800,
+      792
+     ],
+     "w": 90,
+     "h": 40,
+     "color": "#d4553f",
+     "when": "pen"
+    },
+    {
+     "kind": "hatch",
+     "at": [
+      800,
+      850
+     ],
+     "w": 56,
+     "ladder": false,
+     "danger": true,
+     "when": "traps"
+    },
+    {
+     "kind": "box",
+     "at": [
+      730,
+      882
+     ],
+     "w": 70,
+     "h": 14,
+     "color": "#9fbcd8",
+     "when": "traps"
+    },
+    {
+     "kind": "box",
+     "at": [
+      870,
+      882
+     ],
+     "w": 70,
+     "h": 14,
+     "color": "#9fbcd8",
+     "when": "traps"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      330,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      440,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      550,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      660,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      770,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      880,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      990,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      1100,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      1210,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    },
+    {
+     "kind": "ring",
+     "at": [
+      1320,
+      1000
+     ],
+     "r": 20,
+     "color": "#7fae7a",
+     "when": "trees"
+    }
+   ],
+   "labels": [
+    {
+     "t": "OFFICE",
+     "at": [
+      285,
+      350
+     ],
+     "size": 22,
+     "color": "cream"
+    },
+    {
+     "t": "STORAGE",
+     "at": [
+      470,
+      362
+     ],
+     "size": 18,
+     "color": "cream",
+     "id": "storage"
+    },
+    {
+     "t": "BREAK ROOM",
+     "at": [
+      450,
+      445
+     ],
+     "size": 16,
+     "color": "cream"
+    },
+    {
+     "t": "WC",
+     "at": [
+      420,
+      482
+     ],
+     "size": 13
+    },
+    {
+     "t": "MAGNET",
+     "at": [
+      1090,
+      525
+     ],
+     "size": 15,
+     "color": "yellow"
+    },
+    {
+     "t": "PICKUP",
+     "at": [
+      1250,
+      665
+     ],
+     "size": 15
+    },
+    {
+     "t": "SCRAP CARS",
+     "at": [
+      985,
+      318
+     ],
+     "size": 15
+    },
+    {
+     "t": "GATE",
+     "at": [
+      800,
+      800
+     ],
+     "size": 20,
+     "color": "cream",
+     "unless": "pen"
+    },
+    {
+     "t": "STEEL FENCE · 2.5 M",
+     "at": [
+      1430,
+      260
+     ],
+     "size": 16,
+     "anchor": "end",
+     "unless": "wall"
+    },
+    {
+     "t": "CAR WALL",
+     "at": [
+      1430,
+      260
+     ],
+     "size": 18,
+     "color": "cream",
+     "anchor": "end",
+     "when": "wall"
+    },
+    {
+     "t": "RAIN TANK",
+     "at": [
+      620,
+      512
+     ],
+     "size": 13,
+     "when": "rain"
+    },
+    {
+     "t": "KILLING ZONE",
+     "at": [
+      1000,
+      830
+     ],
+     "size": 18,
+     "color": "red",
+     "anchor": "start",
+     "when": "pen"
+    },
+    {
+     "t": "PIT",
+     "at": [
+      800,
+      856
+     ],
+     "size": 14,
+     "color": "red",
+     "when": "traps"
+    },
+    {
+     "t": "SPIKES",
+     "at": [
+      600,
+      888
+     ],
+     "size": 14,
+     "anchor": "end",
+     "when": "traps"
+    },
+    {
+     "t": "TREES",
+     "at": [
+      296,
+      1018
+     ],
+     "size": 16,
+     "anchor": "end",
+     "when": "trees"
+    }
+   ]
+  },
+  "town": {
+   "name": "MILL ROAD",
+   "areas": [
+    {
+     "rect": [
+      830,
+      280,
+      120,
+      780
+     ],
+     "fill": "rgba(110,159,196,.22)"
+    }
+   ],
+   "road": {
+    "y": 690,
+    "h": 60,
+    "x0": 120,
+    "x1": 1450,
+    "label": ""
+   },
+   "walls": [
+    {
+     "d": "M150 470H420V640H150Z",
+     "kind": "solid"
+    },
+    {
+     "d": "M1130 470H1430V640H1130Z",
+     "kind": "solid"
+    }
+   ],
+   "things": [
+    {
+     "kind": "box",
+     "at": [
+      890,
+      720
+     ],
+     "w": 190,
+     "h": 96,
+     "color": "#ece3cd"
+    },
+    {
+     "kind": "box",
+     "at": [
+      480,
+      640
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      480,
+      800
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      580,
+      640
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      580,
+      800
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      680,
+      640
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      680,
+      800
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      1030,
+      640
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "box",
+     "at": [
+      1030,
+      800
+     ],
+     "w": 56,
+     "h": 44
+    },
+    {
+     "kind": "car",
+     "at": [
+      1180,
+      860
+     ]
+    },
+    {
+     "kind": "car",
+     "at": [
+      1310,
+      860
+     ]
+    },
+    {
+     "kind": "car",
+     "at": [
+      1440,
+      860
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "t": "HOLLIS SCRAP",
+     "at": [
+      285,
+      450
+     ],
+     "size": 22,
+     "color": "cream"
+    },
+    {
+     "t": "SUPERMARKET",
+     "at": [
+      1280,
+      560
+     ],
+     "size": 22,
+     "color": "cream"
+    },
+    {
+     "t": "BRIDGE",
+     "at": [
+      890,
+      800
+     ],
+     "size": 18,
+     "color": "cream"
+    },
+    {
+     "t": "RIVER",
+     "at": [
+      890,
+      330
+     ],
+     "size": 18,
+     "color": "glass"
+    },
+    {
+     "t": "MILL ROAD",
+     "at": [
+      620,
+      680
+     ],
+     "size": 16
+    },
+    {
+     "t": "PARKING",
+     "at": [
+      1310,
+      915
+     ],
+     "size": 14
+    },
+    {
+     "t": "|<———————— 2 KM ————————>|",
+     "at": [
+      790,
+      440
+     ],
+     "size": 24,
+     "color": "yellow"
+    }
+   ]
+  }
+ },
  "magnet_swing": {
   "scene": "At ground level in the scrapyard, the crane swings a rusty red sedan through the air on its magnet; Steff is small inside the glass cab",
   "camera": "low wide shot from the gravel",
@@ -251,7 +991,7 @@
   "card": "fact",
   "icon": "jug",
   "title": "3 DAYS",
-  "text": "Without water, a person lasts about [three days]. You need 2-3 liters a day."
+  "text": "Without water, a person lasts about three days. You need 2-3 liters a day."
  },
  "gate_open": {
   "scene": "One infected walks through the open scrapyard gate into the yard",
@@ -324,7 +1064,72 @@
   "plan": "yard",
   "title": "ONE GATE. [ONE CRANE.]",
   "sub": "DAY 1 · 1:20 PM",
-  "pins": []
+  "pins": [
+   {
+    "is": "you",
+    "at": [
+     900,
+     540
+    ],
+    "label": "YOU · CRANE CAB"
+   },
+   {
+    "is": "dead",
+    "at": [
+     [
+      760,
+      690
+     ],
+     [
+      830,
+      700
+     ],
+     [
+      880,
+      676
+     ]
+    ]
+   },
+   {
+    "is": "enemy",
+    "at": [
+     560,
+     928
+    ],
+    "label": "MORE COMING"
+   },
+   {
+    "is": "lock",
+    "at": [
+     285,
+     500
+    ],
+    "scale": 0.6
+   },
+   {
+    "is": "icon",
+    "icon": "radio",
+    "at": [
+     285,
+     430
+    ],
+    "scale": 0.5
+   },
+   {
+    "is": "text",
+    "t": "?",
+    "at": [
+     335,
+     442
+    ],
+    "size": 40
+   }
+  ],
+  "legend": {
+   "enemy": "THE INFECTED",
+   "lock": "OFFICE LOCKED",
+   "dead": "CRUSHED"
+  }
  },
  "office_door": {
   "scene": "Steff tries the handle of the small office building door; it doesn't open",
@@ -406,6 +1211,8 @@
  },
  "card_bp_wall": {
   "card": "blueprint",
+  "design": "carwall",
+  "measure": "2.5 M FENCE",
   "title": "THE CAR WALL",
   "parts": [
    "2 cars high",
@@ -415,13 +1222,10 @@
   ]
  },
  "card_diesel": {
-  "card": "gauge",
+  "card": "fact",
   "icon": "jerrycan",
-  "title": "DIESEL",
-  "value": 2000,
-  "max": 2000,
-  "unit": "L",
-  "text": "Crane + pickup, one tank. The crane burns [20 L an hour]."
+  "title": "2,000 LITERS",
+  "text": "One tank for the crane and the pickup. The crane burns 20 liters an hour."
  },
  "fence_more": {
   "scene": "A car drops onto the stack with a burst of dust; beyond the fence more infected walk toward the noise",
@@ -499,7 +1303,7 @@
   "card": "fact",
   "icon": "medkit",
   "title": "10 MINUTES",
-  "text": "A deep cut needs [ten minutes] of hard, steady pressure."
+  "text": "A deep cut needs ten minutes of hard, steady pressure."
  },
  "night_lock": {
   "scene": "Steff turns the key in the storage room door at night, the handset in his other hand",
@@ -574,6 +1378,8 @@
  },
  "card_bp_rain": {
   "card": "blueprint",
+  "design": "rain",
+  "measure": "60 M² ROOF",
   "title": "RAIN COLLECTOR",
   "parts": [
    "roof gutter",
@@ -585,7 +1391,7 @@
   "card": "fact",
   "icon": "bucket",
   "title": "600 LITERS",
-  "text": "1 mm of rain on 1 m² is 1 liter. [60 m² of roof] = 600 liters a storm."
+  "text": "1 mm of rain on 1 m² is 1 liter. 60 m² of roof = 600 liters a storm."
  },
  "rain_drink": {
   "scene": "Steff holds his face under the gutter pipe in pouring rain, drinking",
@@ -640,6 +1446,8 @@
  },
  "card_bp_office": {
   "card": "blueprint",
+  "design": "office",
+  "measure": "5 MM STEEL",
   "title": "ARMOURED OFFICE",
   "parts": [
    "steel plates on windows",
@@ -652,7 +1460,7 @@
   "card": "fact",
   "icon": "door",
   "title": "40 KG",
-  "text": "5 mm steel plate weighs about [40 kilos a square meter]."
+  "text": "5 mm steel plate weighs about 40 kilos a square meter."
  },
  "weld_sparks": {
   "scene": "Sparks fly at the office while a line of infected stand at the fence, listening",
@@ -715,10 +1523,10 @@
  },
  "unlock_night": {
   "scene": "Steff leaves the storage room door open at night, Dwayne asleep on a cot inside",
-  "camera": "medium shot from the office",
+  "camera": "medium shot from the doorway",
   "light": "night, one warm lamp against cool blue darkness",
   "world": [
-   "office_in",
+   "storage",
    "dwayne"
   ],
   "cast": [
@@ -822,6 +1630,7 @@
  },
  "card_bp_truck": {
   "card": "blueprint",
+  "design": "truck",
   "title": "ZOMBIE MOBILE",
   "parts": [
    "mesh cage, gaps under 5 cm",
@@ -850,7 +1659,50 @@
   "plan": "town",
   "title": "2 KM. [ONE BRIDGE.]",
   "sub": "DAY 18 · 9:00 AM",
-  "pins": []
+  "pins": [
+   {
+    "is": "you",
+    "at": [
+     285,
+     555
+    ],
+    "label": ""
+   },
+   {
+    "is": "item",
+    "icon": "can",
+    "at": [
+     1280,
+     610
+    ],
+    "label": "FOOD",
+    "legend": "FOOD"
+   },
+   {
+    "is": "enemy",
+    "at": [
+     890,
+     600
+    ]
+   },
+   {
+    "is": "text",
+    "t": "?",
+    "at": [
+     960,
+     612
+    ],
+    "size": 56,
+    "color": "red"
+   }
+  ],
+  "routes": [
+   "M420 712H1120V650"
+  ],
+  "legend": {
+   "enemy": "HOW MANY?",
+   "route": "THE SUPERMARKET RUN"
+  }
  },
  "crane_gate": {
   "scene": "The crane lifts the crushed school bus out of the gate while the armoured pickup waits",
@@ -991,24 +1843,25 @@
  "card_count": {
   "card": "count",
   "title": "THEY KEEP COMING",
-  "rows": [
-   [
-    "DAY 1",
-    4
-   ],
-   [
-    "DAY 2",
-    12
-   ],
-   [
-    "DAY 18",
-    60
-   ],
-   [
-    "DAY 22",
-    200
-   ]
-  ]
+  "groups": [
+   {
+    "n": 4,
+    "label": "Day 1"
+   },
+   {
+    "n": 12,
+    "label": "Day 2"
+   },
+   {
+    "n": 60,
+    "label": "Day 18"
+   },
+   {
+    "n": 200,
+    "label": "Day 22"
+   }
+  ],
+  "per": 10
  },
  "traps_rebar": {
   "scene": "Steff hammers rebar spikes through a thick board",
@@ -1031,6 +1884,7 @@
  },
  "card_bp_traps": {
   "card": "blueprint",
+  "design": "traps",
   "title": "TRAPS",
   "parts": [
    "rebar spike boards",
@@ -1059,6 +1913,7 @@
  },
  "card_bp_zone": {
   "card": "blueprint",
+  "design": "zone",
   "title": "KILLING ZONE",
   "parts": [
    "pen of car stacks",
@@ -1230,7 +2085,7 @@
   "cast": []
  },
  "handset_talk": {
-  "scene": "Steff and Dwayne lean over the handset on the desk, listening",
+  "scene": "Steff and Dwayne lean over the handset on the desk",
   "camera": "medium shot",
   "light": "cold dawn light",
   "world": [
@@ -1262,6 +2117,87 @@
    "mill_road"
   ],
   "cast": []
+ },
+ "map_end": {
+  "card": "map",
+  "plan": "yard",
+  "title": "THE TRAPS ARE [ON].",
+  "sub": "DAY 30 · MORNING",
+  "show": [
+   "wall",
+   "rain",
+   "plates",
+   "truck",
+   "pen",
+   "traps",
+   "trees"
+  ],
+  "set": {
+   "bld": "steel"
+  },
+  "pins": [
+   {
+    "is": "you",
+    "at": [
+     900,
+     540
+    ],
+    "label": "YOU · CRANE"
+   },
+   {
+    "is": "icon",
+    "icon": "head",
+    "at": [
+     285,
+     410
+    ],
+    "scale": 0.5,
+    "label": "DWAYNE"
+   },
+   {
+    "is": "enemy",
+    "icon": "head",
+    "at": [
+     1060,
+     990
+    ]
+   },
+   {
+    "is": "alarm",
+    "at": [
+     800,
+     792
+    ]
+   },
+   {
+    "is": "step",
+    "n": 1,
+    "at": [
+     640,
+     882
+    ]
+   },
+   {
+    "is": "step",
+    "n": 2,
+    "at": [
+     862,
+     858
+    ]
+   },
+   {
+    "is": "step",
+    "n": 3,
+    "at": [
+     965,
+     772
+    ]
+   }
+  ],
+  "legend": {
+   "enemy": "A SOLDIER",
+   "step": "THE TRAPS"
+  }
  },
  "reyes_walk": {
   "scene": "A soldier steps out of the trees by the road",

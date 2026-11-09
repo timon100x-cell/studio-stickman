@@ -313,7 +313,16 @@ def check_repo(rep):
     rep.check(A, "no .env / key files committed", tracked_env)
 
 
-CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count", "map"}
+CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count", "map", "blueprint"}
+
+
+def blueprint_designs():
+    """Build drawings the blueprint card knows (keys of BP_DESIGN in slides/cards.html)."""
+    src = (ROOT / "slides/cards.html").read_text()
+    if "const BP_DESIGN = {" not in src:
+        return set()
+    block = src[src.index("const BP_DESIGN = {"):src.index("\n};", src.index("const BP_DESIGN = {"))]
+    return set(re.findall(r"^  (\w+): \(\) =>", block, re.M))
 
 
 def card_icons():
@@ -336,6 +345,7 @@ def check_slides(rep, shot_files=None):
     style = json.loads((ROOT / "slides/style.json").read_text())
     probs, cards, badname, n = [], [], [], 0
     icons = card_icons() if (ROOT / "slides/cards.html").exists() else set()
+    designs = blueprint_designs() if (ROOT / "slides/cards.html").exists() else set()
     for sf in shot_files if shot_files is not None else sorted(ROOT.glob("story/*/shots.json")):
         ep, n = sf.parent, n + 1
         shots = json.loads(sf.read_text())
@@ -352,6 +362,9 @@ def check_slides(rep, shot_files=None):
             if "card" in v:
                 if v["card"] not in CARD_TYPES:
                     cards.append(f"{rel(sf)} {k}: unknown card type '{v['card']}'")
+                if v["card"] == "blueprint" and v.get("design") not in designs:
+                    cards.append(f"{rel(sf)} {k}: blueprint design '{v.get('design')}' is not in cards.html BP_DESIGN "
+                                 f"(has: {', '.join(sorted(designs))})")
                 if v["card"] == "map" and v.get("plan") not in shots.get("_maps", {}):
                     cards.append(f"{rel(sf)} {k}: map plan '{v.get('plan')}' is not in shots.json _maps")
                 for ic in used_icons(v):
@@ -684,8 +697,12 @@ def redteam(rep, ep, film):
         def s_map(sc, sh):
             sh["map_typo"] = {"card": "map", "plan": "grund", "title": "WHERE YOU ARE"}
 
+        def s_bp(sc, sh):
+            sh["bp_typo"] = {"card": "blueprint", "design": "carwal", "title": "THE WALL", "parts": ["cars"]}
+
         for title, fn, expect in [("mid-line cut past the end of the line", s_cut, "cuts and DAY"),
                                   ("map card names a place that is not in _maps", s_map, "known card types and icons"),
+                                  ("blueprint card with a design typo", s_bp, "known card types and icons"),
                                   ("unknown info card type", s_card, "known card types"),
                                   ("info card icon name with a typo", s_icon, "known card types and icons"),
                                   ("script shot missing from shots.json", s_missing, "every shot has"),
