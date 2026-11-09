@@ -1,0 +1,183 @@
+<title>__TITLE__ shot guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column of shot cards in Grok number order, a sticky blueprint bar with progress + filters on top. */
+:root {
+  --bg: #eef2f4; --panel: #ffffff; --ink: #14212b; --muted: #5b6b77; --line: #d3dde3;
+  --blue: #1d5f8f; --blue-soft: #e1edf5; --amber: #b7791f; --amber-soft: #fbf0dc;
+  --ok: #2f7d4f; --ok-soft: #e3f2e8; --bad: #b8322a; --bad-soft: #f8e3e1;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1820; --panel: #15232e; --ink: #e6eef3; --muted: #93a6b3; --line: #263845;
+  --blue: #7cb8e4; --blue-soft: #1b3346; --amber: #f2b85a; --amber-soft: #3a2c14;
+  --ok: #6fcf97; --ok-soft: #173326; --bad: #ff8a80; --bad-soft: #3d1c1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1820; --panel: #15232e; --ink: #e6eef3; --muted: #93a6b3; --line: #263845;
+  --blue: #7cb8e4; --blue-soft: #1b3346; --amber: #f2b85a; --amber-soft: #3a2c14;
+  --ok: #6fcf97; --ok-soft: #173326; --bad: #ff8a80; --bad-soft: #3d1c1a; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+header .wrap { padding-block: 12px 10px; display: grid; gap: 8px; }
+h1 { margin: 0; font: 700 1.5rem/1.1 var(--display); letter-spacing: .02em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: .85rem; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 4px 12px; font: 600 .85rem var(--body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--panel); }
+.goto { width: 4.5rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 4px 8px; font: 500 .9rem var(--mono); }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; display: flex; }
+.progress i { display: block; height: 100%; }
+.progress .p-ok { background: var(--ok); } .progress .p-bad { background: var(--bad); }
+main { display: grid; gap: 14px; padding-top: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; scroll-margin-top: 200px; min-width: 0; }
+.card.is-ok { border-left: 4px solid var(--ok); } .card.is-bad { border-left: 4px solid var(--bad); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.num { font: 700 2.1rem/1 var(--display); color: var(--amber); font-variant-numeric: tabular-nums; }
+.file { font: 500 .8rem var(--mono); color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
+.tag { font: 600 .75rem var(--body); text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 4px; background: var(--blue-soft); color: var(--blue); }
+.tag.day { background: var(--amber-soft); color: var(--amber); }
+.tag.nosteff { background: var(--bad-soft); color: var(--bad); }
+.tag a { color: inherit; }
+.pic { aspect-ratio: 16/9; max-width: 100%; border-radius: 6px; background: var(--bg); border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: .85rem; overflow: hidden; }
+.nopic { border: 1px dashed var(--line); border-radius: 6px; padding: 8px; text-align: center; color: var(--muted); font-size: .85rem; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.label { font: 600 .72rem var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+.voice { border-left: 3px solid var(--amber); padding: 2px 0 2px 10px; display: grid; gap: 6px; }
+.say { font-size: 1.05rem; }
+.ctx { font-size: .82rem; color: var(--muted); }
+.ctx b { font-family: var(--mono); font-weight: 500; }
+.show p { margin: 0; }
+.meta { font-size: .85rem; color: var(--muted); }
+.world { display: grid; gap: 4px; }
+.world div { font-size: .88rem; }
+.world b { color: var(--blue); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { flex: 1 1 8rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px; font: 600 .95rem var(--body); cursor: pointer; }
+.btn.ok[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.btn.bad[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+textarea { width: 100%; box-sizing: border-box; min-height: 3.2rem; border: 1px solid var(--bad); background: var(--panel); color: var(--ink); border-radius: 8px; padding: 8px; font: .95rem var(--body); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
+.copy { font-size: .85rem; }
+</style>
+
+<header><div class="wrap">
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="progress" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+  <div class="bar" role="group" aria-label="Show">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="todo" aria-pressed="false">Not checked</button>
+    <button class="chip" data-f="bad" aria-pressed="false">Problems</button>
+    <button class="chip" data-f="steff" aria-pressed="false">With Steff</button>
+    <label class="sub" for="goto">Go to #</label><input id="goto" class="goto" type="text" inputmode="numeric" autocomplete="off">
+  </div>
+</div></header>
+<div class="wrap"><main id="list"></main>
+<p class="sub" id="foot"></p></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const KEY = "shotguide:" + D.episode;
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const ref = r => r ? `<a href="#s${r.n}">#${r.n}</a>` : "";
+let filter = "all";
+
+document.getElementById("title").textContent = D.title;
+
+function card(it) {
+  const m = marks[it.n] || {};
+  const tags = [
+    it.day ? `<span class="tag day">${esc(it.day)}</span>` : "",
+    it.steff ? `<span class="tag">Steff in it</span>` : `<span class="tag nosteff">No Steff</span>`,
+    ...it.cast.map(c => `<span class="tag">${esc(c)}</span>`),
+    it.edit_of ? `<span class="tag">Edit of ${ref(it.edit_of)}</span>` : "",
+    it.place_of ? `<span class="tag">Same place as ${ref(it.place_of)}</span>` : "",
+    it.lines.length > 1 ? `<span class="tag">On screen ${it.lines.length}×</span>` : "",
+  ].join("");
+  const voice = it.lines.length ? it.lines.map(l => `
+      <div class="ctx">${l.before ? `Before: <b>#${l.before.n ?? "card"}</b> ${esc(l.before.text)}` : "Opens the video"}</div>
+      <div class="say">“${esc(l.text)}”</div>
+      <div class="ctx">${l.after ? `After: <b>#${l.after.n ?? "card"}</b> ${esc(l.after.text)}` : "Last picture"}</div>`).join("<hr style='border:0;border-top:1px dashed var(--line);margin:4px 0'>")
+    : `<div class="say">Not on screen in the script (reference or base picture only).</div>`;
+  const world = it.world.length ? `<div><div class="label">Must match the world sheet</div><div class="world">${
+    it.world.map(w => `<div><b>${esc(w.key)}</b>${w.base ? ` (base #${w.base})` : ""}: ${esc(w.desc)}</div>`).join("")}</div></div>` : "";
+  return `<article class="card ${m.s === "ok" ? "is-ok" : m.s === "bad" ? "is-bad" : ""}" id="s${it.n}">
+    <div class="top"><span class="num">#${it.n}</span><span class="file">${esc(it.file)}</span><div class="tags">${tags}</div></div>
+    ${it.img ? `<div class="pic"><img src="${it.img}" alt="Picture ${it.n}" loading="lazy"></div>` : `<div class="nopic">Picture not in yet</div>`}
+    <div><div class="label">Voice over this picture</div><div class="voice">${voice}</div></div>
+    <div class="show"><div class="label">Must show</div><p>${esc(it.scene)}</p>
+      ${it.full_scene ? `<p class="meta">Whole picture: ${esc(it.full_scene)}</p>` : ""}
+      <p class="meta">${[it.light && "Light: " + esc(it.light), it.camera && "Camera: " + esc(it.camera)].filter(Boolean).join(" · ")}</p></div>
+    ${world}
+    <div class="actions">
+      <button class="btn ok" data-n="${it.n}" data-s="ok" aria-pressed="${m.s === "ok"}">Looks right</button>
+      <button class="btn bad" data-n="${it.n}" data-s="bad" aria-pressed="${m.s === "bad"}">Problem</button>
+    </div>
+    ${m.s === "bad" ? `<label class="label" for="note${it.n}">What's wrong</label><textarea id="note${it.n}" data-n="${it.n}" placeholder="e.g. radio is the wrong colour, Ron missing">${esc(m.note)}</textarea>` : ""}
+  </article>`;
+}
+
+function render() {
+  const show = D.items.filter(it => {
+    const s = (marks[it.n] || {}).s;
+    return filter === "all" || (filter === "todo" && !s) || (filter === "bad" && s === "bad") || (filter === "steff" && it.steff);
+  });
+  document.getElementById("list").innerHTML = show.length ? show.map(card).join("")
+    : `<p class="empty">${filter === "bad" ? "No problems marked yet." : filter === "todo" ? "Every picture is checked." : "Nothing to show."}</p>`;
+  summary();
+}
+
+function summary() {  const ok = D.items.filter(i => (marks[i.n] || {}).s === "ok").length;
+  const bad = D.items.filter(i => (marks[i.n] || {}).s === "bad").length;
+  document.getElementById("sub").textContent = `${D.count} pictures · ${ok} look right · ${bad} problems · ${D.count - ok - bad} to check`;
+  document.getElementById("pOk").style.width = (100 * ok / D.count) + "%";
+  document.getElementById("pBad").style.width = (100 * bad / D.count) + "%";
+  const probs = D.items.filter(i => (marks[i.n] || {}).s === "bad");
+  document.getElementById("foot").innerHTML = probs.length
+    ? `<span class="label">Problem list to send</span><br><span class="copy" id="plist">${probs.map(i => `#${i.n} ${esc((marks[i.n] || {}).note || "(no note)")}`).join("<br>")}</span>
+       <br><button class="chip" id="copy">Copy problem list</button>` : "";
+}
+
+document.addEventListener("click", e => {
+  const c = e.target.closest(".chip[data-f]");
+  if (c) { filter = c.dataset.f; document.querySelectorAll(".chip[data-f]").forEach(b => b.setAttribute("aria-pressed", b === c)); render(); return; }
+  const b = e.target.closest(".btn[data-n]");
+  if (b) {
+    const n = b.dataset.n, m = marks[n] || {};
+    m.s = m.s === b.dataset.s ? undefined : b.dataset.s;
+    marks[n] = m; save();
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    if (m.s === "bad") document.getElementById("note" + n)?.focus({preventScroll: true});
+    return;
+  }
+  if (e.target.id === "copy") {
+    const t = document.getElementById("plist").innerText;
+    navigator.clipboard.writeText(t).then(() => { e.target.textContent = "Copied"; }, () => {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("plist"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = "Selected, copy it";
+    });
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.matches("textarea[data-n]")) { const n = e.target.dataset.n; (marks[n] = marks[n] || {}).note = e.target.value; save(); }
+});
+document.addEventListener("change", e => { if (e.target.matches("textarea[data-n]")) summary(); });
+document.getElementById("goto").addEventListener("change", e => {
+  filter = "all"; document.querySelectorAll(".chip[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "all")); render();
+  document.getElementById("s" + e.target.value)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+});
+render();
+</script>

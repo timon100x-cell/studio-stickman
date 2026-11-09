@@ -24,8 +24,6 @@ import sys
 import textwrap
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "slides"))
 from grok_handoff import image_size, shot_list, size_problem  # noqa: E402
@@ -36,6 +34,7 @@ COLS, ROWS, TW = 3, 4, 600  # 12 pictures per sheet, each 600 px wide
 
 
 def font(size, bold=False):
+    from PIL import ImageFont  # Pillow only for drawing (story_order is used without it)
     for name in (("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"),):
         for d in ("/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu", "/usr/share/fonts/TTF"):
             p = Path(d) / name
@@ -72,6 +71,7 @@ def find(images, shot):
 
 
 def main():
+    from PIL import Image, ImageDraw
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
     ap.add_argument("--images")
