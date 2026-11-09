@@ -1,6 +1,6 @@
 # ZOMBIE OUTBREAK: 30 DAYS BUILDING A SCRAPYARD FORTRESS
 
-Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = new or changed line.
+Script v5 draft (Nov 9 2026): 131 lines, 2231 words, about 14.1 min. **NEW** = new or changed line.
 
 - You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm. `[magnet_swing]`
 - Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max. `[cab_lunch]`
@@ -37,10 +37,11 @@ Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = n
 - To take stock of the rest, you need the storage room. You turn your key. `[storage_key]`
 - Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand. `[dwayne_found]`
 - His other arm is wrapped in a towel, soaked red. `[dwayne_arm]`
-- **DWAYNE:** Don't come closer. It's glass. I cut it on the window, getting in. That's all it is. `[dwayne_found]`
-- You look at the office window. It isn't broken. `[office_window]`
+- **NEW** **DWAYNE:** Don't come closer. It's glass. The vending machine. I panicked. I wanted one candy bar before the end of the world. `[dwayne_found]`
+- **NEW** The vending machine's glass is smashed, and there's blood on it. But glass is a story anyone can tell. `[vending_glass]`
+- **NEW** **DWAYNE:** Forty years, zero accidents. `[dwayne_found]`
 - A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight. `[card_cut]`
-- **NEW** Your first choice. He might be bitten. He might be lying. Lock him in every night, or put him out past the fence while you still can? `[choice_dwayne]`
+- **NEW** Your first choice. He might be telling the truth. He might be bitten. Lock him in every night, or put him out past the fence while you still can? `[choice_dwayne]`
 - **NEW** You look at him. He looks at the floor. `[dwayne_found]`
 - **NEW** **DWAYNE:** Lock me in at night. Just in case. And Steff. Not the yellow padlock. That's the good one. `[dwayne_found]`
 - So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it. `[night_lock]`
@@ -48,11 +49,15 @@ Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = n
 - **NEW** **DWAYNE:** That one landed crooked. That's four. `[night_lock]`
 - By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars. `[wall_closed]`
 
+## DAY 4
+
+- On day four, Dwayne pulls a tarp off something in the back of the storage room. `[storage_room]`
+- An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard. `[welder_find]`
+
 ## DAY 5
 
 - Your bottle has been empty for a day. Your head is pounding. `[bottle_empty]`
 - There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters. `[toilet_tank]`
-- **NEW** **DWAYNE:** That's the boss's toilet. He'd want you to have it. `[toilet_tank]`
 - At noon the lights in the office die. The vending machine goes quiet. The power is gone. `[power_out]`
 - But the clouds are building. `[sky_clouds]`
 - You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit. `[card_bp_rain]`
@@ -64,11 +69,9 @@ Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = n
 
 ## DAY 8
 
-- On day eight, Dwayne pulls a tarp off something in the back of the storage room. `[storage_room]`
-- An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard. `[welder_find]`
-- You've welded since you were seventeen. You pull the cord, and it coughs, and it runs. `[welder_start]`
+- On day eight, you drag it outside. You've welded since you were seventeen. You pull the cord, and it coughs, and it runs. `[welder_start]`
 - **NEW** **DWAYNE:** Six years I told the boss this thing still runs. Six years. `[welder_start]`
-- You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a ladder to the crane. `[card_bp_office]`
+- You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a retractable ladder. `[card_bp_office]`
 - **NEW** On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside. `[locked_out]`
 - **NEW** Dwayne opens the roof hatch and looks down at you for a long time. `[locked_out]`
 - **NEW** **DWAYNE:** I'm writing that down. `[locked_out]`
@@ -82,8 +85,7 @@ Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = n
 ## DAY 13
 
 - Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne. `[dwayne_scar]`
-- **NEW** Then he tells you the truth. It wasn't the window. `[dwayne_scar]`
-- **NEW** **DWAYNE:** It was the vending machine. I panicked. I wanted one candy bar before the end of the world. Forty years, zero accidents. `[vending_glass]`
+- **NEW** So he told the truth. And whatever this is, it isn't in the air. It's in the bite. `[dwayne_scar]`
 - That night, you leave the storage room unlocked. In the morning, the vending machine has a new sign in his handwriting. Out of order. `[unlock_night]`
 - Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half. `[card_food]`
 - That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back. `[chopper_high]`
@@ -102,6 +104,7 @@ Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = n
 - The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them. `[map_town]`
 - You lift the bus out of the gate with the magnet, drive through, and drop it back behind you. `[crane_gate]`
 - On Mill Road, the plough throws them aside like snow. `[road_plough]`
+- **NEW** One of them stays on. Flat across the plough, all the way to the supermarket. `[plough_splat]`
 - The shelves are half empty. You fill the truck with rice, canned fish and peanut butter. Dwayne leaves forty dollars on the counter. `[store_inside]`
 - **NEW** **DWAYNE:** I'm not a thief. `[store_inside]`
 - **NEW** At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. The boss. `[checkout_grab]`

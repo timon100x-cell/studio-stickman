@@ -313,7 +313,7 @@ def check_repo(rep):
     rep.check(A, "no .env / key files committed", tracked_env)
 
 
-CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count", "map", "blueprint"}
+CARD_TYPES = {"day", "fact", "supplies", "chart", "tower", "count", "map", "blueprint", "surge"}
 
 
 def blueprint_designs():

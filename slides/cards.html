@@ -535,6 +535,23 @@ CARDS.blueprint = c => {
       <svg width="1100" height="660" viewBox="0 0 1100 660">${defs}${svg}${marks}</svg>
       <div style="display:grid;gap:calc(26*var(--u));width:calc(560*var(--u))">${list}</div></div>`, c, 'BLUEPRINT', c.measure || '');
 };
+// ---------- surge card: a crowd growing over the days, with what called each wave (Scrapyard, Nov 9 2026) ----------
+// {"card":"surge","title":"THEY KEEP COMING","per":10,"points":[{"day":"DAY 1","n":4,"why":"your speaker call"}, ...],"note":"..."}
+CARDS.surge = c => {
+  const per = c.per || 10, pts = c.points || [], max = Math.max(...pts.map(p => p.n));
+  const col = (p, i) => { const heads = Math.max(1, Math.round(p.n / per)), cols = Math.min(5, heads), s = .62;
+    const h = Math.round(80 + 380 * Math.sqrt(p.n / max));
+    return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:calc(300*var(--u))">
+      <div style="font-weight:900;font-size:calc(${i === pts.length - 1 ? 96 : 64}*var(--u));color:var(--yellow);line-height:1">${esc(p.n)}</div>
+      <div style="height:calc(${h}*var(--u));display:flex;flex-direction:column;justify-content:flex-end;margin-top:calc(10*var(--u))">
+        <div style="display:flex;flex-wrap:wrap-reverse;justify-content:center;width:calc(${cols * 48}*var(--u));gap:calc(2*var(--u))">${icon('infected', s).repeat(heads)}</div></div>
+      <div class="mono" style="width:100%;border-top:calc(4*var(--u)) solid #cfe0f2;padding-top:calc(12*var(--u));text-align:center;font-size:calc(30*var(--u));font-weight:800">${esc(p.day)}</div>
+      <div style="text-align:center;font-size:calc(26*var(--u));font-weight:800;color:#ece3cd;margin-top:calc(6*var(--u));line-height:1.15;text-transform:uppercase">${esc(p.why || '')}</div></div>`; };
+  const arrows = `<svg width="60" height="40" viewBox="0 0 60 40"><path d="M4 20H44M34 8L50 20L34 32" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const n = c.note || `one head = ${per} infected`;
+  return page(`<h3>${hl(c.title)}</h3><div style="display:flex;align-items:flex-end;gap:calc(14*var(--u))">${pts.map(col).join(`<div style="align-self:center">${arrows}</div>`)}</div>
+    <div class="note" style="font-size:calc(28*var(--u))">${esc(n)}</div>`, c, 'HEAD COUNT', '');
+};
 window.draw = (c, w, h) => {
   document.documentElement.style.setProperty('--u', (w >= h ? Math.min(w / 1920, h / 1080) : w / 1290) + 'px');
   const f = CARDS[c.card];
