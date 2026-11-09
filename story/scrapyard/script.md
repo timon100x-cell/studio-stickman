@@ -1,6 +1,6 @@
 # ZOMBIE OUTBREAK: 30 DAYS BUILDING A SCRAPYARD FORTRESS
 
-Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel countdown, Day 25 close call, Jenna's photo, Private Reyes ending. 109 lines, 1754 words, about 11 min.
+Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass?), locked in at night; his handset on the office floor; army chopper teaser; Reyes finds their channel. 110 lines, 1826 words, about 11.5 min.
 
 - You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm. `[magnet_swing]`
 - Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max. `[cab_lunch]`
@@ -25,22 +25,26 @@ Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel count
 - You climb down and run to the office. Every door is locked from the inside. `[office_door]`
 - But every crane operator here has a key. You've never been happier to have yours. `[office_key]`
 - One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound. `[office_inside]`
-- The storage room is locked too. You knock. Dwayne? Nothing. `[storage_door]`
+- Dwayne's handset lies on the office floor, by the desk. `[handset_floor]`
+- The storage room is locked too. You knock. Dwayne? Nothing. You have the key. You're not ready to use it. `[storage_door]`
 - Under the door, on the grey floor, there are three drops of blood. `[blood_drops]`
-- On the wall, the handset charger has three slots. All three are empty. `[charger_rack]`
 
 ## DAY 2
 
-- In the morning, there are twelve of them at the fence, pushing. `[fence_dawn]`
-- The steel bends in, then springs back. It won't take that forever. `[fence_bend]`
-- So you climb back into the crane and pick up a car. `[car_lift]`
+- In the morning, twelve of them push on the fence. It bends. So you climb back into the crane. `[fence_dawn]`
 - Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate. `[card_bp_wall]`
-- The crane, the welder and the truck all drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour. `[card_diesel]`
+- The crane and the yard pickup drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour. `[card_diesel]`
 - Every car you drop rings out like a bell. And with every one, more of them come to the fence. `[fence_more]`
 - In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful. `[card_stock]`
+- To take stock of the rest, you need the storage room. You turn your key. `[storage_key]`
+- Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand. `[dwayne_found]`
+- His other arm is wrapped in a towel, soaked red. `[dwayne_arm]`
+- **DWAYNE:** Don't come closer. It's glass. I cut it on the window, getting in. That's all it is. `[dwayne_found]`
+- You look at the office window. It isn't broken. `[office_window]`
+- A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight. `[card_cut]`
+- **DWAYNE:** Lock me in at night. Just in case. `[dwayne_found]`
+- So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it. `[night_lock]`
 - By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars. `[wall_closed]`
-- That night, the handset on your belt clicks. Once. Then again, slow, like breathing. `[handset_night]`
-- It's Dwayne's handset. And it's coming from behind the storage room door. `[storage_wall]`
 
 ## DAY 5
 
@@ -55,11 +59,8 @@ Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel count
 
 ## DAY 8
 
-- On day eight, you need the welder. It's in the storage room. The clicking hasn't stopped. `[storage_room]`
-- You turn your key. `[key_turn]`
-- Dwayne stands in the dark, the handset strapped to his wrist. Every time his hand jerks, it clicks. `[dwayne_turned]`
-- It isn't Dwayne anymore. You do it fast, with a crowbar. Then you sit next to him on the floor for a long time. `[crowbar]`
-- Behind him, under a tarp, sits the old welder. It runs on diesel and makes its own power. `[welder_find]`
+- On day eight, Dwayne pulls a tarp off something in the back of the storage room. `[storage_room]`
+- An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard. `[welder_find]`
 - You've welded since you were seventeen. You pull the cord, and it coughs, and it runs. `[welder_start]`
 - You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane. `[card_bp_office]`
 - Five millimeter steel plate weighs forty kilos a square meter. The magnet lifts it. You weld it by hand. `[card_steel]`
@@ -71,6 +72,8 @@ Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel count
 ## DAY 13
 
 - Two cans of beans left. Your belt is on its last hole, and the diesel gauge is under half. `[card_food]`
+- That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back. `[chopper_high]`
+- Looking for survivors, or counting the dead? `[chopper_watch]`
 
 ## DAY 14
 
@@ -119,11 +122,6 @@ Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel count
 - Forty meters to the crane. You make it with one of them hanging from your boot. `[run_crane]`
 - You never leave a car hanging again. `[filter_fix]`
 
-## DAY 26
-
-- On night twenty-six, your handset clicks. Twice. `[handset_night2]`
-- Dwayne's handset sits on the charger, silent. Somebody has the spare. `[rack_silent]`
-
 ## DAY 28
 
 - Day twenty-eight. The biggest group yet comes down Mill Road. Hundreds. `[herd_road]`
@@ -132,20 +130,20 @@ Script v3 (Nov 9 2026): Dwayne locked in the storage room (turned), diesel count
 - The spike boards fire. The pit fills. The killing zone fills three times. `[traps_fire]`
 - The last ones inside the wall come for the crane. You drive the zombie mobile through them. `[truck_plough]`
 - By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red. `[card_gauges]`
-- You sit on the office roof and almost smile. `[roof_rest]`
+- Dwayne takes the towel off for good. A long, straight scar. A bite doesn't leave a straight line. `[roof_rest]`
 
 ## DAY 30
 
-- On the thirtieth morning, the handset speaks. `[handset_dawn]`
-- **REYES:** Scrapyard. This is Private Reyes, from the convoy. I found your spare radio in the gate shed. I've been watching you for nine days. `[handset_close]`
-- **REYES:** The convoy is regrouping at the river. They keep a list of every survivor. I can take you there. `[handset_close]`
+- On the thirtieth morning, a stranger's voice comes out of your handset. `[handset_dawn]`
+- **REYES:** Scrapyard, do you copy? Private Reyes, from the convoy. I've scanned channels for nine days. I heard you two every night. `[handset_close]`
+- **REYES:** The convoy is regrouping at the river. They keep a list of every survivor. I can take you both. `[handset_close]`
 - You look at the photo on the dash. Jenna. Max. `[photo_dash]`
 - **REYES:** I'm out of water. I'm coming to your gate. `[handset_close]`
 - Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm. `[zone_between]`
-- A soldier steps out of the trees. Her left sleeve is tied off with a belt. `[reyes_walk]`
-- Her boot catches the trip wire. Every car alarm in the pen starts screaming. `[alarm_trip]`
+- A soldier steps out of the trees. His left sleeve is tied off with a belt, just like Dwayne's towel. `[reyes_walk]`
+- His boot catches the trip wire. Every car alarm in the pen starts screaming. `[alarm_trip]`
 - Down Mill Road, the dead turn their heads. `[herd_turn]`
 - Your hand is on the crane lever. The diesel is almost gone. One more lift, maybe. `[crane_ready]`
-- Do you switch off the traps and let her in, or keep the gate shut? Tell me in the comments. `[card_vote]`
+- Do you switch off the traps and let him in, or keep the gate shut? Tell me in the comments. `[card_vote]`
 
 **Vote:** SWITCH OFF THE TRAPS / KEEP THE GATE SHUT

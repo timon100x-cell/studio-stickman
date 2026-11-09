@@ -7,10 +7,10 @@
 | 2 | handset_close | Dwayne's last call | slow blink, small head tilt |
 | 3 | door_lock | he locks the cab and stays | heavy breathe |
 | 4 | engine_off | the convoy is gone | slow breathe |
-| 5 | storage_wall | the click from behind the storage door | no blink, breathe only |
+| 5 | night_lock | locking Dwayne in, waiting before opening | breathe only, no blink |
 | 6 | rain_drink | drinking rain | breathe, blink |
 | 7 | welder_start | the welder runs | small head tilt |
-| 8 | crowbar | sitting next to Dwayne afterwards | one slow blink, slow breathe |
+| 8 | dwayne_found | Dwayne behind the shelves with the wrench | no blink, fast breathe (Dwayne) |
 | 9 | photo_dash | looking at Jenna's photo | one slow blink |
 | 10 | roof_rest | sitting on the roof, almost smiling | slow breathe |
 | 11 | crane_ready | hand on the lever, the vote | fast breathe |

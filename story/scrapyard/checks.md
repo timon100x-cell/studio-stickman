@@ -59,3 +59,19 @@ Changes: Dwayne calls from the office, locks every door and hides in the storage
 | Fact check | Dirt from the bottom of a nearly empty tank clogging the fuel filter: real. Toilet tank water is safe unless it has a cleaner in it |
 | Length | 109 lines, 1,754 words, about 11 min (v2: 10.5). Cut to make room: the noise fact card, the jacket lines, first flush, a few short lines |
 | Harness | The usual Shorts-only flags. Voices to add at the voice step: DWAYNE, RADIO, SOLDIER (Reyes, female) |
+
+---
+# v4 checks (Nov 9 2026)
+
+timon's changes: Dwayne is alive but hurt, hiding in the storage room. Steff finds him while taking stock on Day 2 (bite or glass?), and Dwayne is locked in every night. Dwayne's handset lies on the office floor on Day 1. There's no spare handset: Reyes finds their channel. An army helicopter passes high overhead on Day 13 as a teaser.
+
+| Check | Result |
+|---|---|
+| AI-writing check (slopcheck) | 100/100 clean |
+| Banned words | None |
+| Storytelling checklist | The open question runs from Day 2 (the window isn't broken) to Day 28 (a straight scar: a bite doesn't leave one). That answer makes the vote harder: Reyes has a wound too |
+| Skeptic | "Why doesn't Steff open the storage room on Day 1?" Fixed: "You have the key. You're not ready to use it." "How does Reyes know there are two of them?" He heard them on the handsets every night (the nightly talk through the door is now in the script) |
+| Continuity | The welder is only named once it's found on Day 8 (the Day 2 diesel line now says crane + pickup). Dwayne's handset stays with him, so Steff and Dwayne talk on the pair. The power is still on on Day 2, so boiling water works |
+| Fact check | A deep cut: about 10 minutes of firm, steady pressure (first-aid guidance), then clean and wrap |
+| Length | 110 lines, about 1,820 words, about 11.5 min |
+| Harness | The usual Shorts-only flags. Voices for the voice step: DWAYNE, RADIO, SOLDIER (Reyes, male) |
