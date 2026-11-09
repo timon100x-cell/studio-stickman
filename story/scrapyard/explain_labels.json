@@ -1,0 +1,292 @@
+{
+ "cutout_rain": {
+  "title": "THE RAIN COLLECTOR",
+  "labels": [
+   {
+    "text": "Roof gutter\ncatches the rain",
+    "at": [
+     548,
+     42
+    ],
+    "box": [
+     700,
+     60
+    ],
+    "side": "l"
+   },
+   {
+    "text": "[Sand] stops the grit",
+    "at": [
+     590,
+     262
+    ],
+    "box": [
+     760,
+     230
+    ],
+    "side": "l"
+   },
+   {
+    "text": "[Charcoal] takes out\ntaste and smell",
+    "at": [
+     590,
+     345
+    ],
+    "box": [
+     760,
+     330
+    ],
+    "side": "l"
+   },
+   {
+    "text": "[1000 L] tank",
+    "at": [
+     600,
+     520
+    ],
+    "box": [
+     400,
+     440
+    ],
+    "side": "r"
+   },
+   {
+    "text": "Clean water\nat the tap",
+    "at": [
+     738,
+     622
+    ],
+    "box": [
+     880,
+     600
+    ],
+    "side": "l"
+   }
+  ],
+  "titlePos": "bl"
+ },
+ "cutout_office": {
+  "title": "THE ARMOURED OFFICE",
+  "labels": [
+   {
+    "text": "Steel plate over\nevery window",
+    "at": [
+     430,
+     262
+    ],
+    "box": [
+     40,
+     190
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Slot to look out",
+    "at": [
+     583,
+     302
+    ],
+    "box": [
+     300,
+     660
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Barred steel door",
+    "at": [
+     760,
+     320
+    ],
+    "box": [
+     1240,
+     130
+    ],
+    "side": "r"
+   },
+   {
+    "text": "Ladder + roof hatch:\nthe way out",
+    "at": [
+     658,
+     160
+    ],
+    "box": [
+     1000,
+     40
+    ],
+    "side": "r"
+   },
+   {
+    "text": "[1 m] spiked plate wall",
+    "at": [
+     1000,
+     470
+    ],
+    "box": [
+     880,
+     660
+    ],
+    "side": "l"
+   }
+  ]
+ },
+ "cutout_truck": {
+  "title": "THE ZOMBIE MOBILE",
+  "labels": [
+   {
+    "text": "Bulldozer-blade plough\nthrows them aside",
+    "at": [
+     170,
+     520
+    ],
+    "box": [
+     40,
+     655
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Slatted plates: gaps\ntoo small for a hand",
+    "at": [
+     560,
+     232
+    ],
+    "box": [
+     40,
+     215
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Roof lamps",
+    "at": [
+     650,
+     100
+    ],
+    "box": [
+     760,
+     30
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Spare tyres",
+    "at": [
+     1050,
+     125
+    ],
+    "box": [
+     1240,
+     30
+    ],
+    "side": "r"
+   },
+   {
+    "text": "Off-road tyres",
+    "at": [
+     540,
+     540
+    ],
+    "box": [
+     700,
+     670
+    ],
+    "side": "l"
+   }
+  ]
+ },
+ "cutout_traps": {
+  "title": "THE TRAPS",
+  "labels": [
+   {
+    "text": "[Rebar] spike board:\nthey step on it, they stop",
+    "at": [
+     230,
+     330
+    ],
+    "box": [
+     40,
+     610
+    ],
+    "side": "l"
+   },
+   {
+    "text": "False metal floor\nover a pit",
+    "at": [
+     650,
+     370
+    ],
+    "box": [
+     520,
+     170
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Trip wire",
+    "at": [
+     930,
+     470
+    ],
+    "box": [
+     760,
+     620
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Car alarm calls them\nwhere you want them",
+    "at": [
+     1140,
+     370
+    ],
+    "box": [
+     1240,
+     580
+    ],
+    "side": "r"
+   }
+  ]
+ },
+ "cutout_zone": {
+  "title": "THE KILLING ZONE",
+  "labels": [
+   {
+    "text": "Walls [two cars] high",
+    "at": [
+     300,
+     330
+    ],
+    "box": [
+     40,
+     500
+    ],
+    "side": "l"
+   },
+   {
+    "text": "Car alarm pulls\nthem inside",
+    "at": [
+     630,
+     255
+    ],
+    "box": [
+     1240,
+     60
+    ],
+    "side": "r"
+   },
+   {
+    "text": "The crane drops\na car on top",
+    "at": [
+     470,
+     300
+    ],
+    "box": [
+     1240,
+     560
+    ],
+    "side": "r"
+   }
+  ]
+ }
+}
