@@ -1,0 +1,1315 @@
+{
+ "_about": "Scrapyard fortress long-form (16:9 docu edit, 30 days). Steff in his cowboy look throughout. Dwayne: towel on his left forearm Days 2-13, a scar after. world = fixed descriptions + base pictures; same_as = Grok edit; same_place = new angle.",
+ "_look": "docu_cowboy",
+ "_edit": "docu",
+ "_world": {
+  "yard": {
+   "kind": "place",
+   "base": "magnet_swing",
+   "desc": "the scrapyard: flat gravel at the edge of a small town, rows of rusty cars, scrap piles, a tall grey steel mesh fence with one wide sliding gate, a small grey flat-roofed office in one corner, green pine hills behind"
+  },
+  "crane": {
+   "kind": "prop",
+   "base": "magnet_swing",
+   "desc": "the crane: a yellow scrap-handling machine on steel tracks, a small glass cab low on its body, a long jointed arm with a big round black magnet on a chain"
+  },
+  "cab": {
+   "kind": "place",
+   "base": "cab_lunch",
+   "desc": "inside the crane cab: two black joysticks, a dusty dashboard with a red metal lunch box, a small black radio and a photo taped to the dash, big windows looking out over the yard"
+  },
+  "photo": {
+   "kind": "prop",
+   "base": "cab_lunch",
+   "desc": "the photo on the dash: a small square photo of Steff's sister, a stickwoman with a brown ponytail, and her little boy in a red cap, both smiling"
+  },
+  "handset": {
+   "kind": "prop",
+   "base": "handset",
+   "desc": "the handset: a chunky yellow and black two-way radio with a short black antenna and one big push-to-talk button"
+  },
+  "mill_road": {
+   "kind": "place",
+   "base": "fence_runner",
+   "desc": "Mill Road: a two-lane road just outside the scrapyard fence, small wooden houses and power poles along it, a low concrete bridge over a river with trees in the distance"
+  },
+  "runner": {
+   "kind": "person",
+   "base": "fence_runner",
+   "desc": "the runner: a stickman in a blue tracksuit and white sneakers"
+  },
+  "chasers": {
+   "kind": "person",
+   "base": "chasers_arm",
+   "desc": "the three chasers: infected stickmen with bare heads; a big man in a torn red plaid shirt with no left arm, a woman in torn blue nurse scrubs, a thin man in a torn white shirt and loose tie"
+  },
+  "office_in": {
+   "kind": "place",
+   "base": "office_inside",
+   "desc": "inside the office: a cluttered desk with an old computer and papers, a filing cabinet, a window with dusty blinds, a grey concrete floor, a doorway to a small break room and a grey metal storage room door at the back"
+  },
+  "storage": {
+   "kind": "place",
+   "base": "storage_key",
+   "desc": "the storage room: small and dim, grey metal shelves full of boxes, tools, chains and paint cans, a big shape under a green tarp at the back"
+  },
+  "dwayne": {
+   "kind": "person",
+   "base": "dwayne_found",
+   "desc": "Dwayne: a stickman in his fifties with a grey horseshoe of hair and a thick grey mustache, an orange hi-vis vest over a grey work shirt, dark work trousers and boots"
+  },
+  "welder": {
+   "kind": "prop",
+   "base": "welder_find",
+   "desc": "the welder: an old red engine-driven welder on two wheels, a pull-cord engine, long black cables coiled on top and a black welding mask"
+  },
+  "wall": {
+   "kind": "place",
+   "base": "wall_closed",
+   "desc": "the car wall: rusty old cars stacked two high along the inside of the fence, staggered like bricks, a crushed yellow school bus pushed across the gate"
+  },
+  "office_out": {
+   "kind": "place",
+   "base": "plates_done",
+   "desc": "the armoured office: the small grey office with grey steel plates welded over every window, each with one narrow look slot, a barred steel door, a ladder up to a roof hatch"
+  },
+  "truck": {
+   "kind": "prop",
+   "base": "truck_done",
+   "desc": "the armoured pickup: a white pickup truck with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels"
+  },
+  "pen": {
+   "kind": "place",
+   "base": "zone_alarm",
+   "desc": "the killing zone: a square pen just outside the gate, its walls made of rusty cars stacked two high, open on the road side, an old car with flashing alarm lights at the back"
+  },
+  "reyes": {
+   "kind": "person",
+   "base": "reyes_walk",
+   "desc": "Private Reyes: a young stickman soldier in an olive-green combat uniform, helmet and boots, a rifle on a sling, a belt tied tight around his left upper sleeve"
+  }
+ },
+ "_maps": {},
+ "magnet_swing": {
+  "scene": "At ground level in the scrapyard, the crane swings a rusty red sedan through the air on its magnet; Steff is small inside the glass cab",
+  "camera": "low wide shot from the gravel",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ]
+ },
+ "fence_runner": {
+  "scene": "A man sprints along the road outside the scrapyard fence, seen through the steel mesh",
+  "camera": "eye level, through the fence mesh",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "runner"
+  ],
+  "cast": [
+   "runner"
+  ]
+ },
+ "chasers_arm": {
+  "scene": "Three infected run down the road after someone, arms reaching, the one-armed man in front",
+  "camera": "medium shot, low angle",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "chasers"
+  ],
+  "cast": []
+ },
+ "yard_sign_sunny": {
+  "scene": "A calm sunny scrapyard gate wide open, a blank metal sign over it, the crane working in the middle of the yard",
+  "camera": "wide establishing shot from the road",
+  "light": "warm golden flashback light, faded warm colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ]
+ },
+ "cab_lunch": {
+  "scene": "Close-up of the crane cab dashboard: a red lunch box, a small black radio and a small photo taped to the dash, the yard through the window",
+  "camera": "close-up of the dash",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab",
+   "photo"
+  ],
+  "cast": []
+ },
+ "street_trip": {
+  "scene": "The runner trips and falls hard on the road, the chasers right behind him",
+  "camera": "low angle from the road surface",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "runner",
+   "chasers"
+  ],
+  "cast": [
+   "runner"
+  ]
+ },
+ "street_bite": {
+  "scene": "The three infected pile onto the fallen runner in the middle of the road, his white sneakers sticking out",
+  "camera": "wide shot from across the road",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "chasers"
+  ],
+  "cast": [
+   "runner"
+  ]
+ },
+ "steff_reaction": {
+  "scene": "Steff's face behind the crane cab glass, eyes wide, mouth open",
+  "camera": "close-up of Steff's face filling the frame",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab"
+  ]
+ },
+ "street_run": {
+  "scene": "More people run down the road, some chased by infected, a car stopped with its doors open",
+  "camera": "wide shot from the scrapyard side of the fence",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "pa_speaker": {
+  "scene": "A grey loudspeaker horn on a pole above the scrapyard, the yard empty below",
+  "camera": "low angle looking up at the speaker",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "radio_alert": {
+  "scene": "The small black radio on the crane dashboard, its little screen glowing red",
+  "camera": "object close-up, the radio the brightest thing",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab"
+  ],
+  "cast": []
+ },
+ "handset": {
+  "scene": "The handset clipped on Steff's belt, his white hand reaching for it, inside the crane cab",
+  "camera": "close-up on the belt and hand, face out of frame",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab",
+   "handset"
+  ]
+ },
+ "handset_close": {
+  "scene": "The handset in Steff's white hand, held up close, the push-to-talk button pressed",
+  "camera": "close-up on the handset",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "handset"
+  ],
+  "cast": []
+ },
+ "door_lock": {
+  "scene": "Steff pushes down the lock of the crane cab door from inside",
+  "camera": "medium shot inside the cab",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab"
+  ]
+ },
+ "card_supplies": {
+  "card": "supplies",
+  "title": "SUPPLIES · DAY 1",
+  "rows": [
+   {
+    "label": "Water",
+    "icon": "jug",
+    "have": 1,
+    "of": 3,
+    "value": "1 liter"
+   },
+   {
+    "label": "Food",
+    "icon": "can",
+    "have": 1,
+    "of": 3,
+    "value": "sandwich, apple, 2 cookies"
+   }
+  ],
+  "note": "Lunch box · handset · crane"
+ },
+ "card_water": {
+  "card": "fact",
+  "icon": "jug",
+  "title": "3 DAYS",
+  "text": "Without water, a person lasts about [three days]. You need 2-3 liters a day."
+ },
+ "gate_open": {
+  "scene": "One infected walks through the open scrapyard gate into the yard",
+  "camera": "wide shot from inside the yard",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "walker_turn": {
+  "scene": "The infected stops in the gravel and lifts its grey-green head toward the camera",
+  "camera": "medium shot, eye level",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "cab_window": {
+  "scene": "A grey-green hand slaps the crane cab window from outside, an infected face pressed to the glass, jaw hanging open",
+  "camera": "POV from inside the cab, Steff's hands on the joysticks at the bottom",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab"
+  ],
+  "cast": []
+ },
+ "boom_swing": {
+  "scene": "The crane arm swings hard to the side, the magnet flying on its chain",
+  "camera": "wide shot from the yard",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": []
+ },
+ "magnet_drop": {
+  "scene": "The big round magnet slams into the gravel, dust bursting up around it",
+  "camera": "low angle close to the ground",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "crane"
+  ],
+  "cast": []
+ },
+ "yard_wide": {
+  "scene": "Three more infected walk through the gate as the crane arm rises above them",
+  "camera": "extreme wide shot from far across the yard",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": []
+ },
+ "gate_close": {
+  "scene": "The crane parked against the closed gate, a rusty car dropped in front of it",
+  "camera": "wide shot from inside the yard",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": []
+ },
+ "map_yard": {
+  "card": "map",
+  "plan": "yard",
+  "title": "ONE GATE. [ONE CRANE.]",
+  "sub": "DAY 1 · 1:20 PM",
+  "pins": []
+ },
+ "office_door": {
+  "scene": "Steff tries the handle of the small office building door; it doesn't open",
+  "camera": "medium shot from the side",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ]
+ },
+ "office_key": {
+  "scene": "Close-up of Steff's white hand turning a small brass key in the office door lock",
+  "camera": "close-up on the hand and key, face out of frame",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "cast": []
+ },
+ "office_inside": {
+  "scene": "The empty dark office",
+  "camera": "wide shot of the whole room from the doorway",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "office_in"
+  ],
+  "cast": []
+ },
+ "handset_floor": {
+  "scene": "The handset lying on the grey concrete floor next to the desk",
+  "camera": "object close-up on the floor, the brightest thing",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "office_in",
+   "handset"
+  ],
+  "cast": []
+ },
+ "storage_door": {
+  "scene": "Steff stands at the grey metal storage room door, one fist raised to knock",
+  "camera": "over the shoulder, his hat and back in the foreground",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "office_in"
+  ]
+ },
+ "blood_drops": {
+  "scene": "Three small dark red drops on the grey floor in front of the closed storage door",
+  "camera": "close-up on the floor",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "office_in"
+  ],
+  "cast": []
+ },
+ "fence_dawn": {
+  "scene": "Twelve infected push against the scrapyard fence, the steel mesh bending inward",
+  "camera": "medium shot from inside the yard",
+  "light": "cold early morning light, mist",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "wall_stack": {
+  "scene": "The crane drops a rusty car onto a second row of cars stacked against the fence",
+  "camera": "wide shot from the crane",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": []
+ },
+ "wall_corner": {
+  "scene": "Two rusty car noses jammed tight together at a corner of the car wall",
+  "camera": "close-up from the ground",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "wall"
+  ],
+  "cast": []
+ },
+ "card_bp_wall": {
+  "card": "blueprint",
+  "title": "THE CAR WALL",
+  "parts": [
+   "2 cars high",
+   "staggered like bricks",
+   "noses tight at corners",
+   "crushed bus behind the gate"
+  ]
+ },
+ "card_diesel": {
+  "card": "gauge",
+  "icon": "jerrycan",
+  "title": "DIESEL",
+  "value": 2000,
+  "max": 2000,
+  "unit": "L",
+  "text": "Crane + pickup, one tank. The crane burns [20 L an hour]."
+ },
+ "fence_more": {
+  "scene": "A car drops onto the stack with a burst of dust; beyond the fence more infected walk toward the noise",
+  "camera": "wide shot from the road side",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "wall"
+  ],
+  "cast": []
+ },
+ "card_stock": {
+  "card": "supplies",
+  "title": "BREAK ROOM",
+  "rows": [
+   {
+    "label": "Food",
+    "icon": "can",
+    "have": 2,
+    "of": 3,
+    "value": "9 cans of beans"
+   },
+   {
+    "label": "Water",
+    "icon": "jug",
+    "have": 0,
+    "of": 3,
+    "value": "none"
+   }
+  ],
+  "note": "Vending machine · coffee"
+ },
+ "storage_key": {
+  "scene": "A storage room door swung open, seen from the doorway",
+  "camera": "wide shot from the doorway",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage"
+  ],
+  "cast": []
+ },
+ "dwayne_found": {
+  "scene": "Dwayne sits on the floor behind the shelves, grey in the face, a pipe wrench in his right hand, his left forearm wrapped in a white towel soaked red",
+  "camera": "medium shot, low",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage",
+   "dwayne"
+  ],
+  "cast": [
+   "Dwayne"
+  ]
+ },
+ "dwayne_arm": {
+  "scene": "Dwayne's left forearm wrapped in a white towel soaked dark red",
+  "camera": "close-up on the arm",
+  "light": "dim, one bare bulb",
+  "world": [
+   "dwayne"
+  ],
+  "cast": [
+   "Dwayne"
+  ]
+ },
+ "office_window": {
+  "scene": "The office window behind dusty blinds, the glass whole and clean",
+  "camera": "medium shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "office_in"
+  ],
+  "cast": []
+ },
+ "card_cut": {
+  "card": "fact",
+  "icon": "medkit",
+  "title": "10 MINUTES",
+  "text": "A deep cut needs [ten minutes] of hard, steady pressure."
+ },
+ "night_lock": {
+  "scene": "Steff turns the key in the storage room door at night, the handset in his other hand",
+  "camera": "medium shot from the side",
+  "light": "night, one warm lamp against cool blue darkness",
+  "world": [
+   "office_in",
+   "handset"
+  ]
+ },
+ "wall_closed": {
+  "scene": "The finished car wall running along the whole fence, the crane parked inside",
+  "camera": "extreme wide shot from above, as if from a drone, cars small as toys",
+  "light": "evening light, long shadows",
+  "world": [
+   "yard",
+   "wall",
+   "crane"
+  ],
+  "cast": []
+ },
+ "bottle_empty": {
+  "scene": "An empty plastic water bottle lying on the crane dashboard",
+  "camera": "object close-up",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab"
+  ],
+  "cast": []
+ },
+ "toilet_tank": {
+  "scene": "Steff lifts the white lid off a toilet tank in a small bathroom",
+  "camera": "medium shot",
+  "light": "grey overcast daylight, muted dusty colours"
+ },
+ "card_toilet": {
+  "card": "fact",
+  "icon": "tap",
+  "title": "6 LITERS",
+  "text": "Tank water is tap water, unless a cleaner has turned it blue. Never the bowl."
+ },
+ "power_out": {
+  "scene": "The office lights go dark, the vending machine screen black",
+  "camera": "wide shot of the office",
+  "light": "dim grey daylight through the blinds, every lamp dark",
+  "world": [
+   "office_in"
+  ],
+  "cast": []
+ },
+ "sky_clouds": {
+  "scene": "Dark rain clouds building over the scrapyard and the pine hills",
+  "camera": "extreme wide shot",
+  "light": "stormy grey light",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "rain_cut": {
+  "scene": "Steff cuts an old oil drum in half with a grinder, sparks flying",
+  "camera": "medium shot",
+  "light": "grey overcast daylight, muted dusty colours"
+ },
+ "rain_sand": {
+  "scene": "Steff pours sand and black charcoal into the half oil drum under the office gutter pipe",
+  "camera": "close-up on hands and drum",
+  "light": "grey overcast daylight, muted dusty colours",
+  "cast": [
+   "Steff"
+  ]
+ },
+ "card_bp_rain": {
+  "card": "blueprint",
+  "title": "RAIN COLLECTOR",
+  "parts": [
+   "roof gutter",
+   "sand + charcoal drum",
+   "1,000 L tank"
+  ]
+ },
+ "card_rain": {
+  "card": "fact",
+  "icon": "bucket",
+  "title": "600 LITERS",
+  "text": "1 mm of rain on 1 m² is 1 liter. [60 m² of roof] = 600 liters a storm."
+ },
+ "rain_drink": {
+  "scene": "Steff holds his face under the gutter pipe in pouring rain, drinking",
+  "camera": "close-up of Steff's face, hat tipped back",
+  "light": "pouring rain, grey light"
+ },
+ "storage_room": {
+  "scene": "Dwayne pulls a green tarp off something at the back of the storage room, Steff watching",
+  "camera": "medium shot",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage",
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "welder_find": {
+  "scene": "The old welder revealed under the pulled-back tarp",
+  "camera": "object close-up, the brightest thing in the picture",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage",
+   "welder"
+  ],
+  "cast": []
+ },
+ "welder_start": {
+  "scene": "Steff pulls the cord of the old welder outside the office, a puff of smoke",
+  "camera": "medium shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "welder",
+   "yard"
+  ]
+ },
+ "office_weld": {
+  "scene": "Steff in a black welding mask welds a steel plate over an office window, bright sparks",
+  "camera": "medium shot from the side",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "welder"
+  ]
+ },
+ "office_slot": {
+  "scene": "An eye looking out through a narrow slot in a steel plate",
+  "camera": "close-up from outside",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "cast": []
+ },
+ "card_bp_office": {
+  "card": "blueprint",
+  "title": "ARMOURED OFFICE",
+  "parts": [
+   "steel plates on windows",
+   "look slots",
+   "barred door",
+   "roof hatch + ladder to the crane"
+  ]
+ },
+ "card_steel": {
+  "card": "fact",
+  "icon": "door",
+  "title": "40 KG",
+  "text": "5 mm steel plate weighs about [40 kilos a square meter]."
+ },
+ "weld_sparks": {
+  "scene": "Sparks fly at the office while a line of infected stand at the fence, listening",
+  "camera": "wide shot from the road",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "wall"
+  ],
+  "cast": []
+ },
+ "plates_done": {
+  "scene": "The finished armoured office",
+  "camera": "wide shot",
+  "light": "evening light",
+  "world": [
+   "office_out",
+   "yard"
+  ],
+  "cast": []
+ },
+ "wall_gap": {
+  "scene": "At night a stacked car slides off the wall; five infected squeeze through the gap",
+  "camera": "wide shot",
+  "light": "night, moonlight, cool blue",
+  "world": [
+   "wall"
+  ],
+  "cast": []
+ },
+ "plates_hold": {
+  "scene": "Five infected beat on the steel plates of the office at night",
+  "camera": "medium shot",
+  "light": "night, moonlight, cool blue",
+  "world": [
+   "office_out"
+  ],
+  "cast": []
+ },
+ "gap_fix": {
+  "scene": "At first light the crane drops a car onto the gap in the wall",
+  "camera": "wide shot",
+  "light": "cold dawn light",
+  "world": [
+   "wall",
+   "crane"
+  ],
+  "cast": []
+ },
+ "dwayne_scar": {
+  "scene": "Dwayne unwraps the towel from his forearm; a long straight healing scar",
+  "camera": "close-up on the arm",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "dwayne"
+  ],
+  "cast": [
+   "Dwayne"
+  ]
+ },
+ "unlock_night": {
+  "scene": "Steff leaves the storage room door open at night, Dwayne asleep on a cot inside",
+  "camera": "medium shot from the office",
+  "light": "night, one warm lamp against cool blue darkness",
+  "world": [
+   "office_in",
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "card_food": {
+  "card": "supplies",
+  "title": "DAY 13",
+  "rows": [
+   {
+    "label": "Food",
+    "icon": "can",
+    "have": 1,
+    "of": 3,
+    "value": "2 cans"
+   },
+   {
+    "label": "Diesel",
+    "icon": "jerrycan",
+    "have": 1,
+    "of": 3,
+    "value": "under half"
+   }
+  ],
+  "note": ""
+ },
+ "chopper_high": {
+  "scene": "An army helicopter crossing high over the scrapyard, small against the sky",
+  "camera": "extreme wide shot looking up",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "chopper_watch": {
+  "scene": "Steff and Dwayne on the office roof looking up at the sky",
+  "camera": "low angle",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "office_out",
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "radio_convoy": {
+  "scene": "Steff and Dwayne lean in to the radio on the crane dashboard",
+  "camera": "medium shot inside the cab",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab",
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "calendar": {
+  "scene": "Steff looks at the photo on the dash",
+  "camera": "close-up of Steff's face, the photo in the foreground",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab",
+   "photo"
+  ]
+ },
+ "pickup_yard": {
+  "scene": "A plain white pickup truck with a dent in the driver door, parked behind the office",
+  "camera": "wide shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": []
+ },
+ "truck_cage": {
+  "scene": "Steff in a welding mask welds a steel mesh cage over the pickup's windows",
+  "camera": "medium shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "welder"
+  ]
+ },
+ "truck_blade": {
+  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the pickup's front",
+  "camera": "medium shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "card_bp_truck": {
+  "card": "blueprint",
+  "title": "ZOMBIE MOBILE",
+  "parts": [
+   "mesh cage, gaps under 5 cm",
+   "bulldozer-blade plough",
+   "steel wheel skirts"
+  ]
+ },
+ "can_last": {
+  "scene": "An empty bean can on the break room table, a spoon in it",
+  "camera": "object close-up",
+  "light": "grey overcast daylight, muted dusty colours",
+  "cast": []
+ },
+ "truck_done": {
+  "scene": "The finished armoured pickup parked in the yard",
+  "camera": "three-quarter view, eye level",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "truck",
+   "yard"
+  ],
+  "cast": []
+ },
+ "map_town": {
+  "card": "map",
+  "plan": "town",
+  "title": "2 KM. [ONE BRIDGE.]",
+  "sub": "DAY 18 · 9:00 AM",
+  "pins": []
+ },
+ "crane_gate": {
+  "scene": "The crane lifts the crushed school bus out of the gate while the armoured pickup waits",
+  "camera": "wide shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "yard",
+   "crane",
+   "truck"
+  ],
+  "cast": []
+ },
+ "road_plough": {
+  "scene": "The armoured pickup ploughs through infected on the road, bodies flying aside",
+  "camera": "low wide shot from the road",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "truck"
+  ],
+  "cast": []
+ },
+ "store_inside": {
+  "scene": "Steff fills a shopping cart from half-empty supermarket shelves",
+  "camera": "medium shot",
+  "light": "dim grey light through dirty windows"
+ },
+ "checkout_grab": {
+  "scene": "An infected grabs Steff's sleeve over a checkout counter",
+  "camera": "medium shot, Dutch tilt",
+  "light": "dim grey light"
+ },
+ "mirror_line": {
+  "scene": "A long line of infected following on the road, seen in the truck's side mirror",
+  "camera": "close-up on the side mirror",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "truck_gate": {
+  "scene": "Steff and Dwayne sit in the armoured pickup at the closed gate, engine running",
+  "camera": "through the windshield cage",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "truck"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "convoy_bridge": {
+  "scene": "Three green army trucks crossing the low concrete bridge",
+  "camera": "extreme wide shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "convoy_slow": {
+  "scene": "The army trucks slowing as the road fills with infected",
+  "camera": "wide shot from the scrapyard side",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "convoy_overrun": {
+  "scene": "Infected swarm over the first army truck, hands all over its canvas cover",
+  "camera": "medium shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "convoy_jump": {
+  "scene": "One soldier jumps from the back of the first army truck and runs toward the trees by the river",
+  "camera": "wide shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road",
+   "reyes"
+  ],
+  "cast": [
+   "Reyes"
+  ]
+ },
+ "convoy_leave": {
+  "scene": "The last army truck reversing over the bridge",
+  "camera": "extreme wide shot",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "engine_off": {
+  "scene": "Steff's hand turns the key off; the photo taped to the dash in the foreground",
+  "camera": "close-up on the dash",
+  "light": "sunny midday light, muted dusty colours, soft haze",
+  "world": [
+   "cab",
+   "photo"
+  ],
+  "cast": []
+ },
+ "fence_crowd": {
+  "scene": "Two hundred infected filling the road outside the fence",
+  "camera": "seen straight down from high above, as if from a drone, people small as rice grains",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "mill_road",
+   "wall"
+  ],
+  "cast": []
+ },
+ "cab_think": {
+  "scene": "Steff sits alone in the crane cab, head down",
+  "camera": "high angle looking down at Steff",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "cab"
+  ]
+ },
+ "cab_think2": {
+  "scene": "Steff looks up out of the cab window, jaw set",
+  "camera": "close-up of Steff's face",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "cab"
+  ]
+ },
+ "card_count": {
+  "card": "count",
+  "title": "THEY KEEP COMING",
+  "rows": [
+   [
+    "DAY 1",
+    4
+   ],
+   [
+    "DAY 2",
+    12
+   ],
+   [
+    "DAY 18",
+    60
+   ],
+   [
+    "DAY 22",
+    200
+   ]
+  ]
+ },
+ "traps_rebar": {
+  "scene": "Steff hammers rebar spikes through a thick board",
+  "camera": "close-up on his hands and the hammer",
+  "light": "grey overcast daylight, muted dusty colours",
+  "cast": [
+   "Steff"
+  ]
+ },
+ "traps_wire": {
+  "scene": "Dwayne stretches a thin wire across the ground to an old car",
+  "camera": "medium shot, low",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "dwayne"
+  ],
+  "cast": [
+   "Dwayne"
+  ]
+ },
+ "card_bp_traps": {
+  "card": "blueprint",
+  "title": "TRAPS",
+  "parts": [
+   "rebar spike boards",
+   "pit, false metal floor",
+   "trip wire to a car alarm"
+  ]
+ },
+ "zone_stack": {
+  "scene": "The crane sets a rusty car onto a stack outside the gate",
+  "camera": "wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "crane",
+   "wall"
+  ],
+  "cast": []
+ },
+ "zone_top": {
+  "scene": "The pen of stacked cars outside the gate, open toward the road",
+  "camera": "seen from high above, as if from a drone",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "pen"
+  ],
+  "cast": []
+ },
+ "card_bp_zone": {
+  "card": "blueprint",
+  "title": "KILLING ZONE",
+  "parts": [
+   "pen of car stacks",
+   "open side to the road",
+   "car alarm at the back",
+   "crane reach over the wall"
+  ]
+ },
+ "zone_alarm": {
+  "scene": "Infected stream into the pen toward the flashing car",
+  "camera": "wide shot from the wall",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "pen"
+  ],
+  "cast": []
+ },
+ "zone_drop": {
+  "scene": "The magnet drops a car into the full pen, dust exploding",
+  "camera": "wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "pen",
+   "crane"
+  ],
+  "cast": []
+ },
+ "trap_reset": {
+  "scene": "Steff kneels by the gate resetting a spike board, a car hanging from the crane magnet above",
+  "camera": "medium shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "crane"
+  ]
+ },
+ "engine_cough": {
+  "scene": "Black smoke coughs from the crane's exhaust, the hanging car tilting",
+  "camera": "low angle",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "crane"
+  ],
+  "cast": []
+ },
+ "car_falls": {
+  "scene": "The car lands on the pen wall, a stack tips, infected stumble through the gap into the yard",
+  "camera": "wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "pen",
+   "yard"
+  ],
+  "cast": []
+ },
+ "run_crane": {
+  "scene": "Steff runs across the gravel to the crane, an infected grabbing his boot",
+  "camera": "low wide shot, Dutch tilt",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "yard",
+   "crane"
+  ]
+ },
+ "filter_fix": {
+  "scene": "The car magnet empty, hanging still",
+  "camera": "object close-up",
+  "light": "evening light",
+  "world": [
+   "crane"
+  ],
+  "cast": []
+ },
+ "herd_road": {
+  "scene": "Hundreds of infected coming down the road toward the scrapyard",
+  "camera": "extreme wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "wall_shake": {
+  "scene": "Infected crash into the car wall, the stacks leaning",
+  "camera": "medium shot from inside",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "wall"
+  ],
+  "cast": []
+ },
+ "corner_over": {
+  "scene": "Six infected climbing over the wall corner, running at the armoured office",
+  "camera": "wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "wall",
+   "office_out"
+  ],
+  "cast": []
+ },
+ "traps_fire": {
+  "scene": "Infected falling into a pit, spike boards under others",
+  "camera": "medium shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "pen"
+  ],
+  "cast": []
+ },
+ "truck_plow2": {
+  "scene": "The armoured pickup ploughs through the last infected inside the yard",
+  "camera": "low wide shot",
+  "light": "grey overcast daylight, muted dusty colours",
+  "world": [
+   "truck",
+   "yard"
+  ],
+  "cast": []
+ },
+ "card_gauges": {
+  "card": "supplies",
+  "title": "DAY 28",
+  "rows": [
+   {
+    "label": "Water",
+    "icon": "jug",
+    "have": 3,
+    "of": 3,
+    "value": "full"
+   },
+   {
+    "label": "Food",
+    "icon": "can",
+    "have": 3,
+    "of": 3,
+    "value": "a month"
+   },
+   {
+    "label": "Diesel",
+    "icon": "jerrycan",
+    "have": 0,
+    "of": 3,
+    "value": "red"
+   }
+  ],
+  "note": ""
+ },
+ "roof_rest": {
+  "scene": "Steff and Dwayne sit side by side on the office roof at sunset",
+  "camera": "silhouette against the orange sunset",
+  "light": "orange sunset",
+  "world": [
+   "office_out",
+   "dwayne"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "handset_dawn": {
+  "scene": "The handset on the office desk, its little light blinking",
+  "camera": "object close-up",
+  "light": "cold dawn light",
+  "world": [
+   "office_in",
+   "handset"
+  ],
+  "cast": []
+ },
+ "handset_talk": {
+  "scene": "Steff and Dwayne lean over the handset on the desk, listening",
+  "camera": "medium shot",
+  "light": "cold dawn light",
+  "world": [
+   "office_in",
+   "dwayne",
+   "handset"
+  ],
+  "cast": [
+   "Steff",
+   "Dwayne"
+  ]
+ },
+ "photo_dash": {
+  "scene": "The photo taped to the crane dashboard",
+  "camera": "object close-up, the brightest thing",
+  "light": "cold dawn light",
+  "world": [
+   "cab",
+   "photo"
+  ],
+  "cast": []
+ },
+ "zone_between": {
+  "scene": "The pen, the spike boards and the trip wire between the trees and the gate",
+  "camera": "wide shot from the gate",
+  "light": "cold dawn light",
+  "world": [
+   "pen",
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "reyes_walk": {
+  "scene": "A soldier steps out of the trees by the road",
+  "camera": "medium wide shot",
+  "light": "cold dawn light",
+  "world": [
+   "reyes",
+   "mill_road"
+  ],
+  "cast": [
+   "Reyes"
+  ]
+ },
+ "alarm_trip": {
+  "scene": "A boot catching a thin trip wire, the car alarm lights flashing behind",
+  "camera": "close-up on the boot",
+  "light": "cold dawn light",
+  "world": [
+   "pen"
+  ],
+  "cast": []
+ },
+ "herd_turn": {
+  "scene": "Far down the road, hundreds of infected heads turn toward the camera",
+  "camera": "extreme wide shot",
+  "light": "cold dawn light",
+  "world": [
+   "mill_road"
+  ],
+  "cast": []
+ },
+ "crane_ready": {
+  "scene": "Steff's hand on the crane joystick, a car hanging from the magnet outside the window over the soldier",
+  "camera": "POV from the cab, his hand at the bottom",
+  "light": "cold dawn light",
+  "world": [
+   "cab",
+   "crane"
+  ],
+  "cast": []
+ },
+ "card_vote": {
+  "card": "fact",
+  "icons": [
+   "steff",
+   "infected"
+  ],
+  "title": "SWITCH OFF THE TRAPS or KEEP THE GATE SHUT",
+  "text": ""
+ }
+}

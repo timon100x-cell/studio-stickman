@@ -13,19 +13,45 @@
    "id": "L001",
    "shot": "magnet_swing",
    "say": "You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm.",
-   "caption": "You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm."
+   "caption": "You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm.",
+   "cuts": [
+    [
+     11,
+     "fence_runner"
+    ],
+    [
+     18,
+     "chasers_arm"
+    ]
+   ]
   },
   {
    "id": "L002",
-   "shot": "cab_lunch",
+   "shot": "yard_sign_sunny",
    "say": "Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max.",
-   "caption": "Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max."
+   "caption": "Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max.",
+   "cuts": [
+    [
+     13,
+     "cab_lunch"
+    ]
+   ]
   },
   {
    "id": "L003",
-   "shot": "street_bite",
+   "shot": "street_trip",
    "say": "The man trips. They're on him before he can get up. And they bite.",
-   "caption": "The man trips. They're on him before he can get up. And they bite."
+   "caption": "The man trips. They're on him before he can get up. And they bite.",
+   "cuts": [
+    [
+     3,
+     "street_bite"
+    ],
+    [
+     11,
+     "steff_reaction"
+    ]
+   ]
   },
   {
    "id": "L004",
@@ -175,9 +201,19 @@
   },
   {
    "id": "L028",
-   "shot": "card_bp_wall",
+   "shot": "wall_stack",
    "say": "Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate.",
-   "caption": "Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate."
+   "caption": "Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate.",
+   "cuts": [
+    [
+     9,
+     "wall_corner"
+    ],
+    [
+     14,
+     "card_bp_wall"
+    ]
+   ]
   },
   {
    "id": "L029",
@@ -286,9 +322,19 @@
   },
   {
    "id": "L046",
-   "shot": "card_bp_rain",
+   "shot": "rain_cut",
    "say": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
-   "caption": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit."
+   "caption": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
+   "cuts": [
+    [
+     5,
+     "rain_sand"
+    ],
+    [
+     22,
+     "card_bp_rain"
+    ]
+   ]
   },
   {
    "id": "L047",
@@ -323,9 +369,19 @@
   },
   {
    "id": "L052",
-   "shot": "card_bp_office",
+   "shot": "office_weld",
    "say": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane.",
-   "caption": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane."
+   "caption": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane.",
+   "cuts": [
+    [
+     15,
+     "office_slot"
+    ],
+    [
+     18,
+     "card_bp_office"
+    ]
+   ]
   },
   {
    "id": "L053",
@@ -337,7 +393,13 @@
    "id": "L054",
    "shot": "weld_sparks",
    "say": "For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops.",
-   "caption": "For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops."
+   "caption": "For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops.",
+   "cuts": [
+    [
+     21,
+     "plates_done"
+    ]
+   ]
   },
   {
    "id": "L055",
@@ -416,16 +478,32 @@
   },
   {
    "id": "L067",
-   "shot": "card_bp_truck",
+   "shot": "truck_cage",
    "say": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
-   "caption": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels."
+   "caption": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "cuts": [
+    [
+     23,
+     "truck_blade"
+    ],
+    [
+     30,
+     "card_bp_truck"
+    ]
+   ]
   },
   {
    "id": "L068",
    "shot": "can_last",
    "say": "Day eighteen. You open the last can and eat it cold. The convoy is three days away. You won't make it on nothing.",
    "caption": "Day eighteen. You open the last can and eat it cold. The convoy is three days away. You won't make it on nothing.",
-   "day": "DAY 18"
+   "day": "DAY 18",
+   "cuts": [
+    [
+     11,
+     "truck_done"
+    ]
+   ]
   },
   {
    "id": "L069",
@@ -533,15 +611,35 @@
   },
   {
    "id": "L086",
-   "shot": "card_bp_traps",
+   "shot": "traps_rebar",
    "say": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
-   "caption": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them."
+   "caption": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
+   "cuts": [
+    [
+     2,
+     "traps_wire"
+    ],
+    [
+     24,
+     "card_bp_traps"
+    ]
+   ]
   },
   {
    "id": "L087",
-   "shot": "card_bp_zone",
+   "shot": "zone_stack",
    "say": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
-   "caption": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall."
+   "caption": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
+   "cuts": [
+    [
+     12,
+     "zone_top"
+    ],
+    [
+     22,
+     "card_bp_zone"
+    ]
+   ]
   },
   {
    "id": "L088",
@@ -613,7 +711,7 @@
   },
   {
    "id": "L099",
-   "shot": "truck_plough",
+   "shot": "truck_plow2",
    "say": "The last ones inside the wall come for the crane. You drive the zombie mobile through them.",
    "caption": "The last ones inside the wall come for the crane. You drive the zombie mobile through them."
   },
@@ -638,14 +736,14 @@
   },
   {
    "id": "L103",
-   "shot": "handset_close",
+   "shot": "handset_talk",
    "say": "Scrapyard, do you copy? Private Reyes, from the convoy. I've scanned channels for nine days. I heard you two every night.",
    "caption": "Scrapyard, do you copy? Private Reyes, from the convoy. I've scanned channels for nine days. I heard you two every night.",
    "who": "soldier"
   },
   {
    "id": "L104",
-   "shot": "handset_close",
+   "shot": "handset_talk",
    "say": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
    "caption": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
    "who": "soldier"
@@ -658,7 +756,7 @@
   },
   {
    "id": "L106",
-   "shot": "handset_close",
+   "shot": "handset_talk",
    "say": "I'm out of water. I'm coming to your gate.",
    "caption": "I'm out of water. I'm coming to your gate.",
    "who": "soldier"

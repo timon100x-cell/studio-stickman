@@ -173,7 +173,11 @@ def main():
                     for key in shot.get("world", []):  # world sheet: the base picture of every place/prop/person shown
                         b = world.get(key, {}).get("base")
                         if b and b != name and b != shot.get("same_place") and b in number:
-                            attach.append(f"{fname(b)} ({key})")
+                            prev = next((i for i, x in enumerate(attach) if x.startswith(fname(b) + " (")), None)
+                            if prev is None:
+                                attach.append(f"{fname(b)} ({key})")
+                            else:  # one picture can be the base of two world items: attach it once
+                                attach[prev] = attach[prev][:-1] + f", {key})"
                     if len(attach) > 5:
                         print(f"WARN {name}: {len(attach)} attachments, Grok takes 5; keeping the first 5")
                         attach = attach[:5]
