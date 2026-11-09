@@ -1,6 +1,6 @@
 # ZOMBIE OUTBREAK: 30 DAYS BUILDING A SCRAPYARD FORTRESS
 
-Script v5 draft (Nov 9 2026): 131 lines, 2229 words, about 14.1 min. **NEW** = new or changed line.
+Script v5 draft (Nov 9 2026): 131 lines, 2215 words, about 14.0 min. **NEW** = new or changed line.
 
 - You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm. `[magnet_swing]`
 - Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max. `[cab_lunch]`
@@ -16,9 +16,9 @@ Script v5 draft (Nov 9 2026): 131 lines, 2229 words, about 14.1 min. **NEW** = n
 - A person can last about three days without water. You need two to three liters a day. You have one. `[card_water]`
 - Down at the gate, the barrier is still up. One of them walks into the yard. Your speaker call brought it here. `[gate_open]`
 - It stops. It lifts its head toward the crane. Toward you. `[walker_turn]`
-- A grey hand slaps the cab window. Then a face. Its jaw hangs open. `[cab_window]`
 - You do the only thing you know. You swing the arm. `[boom_swing]`
-- The magnet hits the ground like a hammer. When it lifts, nothing gets up. `[magnet_drop]`
+- The magnet hits the ground like a hammer. `[magnet_drop]`
+- **NEW** When it lifts, nothing gets up. `[splashed_zombie]`
 - Three more come through the gate. The arm comes down three more times. `[yard_wide]`
 - You park the crane against the gate and drop a car in front of it. Your hands won't stop shaking. `[gate_close]`
 - A steel fence, two and a half meters high, all the way round. One gate. One crane. One office. Good enough for now. `[map_yard]`
