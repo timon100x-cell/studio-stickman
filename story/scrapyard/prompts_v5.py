@@ -147,7 +147,7 @@ p("traps_rebar", f"Close-up of round white stickman hands hammering rebar spikes
 p("traps_wire", f"Dwayne stretches a thin wire low across the gravel to an old car outside the gate. {DW(22)}", "medium shot, low", GREY, ["wall"], ["dwayne"])
 p("zone_stack", f"Outside the gate, the crane sets a rusty car onto a stack, building a pen of car walls on the road side. {CRANE}{SIL}", "wide shot", GREY, ["wall", "road"])
 p("zone_top", f"The finished killing zone seen from above: {PEN} Behind it, the gate and the car wall of the scrapyard.", "from high above, as if from a drone", GREY, ["pen", "wall"])
-p("zone_alarm", f"Infected stream into the pen toward the old car with flashing alarm lights at the back. {PEN} {INF}", "wide shot from the top of the car wall", GREY, ["wall", "road"])
+p("zone_alarm", f"Looking out from the top of the scrapyard's car wall, over the closed gate: just outside the gate lies the killing zone, a square pen whose three walls are rusty cars stacked two high, open on the road side. At the back of the pen, against the wall nearest us, an old car with its orange alarm lights flashing. About fifteen infected stream in from Mill Road through the open side and walk toward the flashing car. Mill Road, small wooden houses, power poles and pine trees behind. {INF}", "high wide shot from the top of the car wall, looking outward; the scrapyard and its office are behind the camera, not in the picture", GREY, ["wall", "road"])
 p("zone_drop", f"The crane's magnet drops a car into the full pen, dust exploding. {PEN} {CRANE}", "wide shot", GREY, ["pen"])
 # ---------------- DAY 25
 p("trap_reset", f"Day 25: Steff kneels on the ground just outside the gate, resetting a spike board; high above him, a car hangs from the crane magnet. {STEFF}", "medium shot", GREY, ["pen"], ["steff"])
@@ -183,6 +183,14 @@ def made_before(base, n):
     if base in DONE: return True
     if n in FIRST: return base in order and order[base] < order[n]
     return base in FIRST
+ONE = "The office is a single-storey building: ground floor only, there is NO second floor."
+def shows_office(x):
+    """timon Nov 9: every picture that shows the office building from outside says it has no second floor"""
+    t = x["text"].lower()
+    inside = any(a in ("office_in", "storage", "cab") for a in x["att"]) and "office_out" not in x["att"]
+    wide = "wall" in x["att"] and any(w in x["cam"] for w in ("wide", "above"))  # the office may show in the back
+    if x["name"] in ("zone_alarm",): return False  # looks out of the yard: no office in the picture
+    return not inside and ("office" in t or "office_out" in x["att"] or "yard" in x["att"] and "one-storey" in t or wide)
 def build(x):
     att = []
     for a in x["att"]:
@@ -191,7 +199,9 @@ def build(x):
     att += [SHEET[s] for s in x["sheets"]]
     att = list(dict.fromkeys(att))
     head = ("Attach " + ", ".join(att) + ".\n\n") if att else ""
-    return head + f"{x['text']} Light: {x['light']}. Camera: {x['cam']}. {STYLE}"
+    t = x['text']
+    if shows_office(x): t += " " + ONE
+    return head + f"{t} Light: {x['light']}. Camera: {x['cam']}. {STYLE}"
 todo = [x for x in P if x["name"] not in DONE]
 out = {x["name"]: build(x) for x in todo}
 for n, t in out.items(): open(f"{OUT}/txt/{fname(n)}.txt", "w").write(t)
@@ -200,6 +210,7 @@ wc = sorted((len(t.split()), n) for n, t in out.items()); print("words", wc[0], 
 TH = open("/tmp/claude-0/sy/redo_msg.md").read().split("**sy-T1-thumb_magnet**")[1]
 TH = ("**sy-T1-thumb_magnet**" + TH).replace("sy-65-truck_done", fname("truck_done")).replace("sy-37-wall_closed", fname("wall_closed")).replace("The armoured white pickup with a welded steel mesh cage over the windows and a yellow bulldozer-blade plough", "The armoured dark grey heavy-duty pickup with slatted steel plates over the windows, a roof lamp rack and a wide angled grey steel plough").replace("behind the cage", "behind the slatted window").replace("and sy5-065-truck_done (armoured pickup)", ", sy-00-truck_reference (armoured pickup) and sy5-065-truck_done")
 def md(items): return "\n\n".join(f"**{fname(n)}**\n```\n{out[n]}\n```" for n in items)
+TH = TH.replace("a small one-storey grey office in the middle,", "a small single-storey grey office in the middle (ground floor only, NO second floor),")
 b1 = md(FIRST) + "\n\n" + TH.strip()
 b2 = md([x["name"] for x in todo if x["name"] not in FIRST])
 open(f"{OUT}/1-new-reference-pictures.md", "w").write("# Scrapyard v5: new reference pictures (send first)\n\n" + b1 + "\n")

@@ -6,7 +6,7 @@
   "yard": {
    "kind": "place",
    "base": "magnet_swing",
-   "desc": "the scrapyard: flat gravel, rows of rusty cars and scrap piles inside a tall grey steel mesh fence with one wide sliding gate, a small one-storey grey flat-roofed office in a corner; outside only grass, the road and green pine hills"
+   "desc": "the scrapyard: flat gravel, rows of rusty cars and scrap piles inside a tall grey steel mesh fence with one wide sliding gate, a small one-storey grey flat-roofed office in a corner; outside only grass, the road and green pine hills; the office is single-storey, ground floor only, no second floor"
   },
   "crane": {
    "kind": "prop",
@@ -71,7 +71,7 @@
   "office_out": {
    "kind": "place",
    "base": "plates_done",
-   "desc": "the armoured office: the small one-storey grey office, every window covered by a welded steel plate with one narrow look slot, a barred steel door, a ladder to a roof hatch, and all around its base a waist-high wall (1 meter) of mismatched steel plates welded together and leaned against the walls, short sharp metal spikes welded onto the plates"
+   "desc": "the armoured office: the small one-storey grey office, every window covered by a welded steel plate with one narrow look slot, a barred steel door, a ladder to a roof hatch, and all around its base a waist-high wall (1 meter) of mismatched steel plates welded together and leaned against the walls, short sharp metal spikes welded onto the plates; the office is single-storey, ground floor only, no second floor"
   },
   "truck": {
    "kind": "prop",
@@ -2086,8 +2086,8 @@
   ]
  },
  "zone_alarm": {
-  "scene": "Infected stream into the pen toward the old car with flashing alarm lights at the back. The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
-  "camera": "wide shot from the top of the car wall",
+  "scene": "Looking out from the top of the scrapyard's car wall, over the closed gate: just outside the gate lies the killing zone, a square pen whose three walls are rusty cars stacked two high, open on the road side. At the back of the pen, against the wall nearest us, an old car with its orange alarm lights flashing. About fifteen infected stream in from Mill Road through the open side and walk toward the",
+  "camera": "high wide shot from the top of the car wall, looking outward; the scrapyard and its office are behind the camera, not in the picture",
   "light": "grey overcast daylight",
   "world": [
    "wall",
