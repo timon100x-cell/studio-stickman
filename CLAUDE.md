@@ -49,3 +49,7 @@ The dealership lost a day to ~42 image redos found only after the first render. 
 4. **Upscale while images arrive:** `tools/upscale.py <images> <images-up> --watch` runs in the background during checks.
 5. **Preview cut gate:** before the final render, `slides/render.py ... --preview` (half size, raw images, number + line on
    screen, a few minutes). The owner watches it on the phone and lists fixes by number. Final render only after that OK.
+
+## Reference videos (owner's pick Nov 8 2026)
+When the owner sends a video he likes, measure it with `tools/refvideo.py analyse` and pitch 3 ORIGINAL ideas that
+keep its technique only; run `tools/refvideo.py compare` on any script built from it. Guide: docs/reference-video.md.

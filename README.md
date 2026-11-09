@@ -6,6 +6,7 @@ Episode 1 is **THE LAST TRAIN** (`story/`).
 ## Pipeline
 | Step | Tool | File |
 |---|---|---|
+| Reference video breakdown ("paste a video you like": pace, cuts, hook, devices, picture sheet, copy guard) | ffmpeg + faster-whisper / vidIQ transcript | `tools/refvideo.py`, `docs/reference-video.md` |
 | Beat sheet + script (caption and spoken forms) | — | `story/beats.md`, `story/script.json` |
 | Narrator (free, local) | Chatterbox "Onyx dramatic" (voice copied from `assets/voice/narrator_onyx_ref.wav`, a Kokoro `am_onyx` take), in its own venv `.venv-cb` | `tools/voice.py`, `tools/chatterbox_say.py`, `story/cast.json` |
 | Character voices (free, local) | Kokoro (`kokoro-onnx`) | `tools/voice.py` |
