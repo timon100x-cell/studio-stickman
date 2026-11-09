@@ -389,7 +389,34 @@ def quick(rep, ep, film):
     check_sound(rep, ep, script, ROOT / "assets/audio/sources.json")
     check_slides(rep)
     check_prompts(rep)
+    check_refvideo(rep)
+    check_shotguide(rep)
     return script
+
+
+def check_shotguide(rep):
+    """tools/shotguide.py builds the owner's image-check page for a real episode (numbers, lines, no page errors)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "guide.html"
+        p = subprocess.run([sys.executable, "-I", str(ROOT / "tools/shotguide.py"), "--episode", "story/car-dealership",
+                            "--names", "cd", "--out", str(out)], capture_output=True, text=True, timeout=60)
+        problems = [] if p.returncode == 0 else [(p.stderr or p.stdout)[-300:]]
+        if not problems:
+            t = out.read_text()
+            m = re.search(r'type="application/json">(.*?)</script>', t, re.S)
+            d = json.loads(m.group(1).replace("<\\/", "</")) if m else None
+            if not d or d["count"] < 50 or not all(i["lines"] or i["n"] in d["unused"] for i in d["items"]):
+                problems.append("page data missing or incomplete")
+            elif "__DATA__" in t or "__TITLE__" in t:
+                problems.append("template placeholders left in the page")
+    rep.check("tools", "shot guide page builds (car-dealership)", problems)
+
+
+def check_refvideo(rep):
+    """tools/refvideo.py reads transcripts, splits sentences and catches a copied line (its own selftest)."""
+    p = subprocess.run([sys.executable, "-I", str(ROOT / "tools/refvideo.py"), "selftest"],
+                       capture_output=True, text=True, timeout=60)
+    rep.check("tools", "reference-video tool selftest", [] if p.returncode == 0 else [(p.stderr or p.stdout)[-300:]])
 
 
 NEGATION = re.compile(r"\b(no|never|not|without|don't|isn't)\b", re.I)

@@ -44,8 +44,17 @@ The dealership lost a day to ~42 image redos found only after the first render. 
    AND infected look); every shot lists what it shows in `"world"`. Upload ONLY that batch first
    (`slides/grok_handoff.py prompts --world --names <prefix> --split`), check it, get the owner's OK, then the rest
    (the full list attaches the base pictures and repeats the fixed descriptions). Thumbnail Grok prompts go in the same batch.
+   With the prompt batch, send the **shot guide** (`tools/shotguide.py --episode story/<ep> --names <prefix>
+   [--prompts <uploaded prompt folders>] [--images <dir>]`, published as an artifact): one phone page with every
+   image number, the voice line it plays under (plus the lines before/after), what it must show and the world-sheet
+   look, with an OK / problem mark per picture. The owner checks every image himself with it (owner's ask Nov 9 2026).
+   Re-publish it with `--images` as pictures arrive.
 3. **Image check against the story:** `tools/linesheet.py` sheets (every picture in story order with its voice line
    and neighbours) + its 5-point checklist, never just picture vs prompt. Send these sheets instead of a plain contact sheet.
 4. **Upscale while images arrive:** `tools/upscale.py <images> <images-up> --watch` runs in the background during checks.
 5. **Preview cut gate:** before the final render, `slides/render.py ... --preview` (half size, raw images, number + line on
    screen, a few minutes). The owner watches it on the phone and lists fixes by number. Final render only after that OK.
+
+## Reference videos (owner's pick Nov 8 2026)
+When the owner sends a video he likes, measure it with `tools/refvideo.py analyse` and pitch 3 ORIGINAL ideas that
+keep its technique only; run `tools/refvideo.py compare` on any script built from it. Guide: docs/reference-video.md.
