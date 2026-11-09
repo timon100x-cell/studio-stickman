@@ -20,7 +20,8 @@ Already in use: npm, PyPI, Hugging Face / GitHub releases (models), mixkit.co + 
 ## Long-form (docu edit, owner's choice Nov 5 2026)
 Long-form videos use the slides pipeline in the **docu edit**, modelled on the owner's reference video (same concept and
 art style family, our own story and characters, darker mood is fine; never copy the reference hero's yellow beanie):
-- One still image per sentence (about 3-4 s), images do NOT move, hard cuts, NO captions.
+- One still image per sentence (about 3-4 s), hard cuts, NO captions. Every picture gets a very slow push-in
+  (owner's pick Nov 9 2026, viewer advice; `_push` in shots.json, default 0.04 = 4 %); cards stay still.
 - The same room comes back with Steff in a new pose: in shots.json `"same_as": "<shot>"`, and the owner uses Grok's edit on that image.
 - Map cards (owner's OK Nov 8 2026): 3-4 blueprint floor plans per long-form showing where Steff is, where he must go and
   the key items; each place is drawn once in shots.json `"_maps"` with every exit (slides/README.md "Map cards").
