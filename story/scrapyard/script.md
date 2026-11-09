@@ -1,6 +1,6 @@
 # ZOMBIE OUTBREAK: 30 DAYS BUILDING A SCRAPYARD FORTRESS
 
-Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass?), locked in at night; his handset on the office floor; army chopper teaser; Reyes finds their channel. 110 lines, 1826 words, about 11.5 min.
+Script v4.1 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass?), locked in at night until Day 13, then he builds with Steff; his handset on the office floor; army chopper teaser; Reyes finds their channel. 112 lines, 1857 words, about 11.5 min.
 
 - You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm. `[magnet_swing]`
 - Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max. `[cab_lunch]`
@@ -71,7 +71,9 @@ Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass
 
 ## DAY 13
 
-- Two cans of beans left. Your belt is on its last hole, and the diesel gauge is under half. `[card_food]`
+- Dwayne unwraps the towel. A long, straight scar, healing clean. Thirteen days, and he hasn't changed. `[dwayne_scar]`
+- Whatever cut him, it wasn't teeth. That night, you leave the storage room unlocked. `[unlock_night]`
+- Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half. `[card_food]`
 - That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back. `[chopper_high]`
 - Looking for survivors, or counting the dead? `[chopper_watch]`
 
@@ -81,7 +83,7 @@ Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass
 - **RADIO:** National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon. `[radio_convoy]`
 - For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna. `[calendar]`
 - The yard pickup sits behind the office. A white work truck with a dent in the door. `[pickup_yard]`
-- You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels. `[card_bp_truck]`
+- Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels. `[card_bp_truck]`
 
 ## DAY 18
 
@@ -95,7 +97,7 @@ Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass
 
 ## DAY 21
 
-- Day twenty-one. Noon. You sit in the zombie mobile at the gate, engine running. `[truck_gate]`
+- Day twenty-one. Noon. You and Dwayne sit in the zombie mobile at the gate, engine running. `[truck_gate]`
 - Three green army trucks come over the Mill Road bridge. `[convoy_bridge]`
 - They slow down. The road is full of the dead. The ones that followed you home. `[convoy_slow]`
 - The first truck stops. Then they're on it, all over it, a hundred hands on the canvas. `[convoy_overrun]`
@@ -109,7 +111,7 @@ Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass
 - You did this. Every lift, every weld, every engine called them here. `[cab_think]`
 - You can't build quietly. So you'll make the noise work for you. `[cab_think2]`
 - Day one, four. Day two, twelve. Day eighteen, sixty. Day twenty-two, two hundred. `[card_count]`
-- So you build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them. `[card_bp_traps]`
+- So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them. `[card_bp_traps]`
 - Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall. `[card_bp_zone]`
 - The alarm calls them in. The pen fills up. `[zone_alarm]`
 - And the magnet drops a car on top. Every day, the street gets a little cleaner. `[zone_drop]`
@@ -130,7 +132,7 @@ Script v4 (Nov 9 2026): Dwayne alive and hurt in the storage room (bite or glass
 - The spike boards fire. The pit fills. The killing zone fills three times. `[traps_fire]`
 - The last ones inside the wall come for the crane. You drive the zombie mobile through them. `[truck_plough]`
 - By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red. `[card_gauges]`
-- Dwayne takes the towel off for good. A long, straight scar. A bite doesn't leave a straight line. `[roof_rest]`
+- You and Dwayne sit on the office roof and almost smile. `[roof_rest]`
 
 ## DAY 30
 

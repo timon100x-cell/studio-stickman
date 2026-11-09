@@ -69,7 +69,7 @@ timon's changes: Dwayne is alive but hurt, hiding in the storage room. Steff fin
 |---|---|
 | AI-writing check (slopcheck) | 100/100 clean |
 | Banned words | None |
-| Storytelling checklist | The open question runs from Day 2 (the window isn't broken) to Day 28 (a straight scar: a bite doesn't leave one). That answer makes the vote harder: Reyes has a wound too |
+| Storytelling checklist | The open question runs from Day 2 (the window isn't broken) to the middle, Day 13 (a straight scar, healing clean, he hasn't changed: they stop locking him in). From then on Dwayne builds with Steff (truck, traps). Reyes' tied-off sleeve on Day 30 brings the question back for the vote (v4.1, timon) |
 | Skeptic | "Why doesn't Steff open the storage room on Day 1?" Fixed: "You have the key. You're not ready to use it." "How does Reyes know there are two of them?" He heard them on the handsets every night (the nightly talk through the door is now in the script) |
 | Continuity | The welder is only named once it's found on Day 8 (the Day 2 diesel line now says crane + pickup). Dwayne's handset stays with him, so Steff and Dwayne talk on the pair. The power is still on on Day 2, so boiling water works |
 | Fact check | A deep cut: about 10 minutes of firm, steady pressure (first-aid guidance), then clean and wrap |
