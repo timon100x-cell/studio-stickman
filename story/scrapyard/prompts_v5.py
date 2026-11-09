@@ -203,7 +203,7 @@ def shows_office(x):
     t = x["text"].lower()
     inside = any(a in ("office_in", "storage", "cab") for a in x["att"]) and "office_out" not in x["att"]
     wide = "wall" in x["att"] and any(w in x["cam"] for w in ("wide", "above"))  # the office may show in the back
-    if x["name"] in ("zone_alarm",): return False  # looks out of the yard: no office in the picture
+    if x["name"] in ("zone_alarm",) or x.get("sub"): return False  # looks out of the yard: no office in the picture
     return not inside and ("office" in t or "office_out" in x["att"] or "yard" in x["att"] and "one-storey" in t or wide)
 def build(x):
     att = []
