@@ -22,18 +22,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "thumbs/references.json"
 
-# pattern name, template, reference ranks it comes from (thumbs/references.json), needs
+# pattern name, template, regex that finds the pattern in the reference titles, what it needs
 PATTERNS = [
-    ("outbreak-days-locked", "Zombie Outbreak: {days} Days Locked Inside {place}", [2, 5], {"days"}),
-    ("outbreak-days-trapped", "Zombie Outbreak: {days} Days Trapped In {place}", [3], {"days"}),
-    ("outbreak-situation", "Zombie Outbreak: {situation}", [13, 19], {"situation"}),
-    ("i-was-trapped", "I Was Trapped in {place} When the Zombie Outbreak Began", [], set()),
-    ("i-was-locked", "I Was Locked in {place} During a Zombie Outbreak", [], set()),
-    ("surviving-in", "Surviving in {place} During a Zombie Apocalypse", [1, 4, 7, 8, 20], set()),
-    ("hiding-in", "Hiding in {place} During a Zombie Apocalypse", [17], set()),
-    ("saved-me", "This {noun} Saved Me From the Zombie Apocalypse", [14], set()),
-    ("day1-to-dayN", "Zombie Outbreak Survival: Day 1 To Day {days}", [15], {"days"}),
-    ("situation-place", "{situation}, and I Was Trapped in {place}", [], {"situation"}),
+    ("outbreak-days-locked", "Zombie Outbreak: {days} Days Locked Inside {place}",
+     r"^Zombie Outbreak: \d+ Days Locked", {"days"}),
+    ("outbreak-days-trapped", "Zombie Outbreak: {days} Days Trapped In {place}",
+     r"^Zombie Outbreak: \d+ Days Trapped", {"days"}),
+    ("outbreak-situation", "Zombie Outbreak: {situation}", r"^Zombie Outbreak(?: Ep\. \d+)?: (?!\d+ Days)", {"situation"}),
+    ("i-was-trapped", "I Was Trapped in {place} When the Zombie Outbreak Began", None, set()),
+    ("i-was-locked", "I Was Locked in {place} During a Zombie Outbreak", None, set()),
+    ("surviving-in", "Surviving in {place} During a Zombie Apocalypse", r"^Surviv(?:ing|al) (?:in|inside) ", set()),
+    ("saved-me", "This {noun} Saved Me From the Zombie Apocalypse", r"Saved (?:Us|Me) From", set()),
+    ("what-if-days", "What If You Were Trapped in {place} for {days} Days?", r"365 Gün Mahsur", {"days"}),
+    ("day1-to-dayN", "Zombie Outbreak Survival: Day 1 To Day {days}", r"Day 1 To Day \d+", {"days"}),
+    ("situation-place", "{situation}, and I Was Trapped in {place}", None, {"situation"}),
 ]
 NOTE = {"i-was-trapped": "a small channel doubled its views with this plain 'I was trapped' wording (research Nov 6)",
         "i-was-locked": "same plain 'I was' wording, matches 'locked in' stories"}
@@ -54,9 +56,11 @@ def words(s):
     return {w for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in STOP}
 
 
-def best_ref(ranks, refs):
-    by = {r.get("rank"): r for r in refs}
-    hits = [by[k] for k in ranks if k in by and by[k].get("views")]
+def best_ref(regex, refs):
+    """The most viewed reference whose title uses this pattern."""
+    if not regex:
+        return None
+    hits = [r for r in refs if r.get("views") and re.search(regex, r.get("title", ""), re.I)]
     return max(hits, key=lambda r: r["views"]) if hits else None
 
 
@@ -75,7 +79,7 @@ def build(args, db):
         have.add("days")
     thumb = (args.thumb or "").replace("|", " ")
     out = []
-    for name, tpl, ranks, needs in PATTERNS:
+    for name, tpl, regex, needs in PATTERNS:
         if not needs <= have:
             continue
         t = tpl.format(place=place, noun=noun, days=days, situation=(args.situation or "").strip())
@@ -89,9 +93,9 @@ def build(args, db):
         for bad in rules.get("avoid_words", []):
             if bad.lower() in t.lower():
                 flags.append(f'contains "{bad}" (avoid list)')
-        best = best_ref(ranks, refs)
+        best = best_ref(regex, refs)
         out.append(dict(title=t, pattern=name, proof_views=best["views"] if best else 0,
-                        proof_channel=best["channel"] if best else "", refs=ranks, flags=flags,
+                        proof_channel=best["channel"] if best else "", flags=flags,
                         note=NOTE.get(name, "")))
     # best first: no flags, then patterns with the biggest proven views
     out.sort(key=lambda o: (len(o["flags"]), -o["proof_views"]))

@@ -7,8 +7,8 @@ two short lines (white, then yellow), thick black outline, optional red rounded 
 
   python3 tools/thumbnail.py make  PIC.jpg --text "NO WAY|DOWN" --label SURROUNDED -o out.jpg
   python3 tools/thumbnail.py split DAY1.jpg DAY30.jpg --text "DAY 1|DAY 30" -o out.jpg
-  python3 tools/thumbnail.py sheet -o refs.jpg          # contact sheet of the references in use
-  python3 tools/thumbnail.py learn                      # what the references in use have in common
+  python3 tools/thumbnail.py sheet -o refs.jpg          # contact sheet of the references (--role full|scene)
+  python3 tools/thumbnail.py learn                      # what the text references share + scene ideas
 
 Every make/split also writes <out>-phone.jpg: the thumbnail at the size a phone shows it.
 """
@@ -218,12 +218,13 @@ def cmd_split(a):
     save(im, Path(a.out), warnings_for([left_t, right_t], a.label, db))
 
 
-def used(db, all_=False):
-    return [r for r in db["references"] if all_ or r.get("use")]
+def used(db, role=None):
+    """role None = every reference; "full" = text + layout refs; "scene" = format/setting/mood only."""
+    return [r for r in db["references"] if role in (None, r.get("role"))]
 
 
 def cmd_sheet(a):
-    refs = used(load_db(), a.all)
+    refs = used(load_db(), None if a.role == "all" else a.role)
     tw, th, cap, cols = 480, 270, 58, 4
     rows = (len(refs) + cols - 1) // cols
     s = Image.new("RGB", (cols * tw + (cols + 1) * 10, rows * (th + cap + 10) + 10), (18, 18, 18))
@@ -237,28 +238,33 @@ def cmd_sheet(a):
         else:
             d.text((x + 10, y + 10), "missing image", font=f, fill=RED)
         views = f"{r['views'] / 1e6:.1f}M · " if r.get("views") else ""
-        d.text((x, y + th + 6), f"{r['id']} · {views}{r.get('channel') or r['source']}"[:52], font=f, fill=YELLOW)
+        d.text((x, y + th + 6), f"#{r.get('rank', '')} {r.get('role', '')} · {views}{r.get('channel', '')}"[:52],
+               font=f, fill=YELLOW)
         d.text((x, y + th + 30), (r.get("title") or r.get("shows", ""))[:50], font=f, fill=WHITE)
     s.save(a.out, quality=88)
     print(f"wrote {a.out} ({len(refs)} references)")
 
 
 def cmd_learn(a):
-    refs = [r for r in used(load_db()) if r.get("text")]
+    db = load_db()
+    refs = [r for r in used(db, "full") if r.get("text")]
     if not refs:
-        print("no references with text in use")
+        print("no text references")
         return
     n = len(refs)
     words = [len(r["text"].replace("|", " ").split()) for r in refs]
     labels = [r["label"] for r in refs if r.get("label")]
     numbers = sum(any(ch.isdigit() for ch in r["text"]) for r in refs)
     questions = sum("?" in r["text"] for r in refs)
-    print(f"{n} references with text in use")
+    print(f"{n} text references (role full)")
     print(f"- big text: {min(words)}-{max(words)} words, average {sum(words) / n:.1f}")
     print(f"- two lines: {sum('|' in r['text'] for r in refs)} of {n}")
     print(f"- a number in the big text: {numbers} of {n}; a question: {questions} of {n}")
     print(f"- red label: {len(labels)} of {n} ({', '.join(sorted(set(labels)))})")
     print("- texts: " + "; ".join(r["text"].replace("|", " ") for r in refs))
+    print("\nScene ideas (format, setting and mood only, never their art; we draw in our own style):")
+    for r in used(db, "scene"):
+        print(f"- #{r['rank']} {r['shows']}")
 
 
 def main(argv=None):
@@ -285,9 +291,10 @@ def main(argv=None):
                    help="put the DAY words at the bottom when faces are at the top")
     s.add_argument("-o", "--out", required=True)
     c = sub.add_parser("sheet", help="contact sheet of the references")
-    c.add_argument("--all", action="store_true", help="also the ones not in use")
+    c.add_argument("--role", choices=["full", "scene", "all"], default="all",
+                   help="full = text and layout refs, scene = format/setting/mood refs")
     c.add_argument("-o", "--out", default="build/thumbs/references.jpg")
-    sub.add_parser("learn", help="what the references in use have in common")
+    sub.add_parser("learn", help="what the text references share, plus the scene ideas")
     a = ap.parse_args(argv)
     if a.cmd == "sheet":
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
