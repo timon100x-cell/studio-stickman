@@ -358,6 +358,10 @@
      "rain_sand"
     ],
     [
+     17,
+     "cutout_rain"
+    ],
+    [
      22,
      "card_bp_rain"
     ]
@@ -415,8 +419,12 @@
    "shot": "office_weld",
    "cuts": [
     [
-     15,
+     9,
      "office_slot"
+    ],
+    [
+     15,
+     "cutout_office"
     ],
     [
      28,
@@ -550,11 +558,15 @@
    "shot": "truck_cage",
    "cuts": [
     [
-     23,
+     4,
      "truck_blade"
     ],
     [
-     30,
+     11,
+     "cutout_truck"
+    ],
+    [
+     23,
      "card_bp_truck"
     ]
    ]
@@ -722,7 +734,11 @@
    "shot": "traps_rebar",
    "cuts": [
     [
-     2,
+     9,
+     "cutout_traps"
+    ],
+    [
+     16,
      "traps_wire"
     ],
     [
@@ -740,6 +756,10 @@
     [
      12,
      "zone_top"
+    ],
+    [
+     16,
+     "cutout_zone"
     ],
     [
      22,

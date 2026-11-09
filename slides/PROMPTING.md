@@ -126,6 +126,7 @@ prompt (not an edit) to move a character to another spot: an edit that moves som
 - "Big round magnet" came out as a ball or a tilted drum; "a big flat round black magnet disc hanging level on chains" works.
 - Say "one-storey" for small buildings and "outside the fence only grass, the road and hills, no rubble", or Grok adds a
 - (timon, Nov 9) Every prompt that shows a small building from outside ends with "single-storey building: ground floor only, there is NO second floor." "one-storey" alone was not enough.
+- (timon, Nov 9) RULE: every finished build gets one extra picture of the object as a cut-out on a plain neutral grey background (no ground, no scenery, no people). Not for fences / car walls (too hard). Name it `<prefix>-NNNb-cutout_<build>` after the last build picture, and cut to it while the voice lists the parts, before the blueprint card.
   second floor and scrap piles outside the fence.
 - Story state goes in every prompt: once a build is done (office plates Day 8, car wall Day 2), every later shot that
   shows that place lists it in "world", so the picture matches the day it plays on.

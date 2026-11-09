@@ -1442,6 +1442,15 @@
   "cast": [],
   "grok_file": "sy5-043-rain_sand"
  },
+ "cutout_rain": {
+  "scene": "The finished rain collector from the scrapyard: a short piece of grey roof gutter with a downpipe that runs into an old blue oil drum cut in half, filled with layers of sand and black charcoal, standing on a low steel stand; a short black hose from the bottom of the drum into a big white 1000-litre plastic water tank in a grey metal cage, with a small tap at the bottom. Show it as a cut-out object",
+  "camera": "three-quarter view from slightly above, the whole object in frame",
+  "light": "soft even studio light",
+  "world": [],
+  "cast": [],
+  "grok_file": "sy5-043b-cutout_rain",
+  "cutout": true
+ },
  "card_bp_rain": {
   "card": "blueprint",
   "design": "rain",
@@ -1517,6 +1526,15 @@
   ],
   "cast": [],
   "grok_file": "sy5-048-office_slot"
+ },
+ "cutout_office": {
+  "scene": "The finished armoured office from the scrapyard: a small single-storey grey flat-roofed building, ground floor only, there is NO second floor. A welded steel plate with one narrow look slot over every window, a barred steel door, a retractable ladder up to a hatch on the flat roof, and all around its base a waist-high wall of mismatched steel plates welded together and leaned against the walls, sh",
+  "camera": "three-quarter view from slightly above, the whole object in frame",
+  "light": "soft even studio light",
+  "world": [],
+  "cast": [],
+  "grok_file": "sy5-048b-cutout_office",
+  "cutout": true
  },
  "card_bp_office": {
   "card": "blueprint",
@@ -1720,6 +1738,15 @@
    "steff"
   ],
   "grok_file": "sy5-063-truck_blade"
+ },
+ "cutout_truck": {
+  "scene": "The finished zombie mobile: a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, hung on chains; welded steel plates with narrow slats over the windshield and every window; a row of round lamps on a roof rack; a ladder on the side of the bed and spare tyres ",
+  "camera": "three-quarter view from slightly above, the whole object in frame",
+  "light": "soft even studio light",
+  "world": [],
+  "cast": [],
+  "grok_file": "sy5-063b-cutout_truck",
+  "cutout": true
  },
  "card_bp_truck": {
   "card": "blueprint",
@@ -2030,6 +2057,15 @@
   "cast": [],
   "grok_file": "sy5-083-traps_rebar"
  },
+ "cutout_traps": {
+  "scene": "The three finished traps from the scrapyard, side by side: a thick wooden board with rusty rebar spikes sticking up; a square pit shown cut open from the side, covered by a thin false floor of rusty sheet metal on a hinge; and a thin wire running low to an old car's red alarm box with a little light on it. Show it as a cut-out object on its own: a plain, flat, neutral light grey background, no gro",
+  "camera": "three-quarter view from slightly above, the whole object in frame",
+  "light": "soft even studio light",
+  "world": [],
+  "cast": [],
+  "grok_file": "sy5-084b-cutout_traps",
+  "cutout": true
+ },
  "traps_wire": {
   "scene": "Dwayne stretches a thin wire low across the gravel to an old car outside the gate.",
   "camera": "medium shot, low",
@@ -2073,6 +2109,15 @@
   ],
   "cast": [],
   "grok_file": "sy5-086-zone_top"
+ },
+ "cutout_zone": {
+  "scene": "The finished killing zone from the scrapyard, like a model: a square pen whose three walls are rusty old cars stacked two high, open on one side, an old car with orange alarm lights at the back inside the pen. Show it as a cut-out object on its own: a plain, flat, neutral light grey background, no ground, no scenery, no people, only a soft shadow under it. The whole object in frame, centred.",
+  "camera": "three-quarter view from slightly above, the whole object in frame",
+  "light": "soft even studio light",
+  "world": [],
+  "cast": [],
+  "grok_file": "sy5-086b-cutout_zone",
+  "cutout": true
  },
  "card_bp_zone": {
   "card": "blueprint",

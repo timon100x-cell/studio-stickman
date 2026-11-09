@@ -175,8 +175,22 @@ p("crane_ready", f"From the crane driver's seat: a round white stickman hand on 
 
 names = [x["name"] for x in P]; assert len(names) == len(set(names)), [n for n in names if names.count(n) > 1]
 OUT = "/mnt/project-files/scrapyard/grok-v5"; shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/txt")
-num = {x["name"]: i + 1 for i, x in enumerate(P)}
-def fname(n): return DONE.get(n) or f"sy5-{num[n]:03d}-{n}"
+# ---------------- CUTOUTS (timon Nov 9 2026): every finished build once more as a cut-out object on a plain background
+CUT = "Show it as a cut-out object on its own: a plain, flat, neutral light grey background, no ground, no scenery, no people, only a soft shadow under it. The whole object in frame, centred."
+def cutout(after, name, text, att=(), sheets=()):
+    i = [x["name"] for x in P].index(after) + 1
+    P.insert(i, dict(name=name, text=f"{text} {CUT}", cam="three-quarter view from slightly above, the whole object in frame", light="soft even studio light",
+                     att=list(att), sheets=list(sheets), sub=True))
+cutout("rain_sand", "cutout_rain", "The finished rain collector from the scrapyard: a short piece of grey roof gutter with a downpipe that runs into an old blue oil drum cut in half, filled with layers of sand and black charcoal, standing on a low steel stand; a short black hose from the bottom of the drum into a big white 1000-litre plastic water tank in a grey metal cage, with a small tap at the bottom.")
+cutout("office_slot", "cutout_office", "The finished armoured office from the scrapyard: a small single-storey grey flat-roofed building, ground floor only, there is NO second floor. A welded steel plate with one narrow look slot over every window, a barred steel door, a retractable ladder up to a hatch on the flat roof, and all around its base a waist-high wall of mismatched steel plates welded together and leaned against the walls, short sharp metal spikes welded onto the plates.", ["office_out"])
+cutout("truck_blade", "cutout_truck", "The finished zombie mobile: " + TRUCK.split(": ", 1)[1], ["truck"], ["truck"])
+cutout("traps_wire", "cutout_traps", "The three finished traps from the scrapyard, side by side: a thick wooden board with rusty rebar spikes sticking up; a square pit shown cut open from the side, covered by a thin false floor of rusty sheet metal on a hinge; and a thin wire running low to an old car's red alarm box with a little light on it.")
+cutout("zone_top", "cutout_zone", "The finished killing zone from the scrapyard, like a model: a square pen whose three walls are rusty old cars stacked two high, open on one side, an old car with orange alarm lights at the back inside the pen.", ["pen"])
+num, k = {}, 0
+for x in P:
+    if x.get("sub"): num[x["name"]] = f"{k:03d}b"
+    else: k += 1; num[x["name"]] = f"{k:03d}"
+def fname(n): return DONE.get(n) or f"sy5-{num[n]}-{n}"
 order = {n: i for i, n in enumerate(FIRST)}
 def made_before(base, n):
     """a base can be attached if it is finished, or it is a batch-1 base and n comes after it in batch order"""
@@ -201,7 +215,8 @@ def build(x):
     head = ("Attach " + ", ".join(att) + ".\n\n") if att else ""
     t = x['text']
     if shows_office(x): t += " " + ONE
-    return head + f"{t} Light: {x['light']}. Camera: {x['cam']}. {STYLE}"
+    st = STYLE.replace(", a richly detailed real place", "") if x.get("sub") else STYLE
+    return head + f"{t} Light: {x['light']}. Camera: {x['cam']}. {st}"
 todo = [x for x in P if x["name"] not in DONE]
 out = {x["name"]: build(x) for x in todo}
 for n, t in out.items(): open(f"{OUT}/txt/{fname(n)}.txt", "w").write(t)
