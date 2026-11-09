@@ -903,17 +903,17 @@
   "grok_file": "sy5-007-street_bite"
  },
  "steff_reaction": {
-  "scene": "Steff inside the crane cab, his face close behind the glass, eyes wide, mouth open in shock, the yard reflected faintly in the window.",
-  "camera": "close-up of Steff's face through the cab window",
+  "scene": "Seen from outside the crane, looking in through the glass of the small cab: Steff sits in the driver's seat, both round white hands on two black joysticks, as if he is working the crane. He looks up in surprise, eyes wide, mouth open. The cab is the yellow crane's small glass cab, low on its body; only a little of the inside is visible behind him. Soft reflections of the sky on the glass.",
+  "camera": "medium close-up from outside the cab, through the front glass, Steff in the middle of the frame",
   "light": "sunny midday light, soft haze",
   "world": [
-   "cab",
+   "yard",
    "crane"
   ],
   "cast": [
    "steff"
   ],
-  "grok_file": "sy5-008-steff_reaction"
+  "grok_file": "sy5-008-steff_reaction_v2"
  },
  "street_run": {
   "scene": "Panic on Mill Road: a few people run along the road, parallel to the fence, some chased by infected; a car stopped with its doors open. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen with grey-green h",

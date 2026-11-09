@@ -59,7 +59,7 @@ p("yard_sign_sunny", f"Ten minutes earlier: a peaceful sunny day. The sliding ga
 p("cab_lunch", "", "", "")
 p("street_trip", f"On Mill Road the runner trips and falls hard on the asphalt, the three infected right behind him. They all run from left to right along the road, parallel to the fence, seen side-on. {RUNNER} {CHASERS} {INF}", "low angle from the road surface, side view", DAY, ["road"], ["inf"])
 p("street_bite", f"The three infected pile onto the fallen runner in the middle of Mill Road; only his white sneakers stick out. No blood spray, just the pile. {CHASERS} {INF} {ROAD}", "wide shot from inside the yard, through the chain-link fence", DAY, ["road"], ["inf"])
-p("steff_reaction", f"Steff inside the crane cab, his face close behind the glass, eyes wide, mouth open in shock, the yard reflected faintly in the window. {STEFF}", "close-up of Steff's face through the cab window", DAY, ["cab"], ["steff"])
+p("steff_reaction", f"Seen from outside the crane, looking in through the glass of the small cab: Steff sits in the driver's seat, both round white hands on two black joysticks, as if he is working the crane. He looks up in surprise, eyes wide, mouth open. The cab is the yellow crane's small glass cab, low on its body; only a little of the inside is visible behind him. Soft reflections of the sky on the glass. {STEFF}", "medium close-up from outside the cab, through the front glass, Steff in the middle of the frame", DAY, ["yard"], ["steff"])
 p("street_run", f"Panic on Mill Road: a few people run along the road, parallel to the fence, some chased by infected; a car stopped with its doors open. {ROAD} {INF} {STICK}", "wide shot from inside the yard, through the fence", DAY, ["road"])
 p("radio_alert", f"The small black radio on the crane dashboard, its little screen glowing red. The red lunch box beside it. {CAB}", "object close-up, the radio the brightest thing", DAY, ["cab"])
 p("handset", f"Inside the crane cab: a yellow and black handset clipped on Steff's belt, his round white stickman hand reaching for it. Only his belt, jeans, hand and flannel sleeve are in the picture. {HANDS} {HANDSET} {CAB}", "close-up on the belt and hand, face out of frame", DAY, ["cab"])
@@ -190,7 +190,8 @@ num, k = {}, 0
 for x in P:
     if x.get("sub"): num[x["name"]] = f"{k:03d}b"
     else: k += 1; num[x["name"]] = f"{k:03d}"
-def fname(n): return DONE.get(n) or f"sy5-{num[n]}-{n}"
+V2 = {"steff_reaction"}  # redone prompts get a new file name (the bot reuses results by name)
+def fname(n): return DONE.get(n) or f"sy5-{num[n]}-{n}" + ("_v2" if n in V2 else "")
 order = {n: i for i, n in enumerate(FIRST)}
 def made_before(base, n):
     """a base can be attached if it is finished, or it is a batch-1 base and n comes after it in batch order"""
