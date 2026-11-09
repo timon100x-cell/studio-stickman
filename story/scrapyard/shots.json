@@ -6,12 +6,12 @@
   "yard": {
    "kind": "place",
    "base": "magnet_swing",
-   "desc": "the scrapyard: flat gravel at the edge of a small town, rows of rusty cars, scrap piles, a tall grey steel mesh fence with one wide sliding gate, a small grey flat-roofed office in one corner, green pine hills behind"
+   "desc": "the scrapyard: flat gravel, rows of rusty cars and scrap piles inside a tall grey steel mesh fence with one wide sliding gate, a small one-storey grey flat-roofed office in a corner; outside only grass, the road and green pine hills"
   },
   "crane": {
    "kind": "prop",
    "base": "magnet_swing",
-   "desc": "the crane: a yellow scrap-handling machine on steel tracks, a small glass cab low on its body, a long jointed arm with a big round black magnet on a chain"
+   "desc": "the crane: a yellow scrap machine on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains; from outside, the driver is just a dark silhouette"
   },
   "cab": {
    "kind": "place",
@@ -71,7 +71,7 @@
   "office_out": {
    "kind": "place",
    "base": "plates_done",
-   "desc": "the armoured office: the small grey office with grey steel plates welded over every window, each with one narrow look slot, a barred steel door, a ladder up to a roof hatch"
+   "desc": "the armoured office: the small one-storey office covered in a patchwork of mismatched rusty and grey steel plates welded together by hand, one narrow look slot per window, a barred steel door, a roof ladder, rebar spikes sticking out of the ground along the walls"
   },
   "truck": {
    "kind": "prop",
@@ -831,7 +831,7 @@
   }
  },
  "magnet_swing": {
-  "scene": "At ground level in the scrapyard, the crane swings a rusty red sedan through the air on its magnet; Steff is small inside the glass cab",
+  "scene": "At ground level in the scrapyard, the crane swings a rusty red sedan through the air on its magnet; Steff is a dark silhouette inside the glass cab",
   "camera": "low wide shot from the gravel",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -840,7 +840,7 @@
   ]
  },
  "fence_runner": {
-  "scene": "A man sprints along the road outside the scrapyard fence, seen through the steel mesh",
+  "scene": "A man sprints along the road outside the scrapyard fence, running parallel to the fence, seen from the side through the steel mesh",
   "camera": "eye level, through the fence mesh",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -871,7 +871,7 @@
   ]
  },
  "cab_lunch": {
-  "scene": "Close-up of the crane cab dashboard: a red lunch box, a small black radio and a small photo taped to the dash, the yard through the window",
+  "scene": "Close-up of the crane cab dashboard: a red lunch box, a small black radio and a small photo taped to the dash; through the window, rows of rusty scrap cars and no other machines",
   "camera": "close-up of the dash",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -1645,12 +1645,13 @@
   "cast": []
  },
  "truck_done": {
-  "scene": "The finished armoured pickup parked in the yard",
+  "scene": "The finished armoured pickup parked in the yard, the armoured office behind it",
   "camera": "three-quarter view, eye level",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
    "truck",
-   "yard"
+   "yard",
+   "office_out"
   ],
   "cast": []
  },
