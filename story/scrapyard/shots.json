@@ -76,7 +76,7 @@
   "truck": {
    "kind": "prop",
    "base": "truck_done",
-   "desc": "the armoured pickup: a white pickup truck with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels"
+   "desc": "the armoured pickup: a big dark grey heavy-duty four-door pickup with a dent in the driver door, big off-road tyres, a wide angled grey steel plough cut from a bulldozer blade on chains, slatted steel plates over every window, a roof lamp rack, a ladder on the bed and spare tyres in the bed, short plates over the wheel arches (timon's reference: grey Chevy 2500HD build, sy-00-truck_reference)"
   },
   "pen": {
    "kind": "place",
@@ -1696,7 +1696,7 @@
   "grok_file": "sy5-061-calendar"
  },
  "truck_cage": {
-  "scene": "In the yard, Steff in a black welding mask welds a grey steel mesh cage over the windows of the white pickup, sparks flying. The plough is not on yet.",
+  "scene": "In the yard, Steff in a black welding mask welds steel plates with narrow slats over the windows of the grey pickup, sparks flying. The plough is not on yet. The pickup: a big dark grey heavy-duty four-door pickup truck with a dent in the driver door, no logos.",
   "camera": "medium shot",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1709,7 +1709,7 @@
   "grok_file": "sy5-062-truck_cage"
  },
  "truck_blade": {
-  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the front of the white pickup, which already has a mesh cage over its windows.",
+  "scene": "Dwayne holds a wide grey steel bulldozer blade steady while Steff bolts it to the front of the big dark grey pickup, which already has slatted steel plates over its windows.",
   "camera": "medium shot",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1726,7 +1726,7 @@
   "design": "truck",
   "title": "ZOMBIE MOBILE",
   "parts": [
-   "mesh cage, gaps under 5 cm",
+   "slatted window plates, gaps under 5 cm",
    "bulldozer-blade plough",
    "steel wheel skirts"
   ]
@@ -1742,7 +1742,7 @@
   "grok_file": "sy5-064-can_last"
  },
  "truck_done": {
-  "scene": "Day 18: the finished zombie mobile parked in the yard. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. Behind it, the armoured office. The office is armoured: a steel plate with a narrow look slot over every window, ",
+  "scene": "Day 18: the finished zombie mobile parked in the yard. The armoured pickup (zombie mobile): a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, hung on chains; welded steel plates with narrow slats over the windshield and every window; a row of round lamps ",
   "camera": "three-quarter view, eye level",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1816,7 +1816,7 @@
   "grok_file": "sy5-066-crane_gate"
  },
  "road_plough": {
-  "scene": "On Mill Road the armoured pickup ploughs through infected, bodies thrown aside like snow. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. The infected are stickmen with grey-green heads, pale blank eyes and torn dirt",
+  "scene": "On Mill Road the armoured pickup ploughs through infected, bodies thrown aside like snow. The armoured pickup (zombie mobile): a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, hung on chains; welded steel plates with narrow slats over the windshield and ",
   "camera": "low wide shot from the road",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1827,7 +1827,7 @@
   "grok_file": "sy5-067-road_plough"
  },
  "plough_splat": {
-  "scene": "The armoured pickup drives down a country road toward a small one-storey supermarket with a flat roof and a blank sign board. One infected is stuck flat across the yellow plough on the front, arms and legs spread, like a bug on a windshield; cartoon style, not gory. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, ",
+  "scene": "The armoured pickup drives down a country road toward a small one-storey supermarket with a flat roof and a blank sign board. One infected is stuck flat across the grey steel plough on the front, arms and legs spread, like a bug on a windshield; cartoon style, not gory. The armoured pickup (zombie mobile): a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver",
   "camera": "front three-quarter view, low, the plough big in frame",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1859,7 +1859,7 @@
   "grok_file": "sy5-070-checkout_grab"
  },
  "truck_cab": {
-  "scene": "Inside the armoured pickup: Dwayne in the passenger seat, arms crossed, staring straight ahead, unbothered; a grey mesh cage over the windshield, the road ahead.",
+  "scene": "Inside the armoured pickup: Dwayne in the passenger seat, arms crossed, staring straight ahead, unbothered; slatted steel plates over the windshield, the road ahead through the slats.",
   "camera": "medium close-up from the driver's side",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1880,7 +1880,7 @@
   "grok_file": "sy5-072-mirror_line"
  },
  "truck_gate": {
-  "scene": "Day 21, noon: Steff and Dwayne sit inside the armoured pickup at the closed gate, seen through the welded mesh cage over the windshield, engine running. Both are dark shapes behind the mesh: a cowboy hat and an orange vest.",
+  "scene": "Day 21, noon: Steff and Dwayne sit inside the armoured pickup at the closed gate, seen through the slatted steel plates over the windshield, engine running. Both are dark shapes behind the mesh: a cowboy hat and an orange vest.",
   "camera": "through the windshield cage",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1941,7 +1941,7 @@
   "tag": "CHOICE 2"
  },
  "horn_press": {
-  "scene": "Inside the armoured pickup: a round white stickman hand slams down on the middle of the steering wheel. Through the mesh cage over the windshield, a crowd of infected on the road. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "scene": "Inside the armoured pickup: a round white stickman hand slams down on the middle of the steering wheel. Through the slatted steel plates over the windshield, a crowd of infected on the road. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
   "camera": "close-up on the hand and wheel",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -1961,7 +1961,7 @@
   "grok_file": "sy5-079-convoy_leave"
  },
  "engine_off": {
-  "scene": "Inside the armoured pickup: a round white stickman hand turns the ignition key off; the small photo of a stickwoman with a brown ponytail and a boy in a red cap is tucked in the dash in the foreground. Mesh cage over the windshield. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "scene": "Inside the armoured pickup: a round white stickman hand turns the ignition key off; the small photo of a stickwoman with a brown ponytail and a boy in a red cap is tucked in the dash in the foreground. Slatted steel plates over the windshield. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
   "camera": "close-up on the dash",
   "light": "sunny midday light, soft haze",
   "world": [
@@ -2208,7 +2208,7 @@
   "grok_file": "sy5-097-traps_fire"
  },
  "truck_plow2": {
-  "scene": "Inside the yard, the armoured pickup ploughs through the last infected. Behind the mesh cage over the windshield, Dwayne drives, mouth wide open, shouting. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. The infected",
+  "scene": "Inside the yard, the armoured pickup ploughs through the last infected. Behind the slatted steel plates over the windshield, Dwayne drives, mouth wide open, shouting. The armoured pickup (zombie mobile): a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, h",
   "camera": "low wide shot",
   "light": "grey overcast daylight",
   "world": [

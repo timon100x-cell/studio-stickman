@@ -20,8 +20,8 @@ CAB = "Inside the crane cab: two black joysticks, a dusty dashboard with a red m
 OFFICE_IN = "Inside the office: a cluttered desk with an old computer, a filing cabinet, a window with dusty blinds, grey concrete floor, a doorway to a small break room with a vending machine, a grey metal storage room door at the back."
 STORAGE = "The storage room: small and dim, grey metal shelves with boxes, tools, chains and paint cans, one bare bulb, a big shape under a green tarp at the back."
 HANDSET = "The handset: a chunky yellow and black two-way radio with a short antenna and one big push-to-talk button."
-TRUCK0 = "The yard pickup: a plain white pickup truck with a dent in the driver door, no armour yet."
-TRUCK = "The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels."
+TRUCK0 = "The yard pickup: a big dark grey heavy-duty four-door pickup truck with a dent in the driver door, no armour yet, no logos."
+TRUCK = "The armoured pickup (zombie mobile): a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, hung on chains; welded steel plates with narrow slats over the windshield and every window; a row of round lamps on a roof rack; a ladder on the side of the bed and spare tyres stacked in the bed; short steel plates over the wheel arches. No logos or badges."
 PEN = "The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back."
 OFFICE_ARM = "The office is armoured: a steel plate with a narrow look slot over every window, a barred steel door, a ladder to a roof hatch, and a waist-high wall of mismatched welded steel plates with short metal spikes leaning against its walls."
 def YARD(day, late=False):
@@ -40,7 +40,7 @@ DONE = {"magnet_swing": "sy-01-magnet_swing", "fence_runner": "sy-02-fence_runne
         "cab_lunch": "sy-05-cab_lunch", "office_inside": "sy-24-office_inside", "storage_key": "sy-32-storage_key",
         "dwayne_found": "sy-33-dwayne_found", "welder_find": "sy-46-welder_find", "plates_done": "sy-51-plates_done"}
 SHEET = {"steff": "sy-00-steff_reference (Steff)", "dwayne": "sy-00-dwayne_reference (Dwayne)",
-         "reyes": "sy-00-reyes_reference (Reyes)", "inf": "sy-00-infected_reference (the three chasers)"}
+         "reyes": "sy-00-reyes_reference (Reyes)", "inf": "sy-00-infected_reference (the three chasers)", "truck": "sy-00-truck_reference (armoured pickup)"}
 # place / prop bases: key -> shot name
 BASE = {"yard": "magnet_swing", "road": "fence_runner", "cab": "cab_lunch", "office_in": "office_inside", "storage": "storage_key",
         "welder": "welder_find", "office_out": "plates_done", "wall": "wall_closed", "handset": "handset", "truck": "truck_done", "pen": "zone_alarm"}
@@ -119,27 +119,27 @@ p("chopper_watch", f"Steff and Dwayne stand on the flat roof of the armoured off
 # ---------------- DAY 14
 p("radio_convoy", f"Day 14: Steff in the driver's seat and Dwayne squeezed in beside him inside the crane cab, both leaning in to the small black radio on the dashboard. {DW(14)} {CAB}", "medium shot inside the cab", DAY, ["cab"], ["dwayne"])
 p("calendar", f"Inside the crane cab: the small photo taped to the dash (a stickwoman with a brown ponytail and a boy in a red cap) sharp in the foreground; behind it, Steff's face, looking at it, soft. {STEFF}", "close-up, the photo in front, his face behind", DAY, ["cab"], ["steff"])
-p("truck_cage", f"In the yard, Steff in a black welding mask welds a grey steel mesh cage over the windows of the white pickup, sparks flying. The plough is not on yet. {STEFF} The armoured office behind.", "medium shot", DAY, ["welder", "office_out"], ["steff"])
-p("truck_blade", f"Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the front of the white pickup, which already has a mesh cage over its windows. {DW(14)} {STEFF}", "medium shot", DAY, ["yard"], ["steff", "dwayne"])
+p("truck_cage", f"In the yard, Steff in a black welding mask welds steel plates with narrow slats over the windows of the grey pickup, sparks flying. The plough is not on yet. The pickup: a big dark grey heavy-duty four-door pickup truck with a dent in the driver door, no logos. {STEFF} The armoured office behind.", "medium shot", DAY, ["welder", "office_out"], ["steff", "truck"])
+p("truck_blade", f"Dwayne holds a wide grey steel bulldozer blade steady while Steff bolts it to the front of the big dark grey pickup, which already has slatted steel plates over its windows. {DW(14)} {STEFF}", "medium shot", DAY, ["yard"], ["steff", "dwayne", "truck"])
 # ---------------- DAY 18
 p("can_last", "An empty bean can on the break room table, a spoon in it.", "object close-up", GREY, ["office_in"])
-p("truck_done", f"Day 18: the finished zombie mobile parked in the yard. {TRUCK} Behind it, the armoured office. {OFFICE_ARM} The car wall along the fence.", "three-quarter view, eye level", DAY, ["yard", "office_out", "wall"])
-p("crane_gate", f"The crane lifts the crushed flat yellow school bus out of the gate opening with its magnet while the armoured pickup waits, engine running. {CRANE}{SIL}", "wide shot from inside the yard", DAY, ["wall", "truck"])
-p("road_plough", f"On Mill Road the armoured pickup ploughs through infected, bodies thrown aside like snow. {TRUCK} {INF}", "low wide shot from the road", DAY, ["road", "truck"])
-p("plough_splat", f"The armoured pickup drives down a country road toward a small one-storey supermarket with a flat roof and a blank sign board. One infected is stuck flat across the yellow plough on the front, arms and legs spread, like a bug on a windshield; cartoon style, not gory. {TRUCK}", "front three-quarter view, low, the plough big in frame", DAY, ["truck"])
+p("truck_done", f"Day 18: the finished zombie mobile parked in the yard. {TRUCK} Behind it, the armoured office. {OFFICE_ARM} The car wall along the fence.", "three-quarter view, eye level", DAY, ["office_out", "wall"], ["truck"])
+p("crane_gate", f"The crane lifts the crushed flat yellow school bus out of the gate opening with its magnet while the armoured pickup waits, engine running. {CRANE}{SIL}", "wide shot from inside the yard", DAY, ["wall", "truck"], ["truck"])
+p("road_plough", f"On Mill Road the armoured pickup ploughs through infected, bodies thrown aside like snow. {TRUCK} {INF}", "low wide shot from the road", DAY, ["road", "truck"], ["truck"])
+p("plough_splat", f"The armoured pickup drives down a country road toward a small one-storey supermarket with a flat roof and a blank sign board. One infected is stuck flat across the grey steel plough on the front, arms and legs spread, like a bug on a windshield; cartoon style, not gory. {TRUCK}", "front three-quarter view, low, the plough big in frame", DAY, ["truck"], ["truck"])
 p("store_inside", f"Inside a dim, half-looted supermarket, Steff fills a shopping cart with rice bags, canned fish and peanut butter jars from half-empty shelves. Behind him, Dwayne puts two banknotes on a counter. {STEFF} {DW(18)}", "medium shot", "dim grey light through dirty windows", [], ["steff", "dwayne"])
 p("checkout_grab", f"At the supermarket checkouts, an infected man lunges over a counter and grabs Steff's flannel sleeve; he pulls away. The infected: a heavy man with a grey comb-over, white shirt and tie, an orange vest with a blank name tag. {STEFF} {INF}", "medium shot, Dutch tilt", "dim grey light", [], ["steff"])
-p("truck_cab", f"Inside the armoured pickup: Dwayne in the passenger seat, arms crossed, staring straight ahead, unbothered; a grey mesh cage over the windshield, the road ahead. {DW(18)}", "medium close-up from the driver's side", DAY, ["truck"], ["dwayne"])
-p("mirror_line", f"The armoured pickup's side mirror; in it, a long line of infected following down the road. {INF}", "close-up on the side mirror", DAY, ["truck"])
+p("truck_cab", f"Inside the armoured pickup: Dwayne in the passenger seat, arms crossed, staring straight ahead, unbothered; slatted steel plates over the windshield, the road ahead through the slats. {DW(18)}", "medium close-up from the driver's side", DAY, ["truck"], ["dwayne"])
+p("mirror_line", f"The armoured pickup's side mirror; in it, a long line of infected following down the road. {INF}", "close-up on the side mirror", DAY, ["truck"], ["truck"])
 # ---------------- DAY 21
-p("truck_gate", "Day 21, noon: Steff and Dwayne sit inside the armoured pickup at the closed gate, seen through the welded mesh cage over the windshield, engine running. Both are dark shapes behind the mesh: a cowboy hat and an orange vest.", "through the windshield cage", DAY, ["truck"])
+p("truck_gate", "Day 21, noon: Steff and Dwayne sit inside the armoured pickup at the closed gate, seen through the slatted steel plates over the windshield, engine running. Both are dark shapes behind the mesh: a cowboy hat and an orange vest.", "through the windshield cage", DAY, ["truck"])
 p("convoy_bridge", f"Three green army trucks with canvas covers come over the low concrete bridge on Mill Road. {ROAD}", "extreme wide shot", DAY, ["road"])
 p("convoy_slow", f"The army trucks slow down as Mill Road fills with infected. {ROAD} {INF}", "wide shot from the scrapyard side", DAY, ["road"])
 p("convoy_overrun", f"Infected swarm over the first army truck, a hundred hands on its canvas cover. {INF}", "medium shot", DAY, ["road"])
 p("convoy_jump", f"One soldier jumps from the back of the first army truck and runs toward the trees by the river. {REYES} {STICK}", "wide shot", DAY, ["road"], ["reyes"])
-p("horn_press", f"Inside the armoured pickup: a round white stickman hand slams down on the middle of the steering wheel. Through the mesh cage over the windshield, a crowd of infected on the road. {HANDS}", "close-up on the hand and wheel", DAY, ["truck"])
+p("horn_press", f"Inside the armoured pickup: a round white stickman hand slams down on the middle of the steering wheel. Through the slatted steel plates over the windshield, a crowd of infected on the road. {HANDS}", "close-up on the hand and wheel", DAY, ["truck"])
 p("convoy_leave", f"On Mill Road, half the crowd of infected has turned toward the camera; far behind them, the last green army truck reverses back over the low concrete bridge. {ROAD} {INF}", "extreme wide shot from the scrapyard gate", DAY, ["road"])
-p("engine_off", f"Inside the armoured pickup: a round white stickman hand turns the ignition key off; the small photo of a stickwoman with a brown ponytail and a boy in a red cap is tucked in the dash in the foreground. Mesh cage over the windshield. {HANDS}", "close-up on the dash", DAY, ["cab"])
+p("engine_off", f"Inside the armoured pickup: a round white stickman hand turns the ignition key off; the small photo of a stickwoman with a brown ponytail and a boy in a red cap is tucked in the dash in the foreground. Slatted steel plates over the windshield. {HANDS}", "close-up on the dash", DAY, ["cab"])
 # ---------------- DAY 22
 p("fence_crowd", f"Day 22: two hundred infected fill Mill Road outside the scrapyard fence. {YARD(21)} {INF}", "straight down from high above, as if from a drone, people small as rice grains", GREY, ["wall"])
 p("cab_think2", f"Steff in the crane cab looks up out of the window, jaw set. {STEFF}", "close-up of Steff's face", GREY, ["cab"], ["steff"])
@@ -160,7 +160,7 @@ p("filter_fix", "The crane's flat round magnet hanging still and empty on its ch
 p("herd_road", f"Day 28: hundreds of infected coming down Mill Road toward the scrapyard. {ROAD} {INF}", "extreme wide shot", GREY, ["road"])
 p("corner_over", f"Six infected climb over the corner of the car wall and run across the gravel at the armoured office. {OFFICE_ARM} {INF}", "wide shot", GREY, ["office_out", "wall"])
 p("traps_fire", f"In the pen outside the gate, infected fall into a pit as its false metal floor gives way; others stumble onto rebar spike boards. {INF}", "medium shot", GREY, ["pen"])
-p("truck_plow2", f"Inside the yard, the armoured pickup ploughs through the last infected. Behind the mesh cage over the windshield, Dwayne drives, mouth wide open, shouting. {TRUCK} {INF} {DW(28)}", "low wide shot", GREY, ["truck", "office_out"], ["dwayne"])
+p("truck_plow2", f"Inside the yard, the armoured pickup ploughs through the last infected. Behind the slatted steel plates over the windshield, Dwayne drives, mouth wide open, shouting. {TRUCK} {INF} {DW(28)}", "low wide shot", GREY, ["truck", "office_out"], ["dwayne", "truck"])
 p("roof_rest", "Steff and Dwayne sit side by side on the flat roof of the armoured office at sunset, two dark silhouettes (a cowboy hat, a bald head with a mustache) against the orange sky.", "silhouette against the orange sunset", "orange sunset", ["office_out"])
 # ---------------- DAY 30
 p("handset_dawn", f"A yellow and black handset on the office desk, its little light blinking. {HANDSET}", "object close-up", DAWN, ["office_in", "handset"])
@@ -198,7 +198,7 @@ for n, t in out.items(): open(f"{OUT}/txt/{fname(n)}.txt", "w").write(t)
 wc = sorted((len(t.split()), n) for n, t in out.items()); print("words", wc[0], wc[-1])
 # thumbnails (from the reference batch, attachments renamed)
 TH = open("/tmp/claude-0/sy/redo_msg.md").read().split("**sy-T1-thumb_magnet**")[1]
-TH = ("**sy-T1-thumb_magnet**" + TH).replace("sy-65-truck_done", fname("truck_done")).replace("sy-37-wall_closed", fname("wall_closed"))
+TH = ("**sy-T1-thumb_magnet**" + TH).replace("sy-65-truck_done", fname("truck_done")).replace("sy-37-wall_closed", fname("wall_closed")).replace("The armoured white pickup with a welded steel mesh cage over the windows and a yellow bulldozer-blade plough", "The armoured dark grey heavy-duty pickup with slatted steel plates over the windows, a roof lamp rack and a wide angled grey steel plough").replace("behind the cage", "behind the slatted window").replace("and sy5-065-truck_done (armoured pickup)", ", sy-00-truck_reference (armoured pickup) and sy5-065-truck_done")
 def md(items): return "\n\n".join(f"**{fname(n)}**\n```\n{out[n]}\n```" for n in items)
 b1 = md(FIRST) + "\n\n" + TH.strip()
 b2 = md([x["name"] for x in todo if x["name"] not in FIRST])
