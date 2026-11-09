@@ -488,7 +488,10 @@ const BP_DESIGN = {
     g += `<rect x="460" y="360" width="130" height="240" fill="rgba(16,35,58,.9)" stroke="${BPC}" stroke-width="4"/>${bln('M485 360v240M515 360v240M545 360v240M570 360v240', 5, BPY)}`;
     g += `<rect x="760" y="206" width="90" height="24" fill="rgba(242,193,78,.2)" stroke="${BPY}" stroke-width="4"/>` + bln('M790 206L860 40M820 206L890 40M800 182h34M812 152h34M824 122h34M836 92h34M848 62h34', 4, BPC);
     g += bln('M860 40H1060', 14, BPY);
-    return { svg: g, at: [[290, 280], [370, 350], [525, 330], [805, 180]] }; },
+    // waist-high wall of welded plates leaned against the base, spikes on top (timon, Nov 9)
+    g += `<path d="M120 600V520L180 510V600M180 600V505L300 515V600M300 600V512L440 506V600M600 600V508L760 514V600M760 600V506L940 518V600" fill="rgba(92,107,120,.55)" stroke="${BPC}" stroke-width="4" stroke-linejoin="round"/>`
+      + [130, 165, 200, 240, 280, 320, 360, 400, 620, 660, 700, 740, 780, 820, 860, 900].map(x => `<path d="M${x} 516l8 -34l8 34" fill="#9fbcd8" stroke="${BPC}" stroke-width="2.5"/>`).join('');
+    return { svg: g, at: [[290, 280], [370, 350], [525, 330], [805, 180], [700, 470]] }; },
   truck: () => { let g = bln('M30 600H1070', 3, BPL, 'stroke-dasharray="14 10"');
     g += `<path d="M260 420h560v130h-560z" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="5"/>
       <path d="M520 420V300h200l80 120" fill="rgba(16,35,58,.7)" stroke="${BPC}" stroke-width="5"/>

@@ -71,7 +71,7 @@
   "office_out": {
    "kind": "place",
    "base": "plates_done",
-   "desc": "the armoured office: the small one-storey office covered in a patchwork of mismatched rusty and grey steel plates welded together by hand, one narrow look slot per window, a barred steel door, a roof ladder, rebar spikes sticking out of the ground along the walls"
+   "desc": "the armoured office: the small one-storey grey office, every window covered by a welded steel plate with one narrow look slot, a barred steel door, a ladder to a roof hatch, and all around its base a waist-high wall (1 meter) of mismatched steel plates welded together and leaned against the walls, short sharp metal spikes welded onto the plates"
   },
   "truck": {
    "kind": "prop",
@@ -1359,7 +1359,8 @@
   "camera": "extreme wide shot",
   "light": "stormy grey light",
   "world": [
-   "yard"
+   "yard",
+   "wall"
   ],
   "cast": []
  },
@@ -1399,7 +1400,7 @@
   "light": "pouring rain, grey light"
  },
  "storage_room": {
-  "scene": "Dwayne pulls a green tarp off something at the back of the storage room, Steff watching",
+  "scene": "Dwayne, his left forearm wrapped in a white towel, pulls a green tarp off something at the back of the storage room, Steff watching",
   "camera": "medium shot",
   "light": "dim, one bare bulb",
   "world": [
@@ -1427,7 +1428,8 @@
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
    "welder",
-   "yard"
+   "yard",
+   "wall"
   ]
  },
  "office_weld": {
@@ -1453,7 +1455,8 @@
    "steel plates on windows",
    "look slots",
    "barred door",
-   "roof hatch + ladder to the crane"
+   "roof hatch + ladder to the crane",
+   "1 m spiked plate wall"
   ]
  },
  "card_steel": {
@@ -1560,12 +1563,14 @@
   "camera": "extreme wide shot looking up",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
-   "yard"
+   "yard",
+   "wall",
+   "office_out"
   ],
   "cast": []
  },
  "chopper_watch": {
-  "scene": "Steff and Dwayne on the office roof looking up at the sky",
+  "scene": "Steff and Dwayne on the office roof looking up at the sky; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "low angle",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -1578,7 +1583,7 @@
   ]
  },
  "radio_convoy": {
-  "scene": "Steff and Dwayne lean in to the radio on the crane dashboard",
+  "scene": "Steff and Dwayne lean in to the radio on the crane dashboard; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "medium shot inside the cab",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -1600,11 +1605,13 @@
   ]
  },
  "pickup_yard": {
-  "scene": "A plain white pickup truck with a dent in the driver door, parked behind the office",
+  "scene": "A plain white pickup truck with a dent in the driver door, no armour yet, parked behind the armoured office",
   "camera": "wide shot",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
-   "yard"
+   "yard",
+   "wall",
+   "office_out"
   ],
   "cast": []
  },
@@ -1617,7 +1624,7 @@
   ]
  },
  "truck_blade": {
-  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the pickup's front",
+  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the pickup's front; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "medium shot",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
@@ -1651,7 +1658,8 @@
   "world": [
    "truck",
    "yard",
-   "office_out"
+   "office_out",
+   "wall"
   ],
   "cast": []
  },
@@ -1706,13 +1714,14 @@
   }
  },
  "crane_gate": {
-  "scene": "The crane lifts the crushed school bus out of the gate while the armoured pickup waits",
+  "scene": "The crane lifts the crushed school bus out of the gate while the armoured pickup waits, the bus crushed flat",
   "camera": "wide shot",
   "light": "sunny midday light, muted dusty colours, soft haze",
   "world": [
    "yard",
    "crane",
-   "truck"
+   "truck",
+   "wall"
   ],
   "cast": []
  },
@@ -1873,7 +1882,7 @@
   ]
  },
  "traps_wire": {
-  "scene": "Dwayne stretches a thin wire across the ground to an old car",
+  "scene": "Dwayne stretches a thin wire across the ground to an old car; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "medium shot, low",
   "light": "grey overcast daylight, muted dusty colours",
   "world": [
@@ -1965,7 +1974,8 @@
   "light": "grey overcast daylight, muted dusty colours",
   "world": [
    "pen",
-   "yard"
+   "yard",
+   "wall"
   ],
   "cast": []
  },
@@ -1975,7 +1985,9 @@
   "light": "grey overcast daylight, muted dusty colours",
   "world": [
    "yard",
-   "crane"
+   "crane",
+   "wall",
+   "office_out"
   ]
  },
  "filter_fix": {
@@ -2030,7 +2042,9 @@
   "light": "grey overcast daylight, muted dusty colours",
   "world": [
    "truck",
-   "yard"
+   "yard",
+   "wall",
+   "office_out"
   ],
   "cast": []
  },
@@ -2063,7 +2077,7 @@
   "note": ""
  },
  "roof_rest": {
-  "scene": "Steff and Dwayne sit side by side on the office roof at sunset",
+  "scene": "Steff and Dwayne sit side by side on the office roof at sunset; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "silhouette against the orange sunset",
   "light": "orange sunset",
   "world": [
@@ -2086,7 +2100,7 @@
   "cast": []
  },
  "handset_talk": {
-  "scene": "Steff and Dwayne lean over the handset on the desk",
+  "scene": "Steff and Dwayne lean over the handset on the desk; Dwayne's left forearm shows a long healed scar, no towel",
   "camera": "medium shot",
   "light": "cold dawn light",
   "world": [
