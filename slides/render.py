@@ -236,6 +236,19 @@ def draw_cards(specs, work, size):
     return paths
 
 
+def explain_clip(spec, dur, size, frames, out):
+    """An explain card as a clip: one frame per 1/FPS s, so its labels can animate in."""
+    frames.mkdir(parents=True, exist_ok=True)
+    n = max(1, round(dur * FPS))
+    jobs = [{"spec": {**spec, "dur": dur, "t": i / FPS}, "out": str(frames / f"{i:05d}.png")} for i in range(n)]
+    (frames / "jobs.json").write_text(json.dumps(jobs))
+    subprocess.run(["node", str(ROOT / "slides/cards.mjs"), "--size", f"{size[0]}x{size[1]}", "--jobs", str(frames / "jobs.json")],
+                   check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", str(frames / "%05d.png"), "-frames:v", str(n),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), "-pix_fmt", "yuv420p", str(out)], check=True)
+    shutil.rmtree(frames, ignore_errors=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", required=True)
@@ -289,13 +302,26 @@ def main():
     specs = {}
     for _, shot, _ in cuts:
         spec = card_spec(shot, shots)
-        if spec is not None:
+        if spec is not None and spec.get("card") != "explain":
             specs[card_name(spec)] = spec
     card_png = draw_cards(list(specs.values()), work, size)
 
     missing, parts = [], []
     for k, (s, shot, e) in enumerate(cuts):
         spec = card_spec(shot, shots)
+        ex = shots.get(shot, {}).get("explain") if isinstance(shot, str) and isinstance(shots.get(shot), dict) else None
+        if ex:  # a picture with "explain" labels: the picture is the card's background
+            spec = {"card": "explain", "img": shot, **ex}
+        if spec is not None and spec.get("card") == "explain":
+            # animated: labels pop in one by one over the shot (owner, Nov 9 2026), drawn frame by frame
+            src = find_image(images, spec.get("img", ""), stills_only=True)
+            if src is None:
+                missing.append(spec.get("img"))
+            part = work / f"{k:04d}.mp4"
+            explain_clip({**spec, "src": src.resolve().as_uri() if src else ""}, e - s, size, work / f"ex{k:04d}", part)
+            parts.append(part)
+            print(f"{s:7.2f}-{e:7.2f}  [explain] {spec.get('title')}", flush=True)
+            continue
         if spec is not None:
             img, shot = card_png[card_name(spec)], spec.get("text") or spec.get("title") or spec["card"]
             segment(img, work / f"{k:04d}.mp4", e - s, size, "still")
