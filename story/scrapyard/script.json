@@ -7,13 +7,13 @@
   "SWITCH OFF THE TRAPS",
   "KEEP THE GATE SHUT"
  ],
- "words": 1860,
+ "words": 2231,
  "lines": [
   {
    "id": "L001",
-   "shot": "magnet_swing",
    "say": "You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm.",
    "caption": "You're swinging a rusty sedan across the scrapyard on your magnet when a man runs past the fence. Three people are chasing him. One of them has no arm.",
+   "shot": "magnet_swing",
    "cuts": [
     [
      11,
@@ -27,9 +27,9 @@
   },
   {
    "id": "L002",
-   "shot": "yard_sign_sunny",
    "say": "Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max.",
    "caption": "Ten minutes ago it was a sunny Tuesday at Hollis Scrap and Metal. Lunch box on the dash, next to a photo of your sister Jenna and her boy Max.",
+   "shot": "yard_sign_sunny",
    "cuts": [
     [
      13,
@@ -39,9 +39,9 @@
   },
   {
    "id": "L003",
-   "shot": "street_trip",
    "say": "The man trips. They're on him before he can get up. And they bite.",
    "caption": "The man trips. They're on him before he can get up. And they bite.",
+   "shot": "street_trip",
    "cuts": [
     [
      3,
@@ -55,155 +55,143 @@
   },
   {
    "id": "L004",
-   "shot": "street_run",
    "say": "Now there are more. People running down Mill Road. Others running after them. Faster than they should.",
-   "caption": "Now there are more. People running down Mill Road. Others running after them. Faster than they should."
+   "caption": "Now there are more. People running down Mill Road. Others running after them. Faster than they should.",
+   "shot": "street_run"
   },
   {
    "id": "L005",
-   "shot": "pa_speaker",
-   "say": "The yard speakers crackle. Somebody screams a warning, then nothing.",
-   "caption": "The yard speakers crackle. Somebody screams a warning, then nothing."
+   "say": "The cab radio drops its song for a long beep. An emergency broadcast. Stay inside. Lock your doors.",
+   "caption": "The cab radio drops its song for a long beep. An emergency broadcast. Stay inside. Lock your doors.",
+   "shot": "radio_alert"
   },
   {
    "id": "L006",
-   "shot": "radio_alert",
-   "say": "The cab radio drops its song for a long beep. An emergency broadcast. Stay inside. Lock your doors.",
-   "caption": "The cab radio drops its song for a long beep. An emergency broadcast. Stay inside. Lock your doors."
+   "say": "Then the intercom handset on your belt. It's Dwayne, the yard's safety officer, from the office.",
+   "caption": "Then the intercom handset on your belt. It's Dwayne, the yard's safety officer, from the office.",
+   "shot": "handset"
   },
   {
    "id": "L007",
+   "say": "They're biting people. I'm locking myself in. Save yourself, Steff. And wear your hard hat.",
+   "caption": "They're biting people. I'm locking myself in. Save yourself, Steff. And wear your hard hat.",
    "shot": "handset",
-   "say": "Then the intercom handset on your belt. It's Dwayne, from the office.",
-   "caption": "Then the intercom handset on your belt. It's Dwayne, from the office."
-  },
-  {
-   "id": "L008",
-   "shot": "handset",
-   "say": "They're biting people. I'm locking myself in. Save yourself, Steff.",
-   "caption": "They're biting people. I'm locking myself in. Save yourself, Steff.",
    "who": "dwayne_radio"
   },
   {
+   "id": "L008",
+   "say": "You grab the handset to answer. Wrong button. Dwayne? Dwayne, can you hear me? Your voice booms out of every speaker in the yard.",
+   "caption": "You grab the handset to answer. Wrong button. Dwayne? Dwayne, can you hear me? Your voice booms out of every speaker in the yard.",
+   "shot": "pa_speaker"
+  },
+  {
    "id": "L009",
-   "shot": "handset_close",
-   "say": "After that, nothing. You press the button and call his name. Nothing.",
-   "caption": "After that, nothing. You press the button and call his name. Nothing."
+   "say": "Out on Mill Road, every head turns toward the scrapyard.",
+   "caption": "Out on Mill Road, every head turns toward the scrapyard.",
+   "shot": "heads_turn"
   },
   {
    "id": "L010",
-   "shot": "door_lock",
-   "say": "You lock the cab door. You don't know what else to do, so you stay.",
-   "caption": "You lock the cab door. You don't know what else to do, so you stay."
+   "say": "After that, the handset stays silent. You lock the cab door. You don't know what else to do, so you stay.",
+   "caption": "After that, the handset stays silent. You lock the cab door. You don't know what else to do, so you stay.",
+   "shot": "door_lock"
   },
   {
    "id": "L011",
-   "shot": "card_supplies",
    "say": "You take stock. A ham sandwich, an apple, two cookies. And one liter of water.",
-   "caption": "You take stock. A ham sandwich, an apple, two cookies. And one liter of water."
+   "caption": "You take stock. A ham sandwich, an apple, two cookies. And one liter of water.",
+   "shot": "card_supplies"
   },
   {
    "id": "L012",
-   "shot": "card_water",
    "say": "A person can last about three days without water. You need two to three liters a day. You have one.",
-   "caption": "A person can last about three days without water. You need two to three liters a day. You have one."
+   "caption": "A person can last about three days without water. You need two to three liters a day. You have one.",
+   "shot": "card_water"
   },
   {
    "id": "L013",
-   "shot": "gate_open",
-   "say": "Down at the gate, the barrier is still up. One of them walks into the yard.",
-   "caption": "Down at the gate, the barrier is still up. One of them walks into the yard."
+   "say": "Down at the gate, the barrier is still up. One of them walks into the yard. Your speaker call brought it here.",
+   "caption": "Down at the gate, the barrier is still up. One of them walks into the yard. Your speaker call brought it here.",
+   "shot": "gate_open"
   },
   {
    "id": "L014",
-   "shot": "walker_turn",
    "say": "It stops. It lifts its head toward the crane. Toward you.",
-   "caption": "It stops. It lifts its head toward the crane. Toward you."
+   "caption": "It stops. It lifts its head toward the crane. Toward you.",
+   "shot": "walker_turn"
   },
   {
    "id": "L015",
-   "shot": "cab_window",
-   "say": "A grey hand slaps the cab window. Then a face. Its jaw hangs open.",
-   "caption": "A grey hand slaps the cab window. Then a face. Its jaw hangs open."
+   "say": "You do the only thing you know. You swing the arm.",
+   "caption": "You do the only thing you know. You swing the arm.",
+   "shot": "boom_swing"
   },
   {
    "id": "L016",
-   "shot": "boom_swing",
-   "say": "You do the only thing you know. You swing the arm.",
-   "caption": "You do the only thing you know. You swing the arm."
+   "say": "The magnet hits the ground like a hammer.",
+   "caption": "The magnet hits the ground like a hammer.",
+   "shot": "magnet_drop"
   },
   {
    "id": "L017",
-   "shot": "magnet_drop",
-   "say": "The magnet hits the ground like a hammer. When it lifts, nothing gets up.",
-   "caption": "The magnet hits the ground like a hammer. When it lifts, nothing gets up."
+   "say": "When it lifts, nothing gets up.",
+   "caption": "When it lifts, nothing gets up.",
+   "shot": "splashed_zombie"
   },
   {
    "id": "L018",
-   "shot": "yard_wide",
    "say": "Three more come through the gate. The arm comes down three more times.",
-   "caption": "Three more come through the gate. The arm comes down three more times."
+   "caption": "Three more come through the gate. The arm comes down three more times.",
+   "shot": "yard_wide"
   },
   {
    "id": "L019",
-   "shot": "gate_close",
    "say": "You park the crane against the gate and drop a car in front of it. Your hands won't stop shaking.",
-   "caption": "You park the crane against the gate and drop a car in front of it. Your hands won't stop shaking."
+   "caption": "You park the crane against the gate and drop a car in front of it. Your hands won't stop shaking.",
+   "shot": "gate_close"
   },
   {
    "id": "L020",
-   "shot": "map_yard",
    "say": "A steel fence, two and a half meters high, all the way round. One gate. One crane. One office. Good enough for now.",
-   "caption": "A steel fence, two and a half meters high, all the way round. One gate. One crane. One office. Good enough for now."
+   "caption": "A steel fence, two and a half meters high, all the way round. One gate. One crane. One office. Good enough for now.",
+   "shot": "map_yard"
   },
   {
    "id": "L021",
-   "shot": "office_door",
-   "say": "You climb down and run to the office. Every door is locked from the inside.",
-   "caption": "You climb down and run to the office. Every door is locked from the inside."
+   "say": "You climb down and run to the office. Every door is locked from the inside. But every crane operator here has a key.",
+   "caption": "You climb down and run to the office. Every door is locked from the inside. But every crane operator here has a key.",
+   "shot": "office_key"
   },
   {
    "id": "L022",
-   "shot": "office_key",
-   "say": "But every crane operator here has a key. You've never been happier to have yours.",
-   "caption": "But every crane operator here has a key. You've never been happier to have yours."
+   "say": "One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound.",
+   "caption": "One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound.",
+   "shot": "office_inside"
   },
   {
    "id": "L023",
-   "shot": "office_inside",
-   "say": "One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound.",
-   "caption": "One small building: an office, a break room, a storage room, a toilet and a shower. No lights, no sound."
+   "say": "Dwayne's handset lies on the office floor, by the desk. Next to it, his hard hat.",
+   "caption": "Dwayne's handset lies on the office floor, by the desk. Next to it, his hard hat.",
+   "shot": "handset_floor"
   },
   {
    "id": "L024",
-   "shot": "handset_floor",
-   "say": "Dwayne's handset lies on the office floor, by the desk.",
-   "caption": "Dwayne's handset lies on the office floor, by the desk."
+   "say": "The storage room is locked too. You knock. Nothing. Under the door, on the grey floor, there are three drops of blood.",
+   "caption": "The storage room is locked too. You knock. Nothing. Under the door, on the grey floor, there are three drops of blood.",
+   "shot": "blood_drops"
   },
   {
    "id": "L025",
-   "shot": "storage_door",
-   "say": "The storage room is locked too. You knock. Dwayne? Nothing. You have the key. You're not ready to use it.",
-   "caption": "The storage room is locked too. You knock. Dwayne? Nothing. You have the key. You're not ready to use it."
-  },
-  {
-   "id": "L026",
-   "shot": "blood_drops",
-   "say": "Under the door, on the grey floor, there are three drops of blood.",
-   "caption": "Under the door, on the grey floor, there are three drops of blood."
-  },
-  {
-   "id": "L027",
-   "shot": "fence_dawn",
    "say": "In the morning, twelve of them push on the fence. It bends. So you climb back into the crane.",
    "caption": "In the morning, twelve of them push on the fence. It bends. So you climb back into the crane.",
+   "shot": "fence_dawn",
    "day": "DAY 2"
   },
   {
-   "id": "L028",
-   "shot": "wall_stack",
+   "id": "L026",
    "say": "Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate.",
    "caption": "Cars two high against the fence, staggered like bricks so no gap lines up. A crushed bus behind the gate.",
+   "shot": "wall_stack",
    "cuts": [
     [
      9,
@@ -216,115 +204,154 @@
    ]
   },
   {
-   "id": "L029",
-   "shot": "card_diesel",
+   "id": "L027",
    "say": "The crane and the yard pickup drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour.",
-   "caption": "The crane and the yard pickup drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour."
+   "caption": "The crane and the yard pickup drink from one tank. Two thousand liters of diesel. The crane burns twenty an hour.",
+   "shot": "card_diesel"
+  },
+  {
+   "id": "L028",
+   "say": "Every car you drop rings out like a bell. And with every one, more of them come to the fence.",
+   "caption": "Every car you drop rings out like a bell. And with every one, more of them come to the fence.",
+   "shot": "fence_more"
+  },
+  {
+   "id": "L029",
+   "say": "In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful.",
+   "caption": "In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful.",
+   "shot": "card_stock"
   },
   {
    "id": "L030",
-   "shot": "fence_more",
-   "say": "Every car you drop rings out like a bell. And with every one, more of them come to the fence.",
-   "caption": "Every car you drop rings out like a bell. And with every one, more of them come to the fence."
+   "say": "To take stock of the rest, you need the storage room. You turn your key.",
+   "caption": "To take stock of the rest, you need the storage room. You turn your key.",
+   "shot": "storage_key"
   },
   {
    "id": "L031",
-   "shot": "card_stock",
-   "say": "In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful.",
-   "caption": "In the break room: a vending machine, coffee, nine cans of beans. A week, if you're careful."
+   "say": "Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand.",
+   "caption": "Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand.",
+   "shot": "dwayne_found"
   },
   {
    "id": "L032",
-   "shot": "storage_key",
-   "say": "To take stock of the rest, you need the storage room. You turn your key.",
-   "caption": "To take stock of the rest, you need the storage room. You turn your key."
+   "say": "His other arm is wrapped in a towel, soaked red.",
+   "caption": "His other arm is wrapped in a towel, soaked red.",
+   "shot": "dwayne_arm"
   },
   {
    "id": "L033",
+   "say": "Don't come closer. It's glass. The vending machine. I panicked. I wanted one candy bar before the end of the world.",
+   "caption": "Don't come closer. It's glass. The vending machine. I panicked. I wanted one candy bar before the end of the world.",
    "shot": "dwayne_found",
-   "say": "Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand.",
-   "caption": "Dwayne is on the floor behind the shelves, grey in the face, a pipe wrench in his good hand."
+   "who": "dwayne"
   },
   {
    "id": "L034",
-   "shot": "dwayne_arm",
-   "say": "His other arm is wrapped in a towel, soaked red.",
-   "caption": "His other arm is wrapped in a towel, soaked red."
+   "say": "The vending machine's glass is smashed, and there's blood on it. But glass is a story anyone can tell.",
+   "caption": "The vending machine's glass is smashed, and there's blood on it. But glass is a story anyone can tell.",
+   "shot": "vending_glass"
   },
   {
    "id": "L035",
+   "say": "Forty years, zero accidents.",
+   "caption": "Forty years, zero accidents.",
    "shot": "dwayne_found",
-   "say": "Don't come closer. It's glass. I cut it on the window, getting in. That's all it is.",
-   "caption": "Don't come closer. It's glass. I cut it on the window, getting in. That's all it is.",
    "who": "dwayne"
   },
   {
    "id": "L036",
-   "shot": "office_window",
-   "say": "You look at the office window. It isn't broken.",
-   "caption": "You look at the office window. It isn't broken."
+   "say": "A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight.",
+   "caption": "A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight.",
+   "shot": "card_cut"
   },
   {
    "id": "L037",
-   "shot": "card_cut",
-   "say": "A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight.",
-   "caption": "A deep cut needs ten minutes of hard pressure. You clean it with boiled water and wrap it tight."
+   "say": "Your first choice. He might be telling the truth. He might be bitten. Lock him in every night, or put him out past the fence while you still can?",
+   "caption": "Your first choice. He might be telling the truth. He might be bitten. Lock him in every night, or put him out past the fence while you still can?",
+   "shot": "choice_dwayne"
   },
   {
    "id": "L038",
-   "shot": "dwayne_found",
-   "say": "Lock me in at night. Just in case.",
-   "caption": "Lock me in at night. Just in case.",
-   "who": "dwayne"
+   "say": "You look at him. He looks at the floor.",
+   "caption": "You look at him. He looks at the floor.",
+   "shot": "dwayne_found"
   },
   {
    "id": "L039",
-   "shot": "night_lock",
-   "say": "So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it.",
-   "caption": "So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it."
+   "say": "Lock me in at night. Just in case. And Steff. Not the yellow padlock. That's the good one.",
+   "caption": "Lock me in at night. Just in case. And Steff. Not the yellow padlock. That's the good one.",
+   "shot": "dwayne_found",
+   "who": "dwayne"
   },
   {
    "id": "L040",
-   "shot": "wall_closed",
-   "say": "By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars.",
-   "caption": "By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars."
+   "say": "So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it.",
+   "caption": "So every night you lock the storage room, and talk to him on the handsets through the door. Every morning, you wait one second before you open it.",
+   "shot": "night_lock"
   },
   {
    "id": "L041",
-   "shot": "bottle_empty",
-   "say": "Your bottle has been empty for a day. Your head is pounding.",
-   "caption": "Your bottle has been empty for a day. Your head is pounding.",
-   "day": "DAY 5"
+   "say": "He can't see the yard. He judges your cars by the sound alone.",
+   "caption": "He can't see the yard. He judges your cars by the sound alone.",
+   "shot": "night_lock"
   },
   {
    "id": "L042",
-   "shot": "toilet_tank",
-   "say": "There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters.",
-   "caption": "There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters."
+   "say": "That one landed crooked. That's four.",
+   "caption": "That one landed crooked. That's four.",
+   "shot": "night_lock",
+   "who": "dwayne"
   },
   {
    "id": "L043",
-   "shot": "card_toilet",
-   "say": "Tank water comes from the same pipe as the tap, so it's safe, unless a cleaner has turned it blue. Never drink from the bowl.",
-   "caption": "Tank water comes from the same pipe as the tap, so it's safe, unless a cleaner has turned it blue. Never drink from the bowl."
+   "say": "By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars.",
+   "caption": "By the third evening, the whole fence has a second wall behind it. Two hundred and forty cars.",
+   "shot": "wall_closed"
   },
   {
    "id": "L044",
-   "shot": "power_out",
-   "say": "At noon the lights in the office die. The vending machine goes quiet. The power is gone.",
-   "caption": "At noon the lights in the office die. The vending machine goes quiet. The power is gone."
+   "say": "On day four, Dwayne pulls a tarp off something in the back of the storage room.",
+   "caption": "On day four, Dwayne pulls a tarp off something in the back of the storage room.",
+   "shot": "storage_room",
+   "day": "DAY 4"
   },
   {
    "id": "L045",
-   "shot": "sky_clouds",
-   "say": "But the clouds are building.",
-   "caption": "But the clouds are building."
+   "say": "An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard.",
+   "caption": "An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard.",
+   "shot": "welder_find"
   },
   {
    "id": "L046",
-   "shot": "rain_cut",
+   "say": "Your bottle has been empty for a day. Your head is pounding.",
+   "caption": "Your bottle has been empty for a day. Your head is pounding.",
+   "shot": "bottle_empty",
+   "day": "DAY 5"
+  },
+  {
+   "id": "L047",
+   "say": "There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters.",
+   "caption": "There's clean water in one place nobody thinks of. The tank behind the toilet. About six liters.",
+   "shot": "toilet_tank"
+  },
+  {
+   "id": "L048",
+   "say": "At noon the lights in the office die. The vending machine goes quiet. The power is gone.",
+   "caption": "At noon the lights in the office die. The vending machine goes quiet. The power is gone.",
+   "shot": "power_out"
+  },
+  {
+   "id": "L049",
+   "say": "But the clouds are building.",
+   "caption": "But the clouds are building.",
+   "shot": "sky_clouds"
+  },
+  {
+   "id": "L050",
    "say": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
    "caption": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
+   "shot": "rain_cut",
    "cuts": [
     [
      5,
@@ -337,63 +364,96 @@
    ]
   },
   {
-   "id": "L047",
-   "shot": "card_rain",
-   "say": "One millimeter of rain on one square meter is one liter. Sixty square meters of roof: six hundred liters a storm.",
-   "caption": "One millimeter of rain on one square meter is one liter. Sixty square meters of roof: six hundred liters a storm."
-  },
-  {
-   "id": "L048",
-   "shot": "rain_drink",
-   "say": "Then you hold your face under the pipe and drink until it hurts.",
-   "caption": "Then you hold your face under the pipe and drink until it hurts."
-  },
-  {
-   "id": "L049",
-   "shot": "storage_room",
-   "say": "On day eight, Dwayne pulls a tarp off something in the back of the storage room.",
-   "caption": "On day eight, Dwayne pulls a tarp off something in the back of the storage room.",
-   "day": "DAY 8"
-  },
-  {
-   "id": "L050",
-   "shot": "welder_find",
-   "say": "An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard.",
-   "caption": "An old welder. It runs on the same diesel and makes its own power. Dwayne can't lift a plate, but he knows every machine in this yard."
-  },
-  {
    "id": "L051",
-   "shot": "welder_start",
-   "say": "You've welded since you were seventeen. You pull the cord, and it coughs, and it runs.",
-   "caption": "You've welded since you were seventeen. You pull the cord, and it coughs, and it runs."
+   "say": "The first rain comes. You open the tap, and the water runs out black.",
+   "caption": "The first rain comes. You open the tap, and the water runs out black.",
+   "shot": "black_water"
   },
   {
    "id": "L052",
+   "say": "You forgot to rinse the charcoal. Dwayne tastes it anyway.",
+   "caption": "You forgot to rinse the charcoal. Dwayne tastes it anyway.",
+   "shot": "black_water"
+  },
+  {
+   "id": "L053",
+   "say": "Same as the coffee here.",
+   "caption": "Same as the coffee here.",
+   "shot": "black_water",
+   "who": "dwayne"
+  },
+  {
+   "id": "L054",
+   "say": "One millimeter of rain on sixty square meters of roof is sixty liters. One good storm fills the tank.",
+   "caption": "One millimeter of rain on sixty square meters of roof is sixty liters. One good storm fills the tank.",
+   "shot": "card_rain"
+  },
+  {
+   "id": "L055",
+   "say": "You rinse it, and the second storm runs clear. You hold your face under the pipe and drink until it hurts.",
+   "caption": "You rinse it, and the second storm runs clear. You hold your face under the pipe and drink until it hurts.",
+   "shot": "rain_drink"
+  },
+  {
+   "id": "L056",
+   "say": "On day eight, you drag it outside. You've welded since you were seventeen. You pull the cord, and it coughs, and it runs.",
+   "caption": "On day eight, you drag it outside. You've welded since you were seventeen. You pull the cord, and it coughs, and it runs.",
+   "shot": "welder_start",
+   "day": "DAY 8"
+  },
+  {
+   "id": "L057",
+   "say": "Six years I told the boss this thing still runs. Six years.",
+   "caption": "Six years I told the boss this thing still runs. Six years.",
+   "shot": "welder_start",
+   "who": "dwayne"
+  },
+  {
+   "id": "L058",
+   "say": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a retractable ladder.",
+   "caption": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a retractable ladder.",
    "shot": "office_weld",
-   "say": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane.",
-   "caption": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A hatch in the roof, with a ladder to the crane.",
    "cuts": [
     [
      15,
      "office_slot"
     ],
     [
-     18,
+     28,
      "card_bp_office"
     ]
    ]
   },
   {
-   "id": "L053",
-   "shot": "card_steel",
-   "say": "Five millimeter steel plate weighs forty kilos a square meter. The magnet lifts it. You weld it by hand.",
-   "caption": "Five millimeter steel plate weighs forty kilos a square meter. The magnet lifts it. You weld it by hand."
+   "id": "L059",
+   "say": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
+   "caption": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
+   "shot": "locked_out"
   },
   {
-   "id": "L054",
-   "shot": "weld_sparks",
+   "id": "L060",
+   "say": "Dwayne opens the roof hatch and looks down at you for a long time.",
+   "caption": "Dwayne opens the roof hatch and looks down at you for a long time.",
+   "shot": "hatch_look"
+  },
+  {
+   "id": "L061",
+   "say": "I'm writing that down.",
+   "caption": "I'm writing that down.",
+   "shot": "hatch_look",
+   "who": "dwayne"
+  },
+  {
+   "id": "L062",
+   "say": "It takes an hour and ten liters of diesel to cut it open again.",
+   "caption": "It takes an hour and ten liters of diesel to cut it open again.",
+   "shot": "locked_out"
+  },
+  {
+   "id": "L063",
    "say": "For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops.",
    "caption": "For four days the yard smells of hot metal. They hear the welder, and they come to the fence to listen. The diesel needle drops.",
+   "shot": "weld_sparks",
    "cuts": [
     [
      21,
@@ -402,85 +462,92 @@
    ]
   },
   {
-   "id": "L055",
-   "shot": "wall_gap",
-   "say": "On night eleven, one of the stacked cars slides. Five of them squeeze through the gap.",
-   "caption": "On night eleven, one of the stacked cars slides. Five of them squeeze through the gap."
-  },
-  {
-   "id": "L056",
-   "shot": "plates_hold",
-   "say": "They beat on the plates until dawn. The plates hold.",
-   "caption": "They beat on the plates until dawn. The plates hold."
-  },
-  {
-   "id": "L057",
-   "shot": "gap_fix",
-   "say": "At first light you climb through the roof hatch to the crane. One car drops on all five. Another one closes the gap.",
-   "caption": "At first light you climb through the roof hatch to the crane. One car drops on all five. Another one closes the gap."
-  },
-  {
-   "id": "L058",
-   "shot": "dwayne_scar",
-   "say": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
-   "caption": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
-   "day": "DAY 13"
-  },
-  {
-   "id": "L059",
-   "shot": "unlock_night",
-   "say": "Whatever cut him, it wasn't teeth. That night, you leave the storage room unlocked.",
-   "caption": "Whatever cut him, it wasn't teeth. That night, you leave the storage room unlocked."
-  },
-  {
-   "id": "L060",
-   "shot": "card_food",
-   "say": "Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half.",
-   "caption": "Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half."
-  },
-  {
-   "id": "L061",
-   "shot": "chopper_high",
-   "say": "That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back.",
-   "caption": "That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back."
-  },
-  {
-   "id": "L062",
-   "shot": "chopper_watch",
-   "say": "Looking for survivors, or counting the dead?",
-   "caption": "Looking for survivors, or counting the dead?"
-  },
-  {
-   "id": "L063",
-   "shot": "radio_convoy",
-   "say": "The next morning, the cab radio finds a voice.",
-   "caption": "The next morning, the cab radio finds a voice.",
-   "day": "DAY 14"
-  },
-  {
    "id": "L064",
-   "shot": "radio_convoy",
-   "say": "National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon.",
-   "caption": "National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon.",
-   "who": "radio"
+   "say": "On night eleven, one of the stacked cars slides. Five of them squeeze through the gap.",
+   "caption": "On night eleven, one of the stacked cars slides. Five of them squeeze through the gap.",
+   "shot": "wall_gap"
   },
   {
    "id": "L065",
-   "shot": "calendar",
-   "say": "For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna.",
-   "caption": "For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna."
+   "say": "Crooked one. Told you.",
+   "caption": "Crooked one. Told you.",
+   "shot": "wall_gap",
+   "who": "dwayne_radio"
   },
   {
    "id": "L066",
-   "shot": "pickup_yard",
-   "say": "The yard pickup sits behind the office. A white work truck with a dent in the door.",
-   "caption": "The yard pickup sits behind the office. A white work truck with a dent in the door."
+   "say": "They beat on the plates until dawn. The plates hold.",
+   "caption": "They beat on the plates until dawn. The plates hold.",
+   "shot": "plates_hold"
   },
   {
    "id": "L067",
-   "shot": "truck_cage",
+   "say": "At first light you climb through the roof hatch to the crane. One car drops on all five. Another one closes the gap. Straight, this time.",
+   "caption": "At first light you climb through the roof hatch to the crane. One car drops on all five. Another one closes the gap. Straight, this time.",
+   "shot": "gap_fix"
+  },
+  {
+   "id": "L068",
+   "say": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
+   "caption": "Dwayne unwraps the towel. A long, straight scar, healing clean. It's been thirteen days, and he is still Dwayne.",
+   "shot": "dwayne_scar",
+   "day": "DAY 13"
+  },
+  {
+   "id": "L069",
+   "say": "So he told the truth. And whatever this is, it isn't in the air. It's in the bite.",
+   "caption": "So he told the truth. And whatever this is, it isn't in the air. It's in the bite.",
+   "shot": "dwayne_scar"
+  },
+  {
+   "id": "L070",
+   "say": "That night, you leave the storage room unlocked. In the morning, the vending machine has a new sign in his handwriting. Out of order.",
+   "caption": "That night, you leave the storage room unlocked. In the morning, the vending machine has a new sign in his handwriting. Out of order.",
+   "shot": "unlock_night"
+  },
+  {
+   "id": "L071",
+   "say": "Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half.",
+   "caption": "Two cans of beans left. Your belts are on their last holes, and the diesel gauge is under half.",
+   "shot": "card_food"
+  },
+  {
+   "id": "L072",
+   "say": "That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back.",
+   "caption": "That afternoon, an army helicopter crosses the sky, high and fast. It doesn't circle. It doesn't come back.",
+   "shot": "chopper_high"
+  },
+  {
+   "id": "L073",
+   "say": "Looking for survivors, or counting the dead?",
+   "caption": "Looking for survivors, or counting the dead?",
+   "shot": "chopper_watch"
+  },
+  {
+   "id": "L074",
+   "say": "The next morning, the cab radio finds a voice.",
+   "caption": "The next morning, the cab radio finds a voice.",
+   "shot": "radio_convoy",
+   "day": "DAY 14"
+  },
+  {
+   "id": "L075",
+   "say": "National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon.",
+   "caption": "National Guard convoy. Survivors on Mill Road, be at the bridge in seven days. Noon.",
+   "shot": "radio_convoy",
+   "who": "radio"
+  },
+  {
+   "id": "L076",
+   "say": "For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna.",
+   "caption": "For the first time in two weeks, you have a date. If the army can get you out, it can get you to Jenna.",
+   "shot": "calendar"
+  },
+  {
+   "id": "L077",
    "say": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
    "caption": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "shot": "truck_cage",
    "cuts": [
     [
      23,
@@ -493,10 +560,10 @@
    ]
   },
   {
-   "id": "L068",
-   "shot": "can_last",
+   "id": "L078",
    "say": "Day eighteen. You open the last can and eat it cold. The convoy is three days away. You won't make it on nothing.",
    "caption": "Day eighteen. You open the last can and eat it cold. The convoy is three days away. You won't make it on nothing.",
+   "shot": "can_last",
    "day": "DAY 18",
    "cuts": [
     [
@@ -506,114 +573,153 @@
    ]
   },
   {
-   "id": "L069",
-   "shot": "map_town",
-   "say": "The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them.",
-   "caption": "The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them."
-  },
-  {
-   "id": "L070",
-   "shot": "crane_gate",
-   "say": "You lift the bus out of the gate with the magnet, drive through, and drop it back behind you.",
-   "caption": "You lift the bus out of the gate with the magnet, drive through, and drop it back behind you."
-  },
-  {
-   "id": "L071",
-   "shot": "road_plough",
-   "say": "On Mill Road, the plough throws them aside like snow.",
-   "caption": "On Mill Road, the plough throws them aside like snow."
-  },
-  {
-   "id": "L072",
-   "shot": "store_inside",
-   "say": "The shelves are half empty. You fill the truck with rice, canned fish and peanut butter.",
-   "caption": "The shelves are half empty. You fill the truck with rice, canned fish and peanut butter."
-  },
-  {
-   "id": "L073",
-   "shot": "checkout_grab",
-   "say": "At the checkouts, one gets you by the sleeve. You leave the sleeve behind.",
-   "caption": "At the checkouts, one gets you by the sleeve. You leave the sleeve behind."
-  },
-  {
-   "id": "L074",
-   "shot": "mirror_line",
-   "say": "You drive home loaded. In the mirror, the road fills up. The engine is calling them, all the way home.",
-   "caption": "You drive home loaded. In the mirror, the road fills up. The engine is calling them, all the way home."
-  },
-  {
-   "id": "L075",
-   "shot": "truck_gate",
-   "say": "Day twenty-one. Noon. You and Dwayne sit in the zombie mobile at the gate, engine running.",
-   "caption": "Day twenty-one. Noon. You and Dwayne sit in the zombie mobile at the gate, engine running.",
-   "day": "DAY 21"
-  },
-  {
-   "id": "L076",
-   "shot": "convoy_bridge",
-   "say": "Three green army trucks come over the Mill Road bridge.",
-   "caption": "Three green army trucks come over the Mill Road bridge."
-  },
-  {
-   "id": "L077",
-   "shot": "convoy_slow",
-   "say": "They slow down. The road is full of the dead. The ones that followed you home.",
-   "caption": "They slow down. The road is full of the dead. The ones that followed you home."
-  },
-  {
-   "id": "L078",
-   "shot": "convoy_overrun",
-   "say": "The first truck stops. Then they're on it, all over it, a hundred hands on the canvas.",
-   "caption": "The first truck stops. Then they're on it, all over it, a hundred hands on the canvas."
-  },
-  {
    "id": "L079",
-   "shot": "convoy_jump",
-   "say": "One soldier jumps from the first truck and runs for the trees by the river.",
-   "caption": "One soldier jumps from the first truck and runs for the trees by the river."
+   "say": "The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them.",
+   "caption": "The nearest supermarket is two kilometers down Mill Road. One bridge, and nobody knows how many of them.",
+   "shot": "map_town"
   },
   {
    "id": "L080",
-   "shot": "convoy_leave",
-   "say": "The last truck backs up over the bridge and drives away.",
-   "caption": "The last truck backs up over the bridge and drives away."
+   "say": "You lift the bus out of the gate with the magnet, drive through, and drop it back behind you.",
+   "caption": "You lift the bus out of the gate with the magnet, drive through, and drop it back behind you.",
+   "shot": "crane_gate"
   },
   {
    "id": "L081",
-   "shot": "engine_off",
-   "say": "You turn the engine off. Nobody is coming. Jenna looks back at you from the dash.",
-   "caption": "You turn the engine off. Nobody is coming. Jenna looks back at you from the dash."
+   "say": "On Mill Road, the plough throws them aside like snow.",
+   "caption": "On Mill Road, the plough throws them aside like snow.",
+   "shot": "road_plough"
   },
   {
    "id": "L082",
-   "shot": "fence_crowd",
-   "say": "The next day, there are two hundred of them on Mill Road. They don't leave anymore.",
-   "caption": "The next day, there are two hundred of them on Mill Road. They don't leave anymore.",
-   "day": "DAY 22"
+   "say": "One of them stays on. Flat across the plough, all the way to the supermarket.",
+   "caption": "One of them stays on. Flat across the plough, all the way to the supermarket.",
+   "shot": "plough_splat"
   },
   {
    "id": "L083",
-   "shot": "cab_think",
-   "say": "You did this. Every lift, every weld, every engine called them here.",
-   "caption": "You did this. Every lift, every weld, every engine called them here."
+   "say": "The shelves are half empty. You fill the truck with rice, canned fish and peanut butter. Dwayne leaves forty dollars on the counter.",
+   "caption": "The shelves are half empty. You fill the truck with rice, canned fish and peanut butter. Dwayne leaves forty dollars on the counter.",
+   "shot": "store_inside"
   },
   {
    "id": "L084",
-   "shot": "cab_think2",
-   "say": "You can't build quietly. So you'll make the noise work for you.",
-   "caption": "You can't build quietly. So you'll make the noise work for you."
+   "say": "I'm not a thief.",
+   "caption": "I'm not a thief.",
+   "shot": "store_inside",
+   "who": "dwayne"
   },
   {
    "id": "L085",
-   "shot": "card_count",
-   "say": "Day one, four. Day two, twelve. Day eighteen, sixty. Day twenty-two, two hundred.",
-   "caption": "Day one, four. Day two, twelve. Day eighteen, sixty. Day twenty-two, two hundred."
+   "say": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. The boss.",
+   "caption": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. The boss.",
+   "shot": "checkout_grab"
   },
   {
    "id": "L086",
-   "shot": "traps_rebar",
+   "say": "You leave the sleeve behind. Dwayne doesn't look back.",
+   "caption": "You leave the sleeve behind. Dwayne doesn't look back.",
+   "shot": "checkout_grab"
+  },
+  {
+   "id": "L087",
+   "say": "He still owes me overtime.",
+   "caption": "He still owes me overtime.",
+   "shot": "truck_cab",
+   "who": "dwayne"
+  },
+  {
+   "id": "L088",
+   "say": "You drive home loaded. In the mirror, the road fills up. The engine is calling them, all the way home.",
+   "caption": "You drive home loaded. In the mirror, the road fills up. The engine is calling them, all the way home.",
+   "shot": "mirror_line"
+  },
+  {
+   "id": "L089",
+   "say": "Day twenty-one. Noon. You and Dwayne sit in the zombie mobile at the gate, engine running.",
+   "caption": "Day twenty-one. Noon. You and Dwayne sit in the zombie mobile at the gate, engine running.",
+   "shot": "truck_gate",
+   "day": "DAY 21"
+  },
+  {
+   "id": "L090",
+   "say": "Three green army trucks come over the Mill Road bridge.",
+   "caption": "Three green army trucks come over the Mill Road bridge.",
+   "shot": "convoy_bridge"
+  },
+  {
+   "id": "L091",
+   "say": "They slow down. The road is full of the dead. The ones that followed you home.",
+   "caption": "They slow down. The road is full of the dead. The ones that followed you home.",
+   "shot": "convoy_slow"
+  },
+  {
+   "id": "L092",
+   "say": "The first truck stops. Then they're on it, all over it, a hundred hands on the canvas.",
+   "caption": "The first truck stops. Then they're on it, all over it, a hundred hands on the canvas.",
+   "shot": "convoy_overrun"
+  },
+  {
+   "id": "L093",
+   "say": "One soldier jumps from the first truck and runs for the trees by the river.",
+   "caption": "One soldier jumps from the first truck and runs for the trees by the river.",
+   "shot": "convoy_jump"
+  },
+  {
+   "id": "L094",
+   "say": "Your second choice. Your hand is on the horn. Hit it, and the crowd turns toward you, and the last truck might get away. Stay quiet, and they never know you're here.",
+   "caption": "Your second choice. Your hand is on the horn. Hit it, and the crowd turns toward you, and the last truck might get away. Stay quiet, and they never know you're here.",
+   "shot": "choice_horn"
+  },
+  {
+   "id": "L095",
+   "say": "Steff, no. They'll come for us.",
+   "caption": "Steff, no. They'll come for us.",
+   "shot": "truck_gate",
+   "who": "dwayne"
+  },
+  {
+   "id": "L096",
+   "say": "You hit the horn.",
+   "caption": "You hit the horn.",
+   "shot": "horn_press"
+  },
+  {
+   "id": "L097",
+   "say": "Half the crowd turns. The last truck backs up over the bridge and gets away. Nobody waves.",
+   "caption": "Half the crowd turns. The last truck backs up over the bridge and gets away. Nobody waves.",
+   "shot": "convoy_leave"
+  },
+  {
+   "id": "L098",
+   "say": "You turn the engine off. Nobody is coming back for you. Jenna looks at you from the dash.",
+   "caption": "You turn the engine off. Nobody is coming back for you. Jenna looks at you from the dash.",
+   "shot": "engine_off"
+  },
+  {
+   "id": "L099",
+   "say": "The next day, there are two hundred of them on Mill Road. You called every one of them.",
+   "caption": "The next day, there are two hundred of them on Mill Road. You called every one of them.",
+   "shot": "fence_crowd",
+   "day": "DAY 22"
+  },
+  {
+   "id": "L100",
+   "say": "Every lift, every weld, every engine. And the horn. You can't build quietly. So you'll make the noise work for you.",
+   "caption": "Every lift, every weld, every engine. And the horn. You can't build quietly. So you'll make the noise work for you.",
+   "shot": "cab_think2"
+  },
+  {
+   "id": "L101",
+   "say": "Day one, four. Day two, twelve. Day eighteen, sixty. Day twenty-two, two hundred.",
+   "caption": "Day one, four. Day two, twelve. Day eighteen, sixty. Day twenty-two, two hundred.",
+   "shot": "card_count"
+  },
+  {
+   "id": "L102",
    "say": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
    "caption": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
+   "shot": "traps_rebar",
    "cuts": [
     [
      2,
@@ -626,10 +732,10 @@
    ]
   },
   {
-   "id": "L087",
-   "shot": "zone_stack",
+   "id": "L103",
    "say": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
    "caption": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
+   "shot": "zone_stack",
    "cuts": [
     [
      12,
@@ -642,130 +748,143 @@
    ]
   },
   {
-   "id": "L088",
-   "shot": "zone_alarm",
-   "say": "The alarm calls them in. The pen fills up.",
-   "caption": "The alarm calls them in. The pen fills up."
-  },
-  {
-   "id": "L089",
-   "shot": "zone_drop",
-   "say": "And the magnet drops a car on top. Every day, the street gets a little cleaner.",
-   "caption": "And the magnet drops a car on top. Every day, the street gets a little cleaner."
-  },
-  {
-   "id": "L090",
-   "shot": "trap_reset",
-   "say": "Day twenty-five. You're on the ground by the gate, resetting a spike board. A car hangs from the magnet, ready.",
-   "caption": "Day twenty-five. You're on the ground by the gate, resetting a spike board. A car hangs from the magnet, ready.",
-   "day": "DAY 25"
-  },
-  {
-   "id": "L091",
-   "shot": "engine_cough",
-   "say": "The crane engine coughs. Dirt from the bottom of the diesel tank. The magnet loses power for one second.",
-   "caption": "The crane engine coughs. Dirt from the bottom of the diesel tank. The magnet loses power for one second."
-  },
-  {
-   "id": "L092",
-   "shot": "car_falls",
-   "say": "The car falls on the pen wall. The stack tips. Five of them walk into your yard.",
-   "caption": "The car falls on the pen wall. The stack tips. Five of them walk into your yard."
-  },
-  {
-   "id": "L093",
-   "shot": "run_crane",
-   "say": "Forty meters to the crane. You make it with one of them hanging from your boot.",
-   "caption": "Forty meters to the crane. You make it with one of them hanging from your boot."
-  },
-  {
-   "id": "L094",
-   "shot": "filter_fix",
-   "say": "You never leave a car hanging again.",
-   "caption": "You never leave a car hanging again."
-  },
-  {
-   "id": "L095",
-   "shot": "herd_road",
-   "say": "Day twenty-eight. The biggest group yet comes down Mill Road. Hundreds.",
-   "caption": "Day twenty-eight. The biggest group yet comes down Mill Road. Hundreds.",
-   "day": "DAY 28"
-  },
-  {
-   "id": "L096",
-   "shot": "wall_shake",
-   "say": "They hit the car wall all at once. The stacks lean in a hand's width, then stop.",
-   "caption": "They hit the car wall all at once. The stacks lean in a hand's width, then stop."
-  },
-  {
-   "id": "L097",
-   "shot": "corner_over",
-   "say": "Six of them get over at the north corner and run for the office. The plates hold.",
-   "caption": "Six of them get over at the north corner and run for the office. The plates hold."
-  },
-  {
-   "id": "L098",
-   "shot": "traps_fire",
-   "say": "The spike boards fire. The pit fills. The killing zone fills three times.",
-   "caption": "The spike boards fire. The pit fills. The killing zone fills three times."
-  },
-  {
-   "id": "L099",
-   "shot": "truck_plow2",
-   "say": "The last ones inside the wall come for the crane. You drive the zombie mobile through them.",
-   "caption": "The last ones inside the wall come for the crane. You drive the zombie mobile through them."
-  },
-  {
-   "id": "L100",
-   "shot": "card_gauges",
-   "say": "By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red.",
-   "caption": "By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red."
-  },
-  {
-   "id": "L101",
-   "shot": "roof_rest",
-   "say": "You and Dwayne sit on the office roof and almost smile.",
-   "caption": "You and Dwayne sit on the office roof and almost smile."
-  },
-  {
-   "id": "L102",
-   "shot": "handset_dawn",
-   "say": "On the thirtieth morning, a stranger's voice comes out of your handset.",
-   "caption": "On the thirtieth morning, a stranger's voice comes out of your handset.",
-   "day": "DAY 30"
-  },
-  {
-   "id": "L103",
-   "shot": "handset_talk",
-   "say": "Scrapyard, do you copy? Private Reyes, from the convoy. I've scanned channels for nine days. I heard you two every night.",
-   "caption": "Scrapyard, do you copy? Private Reyes, from the convoy. I've scanned channels for nine days. I heard you two every night.",
-   "who": "soldier"
-  },
-  {
    "id": "L104",
-   "shot": "handset_talk",
-   "say": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
-   "caption": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
-   "who": "soldier"
+   "say": "The alarm calls them in. The pen fills up.",
+   "caption": "The alarm calls them in. The pen fills up.",
+   "shot": "zone_alarm"
   },
   {
    "id": "L105",
-   "shot": "photo_dash",
-   "say": "You look at the photo on the dash. Jenna. Max.",
-   "caption": "You look at the photo on the dash. Jenna. Max."
+   "say": "And the magnet drops a car on top. Every day, the street gets a little cleaner.",
+   "caption": "And the magnet drops a car on top. Every day, the street gets a little cleaner.",
+   "shot": "zone_drop"
   },
   {
    "id": "L106",
-   "shot": "handset_talk",
-   "say": "I'm out of water. I'm coming to your gate.",
-   "caption": "I'm out of water. I'm coming to your gate.",
-   "who": "soldier"
+   "say": "Day twenty-five. You're on the ground by the gate, resetting a spike board. A car hangs from the magnet, ready.",
+   "caption": "Day twenty-five. You're on the ground by the gate, resetting a spike board. A car hangs from the magnet, ready.",
+   "shot": "trap_reset",
+   "day": "DAY 25"
   },
   {
    "id": "L107",
-   "shot": "zone_between",
+   "say": "You step back to admire your work, right onto your own spike board. The rebar goes through the sole and stops a finger's width from your foot.",
+   "caption": "You step back to admire your work, right onto your own spike board. The rebar goes through the sole and stops a finger's width from your foot.",
+   "shot": "spike_boot"
+  },
+  {
+   "id": "L108",
+   "say": "The crane engine coughs. Dirt from the bottom of the diesel tank. The magnet loses power for one second.",
+   "caption": "The crane engine coughs. Dirt from the bottom of the diesel tank. The magnet loses power for one second.",
+   "shot": "engine_cough"
+  },
+  {
+   "id": "L109",
+   "say": "The car falls on the pen wall. The stack tips. Five of them walk into your yard. And your boot is nailed to a board.",
+   "caption": "The car falls on the pen wall. The stack tips. Five of them walk into your yard. And your boot is nailed to a board.",
+   "shot": "car_falls"
+  },
+  {
+   "id": "L110",
+   "say": "You rip your foot out of the boot. Forty meters to the crane, one sock, and one of them right behind you.",
+   "caption": "You rip your foot out of the boot. Forty meters to the crane, one sock, and one of them right behind you.",
+   "shot": "run_crane"
+  },
+  {
+   "id": "L111",
+   "say": "You never leave a car hanging again. Dwayne brings you your boot. He has already written it down.",
+   "caption": "You never leave a car hanging again. Dwayne brings you your boot. He has already written it down.",
+   "shot": "filter_fix"
+  },
+  {
+   "id": "L112",
+   "say": "Day twenty-eight. The biggest group yet comes down Mill Road. Hundreds.",
+   "caption": "Day twenty-eight. The biggest group yet comes down Mill Road. Hundreds.",
+   "shot": "herd_road",
+   "day": "DAY 28"
+  },
+  {
+   "id": "L113",
+   "say": "Six of them get over at the north corner and run for the office. The spikes catch two. The plates hold.",
+   "caption": "Six of them get over at the north corner and run for the office. The spikes catch two. The plates hold.",
+   "shot": "corner_over"
+  },
+  {
+   "id": "L114",
+   "say": "The spike boards fire. The pit fills. The killing zone fills three times.",
+   "caption": "The spike boards fire. The pit fills. The killing zone fills three times.",
+   "shot": "traps_fire"
+  },
+  {
+   "id": "L115",
+   "say": "The last ones inside the wall come for the crane, and you're in it. Dwayne has never driven anything faster than a forklift.",
+   "caption": "The last ones inside the wall come for the crane, and you're in it. Dwayne has never driven anything faster than a forklift.",
+   "shot": "truck_plow2"
+  },
+  {
+   "id": "L116",
+   "say": "He drives the zombie mobile through them anyway, shouting safety rules the whole way.",
+   "caption": "He drives the zombie mobile through them anyway, shouting safety rules the whole way.",
+   "shot": "truck_plow2"
+  },
+  {
+   "id": "L117",
+   "say": "By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red.",
+   "caption": "By night, the street is quiet. Water full. Food for a month. And the diesel needle touches red.",
+   "shot": "card_gauges"
+  },
+  {
+   "id": "L118",
+   "say": "You and Dwayne sit on the office roof and almost smile.",
+   "caption": "You and Dwayne sit on the office roof and almost smile.",
+   "shot": "roof_rest"
+  },
+  {
+   "id": "L119",
+   "say": "Two hundred and forty cars. Nineteen crooked. I'm putting that in your review.",
+   "caption": "Two hundred and forty cars. Nineteen crooked. I'm putting that in your review.",
+   "shot": "roof_rest",
+   "who": "dwayne"
+  },
+  {
+   "id": "L120",
+   "say": "On the thirtieth morning, a stranger's voice comes out of your handset.",
+   "caption": "On the thirtieth morning, a stranger's voice comes out of your handset.",
+   "shot": "handset_dawn",
+   "day": "DAY 30"
+  },
+  {
+   "id": "L121",
+   "say": "Scrapyard, do you copy? Private Reyes. I jumped from the convoy. Your horn saved my unit. I've heard you two on this channel every night.",
+   "caption": "Scrapyard, do you copy? Private Reyes. I jumped from the convoy. Your horn saved my unit. I've heard you two on this channel every night.",
+   "shot": "handset_talk",
+   "who": "soldier"
+  },
+  {
+   "id": "L122",
+   "say": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
+   "caption": "The convoy is regrouping at the river. They keep a list of every survivor. I can take you both.",
+   "shot": "handset_talk",
+   "who": "soldier"
+  },
+  {
+   "id": "L123",
+   "say": "You look at the photo on the dash. Jenna. Max.",
+   "caption": "You look at the photo on the dash. Jenna. Max.",
+   "shot": "photo_dash"
+  },
+  {
+   "id": "L124",
+   "say": "I'm out of water. I'm coming to your gate.",
+   "caption": "I'm out of water. I'm coming to your gate.",
+   "shot": "handset_talk",
+   "who": "soldier"
+  },
+  {
+   "id": "L125",
    "say": "Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm.",
    "caption": "Between the trees and your gate is the killing zone. The spikes. The pit. The car alarm.",
+   "shot": "zone_between",
    "cuts": [
     [
      10,
@@ -774,34 +893,40 @@
    ]
   },
   {
-   "id": "L108",
-   "shot": "reyes_walk",
+   "id": "L126",
    "say": "A soldier steps out of the trees. His left sleeve is tied off with a belt, just like Dwayne's towel.",
-   "caption": "A soldier steps out of the trees. His left sleeve is tied off with a belt, just like Dwayne's towel."
+   "caption": "A soldier steps out of the trees. His left sleeve is tied off with a belt, just like Dwayne's towel.",
+   "shot": "reyes_walk"
   },
   {
-   "id": "L109",
-   "shot": "alarm_trip",
-   "say": "His boot catches the trip wire. Every car alarm in the pen starts screaming.",
-   "caption": "His boot catches the trip wire. Every car alarm in the pen starts screaming."
+   "id": "L127",
+   "say": "Dwayne looks at the belt. Then at his own scar. For once, he has nothing to say.",
+   "caption": "Dwayne looks at the belt. Then at his own scar. For once, he has nothing to say.",
+   "shot": "dwayne_look"
   },
   {
-   "id": "L110",
-   "shot": "herd_turn",
+   "id": "L128",
+   "say": "The soldier's boot catches the trip wire. Every car alarm in the pen starts screaming.",
+   "caption": "The soldier's boot catches the trip wire. Every car alarm in the pen starts screaming.",
+   "shot": "alarm_trip"
+  },
+  {
+   "id": "L129",
    "say": "Down Mill Road, the dead turn their heads.",
-   "caption": "Down Mill Road, the dead turn their heads."
+   "caption": "Down Mill Road, the dead turn their heads.",
+   "shot": "herd_turn"
   },
   {
-   "id": "L111",
-   "shot": "crane_ready",
+   "id": "L130",
    "say": "Your hand is on the crane lever. The diesel is almost gone. One more lift, maybe.",
-   "caption": "Your hand is on the crane lever. The diesel is almost gone. One more lift, maybe."
+   "caption": "Your hand is on the crane lever. The diesel is almost gone. One more lift, maybe.",
+   "shot": "crane_ready"
   },
   {
-   "id": "L112",
-   "shot": "card_vote",
+   "id": "L131",
    "say": "Do you switch off the traps and let him in, or keep the gate shut? Tell me in the comments.",
-   "caption": "Do you switch off the traps and let him in, or keep the gate shut? Tell me in the comments."
+   "caption": "Do you switch off the traps and let him in, or keep the gate shut? Tell me in the comments.",
+   "shot": "card_vote"
   }
  ],
  "narrator_cast": "lewis",

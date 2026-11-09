@@ -1,5 +1,5 @@
 {
- "_about": "Scrapyard fortress long-form (16:9 docu edit, 30 days). Steff in his cowboy look throughout. Dwayne: towel on his left forearm Days 2-13, a scar after. world = fixed descriptions + base pictures; same_as = Grok edit; same_place = new angle.",
+ "_about": "Scrapyard fortress long-form (16:9 docu edit, 30 days). Steff in his cowboy look throughout. Dwayne: towel on his left forearm Days 2-13, a scar after. Script v5 (Nov 9 2026). grok_file = the Drive file name (finished renders keep their sy- names, new ones are sy5-NNN). world = fixed descriptions + base pictures.",
  "_look": "docu_cowboy",
  "_edit": "docu",
  "_world": {
@@ -862,13 +862,15 @@
   "cast": []
  },
  "yard_sign_sunny": {
-  "scene": "A calm sunny scrapyard gate wide open, a blank metal sign over it, the crane working in the middle of the yard",
-  "camera": "wide establishing shot from the road",
-  "light": "warm golden flashback light, faded warm colours, soft haze",
+  "scene": "Ten minutes earlier: a peaceful sunny day. The sliding gate stands wide open, the crane working in the middle of the yard, a rusty car under its magnet. Nobody else around.",
+  "camera": "wide establishing shot from the road, looking in through the open gate",
+  "light": "warm golden flashback light, faded warm colours",
   "world": [
    "yard",
    "crane"
-  ]
+  ],
+  "cast": [],
+  "grok_file": "sy5-004-yard_sign_sunny"
  },
  "cab_lunch": {
   "scene": "Close-up of the crane cab dashboard: a red lunch box, a small black radio and a small photo taped to the dash; through the window, rows of rusty scrap cars and no other machines",
@@ -881,90 +883,102 @@
   "cast": []
  },
  "street_trip": {
-  "scene": "The runner trips and falls hard on the road, the chasers right behind him",
-  "camera": "low angle from the road surface",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road",
-   "runner",
-   "chasers"
-  ],
-  "cast": [
-   "runner"
-  ]
- },
- "street_bite": {
-  "scene": "The three infected pile onto the fallen runner in the middle of the road, his white sneakers sticking out",
-  "camera": "wide shot from across the road",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road",
-   "chasers"
-  ],
-  "cast": [
-   "runner"
-  ]
- },
- "steff_reaction": {
-  "scene": "Steff's face behind the crane cab glass, eyes wide, mouth open",
-  "camera": "close-up of Steff's face filling the frame",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "cab"
-  ]
- },
- "street_run": {
-  "scene": "More people run down the road, some chased by infected, a car stopped with its doors open",
-  "camera": "wide shot from the scrapyard side of the fence",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "On Mill Road the runner trips and falls hard on the asphalt, the three infected right behind him. They all run from left to right along the road, parallel to the fence, seen side-on. The runner: a stickman in a blue tracksuit and white sneakers. The three chasers: a big man in a torn red plaid shirt with NO left arm (empty torn sleeve), a woman in torn blue nurse scrubs, a thin man in a torn white",
+  "camera": "low angle from the road surface, side view",
+  "light": "sunny midday light, soft haze",
   "world": [
    "mill_road"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-006-street_trip"
+ },
+ "street_bite": {
+  "scene": "The three infected pile onto the fallen runner in the middle of Mill Road; only his white sneakers stick out. No blood spray, just the pile. The three chasers: a big man in a torn red plaid shirt with NO left arm (empty torn sleeve), a woman in torn blue nurse scrubs, a thin man in a torn white shirt and loose tie. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clo",
+  "camera": "wide shot from inside the yard, through the chain-link fence",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-007-street_bite"
+ },
+ "steff_reaction": {
+  "scene": "Steff inside the crane cab, his face close behind the glass, eyes wide, mouth open in shock, the yard reflected faintly in the window.",
+  "camera": "close-up of Steff's face through the cab window",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "cab",
+   "crane"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-008-steff_reaction"
+ },
+ "street_run": {
+  "scene": "Panic on Mill Road: a few people run along the road, parallel to the fence, some chased by infected; a car stopped with its doors open. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen with grey-green h",
+  "camera": "wide shot from inside the yard, through the fence",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-009-street_run"
+ },
+ "radio_alert": {
+  "scene": "The small black radio on the crane dashboard, its little screen glowing red. The red lunch box beside it. Inside the crane cab: two black joysticks, a dusty dashboard with a red metal lunch box, a small black radio and a small photo taped to the dash, big windows.",
+  "camera": "object close-up, the radio the brightest thing",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "cab",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-010-radio_alert"
+ },
+ "handset": {
+  "scene": "Inside the crane cab: a yellow and black handset clipped on Steff's belt, his round white stickman hand reaching for it. Only his belt, jeans, hand and flannel sleeve are in the picture. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks. The handset: a chunky yellow and black two-way radio with a short antenna and one big push-to-talk button. Inside the cran",
+  "camera": "close-up on the belt and hand, face out of frame",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "cab",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-011-handset"
  },
  "pa_speaker": {
-  "scene": "A grey loudspeaker horn on a pole above the scrapyard, the yard empty below",
-  "camera": "low angle looking up at the speaker",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "A grey loudspeaker horn on a tall pole above the scrapyard, sound rings drawn faintly in the air around it, the yard empty below.",
+  "camera": "low angle looking up at the speaker against the sky",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-012-pa_speaker"
  },
- "radio_alert": {
-  "scene": "The small black radio on the crane dashboard, its little screen glowing red",
-  "camera": "object close-up, the radio the brightest thing",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+ "heads_turn": {
+  "scene": "On Mill Road, about ten infected stop and all turn their grey-green heads at the same moment toward the camera, toward the scrapyard. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen with grey-green hea",
+  "camera": "wide shot from inside the yard, through the chain-link fence",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "cab"
+   "mill_road"
   ],
-  "cast": []
- },
- "handset": {
-  "scene": "The handset clipped on Steff's belt, his white hand reaching for it, inside the crane cab",
-  "camera": "close-up on the belt and hand, face out of frame",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "cab",
-   "handset"
-  ]
- },
- "handset_close": {
-  "scene": "The handset in Steff's white hand, held up close, the push-to-talk button pressed",
-  "camera": "close-up on the handset",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "handset"
-  ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-013-heads_turn"
  },
  "door_lock": {
-  "scene": "Steff pushes down the lock of the crane cab door from inside",
+  "scene": "Inside the crane cab, Steff leans over and pushes down the lock of the cab door, the yard through the glass.",
   "camera": "medium shot inside the cab",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "cab"
-  ]
+   "cab",
+   "crane"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-014-door_lock"
  },
  "card_supplies": {
   "card": "supplies",
@@ -994,70 +1008,78 @@
   "text": "Without water, a person lasts about three days. You need 2-3 liters a day."
  },
  "gate_open": {
-  "scene": "One infected walks through the open scrapyard gate into the yard",
-  "camera": "wide shot from inside the yard",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "One infected stickman walks in through the open sliding gate into the empty yard.",
+  "camera": "wide shot from inside the yard toward the gate",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-015-gate_open"
  },
  "walker_turn": {
-  "scene": "The infected stops in the gravel and lifts its grey-green head toward the camera",
+  "scene": "The infected stands still on the gravel and lifts its grey-green head toward the camera (toward the crane). Scrap cars behind it. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "medium shot, eye level",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-016-walker_turn"
+ },
+ "boom_swing": {
+  "scene": "The crane arm swings hard to the side, the flat round magnet flying out on its chains, dust kicking up. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains. Seen from outside, the driver in the cab is only a dark silhouette.",
+  "camera": "wide shot from the yard",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-017-boom_swing"
+ },
+ "magnet_drop": {
+  "scene": "The big flat round black magnet slams flat onto the gravel like a hammer, dust bursting up around its edges. Rusty cars behind.",
+  "camera": "low angle close to the ground",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-018-magnet_drop"
  },
- "cab_window": {
-  "scene": "A grey-green hand slaps the crane cab window from outside, an infected face pressed to the glass, jaw hanging open",
-  "camera": "POV from inside the cab, Steff's hands on the joysticks at the bottom",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "cab"
-  ],
-  "cast": []
- },
- "boom_swing": {
-  "scene": "The crane arm swings hard to the side, the magnet flying on its chain",
-  "camera": "wide shot from the yard",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "yard",
-   "crane"
-  ],
-  "cast": []
- },
- "magnet_drop": {
-  "scene": "The big round magnet slams into the gravel, dust bursting up around it",
+ "splashed_zombie": {
+  "scene": "The big flat round black magnet hangs a little above the gravel again on its chains. Under it, a round dent in the gravel with a flattened infected pressed into it, flat as a pancake, arms and legs spread, torn clothes; cartoon style, not gory, no blood spray. Rusty cars behind.",
   "camera": "low angle close to the ground",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "crane"
+   "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-019-splashed_zombie"
  },
  "yard_wide": {
-  "scene": "Three more infected walk through the gate as the crane arm rises above them",
+  "scene": "Three more infected walk in through the open gate; above them the crane arm rises with its magnet.",
   "camera": "extreme wide shot from far across the yard",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-020-yard_wide"
  },
  "gate_close": {
-  "scene": "The crane parked against the closed gate, a rusty car dropped in front of it",
+  "scene": "The sliding gate is shut. The crane is parked right against the inside of the gate and a rusty car lies dropped in front of it. Empty road outside.",
   "camera": "wide shot from inside the yard",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-021-gate_close"
  },
  "map_yard": {
   "card": "map",
@@ -1131,19 +1153,15 @@
    "dead": "CRUSHED"
   }
  },
- "office_door": {
-  "scene": "Steff tries the handle of the small office building door; it doesn't open",
-  "camera": "medium shot from the side",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+ "office_key": {
+  "scene": "Close-up of a round white stickman hand turning a small brass key in the lock of the plain grey office door. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up on the hand and key, face out of frame",
+  "light": "sunny midday light, soft haze",
   "world": [
    "yard"
-  ]
- },
- "office_key": {
-  "scene": "Close-up of Steff's white hand turning a small brass key in the office door lock",
-  "camera": "close-up on the hand and key, face out of frame",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "cast": []
+  ],
+  "cast": [],
+  "grok_file": "sy5-022-office_key"
  },
  "office_inside": {
   "scene": "The empty dark office",
@@ -1155,59 +1173,56 @@
   "cast": []
  },
  "handset_floor": {
-  "scene": "The handset lying on the grey concrete floor next to the desk",
-  "camera": "object close-up on the floor, the brightest thing",
-  "light": "grey overcast daylight, muted dusty colours",
+  "scene": "A yellow and black handset lying on the grey concrete office floor next to the desk, a white hard hat beside it, nobody around. The handset: a chunky yellow and black two-way radio with a short antenna and one big push-to-talk button. Inside the office: a cluttered desk with an old computer, a filing cabinet, a window with dusty blinds, grey concrete floor, a doorway to a small break room with a v",
+  "camera": "object close-up on the floor, the handset the brightest thing",
+  "light": "grey overcast daylight",
   "world": [
    "office_in",
    "handset"
   ],
-  "cast": []
- },
- "storage_door": {
-  "scene": "Steff stands at the grey metal storage room door, one fist raised to knock",
-  "camera": "over the shoulder, his hat and back in the foreground",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "office_in"
-  ]
+  "cast": [],
+  "grok_file": "sy5-024-handset_floor"
  },
  "blood_drops": {
-  "scene": "Three small dark red drops on the grey floor in front of the closed storage door",
+  "scene": "Three small dark red drops on the grey concrete floor in front of the closed grey metal storage room door.",
   "camera": "close-up on the floor",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
    "office_in"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-025-blood_drops"
  },
  "fence_dawn": {
-  "scene": "Twelve infected push against the scrapyard fence, the steel mesh bending inward",
+  "scene": "Day 2, early morning: twelve infected push against the chain-link fence from the road side, the mesh bending inward. No car wall yet. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete br",
   "camera": "medium shot from inside the yard",
-  "light": "cold early morning light, mist",
+  "light": "cold dawn light",
   "world": [
-   "yard"
+   "mill_road"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-026-fence_dawn"
  },
  "wall_stack": {
-  "scene": "The crane drops a rusty car onto a second row of cars stacked against the fence",
-  "camera": "wide shot from the crane",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "The crane drops a rusty car onto a first row of cars standing against the inside of the fence, building a wall two cars high.",
+  "camera": "wide shot from just behind the crane, over its arm",
+  "light": "sunny morning light",
   "world": [
    "yard",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-027-wall_stack"
  },
  "wall_corner": {
-  "scene": "Two rusty car noses jammed tight together at a corner of the car wall",
+  "scene": "Two rusty car noses jammed tight together at a corner of the car wall, the chain-link fence right behind them, gravel underneath.",
   "camera": "close-up from the ground",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "wall"
+   "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-028-wall_corner"
  },
  "card_bp_wall": {
   "card": "blueprint",
@@ -1228,14 +1243,15 @@
   "text": "One tank for the crane and the pickup. The crane burns 20 liters an hour."
  },
  "fence_more": {
-  "scene": "A car drops onto the stack with a burst of dust; beyond the fence more infected walk toward the noise",
+  "scene": "From the road: behind the chain-link fence a car drops onto the stack with a burst of dust; on the road in front, more infected walk toward the noise. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen wi",
   "camera": "wide shot from the road side",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "yard",
-   "wall"
+   "mill_road",
+   "yard"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-029-fence_more"
  },
  "card_stock": {
   "card": "supplies",
@@ -1280,24 +1296,25 @@
   ]
  },
  "dwayne_arm": {
-  "scene": "Dwayne's left forearm wrapped in a white towel soaked dark red",
+  "scene": "Close-up of Dwayne's left forearm wrapped in a white towel soaked dark red, his orange hi-vis vest at the edge. The arm is a thick black stick arm.",
   "camera": "close-up on the arm",
   "light": "dim, one bare bulb",
   "world": [
+   "storage",
    "dwayne"
   ],
-  "cast": [
-   "Dwayne"
-  ]
+  "cast": [],
+  "grok_file": "sy5-032-dwayne_arm"
  },
- "office_window": {
-  "scene": "The office window behind dusty blinds, the glass whole and clean",
-  "camera": "medium shot",
-  "light": "grey overcast daylight, muted dusty colours",
+ "vending_glass": {
+  "scene": "In the small break room: an old vending machine, its glass front smashed, sharp shards hanging, a smear of dark red on one shard, candy bars inside. Inside the office: a cluttered desk with an old computer, a filing cabinet, a window with dusty blinds, grey concrete floor, a doorway to a small break room with a vending machine, a grey metal storage room door at the back.",
+  "camera": "medium shot of the vending machine",
+  "light": "grey overcast daylight",
   "world": [
    "office_in"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-033-vending_glass"
  },
  "card_cut": {
   "card": "fact",
@@ -1305,77 +1322,125 @@
   "title": "10 MINUTES",
   "text": "A deep cut needs ten minutes of hard, steady pressure."
  },
+ "choice_dwayne": {
+  "card": "fact",
+  "icons": [
+   "steff",
+   "head"
+  ],
+  "title": "LOCK HIM IN or PUT HIM OUT",
+  "text": "",
+  "tag": "CHOICE 1"
+ },
  "night_lock": {
-  "scene": "Steff turns the key in the storage room door at night, the handset in his other hand",
+  "scene": "At night in the office, Steff turns a key in the closed grey metal storage room door, a yellow and black handset in his other hand.",
   "camera": "medium shot from the side",
-  "light": "night, one warm lamp against cool blue darkness",
+  "light": "night, one warm lamp against blue darkness",
   "world": [
    "office_in",
    "handset"
-  ]
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-034-night_lock"
  },
  "wall_closed": {
-  "scene": "The finished car wall running along the whole fence, the crane parked inside",
+  "scene": "End of Day 2: the finished car wall runs along the whole fence, the crane parked inside.",
   "camera": "extreme wide shot from above, as if from a drone, cars small as toys",
   "light": "evening light, long shadows",
   "world": [
    "yard",
-   "wall",
    "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-035-wall_closed"
+ },
+ "storage_room": {
+  "scene": "Day 4 in the storage room: Dwayne pulls a green tarp off something big at the back while Steff watches from the doorway.",
+  "camera": "medium shot",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage",
+   "dwayne"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-036-storage_room"
+ },
+ "welder_find": {
+  "scene": "The old welder revealed under the pulled-back tarp",
+  "camera": "object close-up, the brightest thing in the picture",
+  "light": "dim, one bare bulb",
+  "world": [
+   "storage",
+   "welder"
   ],
   "cast": []
  },
  "bottle_empty": {
-  "scene": "An empty plastic water bottle lying on the crane dashboard",
+  "scene": "An empty crumpled plastic water bottle lying on the dusty crane dashboard next to the red lunch box.",
   "camera": "object close-up",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "cab"
+   "cab",
+   "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-038-bottle_empty"
  },
  "toilet_tank": {
-  "scene": "Steff lifts the white lid off a toilet tank in a small bathroom",
+  "scene": "In the office's small bathroom, Steff lifts the white lid off the toilet tank and looks in.",
   "camera": "medium shot",
-  "light": "grey overcast daylight, muted dusty colours"
- },
- "card_toilet": {
-  "card": "fact",
-  "icon": "tap",
-  "title": "6 LITERS",
-  "text": "Tank water is tap water, unless a cleaner has turned it blue. Never the bowl."
+  "light": "grey overcast daylight",
+  "world": [],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-039-toilet_tank"
  },
  "power_out": {
-  "scene": "The office lights go dark, the vending machine screen black",
+  "scene": "The office lights go dark, the vending machine in the break room doorway black and dead. Inside the office: a cluttered desk with an old computer, a filing cabinet, a window with dusty blinds, grey concrete floor, a doorway to a small break room with a vending machine, a grey metal storage room door at the back.",
   "camera": "wide shot of the office",
   "light": "dim grey daylight through the blinds, every lamp dark",
   "world": [
    "office_in"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-040-power_out"
  },
  "sky_clouds": {
-  "scene": "Dark rain clouds building over the scrapyard and the pine hills",
+  "scene": "Day 5: dark rain clouds building over the scrapyard and the pine hills.",
   "camera": "extreme wide shot",
   "light": "stormy grey light",
   "world": [
-   "yard",
    "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-041-sky_clouds"
  },
  "rain_cut": {
-  "scene": "Steff cuts an old oil drum in half with a grinder, sparks flying",
+  "scene": "Next to the plain grey office, Steff cuts an old blue oil drum in half with an angle grinder, sparks flying.",
   "camera": "medium shot",
-  "light": "grey overcast daylight, muted dusty colours"
+  "light": "grey overcast daylight",
+  "world": [
+   "yard"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-042-rain_cut"
  },
  "rain_sand": {
-  "scene": "Steff pours sand and black charcoal into the half oil drum under the office gutter pipe",
+  "scene": "Close-up of round white stickman hands pouring sand and black charcoal into the cut blue oil drum under the office gutter pipe. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
   "camera": "close-up on hands and drum",
-  "light": "grey overcast daylight, muted dusty colours",
-  "cast": [
-   "Steff"
-  ]
+  "light": "grey overcast daylight",
+  "world": [
+   "yard"
+  ],
+  "cast": [],
+  "grok_file": "sy5-043-rain_sand"
  },
  "card_bp_rain": {
   "card": "blueprint",
@@ -1388,6 +1453,17 @@
    "1,000 L tank"
   ]
  },
+ "black_water": {
+  "scene": "Next to the plain grey office, Dwayne holds a plastic cup under the tap of a big white water tank; the water coming out is pitch black. He sips it with a straight face.",
+  "camera": "medium shot",
+  "light": "grey overcast daylight",
+  "world": [
+   "yard",
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-044-black_water"
+ },
  "card_rain": {
   "card": "fact",
   "icon": "bucket",
@@ -1395,56 +1471,52 @@
   "text": "1 mm of rain on 1 m² is 1 liter. 60 m² of roof = 600 liters a storm."
  },
  "rain_drink": {
-  "scene": "Steff holds his face under the gutter pipe in pouring rain, drinking",
-  "camera": "close-up of Steff's face, hat tipped back",
-  "light": "pouring rain, grey light"
- },
- "storage_room": {
-  "scene": "Dwayne, his left forearm wrapped in a white towel, pulls a green tarp off something at the back of the storage room, Steff watching",
-  "camera": "medium shot",
-  "light": "dim, one bare bulb",
+  "scene": "Pouring rain. Steff holds his face under the gutter pipe at the corner of the plain grey office and drinks, hat tipped back.",
+  "camera": "close-up of Steff's face",
+  "light": "pouring rain, grey light",
   "world": [
-   "storage",
-   "dwayne"
+   "yard"
   ],
   "cast": [
-   "Steff",
-   "Dwayne"
-  ]
- },
- "welder_find": {
-  "scene": "The old welder revealed under the pulled-back tarp",
-  "camera": "object close-up, the brightest thing in the picture",
-  "light": "dim, one bare bulb",
-  "world": [
-   "storage",
-   "welder"
+   "steff"
   ],
-  "cast": []
+  "grok_file": "sy5-045-rain_drink"
  },
  "welder_start": {
-  "scene": "Steff pulls the cord of the old welder outside the office, a puff of smoke",
+  "scene": "Outside the plain grey office, Steff pulls the cord of the old red welder; a puff of grey smoke. The car wall behind.",
   "camera": "medium shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
    "welder",
-   "yard",
    "wall"
-  ]
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-046-welder_start"
  },
  "office_weld": {
-  "scene": "Steff in a black welding mask welds a steel plate over an office window, bright sparks",
+  "scene": "Steff in a black welding mask welds a steel plate over a window of the grey office, bright white sparks. Only this window is plated so far.",
   "camera": "medium shot from the side",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "welder"
-  ]
+   "welder",
+   "yard"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-047-office_weld"
  },
  "office_slot": {
-  "scene": "An eye looking out through a narrow slot in a steel plate",
+  "scene": "A dark eye looking out through a narrow slot cut in a welded steel plate over a window.",
   "camera": "close-up from outside",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "cast": []
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "office_out"
+  ],
+  "cast": [],
+  "grok_file": "sy5-048-office_slot"
  },
  "card_bp_office": {
   "card": "blueprint",
@@ -1459,21 +1531,38 @@
    "1 m spiked plate wall"
   ]
  },
- "card_steel": {
-  "card": "fact",
-  "icon": "door",
-  "title": "40 KG",
-  "text": "5 mm steel plate weighs about 40 kilos a square meter."
+ "locked_out": {
+  "scene": "Outside the grey office: Steff stands at a barred steel door that is welded shut, welding mask pushed up, staring at it. Through the bars, a plastic water bottle stands on the floor inside. Some windows already have steel plates.",
+  "camera": "medium shot from behind his shoulder",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-049-locked_out"
+ },
+ "hatch_look": {
+  "scene": "From below: on the flat roof of the office, Dwayne's head and shoulders stick out of an open roof hatch; he looks straight down at the camera with a flat, unimpressed face.",
+  "camera": "low angle from the ground, looking up at the roof edge",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-050-hatch_look"
  },
  "weld_sparks": {
-  "scene": "Sparks fly at the office while a line of infected stand at the fence, listening",
+  "scene": "From the road: inside the fence, behind the car wall, sparks fly at the half-armoured office; on the road, a line of infected stand still at the chain-link fence, listening. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "wide shot from the road",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "yard",
+   "mill_road",
    "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-051-weld_sparks"
  },
  "plates_done": {
   "scene": "The finished armoured office",
@@ -1486,56 +1575,56 @@
   "cast": []
  },
  "wall_gap": {
-  "scene": "At night a stacked car slides off the wall; five infected squeeze through the gap",
+  "scene": "Night: one stacked car has slid off the top of the car wall, leaving a gap; five infected squeeze through it into the yard. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "wide shot",
-  "light": "night, moonlight, cool blue",
+  "light": "night, cold moonlight",
   "world": [
    "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-053-wall_gap"
  },
  "plates_hold": {
-  "scene": "Five infected beat on the steel plates of the office at night",
+  "scene": "Night: five infected beat on the welded steel plates and the spiked plate wall of the armoured office. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes. The office is armoured: a steel plate with a narrow look slot over every window, a barred steel door, a ladder to a roof hatch, and a waist-high wall of mismatched welded steel plates with short metal spikes ",
   "camera": "medium shot",
-  "light": "night, moonlight, cool blue",
+  "light": "night, cold moonlight",
   "world": [
    "office_out"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-054-plates_hold"
  },
  "gap_fix": {
-  "scene": "At first light the crane drops a car onto the gap in the wall",
+  "scene": "At first light the crane drops a rusty car onto the gap in the car wall. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains. Seen from outside, the driver in the cab is only a dark silhouette.",
   "camera": "wide shot",
   "light": "cold dawn light",
   "world": [
    "wall",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-055-gap_fix"
  },
  "dwayne_scar": {
-  "scene": "Dwayne unwraps the towel from his forearm; a long straight healing scar",
+  "scene": "Day 13: Dwayne unwraps the white towel from his left forearm, showing a long straight healing scar, no bite marks. He is a stickman with a thick black stick arm, grey mustache, orange hi-vis vest.",
   "camera": "close-up on the arm",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
+   "office_in",
    "dwayne"
   ],
-  "cast": [
-   "Dwayne"
-  ]
+  "cast": [],
+  "grok_file": "sy5-056-dwayne_scar"
  },
  "unlock_night": {
-  "scene": "Steff leaves the storage room door open at night, Dwayne asleep on a cot inside",
-  "camera": "medium shot from the doorway",
-  "light": "night, one warm lamp against cool blue darkness",
+  "scene": "Morning in the small break room: the vending machine with the smashed glass front now has a piece of cardboard taped over it, covered in scribbled marks, no readable letters. Inside the office: a cluttered desk with an old computer, a filing cabinet, a window with dusty blinds, grey concrete floor, a doorway to a small break room with a vending machine, a grey metal storage room door at the back.",
+  "camera": "medium shot of the vending machine",
+  "light": "soft morning light",
   "world": [
-   "storage",
-   "dwayne"
+   "office_in"
   ],
-  "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+  "cast": [],
+  "grok_file": "sy5-057-unlock_night"
  },
  "card_food": {
   "card": "supplies",
@@ -1559,81 +1648,78 @@
   "note": ""
  },
  "chopper_high": {
-  "scene": "An army helicopter crossing high over the scrapyard, small against the sky",
-  "camera": "extreme wide shot looking up",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "An army helicopter crossing high over the scrapyard, small against the sky. Below:",
+  "camera": "extreme wide shot looking up past the office roof",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "yard",
-   "wall",
    "office_out"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-058-chopper_high"
  },
  "chopper_watch": {
-  "scene": "Steff and Dwayne on the office roof looking up at the sky; Dwayne's left forearm shows a long healed scar, no towel",
-  "camera": "low angle",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "Steff and Dwayne stand on the flat roof of the armoured office, looking up at the sky.",
+  "camera": "low angle from the yard",
+  "light": "sunny midday light, soft haze",
   "world": [
    "office_out",
    "dwayne"
   ],
   "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+   "steff"
+  ],
+  "grok_file": "sy5-059-chopper_watch"
  },
  "radio_convoy": {
-  "scene": "Steff and Dwayne lean in to the radio on the crane dashboard; Dwayne's left forearm shows a long healed scar, no towel",
+  "scene": "Day 14: Steff in the driver's seat and Dwayne squeezed in beside him inside the crane cab, both leaning in to the small black radio on the dashboard.",
   "camera": "medium shot inside the cab",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
    "cab",
+   "crane",
    "dwayne"
   ],
-  "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+  "cast": [],
+  "grok_file": "sy5-060-radio_convoy"
  },
  "calendar": {
-  "scene": "Steff looks at the photo on the dash",
-  "camera": "close-up of Steff's face, the photo in the foreground",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "Inside the crane cab: the small photo taped to the dash (a stickwoman with a brown ponytail and a boy in a red cap) sharp in the foreground; behind it, Steff's face, looking at it, soft.",
+  "camera": "close-up, the photo in front, his face behind",
+  "light": "sunny midday light, soft haze",
   "world": [
    "cab",
-   "photo"
-  ]
- },
- "pickup_yard": {
-  "scene": "A plain white pickup truck with a dent in the driver door, no armour yet, parked behind the armoured office",
-  "camera": "wide shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "yard",
-   "wall",
-   "office_out"
+   "crane"
   ],
-  "cast": []
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-061-calendar"
  },
  "truck_cage": {
-  "scene": "Steff in a welding mask welds a steel mesh cage over the pickup's windows",
+  "scene": "In the yard, Steff in a black welding mask welds a grey steel mesh cage over the windows of the white pickup, sparks flying. The plough is not on yet.",
   "camera": "medium shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "welder"
-  ]
+   "welder",
+   "office_out"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-062-truck_cage"
  },
  "truck_blade": {
-  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the pickup's front; Dwayne's left forearm shows a long healed scar, no towel",
+  "scene": "Dwayne holds a yellow bulldozer blade steady while Steff bolts it to the front of the white pickup, which already has a mesh cage over its windows.",
   "camera": "medium shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
+   "yard",
    "dwayne"
   ],
   "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+   "steff"
+  ],
+  "grok_file": "sy5-063-truck_blade"
  },
  "card_bp_truck": {
   "card": "blueprint",
@@ -1646,22 +1732,26 @@
   ]
  },
  "can_last": {
-  "scene": "An empty bean can on the break room table, a spoon in it",
+  "scene": "An empty bean can on the break room table, a spoon in it.",
   "camera": "object close-up",
-  "light": "grey overcast daylight, muted dusty colours",
-  "cast": []
+  "light": "grey overcast daylight",
+  "world": [
+   "office_in"
+  ],
+  "cast": [],
+  "grok_file": "sy5-064-can_last"
  },
  "truck_done": {
-  "scene": "The finished armoured pickup parked in the yard, the armoured office behind it",
+  "scene": "Day 18: the finished zombie mobile parked in the yard. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. Behind it, the armoured office. The office is armoured: a steel plate with a narrow look slot over every window, ",
   "camera": "three-quarter view, eye level",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "truck",
    "yard",
    "office_out",
    "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-065-truck_done"
  },
  "map_town": {
   "card": "map",
@@ -1714,183 +1804,242 @@
   }
  },
  "crane_gate": {
-  "scene": "The crane lifts the crushed school bus out of the gate while the armoured pickup waits, the bus crushed flat",
-  "camera": "wide shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "scene": "The crane lifts the crushed flat yellow school bus out of the gate opening with its magnet while the armoured pickup waits, engine running. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains. Seen from outside, the driver in the cab is only a dark silhouette.",
+  "camera": "wide shot from inside the yard",
+  "light": "sunny midday light, soft haze",
   "world": [
-   "yard",
-   "crane",
+   "wall",
    "truck",
-   "wall"
+   "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-066-crane_gate"
  },
  "road_plough": {
-  "scene": "The armoured pickup ploughs through infected on the road, bodies flying aside",
+  "scene": "On Mill Road the armoured pickup ploughs through infected, bodies thrown aside like snow. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. The infected are stickmen with grey-green heads, pale blank eyes and torn dirt",
   "camera": "low wide shot from the road",
-  "light": "sunny midday light, muted dusty colours, soft haze",
+  "light": "sunny midday light, soft haze",
   "world": [
    "mill_road",
    "truck"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-067-road_plough"
+ },
+ "plough_splat": {
+  "scene": "The armoured pickup drives down a country road toward a small one-storey supermarket with a flat roof and a blank sign board. One infected is stuck flat across the yellow plough on the front, arms and legs spread, like a bug on a windshield; cartoon style, not gory. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, ",
+  "camera": "front three-quarter view, low, the plough big in frame",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "truck"
+  ],
+  "cast": [],
+  "grok_file": "sy5-068-plough_splat"
  },
  "store_inside": {
-  "scene": "Steff fills a shopping cart from half-empty supermarket shelves",
+  "scene": "Inside a dim, half-looted supermarket, Steff fills a shopping cart with rice bags, canned fish and peanut butter jars from half-empty shelves. Behind him, Dwayne puts two banknotes on a counter.",
   "camera": "medium shot",
-  "light": "dim grey light through dirty windows"
- },
- "checkout_grab": {
-  "scene": "An infected grabs Steff's sleeve over a checkout counter",
-  "camera": "medium shot, Dutch tilt",
-  "light": "dim grey light"
- },
- "mirror_line": {
-  "scene": "A long line of infected following on the road, seen in the truck's side mirror",
-  "camera": "close-up on the side mirror",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road"
-  ],
-  "cast": []
- },
- "truck_gate": {
-  "scene": "Steff and Dwayne sit in the armoured pickup at the closed gate, engine running",
-  "camera": "through the windshield cage",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "truck"
-  ],
-  "cast": [
-   "Steff",
-   "Dwayne"
-  ]
- },
- "convoy_bridge": {
-  "scene": "Three green army trucks crossing the low concrete bridge",
-  "camera": "extreme wide shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road"
-  ],
-  "cast": []
- },
- "convoy_slow": {
-  "scene": "The army trucks slowing as the road fills with infected",
-  "camera": "wide shot from the scrapyard side",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road"
-  ],
-  "cast": []
- },
- "convoy_overrun": {
-  "scene": "Infected swarm over the first army truck, hands all over its canvas cover",
-  "camera": "medium shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road"
-  ],
-  "cast": []
- },
- "convoy_jump": {
-  "scene": "One soldier jumps from the back of the first army truck and runs toward the trees by the river",
-  "camera": "wide shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road",
-   "reyes"
-  ],
-  "cast": [
-   "Reyes"
-  ]
- },
- "convoy_leave": {
-  "scene": "The last army truck reversing over the bridge",
-  "camera": "extreme wide shot",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "mill_road"
-  ],
-  "cast": []
- },
- "engine_off": {
-  "scene": "Steff's hand turns the key off; the photo taped to the dash in the foreground",
-  "camera": "close-up on the dash",
-  "light": "sunny midday light, muted dusty colours, soft haze",
-  "world": [
-   "cab",
-   "photo"
-  ],
-  "cast": []
- },
- "fence_crowd": {
-  "scene": "Two hundred infected filling the road outside the fence",
-  "camera": "seen straight down from high above, as if from a drone, people small as rice grains",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "mill_road",
-   "wall"
-  ],
-  "cast": []
- },
- "cab_think": {
-  "scene": "Steff sits alone in the crane cab, head down",
-  "camera": "high angle looking down at Steff",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "cab"
-  ]
- },
- "cab_think2": {
-  "scene": "Steff looks up out of the cab window, jaw set",
-  "camera": "close-up of Steff's face",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "cab"
-  ]
- },
- "card_count": {
-  "card": "count",
-  "title": "THEY KEEP COMING",
-  "groups": [
-   {
-    "n": 4,
-    "label": "Day 1"
-   },
-   {
-    "n": 12,
-    "label": "Day 2"
-   },
-   {
-    "n": 60,
-    "label": "Day 18"
-   },
-   {
-    "n": 200,
-    "label": "Day 22"
-   }
-  ],
-  "per": 10
- },
- "traps_rebar": {
-  "scene": "Steff hammers rebar spikes through a thick board",
-  "camera": "close-up on his hands and the hammer",
-  "light": "grey overcast daylight, muted dusty colours",
-  "cast": [
-   "Steff"
-  ]
- },
- "traps_wire": {
-  "scene": "Dwayne stretches a thin wire across the ground to an old car; Dwayne's left forearm shows a long healed scar, no towel",
-  "camera": "medium shot, low",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "dim grey light through dirty windows",
   "world": [
    "dwayne"
   ],
   "cast": [
-   "Dwayne"
-  ]
+   "steff"
+  ],
+  "grok_file": "sy5-069-store_inside"
+ },
+ "checkout_grab": {
+  "scene": "At the supermarket checkouts, an infected man lunges over a counter and grabs Steff's flannel sleeve; he pulls away. The infected: a heavy man with a grey comb-over, white shirt and tie, an orange vest with a blank name tag.",
+  "camera": "medium shot, Dutch tilt",
+  "light": "dim grey light",
+  "world": [],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-070-checkout_grab"
+ },
+ "truck_cab": {
+  "scene": "Inside the armoured pickup: Dwayne in the passenger seat, arms crossed, staring straight ahead, unbothered; a grey mesh cage over the windshield, the road ahead.",
+  "camera": "medium close-up from the driver's side",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "truck",
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-071-truck_cab"
+ },
+ "mirror_line": {
+  "scene": "The armoured pickup's side mirror; in it, a long line of infected following down the road. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
+  "camera": "close-up on the side mirror",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "truck"
+  ],
+  "cast": [],
+  "grok_file": "sy5-072-mirror_line"
+ },
+ "truck_gate": {
+  "scene": "Day 21, noon: Steff and Dwayne sit inside the armoured pickup at the closed gate, seen through the welded mesh cage over the windshield, engine running. Both are dark shapes behind the mesh: a cowboy hat and an orange vest.",
+  "camera": "through the windshield cage",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "truck",
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-073-truck_gate"
+ },
+ "convoy_bridge": {
+  "scene": "Three green army trucks with canvas covers come over the low concrete bridge on Mill Road. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees.",
+  "camera": "extreme wide shot",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-074-convoy_bridge"
+ },
+ "convoy_slow": {
+  "scene": "The army trucks slow down as Mill Road fills with infected. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
+  "camera": "wide shot from the scrapyard side",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-075-convoy_slow"
+ },
+ "convoy_overrun": {
+  "scene": "Infected swarm over the first army truck, a hundred hands on its canvas cover. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
+  "camera": "medium shot",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-076-convoy_overrun"
+ },
+ "convoy_jump": {
+  "scene": "One soldier jumps from the back of the first army truck and runs toward the trees by the river. Private Reyes: a young stickman soldier, olive-green combat uniform, helmet, boots, rifle on a sling, a belt tied tight around his left upper sleeve. Every person is a simple stickman with a round head, dot eyes and thick black stick limbs.",
+  "camera": "wide shot",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-077-convoy_jump"
+ },
+ "choice_horn": {
+  "card": "fact",
+  "icons": [
+   "truck",
+   "infected"
+  ],
+  "title": "HIT THE HORN or STAY QUIET",
+  "text": "",
+  "tag": "CHOICE 2"
+ },
+ "horn_press": {
+  "scene": "Inside the armoured pickup: a round white stickman hand slams down on the middle of the steering wheel. Through the mesh cage over the windshield, a crowd of infected on the road. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up on the hand and wheel",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "truck"
+  ],
+  "cast": [],
+  "grok_file": "sy5-078-horn_press"
+ },
+ "convoy_leave": {
+  "scene": "On Mill Road, half the crowd of infected has turned toward the camera; far behind them, the last green army truck reverses back over the low concrete bridge. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stic",
+  "camera": "extreme wide shot from the scrapyard gate",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-079-convoy_leave"
+ },
+ "engine_off": {
+  "scene": "Inside the armoured pickup: a round white stickman hand turns the ignition key off; the small photo of a stickwoman with a brown ponytail and a boy in a red cap is tucked in the dash in the foreground. Mesh cage over the windshield. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up on the dash",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "cab"
+  ],
+  "cast": [],
+  "grok_file": "sy5-080-engine_off"
+ },
+ "fence_crowd": {
+  "scene": "Day 22: two hundred infected fill Mill Road outside the scrapyard fence.",
+  "camera": "straight down from high above, as if from a drone, people small as rice grains",
+  "light": "grey overcast daylight",
+  "world": [
+   "wall"
+  ],
+  "cast": [],
+  "grok_file": "sy5-081-fence_crowd"
+ },
+ "cab_think2": {
+  "scene": "Steff in the crane cab looks up out of the window, jaw set.",
+  "camera": "close-up of Steff's face",
+  "light": "grey overcast daylight",
+  "world": [
+   "cab",
+   "crane"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-082-cab_think2"
+ },
+ "card_count": {
+  "card": "surge",
+  "title": "THEY KEEP [COMING]",
+  "points": [
+   {
+    "day": "DAY 1",
+    "n": 4,
+    "why": "your speaker call"
+   },
+   {
+    "day": "DAY 2",
+    "n": 12,
+    "why": "every car you drop"
+   },
+   {
+    "day": "DAY 18",
+    "n": 60,
+    "why": "the supermarket run"
+   },
+   {
+    "day": "DAY 22",
+    "n": 200,
+    "why": "the horn"
+   }
+  ],
+  "note": "one head = one infected · every sound you make calls more"
+ },
+ "traps_rebar": {
+  "scene": "Close-up of round white stickman hands hammering rebar spikes through a thick wooden board. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up on the hands and the hammer",
+  "light": "grey overcast daylight",
+  "world": [
+   "yard"
+  ],
+  "cast": [],
+  "grok_file": "sy5-083-traps_rebar"
+ },
+ "traps_wire": {
+  "scene": "Dwayne stretches a thin wire low across the gravel to an old car outside the gate.",
+  "camera": "medium shot, low",
+  "light": "grey overcast daylight",
+  "world": [
+   "wall",
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-084-traps_wire"
  },
  "card_bp_traps": {
   "card": "blueprint",
@@ -1903,23 +2052,27 @@
   ]
  },
  "zone_stack": {
-  "scene": "The crane sets a rusty car onto a stack outside the gate",
+  "scene": "Outside the gate, the crane sets a rusty car onto a stack, building a pen of car walls on the road side. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains. Seen from outside, the driver in the cab is only a dark silhouette.",
   "camera": "wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
-   "crane",
-   "wall"
+   "wall",
+   "mill_road",
+   "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-085-zone_stack"
  },
  "zone_top": {
-  "scene": "The pen of stacked cars outside the gate, open toward the road",
-  "camera": "seen from high above, as if from a drone",
-  "light": "grey overcast daylight, muted dusty colours",
+  "scene": "The finished killing zone seen from above: The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. Behind it, the gate and the car wall of the scrapyard.",
+  "camera": "from high above, as if from a drone",
+  "light": "grey overcast daylight",
   "world": [
-   "pen"
+   "pen",
+   "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-086-zone_top"
  },
  "card_bp_zone": {
   "card": "blueprint",
@@ -1933,120 +2086,138 @@
   ]
  },
  "zone_alarm": {
-  "scene": "Infected stream into the pen toward the flashing car",
-  "camera": "wide shot from the wall",
-  "light": "grey overcast daylight, muted dusty colours",
+  "scene": "Infected stream into the pen toward the old car with flashing alarm lights at the back. The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
+  "camera": "wide shot from the top of the car wall",
+  "light": "grey overcast daylight",
+  "world": [
+   "wall",
+   "mill_road"
+  ],
+  "cast": [],
+  "grok_file": "sy5-087-zone_alarm"
+ },
+ "zone_drop": {
+  "scene": "The crane's magnet drops a car into the full pen, dust exploding. The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains.",
+  "camera": "wide shot",
+  "light": "grey overcast daylight",
+  "world": [
+   "pen",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-088-zone_drop"
+ },
+ "trap_reset": {
+  "scene": "Day 25: Steff kneels on the ground just outside the gate, resetting a spike board; high above him, a car hangs from the crane magnet.",
+  "camera": "medium shot",
+  "light": "grey overcast daylight",
+  "world": [
+   "pen",
+   "crane"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-089-trap_reset"
+ },
+ "spike_boot": {
+  "scene": "Close-up of a brown work boot standing on a wooden board full of rebar spikes; one spike has gone straight through the sole and sticks out of the top of the boot by the toes. Gravel around.",
+  "camera": "close-up, low",
+  "light": "grey overcast daylight",
   "world": [
    "pen"
   ],
-  "cast": []
- },
- "zone_drop": {
-  "scene": "The magnet drops a car into the full pen, dust exploding",
-  "camera": "wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "pen",
-   "crane"
-  ],
-  "cast": []
- },
- "trap_reset": {
-  "scene": "Steff kneels by the gate resetting a spike board, a car hanging from the crane magnet above",
-  "camera": "medium shot",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "crane"
-  ]
+  "cast": [],
+  "grok_file": "sy5-090-spike_boot"
  },
  "engine_cough": {
-  "scene": "Black smoke coughs from the crane's exhaust, the hanging car tilting",
+  "scene": "Black smoke coughs from the crane's exhaust; the car hanging from the magnet tilts. The crane: a yellow scrap crane on steel tracks, a small glass cab low on its body, a long arm with a big flat round black magnet disc hanging level on chains.",
   "camera": "low angle",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
+   "yard",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-091-engine_cough"
  },
  "car_falls": {
-  "scene": "The car lands on the pen wall, a stack tips, infected stumble through the gap into the yard",
+  "scene": "The car lands on the pen wall, a stack tips over, and infected stumble through the gap toward the yard. The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
-   "pen",
-   "yard",
-   "wall"
+   "pen"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-092-car_falls"
  },
  "run_crane": {
-  "scene": "Steff runs across the gravel to the crane, an infected grabbing his boot",
+  "scene": "Steff runs across the gravel toward the crane in one boot and one grey sock, an infected right behind him. The armoured office and car wall in the background.",
   "camera": "low wide shot, Dutch tilt",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
-   "yard",
-   "crane",
+   "office_out",
    "wall",
-   "office_out"
-  ]
- },
- "filter_fix": {
-  "scene": "The car magnet empty, hanging still",
-  "camera": "object close-up",
-  "light": "evening light",
-  "world": [
    "crane"
   ],
-  "cast": []
+  "cast": [
+   "steff"
+  ],
+  "grok_file": "sy5-093-run_crane"
+ },
+ "filter_fix": {
+  "scene": "The crane's flat round magnet hanging still and empty on its chains, nothing under it.",
+  "camera": "object close-up",
+  "light": "evening light, long shadows",
+  "world": [
+   "yard",
+   "crane"
+  ],
+  "cast": [],
+  "grok_file": "sy5-094-filter_fix"
  },
  "herd_road": {
-  "scene": "Hundreds of infected coming down the road toward the scrapyard",
+  "scene": "Day 28: hundreds of infected coming down Mill Road toward the scrapyard. Mill Road: a two-lane country road running straight along the outside of the scrapyard's chain-link fence, small wooden houses and power poles on the far side, a low concrete bridge over a river further down, pine trees. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "extreme wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
    "mill_road"
   ],
-  "cast": []
- },
- "wall_shake": {
-  "scene": "Infected crash into the car wall, the stacks leaning",
-  "camera": "medium shot from inside",
-  "light": "grey overcast daylight, muted dusty colours",
-  "world": [
-   "wall"
-  ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-095-herd_road"
  },
  "corner_over": {
-  "scene": "Six infected climbing over the wall corner, running at the armoured office",
+  "scene": "Six infected climb over the corner of the car wall and run across the gravel at the armoured office. The office is armoured: a steel plate with a narrow look slot over every window, a barred steel door, a ladder to a roof hatch, and a waist-high wall of mismatched welded steel plates with short metal spikes leaning against its walls. The infected are stickmen with grey-green heads, pale blank eyes",
   "camera": "wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
-   "wall",
-   "office_out"
+   "office_out",
+   "wall"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-096-corner_over"
  },
  "traps_fire": {
-  "scene": "Infected falling into a pit, spike boards under others",
+  "scene": "In the pen outside the gate, infected fall into a pit as its false metal floor gives way; others stumble onto rebar spike boards. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "medium shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
    "pen"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-097-traps_fire"
  },
  "truck_plow2": {
-  "scene": "The armoured pickup ploughs through the last infected inside the yard",
+  "scene": "Inside the yard, the armoured pickup ploughs through the last infected. Behind the mesh cage over the windshield, Dwayne drives, mouth wide open, shouting. The armoured pickup (zombie mobile): a white pickup with a dent in the driver door, a welded grey steel mesh cage over every window, a plough cut from a yellow bulldozer blade on the front, steel plates hanging low over the wheels. The infected",
   "camera": "low wide shot",
-  "light": "grey overcast daylight, muted dusty colours",
+  "light": "grey overcast daylight",
   "world": [
    "truck",
-   "yard",
-   "wall",
-   "office_out"
+   "office_out",
+   "dwayne"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-098-truck_plow2"
  },
  "card_gauges": {
   "card": "supplies",
@@ -2077,61 +2248,60 @@
   "note": ""
  },
  "roof_rest": {
-  "scene": "Steff and Dwayne sit side by side on the office roof at sunset; Dwayne's left forearm shows a long healed scar, no towel",
+  "scene": "Steff and Dwayne sit side by side on the flat roof of the armoured office at sunset, two dark silhouettes (a cowboy hat, a bald head with a mustache) against the orange sky.",
   "camera": "silhouette against the orange sunset",
   "light": "orange sunset",
   "world": [
    "office_out",
    "dwayne"
   ],
-  "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+  "cast": [],
+  "grok_file": "sy5-099-roof_rest"
  },
  "handset_dawn": {
-  "scene": "The handset on the office desk, its little light blinking",
+  "scene": "A yellow and black handset on the office desk, its little light blinking. The handset: a chunky yellow and black two-way radio with a short antenna and one big push-to-talk button.",
   "camera": "object close-up",
   "light": "cold dawn light",
   "world": [
    "office_in",
    "handset"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-100-handset_dawn"
  },
  "handset_talk": {
-  "scene": "Steff and Dwayne lean over the handset on the desk; Dwayne's left forearm shows a long healed scar, no towel",
+  "scene": "In the office, Steff and Dwayne lean over the handset on the desk, listening.",
   "camera": "medium shot",
   "light": "cold dawn light",
   "world": [
    "office_in",
-   "dwayne",
-   "handset"
+   "dwayne"
   ],
   "cast": [
-   "Steff",
-   "Dwayne"
-  ]
+   "steff"
+  ],
+  "grok_file": "sy5-101-handset_talk"
  },
  "photo_dash": {
-  "scene": "The photo taped to the crane dashboard",
-  "camera": "object close-up, the brightest thing",
+  "scene": "The small square photo taped to the dusty crane dashboard: a stickwoman with a brown ponytail and a little boy in a red cap, both smiling.",
+  "camera": "object close-up, the photo the brightest thing",
   "light": "cold dawn light",
   "world": [
    "cab",
-   "photo"
+   "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-102-photo_dash"
  },
  "zone_between": {
-  "scene": "The pen, the spike boards and the trip wire between the trees and the gate",
+  "scene": "From the gate looking out: the killing zone pen, spike boards on the ground, a thin trip wire, and beyond Mill Road the dark tree line. The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back.",
   "camera": "wide shot from the gate",
   "light": "cold dawn light",
   "world": [
-   "pen",
-   "mill_road"
+   "pen"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-103-zone_between"
  },
  "map_end": {
   "card": "map",
@@ -2215,44 +2385,56 @@
   }
  },
  "reyes_walk": {
-  "scene": "A soldier steps out of the trees by the road",
+  "scene": "A soldier steps out of the trees by Mill Road, walking toward the camera. Private Reyes: a young stickman soldier, olive-green combat uniform, helmet, boots, rifle on a sling, a belt tied tight around his left upper sleeve. Every person is a simple stickman with a round head, dot eyes and thick black stick limbs.",
   "camera": "medium wide shot",
   "light": "cold dawn light",
   "world": [
-   "reyes",
    "mill_road"
   ],
-  "cast": [
-   "Reyes"
-  ]
+  "cast": [],
+  "grok_file": "sy5-104-reyes_walk"
+ },
+ "dwayne_look": {
+  "scene": "Dwayne looks down at the long healed scar on his own left forearm, quiet, mouth closed under his grey mustache.",
+  "camera": "close-up on his face and arm",
+  "light": "cold dawn light",
+  "world": [
+   "office_in",
+   "dwayne"
+  ],
+  "cast": [],
+  "grok_file": "sy5-105-dwayne_look"
  },
  "alarm_trip": {
-  "scene": "A boot catching a thin trip wire, the car alarm lights flashing behind",
+  "scene": "A soldier's boot catching a thin trip wire on the ground; behind, an old car's alarm lights flashing.",
   "camera": "close-up on the boot",
   "light": "cold dawn light",
   "world": [
    "pen"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-106-alarm_trip"
  },
  "herd_turn": {
-  "scene": "Far down the road, hundreds of infected heads turn toward the camera",
+  "scene": "Far down Mill Road, hundreds of infected turn their heads toward the camera. The infected are stickmen with grey-green heads, pale blank eyes and torn dirty clothes.",
   "camera": "extreme wide shot",
   "light": "cold dawn light",
   "world": [
    "mill_road"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-107-herd_turn"
  },
  "crane_ready": {
-  "scene": "Steff's hand on the crane joystick, a car hanging from the magnet outside the window over the soldier",
+  "scene": "From the crane driver's seat: a round white stickman hand on the black joystick; through the window, a car hangs from the magnet above the pen where a small soldier stands. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
   "camera": "POV from the cab, his hand at the bottom",
   "light": "cold dawn light",
   "world": [
    "cab",
    "crane"
   ],
-  "cast": []
+  "cast": [],
+  "grok_file": "sy5-108-crane_ready"
  },
  "card_vote": {
   "card": "fact",
