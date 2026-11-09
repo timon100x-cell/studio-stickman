@@ -13,9 +13,9 @@ moves.json: {"<shot>": {"ops": [...], "dur": 10}}; all coordinates in 1920x1080 
   wiggle  {"ellipse": [...], "amp": [ax,ay], "freq": hz}       small fast motion (writing hand)
   pulse   {"center": [x,y], "r": px, "color": [r,g,b], "period": s}   a light that blinks
   shake   {"ellipse": [...], "amp": px, "rate": hz}            irregular rattle
-  New Nov 9 (timon's test list; he OK'd them all, BUT: "be careful with the key swing or bow flutter, it's not
-  realistic" -> don't use swing/wiggle on hanging or soft objects by default; propose only flicker, steam, dust,
-  glance, push-in, blink, breathe, and swing only when a real swing is in the story):
+  New Nov 9 (timon's test list). His picks: LIKES eye glance, slow push-in, light flicker, dust in lamp light
+  (+ blink, breathe from before); steam is fine. DON'T use the writing-hand wiggle, swing (keys) or flutter (bow):
+  "not realistic". Propose only the liked ones in the per-script movements list.
   glance  {"eyes": [[cx,cy,rx,ry], ...], "amp": [ax,ay], "times": [[start,end], ...]}  dot eyes (the pupil's own
                                                               size) look aside, then back: repainted, not stretched
   swing   {"ellipse": [...], "pivot": [x,y], "deg": d, "period": s}  hanging thing swings from its top (keys, lamp, sign)
