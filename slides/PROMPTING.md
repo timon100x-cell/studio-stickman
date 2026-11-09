@@ -119,3 +119,12 @@ prompt (not an edit) to move a character to another spot: an edit that moves som
 - State the landscape in every outdoor prompt (e.g. "green pine forest and low hills, no desert"), or wide shots drift to desert.
 - A soft edit ("the crowd now walks away") can return the same image. Say "Change ..." and describe the new pose fully.
 - In an edit, repeat a character's full look (hair, clothes) or Grok may swap the person.
+
+## Lessons from the scrapyard world batch (Nov 9 2026)
+- When Steff is only a dark silhouette far away (in the crane cab seen from outside), do NOT attach the Steff reference
+  sheet: with it, Grok drew him big and detailed in the window; without it (timon's own retry) the yard came out right.
+- "Big round magnet" came out as a ball or a tilted drum; "a big flat round black magnet disc hanging level on chains" works.
+- Say "one-storey" for small buildings and "outside the fence only grass, the road and hills, no rubble", or Grok adds a
+  second floor and scrap piles outside the fence.
+- Story state goes in every prompt: once a build is done (office plates Day 8, car wall Day 2), every later shot that
+  shows that place lists it in "world", so the picture matches the day it plays on.
