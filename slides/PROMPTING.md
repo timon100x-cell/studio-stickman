@@ -125,6 +125,7 @@ prompt (not an edit) to move a character to another spot: an edit that moves som
   sheet: with it, Grok drew him big and detailed in the window; without it (timon's own retry) the yard came out right.
 - "Big round magnet" came out as a ball or a tilted drum; "a big flat round black magnet disc hanging level on chains" works.
 - Say "one-storey" for small buildings and "outside the fence only grass, the road and hills, no rubble", or Grok adds a
+- (timon, Nov 9) Every prompt that shows a small building from outside ends with "single-storey building: ground floor only, there is NO second floor." "one-storey" alone was not enough.
   second floor and scrap piles outside the fence.
 - Story state goes in every prompt: once a build is done (office plates Day 8, car wall Day 2), every later shot that
   shows that place lists it in "world", so the picture matches the day it plays on.
