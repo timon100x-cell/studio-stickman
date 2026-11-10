@@ -33,7 +33,7 @@ page.on('pageerror', e => console.error('page error:', String(e)));
 let names = args;
 if (!names.length) {
   await page.goto(base + '?shot=');
-  names = await page.evaluate(async () => Object.keys((await import('./scenes.js')).SHOTS));
+  names = await page.evaluate(async () => [...Object.keys((await import('./scenes.js')).SHOTS), ...Object.keys((await import('./scrapyard.js')).SHOTS)]);
 }
 const done = [];
 for (const name of names) {

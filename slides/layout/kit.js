@@ -146,6 +146,7 @@ export const OUTFITS = {
   tech: { shirt: () => toon(0xffffff, { map: flannel() }), pants: JEANS, head: SKIN, hat: 'hardhat', harness: true },
   dale: { shirt: () => toon(0x6c7076), pants: 0x44526a, head: SKIN, hat: 'cap' },
   infected: { shirt: () => toon(0x5a6150), pants: 0x4b4840, head: 0xb4bea2, eyes: 0xe9ecdf, ring: true },
+  dwayne: { shirt: () => toon(0x7b7f84), pants: 0x34373c, head: SKIN, hat: 'dwayne', vest: true },
 };
 // stock poses: joint points in the figure's own space, facing +z, its left is +x
 export const POSES = {
@@ -177,6 +178,12 @@ export function stickman(o = {}) {
     seg(g, h, p(s + 'kn'), 0.056, pants); seg(g, p(s + 'kn'), p(s + 'ft').add(V(0, 0.06, 0)), 0.052, pants);
     add(g, box(0.1, 0.09, 0.2, 0.035), BOOTS, { pos: [P[s + 'ft'][0], P[s + 'ft'][1], P[s + 'ft'][2] + 0.04] });
   }
+  if (fit.vest) {
+    const n = p('neck'), hp = p('hip'), or = toon(0xf07a1a), refl = toon(0xdfe3e6);
+    seg(g, hp.clone().lerp(n, 0.12), n.clone().lerp(hp, 0.1), 0.118, or, 3);
+    for (const k of [0.35, 0.6]) { const c = hp.clone().lerp(n, k);
+      add(g, new THREE.TorusGeometry(0.119, 0.012, 6, 28), refl, { pos: [c.x, c.y, c.z], rot: [Math.PI / 2, 0, 0], ink: 0 }); }
+  }
   if (fit.harness) {
     const or = toon(0xe8731e), steel = toon(0xb9bfc6);
     const n = p('neck'), hp = p('hip');
@@ -191,11 +198,12 @@ export function stickman(o = {}) {
   const hg = new THREE.Group(); hg.position.copy(p('head')); g.add(hg);
   const [yaw, pitch] = o.look ?? [0, 0]; hg.rotation.set(-pitch, yaw, 0, 'YXZ');
   add(hg, ball(0.17, 36), skin, { ink: 4 });
-  const eye = toon(fit.eyes ?? INK);
+  const eye = toon(fit.eyes ?? INK), big = o.face === 'surprised' ? 1.45 : 1;
   for (const x of [0.06, -0.06]) {
-    const e = add(hg, ball(0.026, 14), eye, { pos: [x, 0.015, 0.158], scale: [1, 1.25, 0.5], ink: fit.ring ? 2 : 0 });
-    e.lookAt(e.position.clone().multiplyScalar(3));
+    const e = add(hg, ball(0.026 * big, 14), eye, { pos: [x, 0.025, 0.156], scale: [1, 1.25, 0.5], ink: fit.ring ? 2 : 0 });
+    e.quaternion.setFromUnitVectors(V(0, 0, 1), e.position.clone().normalize());
   }
+  if (o.face === 'surprised') add(hg, ball(0.03, 14), toon(0x2a1414), { pos: [0, -0.075, 0.15], scale: [0.9, 1.3, 0.5], ink: 0 });
   const brown = toon(0x7b4a27), white = toon(0xf2f0ea);
   if (fit.hat === 'cowboy') {
     add(hg, cyl(0.3, 0.3, 0.025, 40), brown, { pos: [0, 0.12, 0], rot: [-0.08, 0, 0] });
@@ -207,6 +215,12 @@ export function stickman(o = {}) {
     add(hg, box(0.04, 0.05, 0.3, 0.015), white, { pos: [0, 0.225, 0], ink: 2 });
     seg(hg, V(0.15, 0.03, 0.02), V(0.05, -0.16, 0.1), 0.007, toon(INK), 0);
     seg(hg, V(-0.15, 0.03, 0.02), V(-0.05, -0.16, 0.1), 0.007, toon(INK), 0);
+  } else if (fit.hat === 'dwayne') {
+    const grey = toon(0xa7a8a6);
+    const hair = add(hg, new THREE.TorusGeometry(0.168, 0.055, 10, 30, Math.PI * 1.25), grey, { ink: 2 });
+    hair.rotation.set(Math.PI / 2, 0, Math.PI * 0.875); hair.position.set(0, 0.0, 0);
+    add(hg, ball(1, 18), grey, { pos: [0, -0.06, 0.152], scale: [0.085, 0.042, 0.03], ink: 2 });          // thick drooping mustache
+    for (const x of [0.06, -0.06]) add(hg, ball(1, 12), grey, { pos: [x, -0.085, 0.14], scale: [0.03, 0.04, 0.025], ink: 2 });
   } else if (fit.hat === 'cap') {
     const red = toon(0xb1282b);
     add(hg, new THREE.SphereGeometry(0.178, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2.2), red, { pos: [0, 0.03, 0] });

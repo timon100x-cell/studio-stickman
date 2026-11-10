@@ -4,7 +4,9 @@
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 </head><body>
 <script type="module">
-import { SHOTS } from './scenes.js';
+import { SHOTS as WT } from './scenes.js';
+import { SHOTS as SY } from './scrapyard.js';
+const SHOTS = { ...WT, ...SY };
 import { render } from './kit.js';
 const shot = new URLSearchParams(location.search).get('shot');
 try {
