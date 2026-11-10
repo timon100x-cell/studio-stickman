@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Layout</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import { SHOTS } from './scenes.js';
+import { render } from './kit.js';
+const shot = new URLSearchParams(location.search).get('shot');
+try {
+  if (!SHOTS[shot]) throw new Error('no layout for shot ' + shot);
+  const { scene, camera, opts } = SHOTS[shot]();
+  await render(scene, camera, opts);
+  window.done = true;
+} catch (e) { window.failed = String(e.stack || e); }
+</script>
+</body></html>
