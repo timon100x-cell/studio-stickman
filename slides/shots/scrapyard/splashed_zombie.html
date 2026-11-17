@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// splashed_zombie: the magnet hangs a little above the gravel again; under it a flattened infected pressed into a round dent, cartoon flat
+const MX = 960;
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 760], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { yardFar({ office: false }); } },
+  { name: 'mid', depth: 0.6, draw() { ground(); sedan(150, 820, 380, '#7a3a2c', { rust: 140, broken: 1 }); sedan(1420, 830, 380, '#5e6a72', { rust: 120, flip: 1 }); } },
+  { name: 'dent', depth: 0.7, draw() { ellipse(MX, 930, 330, 70, '#8a7254', 3); ellipse(MX, 936, 300, 56, '#7a6244', 0);
+      g.save(); g.translate(MX + 230, 930); g.scale(1, 0.34); g.rotate(-Math.PI / 2); infected(-60, 0, 1.6, { ...CHASER_TIE, pose: 'stand', poseOver: { arms: [[[-40, 30], [-90, 50]], [[40, 30], [90, 50]]], legs: [[[-30, -60], [-60, -4]], [[30, -60], [60, -4]]] }, noShadow: 1 }); g.restore(); } },
+  { name: 'stars', depth: 0.7, live: t => { for (let k = 0; k < 4; k++) { const a = t * 2 + k * Math.PI / 2, x = MX + Math.cos(a) * 160, y = 880 + Math.sin(a) * 26;
+      g.save(); g.translate(x, y); g.rotate(t * 3); poly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const r = i % 2 ? 7 : 18, b = i * Math.PI / 5; return [Math.cos(b) * r, Math.sin(b) * r]; }), '#f2d45a', 2); g.restore(); } } },
+  { name: 'magnet', depth: 0.75, draw() { chain([MX, -40], [MX, 520]); magnet(MX, 520, 230); }, move: t => ({ px: MX, py: -40, rot: swing(t, 0.02, 1.2), dy: -t * 12 }) },
+] });
+motionReady(DUR);
+</script></body></html>

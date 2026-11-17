@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// boom_swing: the crane arm swings hard to the side, the magnet flying out on its chains, dust kicking up
+let TIP = [0, 0];
+motionShot({ cam: { z0: 1.06, z1: 1.1, P: [60, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: yardFar },
+  { name: 'mid', depth: 0.7, draw: yardMid },
+  { name: 'crane', depth: 0.85, draw() { TIP = crane(1060, 905, 1.18).tip; }, live: t => smoke(t, 1060 + 160 * 1.18, 905 - 250 * 1.18) },
+  { name: 'load', depth: 0.85, draw() { const [mx, my] = TIP; chain([mx, my + 12], [mx, my + 66]); chain([mx - 70, my + 128], [mx - 128, my + 168]); chain([mx + 70, my + 128], [mx + 122, my + 168]); magnet(mx, my + 70, 96); },
+    move: t => ({ px: TIP[0], py: TIP[1] + 12, rot: 0.55 * Math.sin(Math.min(1, t / 1.2) * Math.PI / 2) - 0.1 * Math.sin(t * 2.4) * Math.min(1, t / 1.2) }) },
+  { name: 'dust', depth: 0.9, live: t => { dustBurst(t, 800, 940, 0.2, 1.2); dust(t, 0, 200, W, 1000, 40); } },
+] });
+motionReady(DUR);
+</script></body></html>

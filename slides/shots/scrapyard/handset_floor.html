@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/office_room.js"></script>
+<script src="lib.js"></script>
+<script>
+// handset_floor: Dwayne's yellow handset on the grey concrete office floor by the desk, his white hard hat beside it, nobody around
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 700], P: [20, 0] }, layers: [
+  { name: 'floor', depth: 0.5, draw() { g.fillStyle = '#8e8a82'; g.fillRect(0, 0, W, H); within(() => { g.beginPath(); g.rect(0, 0, W, H); }, () => { shadeGrad(0, 0, 0, H, [[0, '#6e6a62'], [1, '#9a968e']]); speckle(0, 0, W, H, 3000, ['#6b675f', '#a9a59c', '#5a564f'], 0.6, 4, 0.5); });
+      line([[0, 300], [W, 280]], 3, 'rgba(0,0,0,.25)'); line([[0, 760], [W, 740]], 3, 'rgba(0,0,0,.25)');
+      box(1450, -40, 70, 640, '#6b4a30', 4, 4); box(1300, -40, 520, 120, '#7a5638', 4, 4); /* desk leg + drawer */ } },
+  { name: 'props', depth: 0.6, draw() { g.save(); g.translate(820, 640); g.rotate(-1.35); handset(0, 0, 1.6); g.restore();
+      g.save(); g.translate(1200, 640); ellipse(0, 40, 200, 40, 'rgba(0,0,0,.25)', 0); g.beginPath(); g.ellipse(0, 0, 170, 130, 0, Math.PI, 0); g.closePath(); g.fillStyle = '#f2efe6'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+      ellipse(0, 6, 210, 34, '#e6e2d8', 4); line([[0, -130], [0, 0]], 4, 'rgba(0,0,0,.25)'); g.restore(); } },
+  { name: 'light', screen: true, live: t => dust(t, 300, 100, 1700, 900, 26, '#fff8e8', 0.4) },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

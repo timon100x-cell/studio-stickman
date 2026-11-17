@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// fence_dawn: Day 2, early morning: twelve infected push on the fence from the road side, the mesh bending inward; no car wall yet
+const PUSH = Array.from({ length: 12 }, (_, i) => [90 + i * 152, i % 3, INF[i % INF.length]]);
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 620], P: [20, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: roadSideFar },
+  { name: 'road', depth: 0.55, draw: roadSideRoad },
+  { name: 'crowd', depth: 0.75, live: t => { PUSH.forEach(([x, k, o], i) => { const lean = 0.2 + 0.08 * Math.sin(t * 2.4 + i); infected(x, 980 + k * 6, 1.05, { ...o, flip: 0, pose: 'stand', poseOver: { lean, arms: [[[30, 0], [70, -40]], [[34, 6], [76, -30]]] } }); }); } },
+  { name: 'fence', depth: 0.8, live: t => { // the mesh bulges toward us where they push
+      const b = 26 + 10 * Math.sin(t * 2.4);
+      g.save(); g.globalAlpha = 0.55; g.strokeStyle = '#3e4043'; g.lineWidth = 2;
+      for (let x = -200; x < W + 200; x += 26) { g.beginPath(); for (let y = 200; y <= 1010; y += 30) { const yy = y + b * Math.sin((y - 200) / 810 * Math.PI) * 0.3, xx = x + (y - 200) * 0.5; y === 200 ? g.moveTo(xx, yy) : g.lineTo(xx, yy); } g.stroke(); g.beginPath(); for (let y = 200; y <= 1010; y += 30) { const yy = y + b * Math.sin((y - 200) / 810 * Math.PI) * 0.3, xx = x - (y - 200) * 0.5 + 400; y === 200 ? g.moveTo(xx, yy) : g.lineTo(xx, yy); } g.stroke(); }
+      g.restore();
+      for (const px of [60, 700, 1340]) { box(px - 14, 180, 28, 840, '#8d9196', 3, 2); } line([[0, 200], [W, 200]], 6, '#55585c'); line([[0, 1010 + b * 0.2], [W, 1010 + b * 0.2]], 5, '#55585c'); } },
+  { name: 'gravel', depth: 0.9, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 1010, W, 120); speckle(0, 1010, W, H, 600, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5); } },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

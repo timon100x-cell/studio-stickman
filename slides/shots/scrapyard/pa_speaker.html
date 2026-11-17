@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// pa_speaker: a grey loudspeaker horn on a tall pole above the yard, sound rings in the air (Steff's voice booms out)
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 400], P: [0, -10] }, layers: [
+  { name: 'sky', depth: 0.1, draw() { skyLight(); } },
+  { name: 'pole', depth: 0.7, draw() { box(930, 380, 40, 760, '#8d9196', 3, 2); within(() => rrect(930, 380, 40, 760, 2), () => shadeGrad(930, 0, 970, 0, [[0, 'rgba(255,255,255,.3)'], [1, 'rgba(0,0,0,.3)']]));
+      box(880, 360, 140, 30, '#6d7175', 3, 3);
+      for (const [dx, d] of [[-1, -1], [1, 1]]) { g.save(); g.translate(950 + dx * 40, 330); g.scale(d, 1); poly([[0, -30], [220, -110], [220, 110], [0, 30]], '#9a9ea2', 3.4); ellipse(220, 0, 26, 110, '#5d6164', 3.4); line([[0, 0], [-30, 40]], 8); g.restore(); }
+      line([[950, 380], [990, 1100]], 3, '#333'); } },
+  { name: 'rings', depth: 0.7, live: t => { for (const d of [-1, 1]) for (let k = 0; k < 4; k++) { const p = (t * 0.9 + k / 4) % 1; g.save(); g.globalAlpha = 0.6 * (1 - p); g.beginPath(); g.ellipse(950 + d * (300 + p * 400), 330, 30 + p * 60, 120 + p * 200, 0, d > 0 ? -1.2 : Math.PI - 1.2, d > 0 ? 1.2 : Math.PI + 1.2); g.lineWidth = 6; g.strokeStyle = '#f4f0e6'; g.stroke(); g.restore(); } } },
+] });
+motionReady(DUR);
+</script></body></html>

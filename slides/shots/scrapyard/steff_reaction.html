@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// steff_reaction: seen from outside the crane through the cab glass: Steff in the seat, both hands on the joysticks, looks up in surprise
+const GW = [[420, 150], [1500, 130], [1520, 980], [400, 990]]; // the cab's side glass, close
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 520], P: [-20, 6] }, layers: [
+  { name: 'inside', depth: 0.7, draw() { g.fillStyle = '#2c2d30'; g.fillRect(0, 0, W, H);
+      box(600, 300, 150, 520, '#1f2023', 3, 30); box(610, 230, 130, 90, '#1f2023', 3, 20); // seat back + headrest
+      box(1250, 520, 230, 140, '#3a4a52', 3, 8); // the far window shows a bit of sky
+      g.save(); g.globalAlpha = 0.5; box(1262, 532, 206, 116, '#9cc0d8', 0, 6); g.restore(); } },
+  { name: 'steff', depth: 0.72, draw() {
+      steff(880, 1080, 2.2, { pose: 'sit', poseOver: { seat: 0, arms: [[[24, 50], [70, 70]], [[30, 44], [84, 62]]] }, face: 'shocked', look: [4, -6] });
+      cabConsole(820, 900, 300); cabStick([1060, 900]); cabStick([980, 930]); },
+    live: t => steffEyes(t, [2.4], t => [4, -6]) },
+  { name: 'body', depth: 0.8, draw() { // yellow cab body around the glass, guard bars, rivets
+      g.save(); g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...GW[0]); for (const p of GW.slice(1)) g.lineTo(...p); g.closePath(); g.fillStyle = '#e2b030'; g.fill('evenodd'); g.restore();
+      within(() => { g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...GW[0]); for (const p of GW.slice(1)) g.lineTo(...p); g.closePath(); g.clip('evenodd'); g.beginPath(); g.rect(0, 0, W, H); },
+        () => { shadeGrad(0, 0, 0, H, [[0, 'rgba(255,240,200,.25)'], [1, 'rgba(90,50,0,.35)']]); rustPatches(0, 0, W, H, 160); speckle(0, 0, W, H, 1200, ['#8a6a20', '#5a4a30'], 0.6, 3, 0.4); });
+      poly(GW, null, 6);
+      for (let k = 1; k < 6; k++) { const a = lerpP(GW[0], GW[1], k / 6), b = lerpP(GW[3], GW[2], k / 6); line([a, b], 14, INK); line([a, b], 7, '#4a4c50'); }
+      for (const [x, y] of [[380, 120], [1540, 110], [380, 1010], [1550, 1000]]) circle(x, y, 9, '#c9a24a', 2);
+      box(1600, 400, 70, 200, '#3a3b3e', 3, 10); /* door handle */ } },
+  { name: 'glass', depth: 0.8, draw() { g.save(); g.globalAlpha = 0.2; poly(GW, '#d8eaf2', 0); poly([[700, 140], [860, 136], [640, 990], [480, 990]], '#ffffff', 0); g.restore(); },
+    move: t => ({ dx: t * 8 }) },
+] });
+motionReady(DUR);
+</script></body></html>

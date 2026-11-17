@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// office_key: close-up: Steff's hand turns a small brass key in the lock of the plain grey office door
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1000, 540], P: [0, 0] }, layers: [
+  { name: 'door', depth: 0.6, draw() { g.fillStyle = '#71767a'; g.fillRect(0, 0, W, H); within(() => { g.beginPath(); g.rect(0, 0, W, H); }, () => { shadeGrad(0, 0, W, 0, [[0, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,.3)']]); speckle(0, 0, W, H, 900, ['#5a5e60', '#8a5a30', '#9aa0a4'], 0.6, 4, 0.4); rustPatches(0, 0, W, H, 40); });
+      box(-20, -20, 300, H + 40, '#aaa79e', 4, 0); line([[280, 0], [280, H]], 6); // the wall + door edge
+      box(900, 380, 200, 330, '#b9b4a6', 4, 10); circle(1000, 470, 46, '#c9b46a', 4); box(988, 460, 24, 70, '#2a2a2a', 0, 2); } },
+  { name: 'hand', depth: 0.8, live: t => { const a = Math.min(1, Math.max(0, (t - 0.6) / 0.8)) * 1.2;
+      line([[1760, 1200], [1450, 860], [1060, 590]], 110, INK); line([[1760, 1200], [1450, 860], [1060, 590]], 94, '#232327');
+      g.save(); for (let k = -2; k < 3; k++) line([[1760 + k * 30, 1200], [1450 + k * 26, 860], [1060 + k * 22, 590]], 6, 'rgba(125,125,130,.55)'); g.restore();
+      g.save(); g.translate(1000, 500); g.rotate(a); box(-12, -10, 24, 70, '#c9a43a', 3, 6); g.translate(110, -10); circle(0, 0, 62, '#fbfbf8', 4.5); g.restore();
+      g.save(); g.translate(1000, 500); g.rotate(a); circle(40, -14, 30, '#c9a43a', 3); circle(40, -14, 10, '#b9b4a6', 2); g.restore(); } },
+] });
+motionReady(DUR);
+</script></body></html>

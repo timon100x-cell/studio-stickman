@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// blood_drops: three small dark red drops on the grey floor in front of the closed grey metal storage room door
+motionShot({ cam: { z0: 1.05, z1: 1.12, F: [960, 760], P: [0, 6] }, layers: [
+  { name: 'door', depth: 0.5, draw() { g.fillStyle = '#aaa79e'; g.fillRect(0, 0, W, 640); box(560, -40, 800, 680, '#6d7275', 4, 2); within(() => rrect(560, -40, 800, 680, 2), () => { shadeGrad(560, 0, 1360, 0, [[0, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,.3)']]); speckle(560, 0, 1360, 640, 400, ['#5a5e60', '#8a5a30'], 0.6, 3, 0.4); });
+      box(1220, 280, 90, 30, '#c9c3b5', 3, 6); box(520, 620, 880, 30, '#5a5754', 3, 2);
+      g.save(); g.globalAlpha = 0.6; box(560, 630, 800, 14, '#151310', 0, 0); g.restore(); // dark gap under the door
+      g.fillStyle = '#8e8a82'; g.fillRect(0, 650, W, H); within(() => { g.beginPath(); g.rect(0, 650, W, H); }, () => { shadeGrad(0, 650, 0, H, [[0, '#7a766e'], [1, '#9a968e']]); speckle(0, 650, W, H, 2500, ['#6b675f', '#a9a59c'], 0.6, 4, 0.5); }); } },
+  { name: 'drops', depth: 0.6, draw() { for (const [x, y, r] of [[860, 760, 20], [990, 820, 15], [1080, 760, 11]]) { ellipse(x, y, r * 1.5, r * 0.75, '#5e0f0c', 2.4); g.save(); g.globalAlpha = 0.5; ellipse(x - r * 0.4, y - r * 0.2, r * 0.4, r * 0.2, '#c04030', 0); g.restore(); } } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

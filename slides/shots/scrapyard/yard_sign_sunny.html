@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// yard_sign_sunny: ten minutes earlier: sunny and peaceful, the gate wide open, the crane working with a car on its magnet (warm flashback)
+let TIP = [0, 0];
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 600], P: [20, 0] }, layers: [
+  { name: 'sky', depth: 0.08, draw() { skyLight(); hills(); } },
+  { name: 'yard', depth: 0.45, draw() { g.fillStyle = '#ad936c'; g.fillRect(0, HORIZON + 40, W, H); speckle(0, HORIZON + 40, W, H, 3000, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5);
+      scrapPile(380, HORIZON + 110, 700, 180, 900); scrapPile(1600, HORIZON + 100, 700, 200, 900); office(100, HORIZON + 60, 380, 110); } },
+  { name: 'crane', depth: 0.5, draw() { TIP = crane(1080, 700, 0.62).tip; } },
+  { name: 'load', depth: 0.5, draw() { const [mx, my] = TIP; chain([mx, my + 8], [mx, my + 40]); sedan(mx - 110, my + 170, 220, '#a5302a', { rust: 90, hanging: 1 }); magnet(mx, my + 42, 54); },
+    move: t => ({ px: TIP[0], py: TIP[1], rot: swing(t, 0.03, 1.2) }) },
+  { name: 'fence', depth: 0.8, draw() {
+      fence(-30, 690, 790, 330); fence(1300, W + 30, 790, 330);
+      box(680, 450, 22, 342, '#8d9196', 3, 2); box(1290, 450, 22, 342, '#8d9196', 3, 2);
+      // the sliding gate, wide open (slid to the left behind the fence)
+      fence(100, 670, 780, 300); box(100, 476, 570, 304, 'rgba(0,0,0,0)', 5, 2);
+      box(820, 380, 360, 66, '#e6dfcc', 3, 3); g.fillStyle = '#8a2a22'; g.font = '900 34px Inter'; g.fillText('HOLLIS SCRAP', 852, 424); line([[860, 446], [860, 470]], 5); line([[1140, 446], [1140, 470]], 5);
+      g.fillStyle = '#6e6a62'; g.fillRect(0, 790, W, H); speckle(0, 790, W, H, 2000, ['#5a5750', '#85817a'], 0.5, 2.2, 0.5);
+      for (let x = 0; x < W; x += 180) box(x, 960, 100, 12, '#e2d9b4', 0, 2); } },
+], grade: () => warmFlashback() });
+motionReady(DUR);
+</script></body></html>

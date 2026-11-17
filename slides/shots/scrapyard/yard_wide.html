@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// yard_wide: three more infected walk in through the open gate, above them the crane arm rises with its magnet (very wide)
+let TIP = [0, 0];
+motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 600], P: [30, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: gateFar },
+  { name: 'fence', depth: 0.55, draw: () => gateFence(false) },
+  { name: 'three', depth: 0.57, live: t => { [[930, 0], [1010, 0.5], [1080, 1]].forEach(([x0, k], i) => { const u = Math.min(1, t / DUR + 0.1 * i); infected(x0 - 20 * u, 660 + 60 * u, 0.36 + 0.12 * u, { ...INF[i + 3], pose: stepPose(t, 2, 'shamble', 'walk', k) }); }); } },
+  { name: 'crane', depth: 0.75, draw() { TIP = crane(480, 1010, 0.95).tip; } },
+  { name: 'load', depth: 0.75, draw() { const [mx, my] = TIP; chain([mx, my + 12], [mx, my + 60]); magnet(mx, my + 64, 80); }, move: t => ({ px: TIP[0], py: TIP[1], rot: swing(t, 0.04, 1.4), dy: -t * 14 }) },
+  { name: 'near', depth: 1.2, seed: 5, draw() { looseScrap(50, 1000, 1090); } },
+] });
+motionReady(DUR);
+</script></body></html>

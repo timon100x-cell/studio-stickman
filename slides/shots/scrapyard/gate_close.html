@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// gate_close: the sliding gate shut, the crane parked right against it, a rusty car dropped in front of it; empty road outside
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [980, 640], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: gateFar },
+  { name: 'fence', depth: 0.55, draw: () => gateFence(true) },
+  { name: 'crane', depth: 0.6, draw() { crane(1300, 720, 0.55); } },
+  { name: 'car', depth: 0.62, draw() { sedan(760, 770, 330, '#7a3a2c', { rust: 150, broken: 1, dent: 1, rot: 0.04 }); } },
+  { name: 'dust', depth: 0.65, live: t => { g.save(); g.globalAlpha = 0.3 * Math.max(0, 1 - t / 3); for (let k = 0; k < 6; k++) circle(780 + k * 60, 770 - t * 20, 40 + t * 16, '#b9a684', 0); g.restore(); } },
+  { name: 'near', depth: 1.2, seed: 9, draw() { looseScrap(60, 980, 1090); tyreHeap(260, 1050, 4); } },
+] });
+motionReady(DUR);
+</script></body></html>

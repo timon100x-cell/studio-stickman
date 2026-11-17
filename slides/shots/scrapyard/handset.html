@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// handset: close-up: the yellow and black handset clipped on Steff's belt, his hand reaching for it (inside the cab)
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 540], P: [0, 8] }, layers: [
+  { name: 'cab', depth: 0.4, draw() { g.fillStyle = '#2c2d30'; g.fillRect(0, 0, W, H); box(-40, 140, 520, 900, '#1f2023', 3, 40); box(1500, 600, 500, 120, '#1f2023', 3, 10);
+      g.save(); g.globalAlpha = 0.35; box(1250, 60, 700, 420, '#9cc0d8', 3, 6); g.restore(); } },
+  { name: 'steff', depth: 0.8, draw() {
+      // flannel shirt, belt and jeans, very close
+      box(420, -40, 1000, 640, '#232327', 4, 30); within(() => rrect(420, -40, 1000, 640, 30), () => { for (let x = 430; x < 1420; x += 54) line([[x, -40], [x, 600]], 7, 'rgba(125,125,130,.55)'); for (let y = 0; y < 600; y += 54) line([[420, y], [1420, y]], 7, 'rgba(125,125,130,.55)'); });
+      box(400, 560, 1040, 70, '#5a3a22', 4, 6); box(860, 556, 120, 78, '#c9b46a', 3, 6); box(884, 576, 72, 38, '#5a3a22', 2, 4);
+      box(420, 628, 1000, 500, '#3e5d8a', 4, 10); within(() => rrect(420, 628, 1000, 500, 10), () => { line([[920, 628], [920, 1100]], 3, 'rgba(0,0,0,.35)'); speckle(420, 628, 1420, 1100, 600, ['#2f4a70', '#5a7aa8'], 0.6, 3, 0.5); });
+      handset(1180, 600, 1.5); } },
+  { name: 'hand', depth: 0.85, draw() { line([[700, 120], [900, 300], [1060, 470]], 54, INK); line([[700, 120], [900, 300], [1060, 470]], 42, '#232327'); circle(1080, 492, 46, '#fbfbf8', 4); },
+    move: t => { const u = Math.min(1, t / (DUR * 0.8)); return { dx: 40 * u, dy: 40 * u }; } },
+] });
+motionReady(DUR);
+</script></body></html>

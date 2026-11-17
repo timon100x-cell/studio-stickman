@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// magnet_drop: the big magnet slams flat onto the gravel like a hammer, dust bursting up (low, close to the ground)
+const MX = 960, GY = 900;
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 800], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { yardFar({ office: false }); } },
+  { name: 'mid', depth: 0.6, draw() { ground(); sedan(200, 850, 420, '#7a3a2c', { rust: 140, broken: 1 }); sedan(1380, 860, 420, '#5e6a72', { rust: 120, flip: 1, dent: 1 }); } },
+  { name: 'magnet', depth: 0.75, live: t => { const p = Math.min(1, t / 0.45), y = GY - 200 - 700 * (1 - p * p);
+      chain([MX, -40], [MX, y - 20]); magnet(MX, y - 20, 230); if (t > 0.45 && t < 0.6) { g.save(); g.globalAlpha = 0.5; for (const d of [-1, 1]) line([[MX + d * 260, GY - 20], [MX + d * 340, GY - 60]], 8); g.restore(); } } },
+  { name: 'dust', depth: 0.8, live: t => dustBurst(t, MX, GY, 0.45, 1.8) },
+  { name: 'front', depth: 1.25, seed: 3, draw() { looseScrap(70, 960, 1090); } },
+] });
+motionReady(DUR);
+</script></body></html>

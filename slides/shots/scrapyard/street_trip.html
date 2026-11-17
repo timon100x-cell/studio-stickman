@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// street_trip: the runner trips and falls hard on the asphalt, the three infected right behind him (side view, low)
+motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1100, 860], P: [30, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: roadSideFar },
+  { name: 'road', depth: 0.6, draw: roadSideRoad },
+  { name: 'runner', depth: 0.7, live: t => { const u = Math.min(1, t / 0.8), x = 1150 + 120 * u;
+      g.save(); g.translate(x, 905); g.rotate(u * 1.25); person(0, 0, 1.3, { ...RUNNER, pose: 'lunge', face: 'shocked', noShadow: 1 }); g.restore(); } },
+  { name: 'chasers', depth: 0.72, live: t => { [[CHASER_BIG, 700, 1.4], [CHASER_NURSE, 470, 1.3], [CHASER_TIE, 260, 1.25]].forEach(([o, x0, s], i) =>
+      walker(t, (x, y, ss, oo) => infected(x, y, ss, { ...o, ...oo }), x0, 905, s, 120, { rate: 5.5, p1: 'lunge', p2: 'run', k: i })); } },
+] });
+motionReady(DUR);
+</script></body></html>
