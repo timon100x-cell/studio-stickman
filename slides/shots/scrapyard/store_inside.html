@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// store_inside: a dim, half-looted supermarket: Steff fills a shopping cart from half-empty shelves; behind him Dwayne lays banknotes on the counter
+const shelf = (x, y, w, h, fill) => { box(x, y, w, h, '#c9c4b8', 3, 2); for (let r = 1; r < 5; r++) { const yy = y + r * h / 5; line([[x, yy], [x + w, yy]], 6, '#8d9196');
+    for (let k = 0; k < 9; k++) if (R() < fill) box(x + 10 + k * (w - 20) / 9, yy - 50, (w - 20) / 9 - 8, 46, pick(['#c84a3a', '#d8c27a', '#4a7aa8', '#e8e2c8', '#6a8a4a', '#a8743a']), 1.8, 3); } };
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [900, 600], P: [14, 0] }, layers: [
+  { name: 'store', depth: 0.4, draw() { g.fillStyle = '#9a968c'; g.fillRect(0, 0, W, 720); g.fillStyle = '#77736a'; g.fillRect(0, 720, W, H); speckle(0, 720, W, H, 1500, ['#5f5c55', '#8f8b82'], 0.6, 3, 0.5);
+      for (let k = 0; k < 4; k++) box(200 + k * 420, 30, 220, 26, '#e8e6dc', 2, 4); for (let x = 0; x < W; x += 120) line([[x, 720], [x - 200, H]], 2, 'rgba(0,0,0,.12)');
+      shelf(60, 220, 560, 500, 0.35); shelf(660, 220, 560, 500, 0.2); box(1300, 520, 560, 200, '#6a6a6a', 3, 4); box(1300, 500, 560, 30, '#8a8a8a', 3, 4); box(1700, 380, 120, 120, '#2a2a2c', 2.4, 4);
+      for (let k = 0; k < 7; k++) box(rr(80, 1200), rr(740, 840), rr(30, 60), rr(18, 30), pick(['#c84a3a', '#e8e2c8', '#d8c27a']), 1.6, 3); } },
+  { name: 'dwayne', depth: 0.5, draw() { dwayne(1560, 720, 1.05, { flip: 1, pose: 'point', poseOver: { arms: [[[-4, 46], [-2, 94]], [[34, 30], [70, 34]]] }, face: 'calm', healed: 1 }); box(1440, 488, 60, 30, '#8cb07a', 1.8, 2); box(1470, 494, 60, 30, '#8cb07a', 1.8, 2); } },
+  { name: 'steff', depth: 0.7, draw() { steff(560, 1060, 1.65, { pose: 'reach', poseOver: { arms: [[[30, 40], [70, 60]], [[30, -10], [60, -60]]] }, face: 'determined', look: [-4, -4] });
+      // shopping cart, side view, filled
+      const cx = 760, cy = 1040; box(cx, cy - 300, 420, 200, 'rgba(0,0,0,0)', 4, 6); for (let k = 0; k < 9; k++) line([[cx + k * 50, cy - 300], [cx + k * 50, cy - 100]], 3, '#8d9196'); for (let k = 0; k < 4; k++) line([[cx, cy - 300 + k * 66], [cx + 420, cy - 300 + k * 66]], 3, '#8d9196');
+      for (const [x, y, w, h, c] of [[cx + 20, cy - 360, 120, 90, '#e8e2c8'], [cx + 150, cy - 340, 100, 70, '#e8e2c8'], [cx + 260, cy - 350, 80, 90, '#c8913a'], [cx + 340, cy - 330, 70, 60, '#4a7aa8']]) box(x, y, w, h, c, 2.4, 6);
+      g.fillStyle = '#7a3a1a'; g.font = '800 26px Inter'; g.fillText('RICE', cx + 50, cy - 306);
+      line([[cx - 60, cy - 330], [cx, cy - 300]], 8, '#555'); line([[cx + 20, cy - 100], [cx + 400, cy - 100]], 6, '#555'); for (const wx of [cx + 50, cx + 380]) circle(wx, cy - 30, 26, '#222', 3); line([[cx + 50, cy - 100], [cx + 50, cy - 56]], 5, '#555'); line([[cx + 380, cy - 100], [cx + 380, cy - 56]], 5, '#555'); },
+    live: t => steffEyes(t, [1.8], () => [-4, -4]) },
+  { name: 'dust', screen: true, live: t => dust(t, 0, 0, W, H, 26, '#fff', 0.3) },
+], grade: dimGrey });
+motionReady(DUR);
+</script></body></html>

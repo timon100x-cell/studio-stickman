@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// zone_stack: outside the gate, seen from the top of the car wall: the crane's magnet sets a rusty car onto a stack, the pen of car walls half built
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [0, -10] }, layers: [
+  { name: 'far', depth: 0.25, draw: penFar },
+  { name: 'pen', depth: 0.55, draw: () => penGround({ upto: 4, noAlarm: true }) },
+  { name: 'load', depth: 0.58, live: t => { const p = Math.min(1, t / (DUR * 0.6)); const pt = lerpP(PEN.R[0], PEN.R[1], 3 / 5), s = penS(pt[1]), w = 330 * s * 0.97, y = pt[1] - w * 0.6 + 4 - 300 * (1 - p);
+      chain([pt[0], -60], [pt[0], y - w * 0.62 - 30]); magnet(pt[0], y - w * 0.62 - 30, 70); carEnd(pt[0], y, w, '#7a3a2c'); dustBurst(t, pt[0], pt[1] - w * 0.6, DUR * 0.6, 0.6); } },
+  { name: 'top', depth: 1.2, draw: penWallTop },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

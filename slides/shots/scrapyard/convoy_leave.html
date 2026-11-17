@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// convoy_leave: extreme wide from the gate: half the crowd on Mill Road has turned toward us; far behind them the last army truck reverses back over the bridge
+const CR = Array.from({ length: 26 }, (_, i) => [60 + (i * 167) % 1800, 640 + (i % 5) * 60, INF[i % INF.length]]);
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1400, 620], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: bridgeRoad },
+  { name: 'truck', depth: 0.35, live: t => armyTruck(1350 + t * 40, BR.y + 40, 260, { flip: 1 }) },
+  { name: 'crowd', depth: 0.6, live: t => { g.fillStyle = '#6e6a62'; CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => { const turned = i % 2 === 0, s = 0.5 + (y - 640) / 600; infected(x + (turned ? 0 : Math.sin(t + i) * 4), y + (turned ? t * 10 : 0), s, { ...o, pose: turned ? 'walk' : 'stand', flip: turned ? 0 : 1, headOff: turned ? [0, 0] : [8, 0] }); }); } },
+  { name: 'gate', depth: 1.2, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 1000, W, H); for (const px of [40, 1880]) box(px - 18, 0, 36, 1080, '#8d9196', 3, 2); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

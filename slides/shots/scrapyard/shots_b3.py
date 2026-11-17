@@ -116,7 +116,6 @@ motionShot({ cam: { z0: 1.03, z1: 1.08, F: [700, 560], P: [0, 0] }, layers: [
 
 "mont_truck_cut": {"what": "montage: Dwayne in safety goggles kneels and cuts a wide grey bulldozer blade with a cutting torch held in both hands, hose to two gas bottles, orange sparks", "js": r"""
 let TIP = [0, 0], BUTT = [0, 0];
-const at = (x, y) => { const m = g.getTransform(), p = new DOMPoint(x, y).matrixTransform(m), k = W / g.canvas.width; return [p.x * k, p.y * k]; };
 // the cutting torch, drawn in Dwayne's hand space (local +x = the way he faces)
 const torch = (ha) => { const b = [ha[0] - 46, ha[1] + 6], n = [ha[0] + 50, ha[1] + 16], tip = [n[0] + 20, n[1] + 22];
   line([b, n], 13, INK); line([b, n], 8, '#b08a3a'); box(ha[0] - 30, ha[1] - 4, 22, 14, '#8a2a20', 1.6, 3); // brass body + red valve

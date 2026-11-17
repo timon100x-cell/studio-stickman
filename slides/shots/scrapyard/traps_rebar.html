@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// traps_rebar: close-up: Steff's round white hands hammer rusty rebar spikes through a thick wooden board
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 640], P: [0, 0] }, layers: [
+  { name: 'ground', depth: 0.4, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); for (let k = 0; k < 6; k++) line([[rr(100, 1800), rr(80, 300)], [rr(100, 1800), rr(80, 300)]], 10, '#7a4a2a'); } },
+  { name: 'board', depth: 0.6, draw() { poly([[160, 1000], [1760, 1000], [1700, 600], [220, 600]], '#a3825a', 4); within(() => { g.beginPath(); g.moveTo(160, 1000); g.lineTo(1760, 1000); g.lineTo(1700, 600); g.lineTo(220, 600); g.closePath(); }, () => { for (let k = 0; k < 14; k++) line([[160, 620 + k * 28], [1760, 625 + k * 28]], 2, 'rgba(60,40,20,.35)'); });
+      for (let k = 0; k < 6; k++) { const x = 340 + k * 220; line([[x, 760], [x + 10, 520]], 18, INK); line([[x, 760], [x + 10, 520]], 11, '#7a4a2a'); for (let j = 0; j < 6; j++) line([[x - 5, 740 - j * 38], [x + 10, 730 - j * 38]], 2, 'rgba(0,0,0,.4)'); } } },
+  { name: 'hands', depth: 0.8, live: t => { const sw = Math.abs(Math.sin(t * 4)), x = 1700, y = 560;
+      hands2(1360, 700, 1.3); line([[1340, 600], [1340, 760]], 16, INK); line([[1340, 600], [1340, 760]], 10, '#7a4a2a');
+      g.save(); g.translate(1480, 900); g.rotate(-1.4 + sw * 0.9); line([[0, 0], [0, -330]], 30, INK); line([[0, 0], [0, -330]], 22, '#a3825a'); box(-70, -380, 140, 70, '#55585c', 4, 8); g.restore();
+      hands2(1480, 900, 1.4); if (sw < 0.15) { g.save(); g.globalAlpha = 0.7; for (let k = 0; k < 5; k++) line([[1340 + (k - 2) * 30, 580], [1340 + (k - 2) * 50, 540]], 5, '#fff'); g.restore(); } } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

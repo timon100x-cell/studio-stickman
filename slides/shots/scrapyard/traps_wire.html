@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// traps_wire: low medium shot: Dwayne stretches a thin trip wire low across the gravel to an old car outside the gate
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 800], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: outsideGateBg },
+  { name: 'car', depth: 0.6, draw() { sedan(980, 1000, 760, '#6b6a64', { rust: 90, dent: 1 }); box(1000, 900, 50, 40, '#2a2a2a', 2.4, 4); box(260, 900, 22, 100, '#7a4a2a', 2.4, 1); } },
+  { name: 'dwayne', depth: 0.7, live: t => { const p = Math.min(1, t / 2.4), hx = 300 + 680 * p;
+      dwayne(hx + 120, 1010, 1.5, { flip: 1, pose: 'crouch', poseOver: { arms: [[[24, 40], [50, 70]], [[30, 40], [64, 70]]] }, face: 'determined', healed: 1 });
+      g.beginPath(); g.moveTo(272, 920); g.lineTo(hx + 50, 935); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.lineWidth = 1.6; g.strokeStyle = '#e8e4d4'; g.stroke(); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// truck_cab: inside the zombie mobile, from the dash: Dwayne in the passenger seat, arms crossed, staring ahead, unbothered; the slatted rear window behind him
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1100, 520], P: [0, 0] }, layers: [
+  { name: 'cab', depth: 0.5, draw() { g.fillStyle = '#3a3b3e'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 600, ['#2a2b2c', '#55575a'], 0.6, 3, 0.4);
+      box(560, 140, 1100, 300, '#5d6266', 4, 20); for (let k = 0; k < 3; k++) { box(620, 180 + k * 86, 980, 34, '#9bb4c0', 2.4, 4); within(() => rrect(620, 180 + k * 86, 980, 34, 4), () => { g.fillStyle = '#7f9a62'; g.fillRect(620, 200 + k * 86, 980, 20); }); }
+      box(260, 380, 520, 760, '#26272a', 4, 60); box(1040, 380, 560, 760, '#26272a', 4, 60); box(1100, 300, 440, 140, '#26272a', 4, 40); } },
+  { name: 'dwayne', depth: 0.7, draw() { dwayne(1320, 1300, 3.4, { pose: 'sit', poseOver: { seat: 0, arms: [[[14, 34], [50, 44]], [[-14, 34], [-50, 48]]] }, face: 'calm', healed: 1 }); },
+    live: t => { const f = FACES_SEEN[FACES_SEEN.length - 1]; if (f) eyes(f.pts, f.r, [0, 0], blinkAt(t, [2.0, 4.4])); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

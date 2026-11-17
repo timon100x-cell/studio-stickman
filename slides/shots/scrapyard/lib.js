@@ -200,3 +200,87 @@ function softBlur(px) { // blur everything drawn so far on this layer (one pass,
   const c = g.canvas, tmp = document.createElement('canvas'); tmp.width = c.width; tmp.height = c.height; tmp.getContext('2d').drawImage(c, 0, 0);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.filter = `blur(${px * c.width / 1920}px)`; g.drawImage(tmp, 0, 0); g.restore();
 }
+
+// ---------- batch 4 helpers ----------
+function dimGrey() { motionPost(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(176,180,186)'; g.fillRect(0, 0, W, H); g.restore(); }
+function tilt(a, fn) { g.save(); g.translate(W / 2, H / 2); g.rotate(a); g.translate(-W / 2, -H / 2); fn(); g.restore(); }
+// green army truck with a canvas-covered back, side view, front to the right; x,y = rear on the ground
+function armyTruck(x, y, L, o = {}) {
+  g.save(); g.translate(x, y); if (o.flip) { g.translate(L, 0); g.scale(-1, 1); }
+  const r = L * 0.075, u = L / 600, col = '#4f5b33', can = '#6f774e';
+  softShadow(L * 0.5, 2, L * 0.55, L * 0.02, 0.4);
+  box(0, -L * 0.17, L, L * 0.06, '#2a2c26', 2.4 * u, 3); // chassis
+  const cv = [[L * 0.02, -L * 0.17], [L * 0.02, -L * 0.46], [L * 0.06, -L * 0.5], [L * 0.6, -L * 0.5], [L * 0.64, -L * 0.46], [L * 0.64, -L * 0.17]];
+  poly(cv, can, 3 * u);
+  within(() => { g.beginPath(); g.moveTo(...cv[0]); for (const p of cv) g.lineTo(...p); g.closePath(); }, () => { shadeGrad(0, -L * 0.5, 0, -L * 0.17, [[0, 'rgba(255,250,220,.2)'], [1, 'rgba(0,0,0,.3)']]);
+    for (let k = 1; k < 6; k++) line([[L * 0.02 + k * L * 0.104, -L * 0.5], [L * 0.02 + k * L * 0.104 + 3 * u, -L * 0.17]], 2 * u, 'rgba(0,0,0,.25)'); speckle(0, -L * 0.5, L * 0.64, -L * 0.17, 300, ['#5a6040', '#8a9068'], 0.6, 2.4, 0.4); });
+  line([[L * 0.02, -L * 0.2], [L * 0.64, -L * 0.2]], 3 * u, '#3a3f28');
+  const cab = [[L * 0.68, -L * 0.15], [L * 0.68, -L * 0.42], [L * 0.86, -L * 0.42], [L * 0.9, -L * 0.3], [L * 0.99, -L * 0.28], [L, -L * 0.15]];
+  poly(cab, col, 3 * u); within(() => { g.beginPath(); g.moveTo(...cab[0]); for (const p of cab) g.lineTo(...p); g.closePath(); }, () => shadeGrad(0, -L * 0.42, 0, -L * 0.15, [[0, 'rgba(255,250,220,.2)'], [1, 'rgba(0,0,0,.3)']]));
+  poly([[L * 0.74, -L * 0.3], [L * 0.74, -L * 0.39], [L * 0.845, -L * 0.39], [L * 0.875, -L * 0.3]], '#2f3a40', 2 * u);
+  line([[L * 0.73, -L * 0.29], [L * 0.73, -L * 0.17]], 1.6 * u, 'rgba(0,0,0,.5)'); box(L * 0.97, -L * 0.25, L * 0.025, L * 0.03, '#efe6c0', 1.6 * u, 2);
+  box(L * 0.92, -L * 0.17, L * 0.09, L * 0.04, '#2a2c26', 2 * u, 2);
+  for (const w of [L * 0.16, L * 0.34, L * 0.85]) { circle(w, -r, r, '#222120', 2.6 * u); circle(w, -r, r * 0.5, '#5a5e48', 2 * u); circle(w, -r, r * 0.14, '#2a2a2a', 0); }
+  g.restore();
+}
+// Mill Road with the low concrete bridge over the river (far right), seen from the scrapyard side
+const BR = { x0: 1240, x1: 1760, y: 600 };
+function bridgeRoad(o = {}) {
+  skyLight(); hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W, 400);
+  for (let x = -20; x < W + 20; x += rr(16, 30)) pine(x, HORIZON + 60 + rr(-4, 4), rr(60, 110), pick(['#3d5a45', '#35503d', '#466650']));
+  house(140, 560, 170, 110, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(620, 556, 150, 100, '#d8cfb8', '#7a3a2c', { door: 'left' }); pole(420, 580, 200); pole(980, 580, 200);
+  poly([[BR.x0 - 40, BR.y + 90], [BR.x1 + 60, BR.y + 90], [BR.x1 + 120, BR.y + 200], [BR.x0 - 120, BR.y + 200]], '#5c7a88', 2.4); // river
+  within(() => { g.beginPath(); g.rect(BR.x0 - 120, BR.y + 90, 800, 110); }, () => { for (let k = 0; k < 12; k++) line([[BR.x0 + rr(-80, 560), BR.y + rr(100, 190)], [BR.x0 + rr(-80, 560) + 50, BR.y + rr(100, 190)]], 3, 'rgba(255,255,255,.35)'); });
+  box(-20, BR.y, W + 40, 60, '#6e6a62', 2.4, 0); within(() => rrect(-20, BR.y, W + 40, 60, 0), () => speckle(0, BR.y, W, BR.y + 60, 900, ['#5a5750', '#85817a'], 0.5, 2, 0.5));
+  for (let x = 0; x < W; x += 110) box(x, BR.y + 27, 54, 5, '#e2d9b4', 0, 2);
+  box(BR.x0, BR.y + 56, BR.x1 - BR.x0, 40, '#b7b2a6', 2.6, 2); for (const px of [BR.x0 + 120, BR.x0 + 400]) box(px, BR.y + 90, 40, 90, '#a8a398', 2.4, 2);
+  box(BR.x0, BR.y - 18, BR.x1 - BR.x0, 18, '#c9c4b8', 2.4, 2);
+  g.fillStyle = '#8fa36a'; g.fillRect(0, BR.y + 60, BR.x0 - 120, 260); g.fillRect(BR.x1 + 120, BR.y + 60, 400, 260);
+}
+// outside the gate: the fence with the car wall behind it, gravel in front (for the trap shots)
+function outsideGateBg() {
+  skyLight(); hills(); scrapPile(1400, 600, 900, 220, 900); carStack(-80, 640, 9, 230); fence(-20, W + 20, 660, 300);
+  g.fillStyle = '#a28a66'; g.fillRect(0, 660, W, H); within(() => { g.beginPath(); g.rect(0, 660, W, H); }, () => { shadeGrad(0, 660, 0, H, [[0, '#a89070'], [1, '#86704f']]); speckle(0, 660, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); });
+}
+// inside the zombie mobile, driver's view: the slatted plate over the windshield; outside() is drawn inside the slots
+const SLOTS = [[260, 190, 1400, 46], [260, 300, 1400, 46], [260, 410, 1400, 46]];
+function truckWindshield(outside) {
+  within(() => { g.beginPath(); for (const [x, y, w, h] of SLOTS) g.rect(x, y, w, h); }, outside);
+  g.save(); g.beginPath(); g.rect(0, 0, W, 640); for (const [x, y, w, h] of SLOTS) g.rect(x, y, w, h); g.fillStyle = '#5d6266'; g.fill('evenodd'); g.restore();
+  within(() => { g.beginPath(); g.rect(0, 0, W, 640); for (const [x, y, w, h] of SLOTS) g.rect(x, y, w, h); g.clip('evenodd'); g.beginPath(); g.rect(0, 0, W, 640); }, () => { rustPatches(0, 0, W, 640, 40); shadeGrad(0, 0, 0, 640, [[0, 'rgba(0,0,0,.35)'], [1, 'rgba(0,0,0,.1)']]); });
+  for (const [x, y, w, h] of SLOTS) box(x, y, w, h, 'rgba(0,0,0,0)', 3, 3);
+  poly([[0, 0], [180, 0], [120, 640], [0, 640]], '#2a2b2d', 3); poly([[W, 0], [W - 180, 0], [W - 120, 640], [W, 640]], '#2a2b2d', 3); // A-pillars
+  poly([[-20, 600], [W + 20, 580], [W + 20, H + 20], [-20, H + 20]], '#2b2c2e', 4); // dash
+  within(() => { g.beginPath(); g.rect(0, 580, W, 600); }, () => speckle(0, 580, W, H, 700, ['#3a3b3d', '#1e1f20'], 0.6, 3, 0.4));
+}
+function roadAhead(crowd = 0, t = 0) { // the view through the slots: road ahead, maybe infected
+  skyLight(); g.fillStyle = '#7f9a62'; g.fillRect(0, 300, W, 400); for (let x = -20; x < W + 20; x += 40) pine(x, 320, 70, '#466650');
+  poly([[860, 330], [1060, 330], [1700, 640], [220, 640]], '#6e6a62', 2);
+  for (let k = 0; k < crowd; k++) infected(300 + (k * 173) % 1300 + Math.sin(t + k) * 4, 470 + (k % 4) * 40, 0.5 + (k % 4) * 0.08, { ...INF[k % INF.length], pose: k % 2 ? 'shamble' : 'walk' });
+}
+function steeringWheel(cx = 560, cy = 900, r = 300) {
+  g.save(); g.lineWidth = 64; g.strokeStyle = INK; g.beginPath(); g.ellipse(cx, cy, r, r * 0.72, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 50; g.strokeStyle = '#1f1f21'; g.stroke(); g.restore();
+  line([[cx - r, cy], [cx - 70, cy + 20]], 34, '#1f1f21'); line([[cx + r, cy], [cx + 70, cy + 20]], 34, '#1f1f21'); line([[cx, cy + 40], [cx, cy + r * 0.72]], 34, '#1f1f21');
+  ellipse(cx, cy + 20, 110, 80, '#2a2a2c', 4); ellipse(cx, cy + 20, 60, 40, '#3a3a3c', 2);
+}
+// the killing zone pen, seen from the top of the car wall by the gate (same layout as zone_alarm.html)
+const PEN = { ROAD: 420, NEAR: 930 };
+PEN.L = [[300, PEN.NEAR], [620, PEN.ROAD + 90]]; PEN.R = [[1620, PEN.NEAR], [1300, PEN.ROAD + 90]]; PEN.ALARM = [960, PEN.NEAR - 60];
+const penS = y => 0.25 + (y - PEN.ROAD) / (PEN.NEAR - PEN.ROAD) * 0.55;
+function penWall(e, n, upto = n) { const [a, b] = e; for (let k = n - 1; k >= 0; k--) { if (k >= upto) continue; const p = lerpP(a, b, k / (n - 1)), s = penS(p[1]), w = 330 * s;
+  carEnd(p[0], p[1], w, pick(CAR_COLS)); if (k < upto - 1 || upto === n) carEnd(p[0] + rr(-6, 6) * s, p[1] - w * 0.6 + 4, w * 0.97, pick(CAR_COLS)); } }
+function penFar() {
+  g.fillStyle = '#b9c3c4'; g.fillRect(0, 0, W, 260); hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, 230, W, 200);
+  for (let x = -20; x < W + 20; x += rr(16, 30)) pine(x, 290 + rr(-4, 4), rr(50, 90), pick(['#3d5a45', '#35503d', '#466650']));
+  house(140, 360, 180, 110, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(1560, 350, 200, 120, '#d8cfb8', '#7a3a2c', { door: 'left' });
+  box(-20, PEN.ROAD - 70, W + 40, 90, '#6e6a62', 2.4, 0); within(() => rrect(-20, PEN.ROAD - 70, W + 40, 90, 0), () => speckle(0, PEN.ROAD - 70, W, PEN.ROAD + 20, 900, ['#5a5750', '#85817a'], 0.5, 2, 0.5));
+  for (let x = 0; x < W; x += 120) box(x, PEN.ROAD - 28, 60, 6, '#e2d9b4', 0, 2);
+}
+function penGround(o = {}) { g.fillStyle = '#a28a66'; g.fillRect(0, PEN.ROAD + 20, W, H); speckle(0, PEN.ROAD + 20, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5);
+  poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#8f7a5a', 0); penWall(PEN.L, 6, o.upto || 6); penWall(PEN.R, 6, o.upto || 6); if (!o.noAlarm) carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a'); }
+function penWallTop() { for (let k = 0; k < 5; k++) { const x = -160 + k * 450, c = pick(CAR_COLS); box(x, 960, 410, 180, c, 3, 26); within(() => rrect(x, 960, 410, 180, 26), () => { rustPatches(x, 1000, x + 410, 1140, 50); shadeGrad(0, 1000, 0, 1100, [[0, 'rgba(255,245,225,.25)'], [1, 'rgba(0,0,0,.2)']]); }); box(x + 40, 975, 90, 80, '#2b3036', 2.2, 10); box(x + 280, 975, 90, 80, '#2b3036', 2.2, 10); } box(1700, 760, 40, 340, '#8d9196', 3, 2); }
+function penAlarm(t) { if (Math.floor(t * 2.5) % 2) return; for (const dx of [-126, 108]) glow(PEN.ALARM[0] + dx, PEN.ALARM[1] - 90, 80, 0.85, '255,150,40'); }
+function penCrowd(t, n = 18, seed0 = 0) { const L = Array.from({ length: n }, (_, i) => { const u = ((i * 0.618 + seed0) % 1), y = PEN.ROAD + 120 + u * (PEN.NEAR - PEN.ROAD - 230), w = (PEN.R[1][0] - PEN.L[1][0]) * 0.75 + (y - PEN.ROAD) * 0.6; return [960 + ((i * 0.37) % 1 - 0.5) * w, y, i]; }).sort((a, b) => a[1] - b[1]);
+  for (const [x, y, i] of L) infected(x + Math.sin(t * 2 + i) * 4, y, penS(y) * 0.9, { ...INF[i % INF.length], pose: i % 3 ? 'shamble' : 'stand', flip: i % 2 }); }
+// screen position (1920 space) of a point given in the current transform: use inside person({holds}) callbacks
+function at(x, y) { const p = new DOMPoint(x, y).matrixTransform(g.getTransform()), k = W / g.canvas.width; return [p.x * k, p.y * k]; }

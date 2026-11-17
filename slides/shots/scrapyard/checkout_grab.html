@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// checkout_grab: Dutch tilt at the checkouts: Frank Hollis (infected boss, heavy, grey comb-over, white shirt and tie, orange vest with a blank name tag) lunges over the counter and grabs Steff's sleeve; Steff pulls away
+const comb = (hx, hy, hr) => { circle(hx, hy, hr, null, 3); for (let k = 0; k < 4; k++) line([[hx - hr * 0.8, hy - hr * 0.35 - k * 7], [hx + hr * 0.7, hy - hr * 0.7 - k * 4]], 4, '#9a9a94'); };
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 560], P: [-10, 0] }, layers: [
+  { name: 'store', depth: 0.4, draw: () => tilt(-0.07, () => { g.fillStyle = '#9a968c'; g.fillRect(-200, -200, W + 400, 920); g.fillStyle = '#77736a'; g.fillRect(-200, 720, W + 400, 600);
+      for (let k = 0; k < 4; k++) box(100 + k * 460, 40, 240, 26, '#e8e6dc', 2, 4); box(0, 260, 1920, 120, '#c9c4b8', 2, 2); g.fillStyle = '#c84a3a'; g.fillRect(0, 300, 1920, 30); }) },
+  { name: 'frank', depth: 0.6, live: t => tilt(-0.07, () => { const p = Math.sin(t * 4) * 6; infected(900 + p, 1040, 1.8, { ...CHASER_TIE, wide: 1.35, vest: '#ee7d22', headTop: comb, pose: 'lunge', poseOver: { arms: [[[40, -6], [100, -12]], [[44, 0], [112, -4]]] } }); }) },
+  { name: 'counter', depth: 0.65, draw: () => tilt(-0.07, () => { box(-60, 860, 1100, 260, '#5a5e64', 4, 6); box(-60, 840, 1100, 40, '#8d9196', 3, 4); box(120, 760, 220, 90, '#2a2a2c', 3, 6); box(150, 776, 160, 50, '#3c5a46', 2, 3); }) },
+  { name: 'steff', depth: 0.7, live: t => tilt(-0.07, () => { const pull = Math.min(1, t / 1.5); steff(1330 + 40 * pull, 1060, 1.6, { flip: 1, pose: 'run', poseOver: { arms: [[[-30, 30], [-14, 64]], [[30, 10], [70, 4]]] }, face: 'scared', look: [-8, 0] });
+      steffEyes(t, [2.4], () => [-8, 0]); g.save(); g.globalAlpha = 0.9; line([[1190, 900], [1210, 880]], 5, '#232327'); g.restore(); }) },
+], grade: dimGrey });
+motionReady(DUR);
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// mont_zone_alarm: montage medium close-up: Dwayne kneels by the old car at the back of the pen and clips a red wire from the orange alarm box onto the car battery
+let CLIP = [0, 0];
+const clip = (ha) => { box(ha[0] - 4, ha[1] - 10, 30, 18, '#c0392b', 2, 4); CLIP = at(ha[0] + 26, ha[1]); };
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1000, 760], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: outsideGateBg },
+  { name: 'car', depth: 0.6, draw() { carEnd(760, 1040, 1100, '#6b5a3a'); box(1060, 860, 220, 150, '#2a2a2c', 3, 8); box(1080, 840, 40, 26, '#c0392b', 2, 3); box(1220, 840, 40, 26, '#333', 2, 3); box(1120, 720, 160, 110, '#ee7d22', 3, 10); circle(1200, 760, 18, '#ffcf6a', 2); line([[1250, 830], [1240, 846]], 5, '#222'); } },
+  { name: 'dwayne', depth: 0.7, live: t => { const k = Math.min(1, t / 1.6); dwayne(1440, 1060, 1.5, { flip: 1, pose: 'kneel', poseOver: { arms: [[[24, 30], [56, 30]], [[30, 0], [64 - 10 * k, -20 + 34 * k]]] }, face: 'determined', healed: 1, holds: [null, clip] });
+      g.beginPath(); g.moveTo(1150, 830); g.quadraticCurveTo(1180, 900, CLIP[0], CLIP[1]); g.lineWidth = 6; g.strokeStyle = '#c0392b'; g.stroke();
+      if (Math.floor(t * 2.5) % 2 === 0 && t > 1.6) { g.save(); g.globalCompositeOperation = 'screen'; glow(1200, 760, 140, 0.8, '255,170,60'); g.restore(); } } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

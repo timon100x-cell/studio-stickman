@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// cutout_zone: cut-out: the finished killing zone like a model on a plain background: a pen of car walls two high on three sides, open on the road side, the alarm car at the back
+motionShot({ cam: { z0: 1.0, z1: 1.03, F: [960, 540], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.1, draw: cutoutBg },
+  { name: 'item', depth: 0.3, draw() { g.save(); g.translate(0, 40); softShadow(960, PEN.NEAR + 20, 760, 40, 0.3); poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#a28a66', 3); speckle(PEN.L[0][0], PEN.ROAD + 90, PEN.R[0][0], PEN.NEAR, 600, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5);
+      penWall(PEN.L, 6); penWall(PEN.R, 6); carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a'); g.restore(); } },
+  { name: 'lights', depth: 0.3, live: t => { g.save(); g.translate(0, 40); penAlarm(t); g.restore(); } },
+], grade: () => cutoutPost() });
+motionReady(DUR);
+</script></body></html>

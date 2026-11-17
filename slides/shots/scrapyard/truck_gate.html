@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// truck_gate: Day 21, noon, from outside: the slatted plate over the zombie mobile's windshield; through the slots two dark shapes inside, a cowboy hat and an orange vest; engine running
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 500], P: [0, 0] }, layers: [
+  { name: 'sky', depth: 0.2, draw() { skyLight(); fence(-20, W + 20, 260, 200); } },
+  { name: 'truck', depth: 0.6, live: t => { const sh = Math.sin(t * 24) * 2; g.save(); g.translate(0, sh);
+      poly([[160, 80], [1760, 80], [1860, 760], [60, 760]], '#50565b', 5);
+      within(() => { g.beginPath(); g.rect(0, 0, W, H); }, () => {});
+      const S = [[300, 220, 1320, 70], [300, 360, 1320, 70], [300, 500, 1320, 70]];
+      within(() => { g.beginPath(); for (const [x, y, w, h] of S) g.rect(x, y, w, h); }, () => { g.fillStyle = '#2a2d30'; g.fillRect(0, 0, W, H);
+        steff(700, 960, 2.4, { pose: 'sit', poseOver: SEATED, face: 'determined' }); dwayne(1260, 980, 2.3, { pose: 'sit', poseOver: { seat: 0, arms: [[[14, 34], [50, 44]], [[-14, 34], [-50, 48]]] }, face: 'calm', healed: 1 });
+        g.save(); g.globalAlpha = 0.3; g.fillStyle = '#0c0d0e'; g.fillRect(0, 0, W, H); g.restore(); });
+      g.save(); g.beginPath(); g.rect(200, 140, 1520, 520); for (const [x, y, w, h] of S) g.rect(x, y, w, h); g.fillStyle = '#5d6266'; g.fill('evenodd'); g.restore();
+      within(() => { g.beginPath(); g.rect(200, 140, 1520, 520); for (const [x, y, w, h] of S) g.rect(x, y, w, h); g.clip('evenodd'); g.beginPath(); g.rect(200, 140, 1520, 520); }, () => rustPatches(200, 140, 1720, 660, 40));
+      box(200, 140, 1520, 520, 'rgba(0,0,0,0)', 4, 6); welds([[200, 140], [1720, 140], [1720, 660], [200, 660], [200, 140]], 1.4); for (const [x, y, w, h] of S) box(x, y, w, h, 'rgba(0,0,0,0)', 3, 4);
+      poly([[0, 760], [W, 760], [W, H + 40], [0, H + 40]], '#4a5054', 4); plate([[100, 860], [1820, 860], [1700, 1100], [220, 1100]], '#6b7075', 30);
+      g.restore(); } },
+  { name: 'heat', screen: true, live: t => { g.save(); g.globalAlpha = 0.12; for (let k = 0; k < 6; k++) circle(1700 + Math.sin(t * 3 + k) * 20, 900 - ((t * 120 + k * 60) % 360), 30 + k * 6, '#8a8680', 0); g.restore(); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

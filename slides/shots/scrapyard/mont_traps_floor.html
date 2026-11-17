@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// mont_traps_floor: montage: Steff kneels beside the pit and fits the thin rusty sheet-metal false floor on its hinge
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [900, 800], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: outsideGateBg },
+  { name: 'pit', depth: 0.6, draw() { pitTrap(820, 980, 1.5); } },
+  { name: 'steff', depth: 0.7, draw() { steff(1460, 1040, 1.5, { flip: 1, pose: 'kneel', poseOver: { arms: [[[24, 30], [56, 40]], [[30, 20], [80, 0]]] }, face: 'determined', look: [-6, 4] }); }, live: t => steffEyes(t, [2.2], () => [-6, 4]) },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

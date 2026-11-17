@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// horn_press: driver's view in the zombie mobile: Steff's round white hand slams down on the middle of the steering wheel; through the windshield slots a crowd of infected on the road
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [700, 760], P: [0, 0] }, layers: [
+  { name: 'cab', depth: 0.6, live: t => truckWindshield(() => roadAhead(14, t)) },
+  { name: 'wheel', depth: 0.8, draw() { steeringWheel(620, 900, 330); } },
+  { name: 'hand', depth: 0.9, live: t => { const hit = t > 1 ? Math.min(1, (t - 1) * 8) : 0, y = 920 - 260 * (1 - hit); hands2(640, y, 2.2); if (hit >= 1 && t < 1.5) { g.save(); g.globalAlpha = 0.6; for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.4; line([[640 + Math.cos(a) * 110, y + Math.sin(a) * 110], [640 + Math.cos(a) * 170, y + Math.sin(a) * 170]], 6, '#fff'); } g.restore(); } } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

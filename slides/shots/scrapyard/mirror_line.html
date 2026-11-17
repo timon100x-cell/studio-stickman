@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// mirror_line: close-up on the zombie mobile's side mirror: in it, a long line of infected following down the road
+const MI = [1100, 520, 560, 380]; // mirror glass x, y, w, h
+motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1300, 540], P: [0, 0] }, layers: [
+  { name: 'pass', depth: 0.3, live: t => { skyLight(); g.fillStyle = '#7f9a62'; g.fillRect(0, 520, W, 600); for (let x = -((t * 900) % 300) - 300; x < W + 300; x += 300) pine(x, 640, 220, '#3d5a45'); g.save(); g.globalAlpha = 0.25; for (let k = 0; k < 30; k++) line([[rr(0, W), rr(600, 1080)], [rr(0, W) + 200, rr(600, 1080)]], 3, '#fff'); g.restore(); } },
+  { name: 'door', depth: 0.7, draw() { poly([[-40, 380], [760, 360], [820, H + 40], [-40, H + 40]], '#50565b', 4); plate([[60, 400], [700, 390], [690, 640], [70, 650]], '#5d6266', 30); for (let k = 0; k < 3; k++) box(110, 440 + k * 60, 520, 16, '#14181b', 2, 3);
+      line([[760, 600], [1100, 700]], 30, INK); line([[760, 600], [1100, 700]], 20, '#2a2a2a'); } },
+  { name: 'mirror', depth: 0.75, live: t => { const [x, y, w, h] = MI, sh = Math.sin(t * 14) * 2; g.save(); g.translate(0, sh);
+      box(x - 26, y - 26, w + 52, h + 52, '#222', 4, 40);
+      within(() => rrect(x, y, w, h, 26), () => { skyLight(); g.fillStyle = '#7f9a62'; g.fillRect(x, y + 150, w, h); poly([[x + w * 0.45, y + 150], [x + w * 0.55, y + 150], [x + w, y + h], [x, y + h]], '#6e6a62', 2);
+        for (let k = 11; k >= 0; k--) { const u = k / 11, yy = y + 160 + (1 - u) * 0 + u * 0; const s = 0.12 + 0.5 * (1 - u), py = y + 170 + (1 - u) * 190, px = x + w * 0.5 + Math.sin(k * 1.7) * (30 + 120 * (1 - u)); infected(px + Math.sin(t * 2 + k) * 3, py, s, { ...INF[k % INF.length], pose: k % 2 ? 'shamble' : 'walk' }); }
+        g.save(); g.globalAlpha = 0.18; poly([[x, y], [x + w * 0.4, y], [x, y + h * 0.6]], '#fff', 0); g.restore(); });
+      g.fillStyle = '#ddd'; g.font = '600 18px Inter'; g.restore(); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

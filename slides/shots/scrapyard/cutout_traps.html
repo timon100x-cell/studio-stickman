@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// cutout_traps: cut-out: the three finished traps side by side on a plain background: the rebar spike board, the pit under its hinged false floor (cut open), and the trip wire to an old car's alarm
+motionShot({ cam: { z0: 1.0, z1: 1.03, F: [960, 540], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.1, draw: cutoutBg },
+  { name: 'item', depth: 0.3, draw() { spikeBoard(330, 720, 1.25); pitTrap(930, 780, 1.05); tripWire(1460, 740, 0.95); } },
+  { name: 'lights', depth: 0.3, live: t => { if (Math.floor(t * 2.5) % 2) return; for (const lx of [60, 440]) glow(1460 + lx * 0.95, 740 - 95, 90, 0.7, '255,170,60'); } },
+], grade: () => cutoutPost() });
+motionReady(DUR);
+</script></body></html>
