@@ -114,12 +114,20 @@ motionShot({ cam: { z0: 1.03, z1: 1.08, F: [700, 560], P: [0, 0] }, layers: [
   { name: 'dust', screen: true, live: t => dust(t, 0, 0, W, H, 20, '#fff6e0', 0.35) },
 ] });"""},
 
-"mont_truck_cut": {"what": "montage: Dwayne in safety goggles cuts a wide grey bulldozer blade with a torch, orange sparks, on the gravel of the yard", "js": r"""
+"mont_truck_cut": {"what": "montage: Dwayne in safety goggles kneels and cuts a wide grey bulldozer blade with a cutting torch held in both hands, hose to two gas bottles, orange sparks", "js": r"""
+let TIP = [0, 0], BUTT = [0, 0];
+const at = (x, y) => { const m = g.getTransform(), p = new DOMPoint(x, y).matrixTransform(m), k = W / g.canvas.width; return [p.x * k, p.y * k]; };
+// the cutting torch, drawn in Dwayne's hand space (local +x = the way he faces)
+const torch = (ha) => { const b = [ha[0] - 46, ha[1] + 6], n = [ha[0] + 50, ha[1] + 16], tip = [n[0] + 20, n[1] + 22];
+  line([b, n], 13, INK); line([b, n], 8, '#b08a3a'); box(ha[0] - 30, ha[1] - 4, 22, 14, '#8a2a20', 1.6, 3); // brass body + red valve
+  line([n, tip], 8, INK); line([n, tip], 4, '#c9b46a'); TIP = at(...tip); BUTT = at(...b); };
 motionShot({ cam: { z0: 1.06, z1: 1.12, F: [900, 700], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'blade', depth: 0.6, draw() { bladeLying(260, 1010, 900, 300); } },
-  { name: 'dwayne', depth: 0.7, draw() { dwayne(1400, 1030, 1.5, { flip: 1, pose: 'kneel', poseOver: { arms: [[[-20, 30], [-60, 40]], [[-30, 20], [-100, 10]]] }, face: 'determined', healed: 1 }); goggles(FACES_SEEN[FACES_SEEN.length - 1]); line([[1260, 880], [1150, 830]], 12, INK); line([[1260, 880], [1150, 830]], 7, '#9a7a3a'); },
-    live: t => { const x = 1140 - (t * 30) % 120; torchFlame(t, 1150, 830, Math.PI * 0.8); sparks(t, 1100, 860, 100, Math.PI * 0.55, 1.4); } },
+  { name: 'blade', depth: 0.6, draw() { bladeLying(200, 1010, 900, 300); for (const [x, c] of [[1720, '#2d5a3a'], [1790, '#c0392b']]) { box(x, 700, 60, 300, c, 3, 26); box(x + 18, 676, 24, 28, '#555', 2, 4); } } },
+  { name: 'dwayne', depth: 0.7, draw() { dwayne(1400, 1030, 1.5, { flip: 1, pose: 'kneel', poseOver: { lean: 0.22, arms: [[[24, 40], [44, 66]], [[30, 34], [62, 58]]] }, face: 'determined', healed: 1, holds: [null, torch] });
+      goggles(FACES_SEEN[FACES_SEEN.length - 1]);
+      g.save(); g.lineCap = 'round'; g.beginPath(); g.moveTo(...BUTT); g.bezierCurveTo(BUTT[0] + 120, BUTT[1] + 160, 1650, 1060, 1750, 990); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#3a6a4a'; g.stroke(); g.restore(); },
+    live: t => { torchFlame(t, TIP[0], TIP[1], Math.PI * 0.75); sparks(t, TIP[0] - 30, TIP[1] + 30, 110, Math.PI * 0.6, 1.4); } },
 ], grade: t => motionPost() });"""},
 
 "truck_cage": {"what": "montage: in the yard Steff, in a black welding mask, welds slatted steel plates over the pickup's windows, sparks flying; no plough yet", "js": r"""
