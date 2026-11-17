@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script>
+<script src="../motion.js"></script>
+<script>
+// Example: the yard wide shot. Camera trucks + pushes in with depth, the car swings on the magnet (its shadow
+// follows), clouds drift, crane exhaust smoke, dust in the air.
+const CLOUDS = [[170, 120, 1.25], [560, 70, 0.8], [880, 150, 0.6], [1250, 95, 1.1], [1640, 60, 0.9], [1780, 190, 0.7], [380, 250, 0.55], [1460, 260, 0.5]];
+let TIP = [0, 0];
+const CX = 1060, CY = 905, CS = 1.18; // crane ground point + scale
+motionShot({
+  cam: { z0: 1.06, z1: 1.11, P: [34, 8] },
+  layers: [
+    { name: 'sky', depth: 0.08, draw() { const gr = g.createLinearGradient(0, 0, 0, HORIZON + 80); gr.addColorStop(0, '#4f8fcf'); gr.addColorStop(0.55, '#86b7e0'); gr.addColorStop(1, '#d8e6ea'); g.fillStyle = gr; g.fillRect(0, 0, W, H); } },
+    ...CLOUDS.map(([x, y, s], i) => ({ name: 'cloud' + i, depth: 0.12, draw() { cloud(x, y, s); }, move: t => ({ dx: t * (6 + s * 10) }) })),
+    { name: 'far', depth: 0.35, draw() { hills(); fence(0, W, HORIZON + 58, 62); scrapPile(330, HORIZON + 90, 760, 210, 1100); scrapPile(1560, HORIZON + 80, 900, 230, 1200); office(120, HORIZON - 10, 420, 120); } },
+    { name: 'mid', depth: 0.75, draw() { ground(); crushedStack(560, HORIZON + 112, 4, 120); crushedStack(690, HORIZON + 112, 3, 115); scrapPile(1120, HORIZON + 100, 380, 80, 320); scrapPile(330, 840, 520, 110, 520);
+      sedan(1330, HORIZON + 160, 190, '#a99f82', { rust: 60, flip: 1, broken: 1 }); sedan(1560, HORIZON + 150, 170, '#56656e', { rust: 40 });
+      drum(1760, HORIZON + 190, 22, '#3b5566'); drum(1810, HORIZON + 196, 22, '#7a3328'); drum(1786, HORIZON + 214, 22, '#4c5a3a'); } },
+    { name: 'crane', depth: 0.85, draw() { TIP = crane(CX, CY, CS).tip; },
+      live: t => { g.save(); g.globalAlpha = 0.22; ellipse(TIP[0] + 10 - Math.sin(swing(t)) * 500, 930, 210, 15, '#1d140c', 0); g.restore();
+        smoke(t, CX + (-150 + 330 - 18) * CS, CY + (-66 - 22 - 120 - 44) * CS); } },
+    { name: 'load', depth: 0.85, draw() { const [mx, my] = TIP; chain([mx, my + 12], [mx, my + 66]); chain([mx - 70, my + 128], [mx - 128, my + 168]); chain([mx + 70, my + 128], [mx + 122, my + 168]);
+        sedan(mx - 200, my + 312, 400, '#a5302a', { rot: -0.05, rust: 90, dent: 1, hanging: 1 }); magnet(mx, my + 70, 96); },
+      move: t => ({ px: TIP[0], py: TIP[1] + 12, rot: swing(t) }) },
+    { name: 'near', depth: 1.0, seed: 99, draw() { looseScrap(110, 640, 1080); tyreHeap(1180, 1015, 8); } },
+    { name: 'front', depth: 1.35, draw() { sedan(-140, 1120, 580, '#8d6a4a', { rust: 160, broken: 1 }); sedan(1540, 1130, 540, '#b8b3a6', { rust: 140, flip: 1, dent: 1 }); },
+    },
+    { name: 'dust', screen: true, live: t => dust(t, 0, 80, W, 1000, 40) },
+  ],
+});
+motionReady(7.5);
+</script></body></html>
