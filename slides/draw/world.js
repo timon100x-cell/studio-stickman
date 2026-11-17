@@ -369,7 +369,7 @@ function carEnd(x, y, w, col) {
   const h = w * 0.62;
   for (const dx of [-0.36, 0.36]) box(x + dx * w - w * 0.1, y - w * 0.16, w * 0.2, w * 0.16, '#1d1c1b', 2, 4);
   poly([[x - w / 2, y - w * 0.1], [x - w / 2, y - h * 0.62], [x - w * 0.36, y - h], [x + w * 0.36, y - h], [x + w / 2, y - h * 0.62], [x + w / 2, y - w * 0.1]], col, 2.4);
-  within(() => { g.beginPath(); g.rect(x - w / 2, y - h, w, h); }, () => { shadeGrad(0, y - h, 0, y, [[0, 'rgba(255,245,225,.2)'], [1, 'rgba(0,0,0,.35)']]); rustPatches(x - w / 2, y - h, x + w / 2, y, 30); });
+  within(() => { const P = [[x - w / 2, y - w * 0.1], [x - w / 2, y - h * 0.62], [x - w * 0.36, y - h], [x + w * 0.36, y - h], [x + w / 2, y - h * 0.62], [x + w / 2, y - w * 0.1]]; g.beginPath(); g.moveTo(...P[0]); for (const q of P) g.lineTo(...q); g.closePath(); }, () => { shadeGrad(0, y - h, 0, y, [[0, 'rgba(255,245,225,.2)'], [1, 'rgba(0,0,0,.35)']]); rustPatches(x - w / 2, y - h, x + w / 2, y, 30); });
   poly([[x - w * 0.4, y - h * 0.64], [x - w * 0.3, y - h * 0.94], [x + w * 0.3, y - h * 0.94], [x + w * 0.4, y - h * 0.64]], '#2b3036', 1.8);
   for (const dx of [-0.42, 0.32]) box(x + dx * w, y - h * 0.5, w * 0.1, h * 0.1, '#9c2b23', 1.6, 1);
   box(x - w * 0.12, y - h * 0.45, w * 0.24, h * 0.1, '#e8e2c8', 1.4, 1);

@@ -11,18 +11,17 @@
 // infected stream in from the road. High camera, few cars per wall so it stays readable.
 const DUR = +(Q.get('dur') || 5);
 const ROAD = 420, NEAR = 930;            // road far edge of the pen .. near wall line
-const PL = [[330, NEAR], [690, ROAD + 60]], PR = [[1590, NEAR], [1230, ROAD + 60]]; // pen side walls, near -> far
+const PL = [[300, NEAR], [620, ROAD + 90]], PR = [[1620, NEAR], [1300, ROAD + 90]]; // pen side walls, near -> far
 const lerp2 = (a, b, u) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 const depthS = y => 0.25 + (y - ROAD) / (NEAR - ROAD) * 0.55; // figure scale by screen y
-// one side wall: n cars lengthwise along the line, two high, sheared to follow it
-function sideWall(e, n, flip) {
+// one side wall, seen straight on: the cars stand lengthwise along the wall, so from the gate we look at their
+// rear ends, two high, each one further away smaller and higher (no turned or sheared cars)
+function sideWall(e, n) {
   const [a, b] = e;
-  for (let row = 0; row < 2; row++) for (let k = n - 1; k >= 0; k--) {
-    const p = lerp2(a, b, (k + 0.5) / n), s = depthS(p[1]), L = 330;
-    const dx = (b[0] - a[0]) / n, dy = (b[1] - a[1]) / n;
-    g.save(); g.translate(p[0], p[1] - row * 112 * s);
-    g.transform(dx / L * (flip ? -1 : 1), dy / L * (flip ? -1 : 1), 0, s * 1.15, 0, 0);
-    sedan(-L / 2, 0, L, pick(CAR_COLS), { rust: 120, broken: R() < 0.5, dent: R() < 0.5, flip: flip ? 1 : 0 }); g.restore();
+  for (let k = n - 1; k >= 0; k--) {
+    const p = lerp2(a, b, k / (n - 1)), s = depthS(p[1]), w = 330 * s;
+    carEnd(p[0], p[1], w, pick(CAR_COLS));
+    carEnd(p[0] + rr(-6, 6) * s, p[1] - w * 0.6 + 4, w * 0.97, pick(CAR_COLS));
   }
 }
 const HERD = Array.from({ length: 15 }, (_, i) => ({ x: 760 + (i * 137) % 420, d: (i * 0.071) % 1, sp: 0.07 + (i % 4) * 0.012, o: [CHASER_BIG, CHASER_NURSE, CHASER_TIE, {}, { shirt: '#4a6a3a' }, { shirt: '#8a7a6a' }][i % 6] }));
@@ -47,12 +46,12 @@ motionShot({
         g.fillStyle = '#a28a66'; g.fillRect(0, ROAD + 20, W, H);
         speckle(0, ROAD + 20, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5);
         poly([PL[1], PR[1], PR[0], PL[0]], '#8f7a5a', 0); // pen floor, trampled
-        sideWall(PL, 3, false); sideWall(PR, 3, true);
-        g.save(); g.translate(...ALARM); g.scale(0.7, 0.7); sedan(-160, 0, 320, '#6b5a3a', { rust: 120, broken: 1 }); g.restore();
-        line([[ALARM[0] - 60, ALARM[1] - 20], [ALARM[0] - 400, ALARM[1] - 120]], 1.6, '#ddd'); } }, // trip wire
+        sideWall(PL, 6); sideWall(PR, 6);
+        carEnd(ALARM[0], ALARM[1], 300, '#6b5a3a'); // the alarm car, its rear toward us
+        line([[ALARM[0] - 150, ALARM[1] - 40], [ALARM[0] - 520, ALARM[1] - 180]], 1.6, '#ddd'); } }, // trip wire
     { name: 'herd', depth: 0.6, live: herd },
     { name: 'lights', depth: 0.55, live: t => { const on = Math.floor(t * 2.5) % 2 === 0; if (!on) return;
-        for (const dx of [-100, 100]) glow(ALARM[0] + dx, ALARM[1] - 70, 90, 0.8, '255,150,40'); } },
+        for (const dx of [-126, 108]) glow(ALARM[0] + dx, ALARM[1] - 90, 80, 0.85, '255,150,40'); } },
     { name: 'wall-top', depth: 1.2, draw() { // the roofs of the car wall we stand on, and a gate post
         for (let k = 0; k < 5; k++) { const x = -160 + k * 450, c = pick(CAR_COLS);
           box(x, 960, 410, 180, c, 3, 26); within(() => rrect(x, 960, 410, 180, 26), () => { rustPatches(x, 1000, x + 410, 1140, 50); shadeGrad(0, 1000, 0, 1100, [[0, 'rgba(255,245,225,.25)'], [1, 'rgba(0,0,0,.2)']]); });

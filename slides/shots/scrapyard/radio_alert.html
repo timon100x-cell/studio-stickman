@@ -1,78 +1,87 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c"></canvas>
-<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
 <script src="../../motion/motion.js"></script>
 <script>
-// radio_alert (L005): close-up in the crane cab as the radio cuts to the emergency beep. The yard outside moves slower than the cab (depth), the magnet sways,
-// clouds drift, glass reflections slide, Steff blinks and glances up, gauge needles wobble, the radio light blinks.
-const L_OUT = (() => { g.save(); g.translate(0, 120); sky(); hills();
-  scrapPile(1250, HORIZON + 120, 900, 320, 1300); scrapPile(500, HORIZON + 110, 700, 200, 800);
-  g.fillStyle = '#8f7a5e'; g.fillRect(0, HORIZON + 110, W, 600);
-  speckle(0, HORIZON + 110, W, H, 1500, ['#5d4b38', '#7a6650', '#b2a08a'], 0.6, 3, 0.5);
-  sedan(980, HORIZON + 230, 260, '#9fa3a3', { rust: 60, dent: 1 }); sedan(1450, HORIZON + 250, 280, '#56656e', { rust: 50, flip: 1 }); g.restore(); });
-const CL = [[300, 230, 0.9], [900, 150, 1.0], [1500, 260, 0.8]];
-const L_CL = CL.map(([x, y, s]) => () => cloud(x, y, s));
-const L_BOOM = (() => { arm([1560, 1100], [1185, 140], 70, 54); circle(1185, 140, 26, '#56514a', 3); });
-const L_MAG = (() => { chain([1180, 160], [1180, 300]); magnet(1180, 300, 120); });
-const L_GLASS = (() => { g.save(); g.globalAlpha = 0.18; g.fillStyle = '#cfe2ea'; g.fillRect(0, 0, W, H); g.restore(); speckle(0, 0, W, 760, 700, ['#b8ab92', '#e8e0d0'], 0.6, 2.4, 0.35); });
-const L_REFL = (() => { g.save(); g.globalAlpha = 0.16; poly([[900, 0], [1060, 0], [760, 760], [600, 760]], '#ffffff', 0); poly([[1110, 0], [1160, 0], [860, 760], [810, 760]], '#ffffff', 0); g.restore(); });
-const win = [[380, 70], [1860, 40], [1880, 760], [300, 760]];
-const L_CAB = (() => {
-  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...win[0]); for (const p of win.slice(1)) g.lineTo(...p); g.closePath(); g.fillStyle = '#3c3d3f'; g.fill('evenodd'); g.restore();
-  within(() => { g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...win[0]); for (const p of win.slice(1)) g.lineTo(...p); g.closePath(); g.clip('evenodd'); g.beginPath(); g.rect(0, 0, W, H); }, () => {
-    shadeGrad(0, 0, W, 0, [[0, 'rgba(0,0,0,.35)'], [0.3, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.2)']]); speckle(0, 0, W, H, 900, ['#2a2b2c', '#55575a', '#6b4a2c'], 0.6, 3, 0.45); });
-  poly(win, null, 4); line([[1090, 52], [1090, 760]], 10, '#2c2d2f'); line([[1090, 52], [1090, 760]], 3);
-  poly([[260, 0], [380, 70], [300, 760], [170, 1080], [0, 1080], [0, 0]], '#46484b', 3);
-  box(120, 300, 70, 90, '#e8c64a', 2, 4); line([[130, 330], [180, 330]], 3); line([[130, 350], [170, 350]], 3);
-  line([[230, 260], [250, 230], [250, 460], [230, 430]], 9, '#2a2a2a'); line([[230, 260], [250, 230], [250, 460], [230, 430]], 3);
-  box(330, 420, 330, 700, '#2d2d30', 3, 40);
-  within(() => rrect(330, 420, 330, 700, 40), () => { shadeGrad(330, 0, 660, 0, [[0, 'rgba(255,255,255,.08)'], [1, 'rgba(0,0,0,.35)']]); for (let k = 0; k < 6; k++) line([[350, 470 + k * 90], [640, 470 + k * 90]], 2, 'rgba(0,0,0,.4)'); });
-  steff(560, 1000, 2.55, { face: 'alert', look: [12, -3], arms: [[[40, 62], [104, 58]], [[10, 70], [20, 120]]] });
-  const dash = [[560, 760], [1900, 740], [1920, 1080], [380, 1080]];
-  poly(dash, '#4a4b4d', 3.4);
-  within(() => { g.beginPath(); g.moveTo(...dash[0]); for (const p of dash) g.lineTo(...p); g.closePath(); }, () => {
-    shadeGrad(0, 740, 0, 1080, [[0, 'rgba(255,255,255,.12)'], [0.12, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.35)']]);
-    speckle(380, 740, W, H, 1800, ['#8a7a62', '#b5a68c', '#2c2c2c'], 0.6, 3, 0.45);
-    g.save(); g.globalAlpha = 0.25; for (let i = 0; i < 7; i++) ellipse(rr(700, 1800), rr(800, 1040), rr(40, 120), rr(6, 14), '#c2b294', 0); g.restore(); });
-  line([[560, 790], [1900, 772]], 2.2, 'rgba(0,0,0,.5)');
-  for (const [gx, gy] of [[1560, 850], [1680, 846]]) { circle(gx, gy, 38, '#1e1e1f', 3); circle(gx, gy, 30, '#e8e4d6', 2); for (let k = 0; k < 7; k++) { const a = Math.PI * (0.8 + k * 0.23); line([[gx + Math.cos(a) * 22, gy + Math.sin(a) * 22], [gx + Math.cos(a) * 28, gy + Math.sin(a) * 28]], 2); } }
-  const lb = [1060, 700]; box(lb[0], lb[1], 210, 120, '#b8352c', 3.4, 8);
-  within(() => rrect(lb[0], lb[1], 210, 120, 8), () => { shadeGrad(lb[0], lb[1], lb[0], lb[1] + 120, [[0, 'rgba(255,230,210,.35)'], [0.3, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.3)']]); speckle(lb[0], lb[1], lb[0] + 210, lb[1] + 120, 120, ['#6b1f19', '#e0c0a0'], 0.6, 2.4, 0.4); });
-  line([[lb[0], lb[1] + 34], [lb[0] + 210, lb[1] + 34]], 2.4); box(lb[0] + 90, lb[1] + 28, 30, 22, '#c9c3b5', 2, 3);
-  line([[lb[0] + 70, lb[1]], [lb[0] + 74, lb[1] - 22], [lb[0] + 136, lb[1] - 22], [lb[0] + 140, lb[1]]], 6, '#2a2a2a');
-  box(1400, 650, 70, 150, '#222224', 3, 10); box(1420, 590, 12, 64, '#1a1a1b', 2.2, 4);
-  box(1412, 672, 46, 40, '#7d9a6c', 2, 3); for (let k = 0; k < 4; k++) line([[1412, 730 + k * 12], [1458, 730 + k * 12]], 2.4, '#444');
-  g.save(); g.translate(1250, 900); g.rotate(-0.08); box(-80, -60, 160, 120, '#f4efe2', 2.6, 2);
-  const kid = (x, y, s, hair, cap) => { circle(x, y, 12 * s, '#fff', 1.8); circle(x - 4 * s, y - 1, 1.6, INK, 0); circle(x + 4 * s, y - 1, 1.6, INK, 0); line([[x, y + 12 * s], [x, y + 40 * s]], 2); line([[x - 12 * s, y + 24 * s], [x + 12 * s, y + 24 * s]], 2); line([[x, y + 40 * s], [x - 8 * s, y + 56 * s]], 2); line([[x, y + 40 * s], [x + 8 * s, y + 56 * s]], 2); if (hair) poly([[x - 13 * s, y - 2], [x - 6 * s, y - 14 * s], [x + 12 * s, y - 10 * s], [x + 16 * s, y + 18 * s], [x + 12 * s, y]], '#7a4a25', 1.6); if (cap) { poly([[x - 12 * s, y - 4 * s], [x - 10 * s, y - 13 * s], [x + 10 * s, y - 13 * s], [x + 12 * s, y - 4 * s]], '#c33', 1.6); line([[x + 10 * s, y - 5 * s], [x + 22 * s, y - 4 * s]], 3, '#c33'); } };
-  kid(-28, -24, 1.1, 1, 0); kid(30, -6, 0.8, 0, 1);
-  g.save(); g.globalAlpha = 0.55; box(-96, -70, 40, 18, '#e8e2c0', 1, 1); box(56, 50, 40, 18, '#e8e2c0', 1, 1); g.restore(); g.restore();
-  for (const [jx, jy] of [[766, 875], [930, 900]]) {
-    poly([[jx - 50, jy], [jx - 26, jy - 90], [jx + 26, jy - 90], [jx + 50, jy]], '#1f1f20', 3);
-    for (let k = 1; k < 4; k++) line([[jx - 50 + k * 7, jy - k * 22], [jx + 50 - k * 7, jy - k * 22]], 2, '#444');
-    box(jx - 9, jy - 210, 18, 130, '#2a2a2a', 3, 4); circle(jx, jy - 222, 28, '#1b1b1c', 3); g.save(); g.globalAlpha = 0.4; circle(jx - 9, jy - 232, 8, '#888', 0); g.restore(); }
-  circle(764, 640, 22, '#fbfbf8', 5.6);
-});
-const L_SUN = (() => { const sg = g.createRadialGradient(1600, 120, 20, 1600, 120, 1200); sg.addColorStop(0, 'rgba(255,230,180,.25)'); sg.addColorStop(1, 'rgba(255,230,180,0)'); g.fillStyle = sg; g.fillRect(0, 0, W, H); });
-
-const EYES = figEyes(560, 1000, 2.55, [12, -3]);
+// radio_alert (L005), v2 after timon's note: a real scrap-handler cab. Steff sits in the suspension seat, hands on
+// the two armrest joysticks; a tall front window with guard bars and a floor window, so he looks DOWN on the yard
+// from high up; the boom rises on the right and the magnet hangs ahead. The radio in the roof console blinks red.
+const DUR = +(Q.get('dur') || 6);
+const WIN = [[560, 70], [1840, 40], [1880, 900], [520, 900]]; // front glass (upper + floor window)
+const SPLIT = 700;                                           // cross bar between front and floor window
+const SX = 600, SY = 1060, SS = 2.4;                          // Steff (sits facing right)
+const KNOB = [690, 800];                                      // near joystick knob
+// ---- outside, seen from about 6 m up: horizon high, the yard spread out below
+const L_OUT = () => {
+  g.save(); g.translate(0, -190); sky(); hills(); g.restore();
+  fence(-20, W + 20, 330, 70);
+  g.fillStyle = '#9c8466'; g.fillRect(0, 330, W, H);
+  within(() => { g.beginPath(); g.rect(0, 330, W, H); }, () => { shadeGrad(0, 330, 0, H, [[0, '#a89070'], [1, '#86704f']]); speckle(0, 330, W, H, 5000, ['#5d4b38', '#7a6650', '#b2a08a'], 0.6, 3, 0.5); });
+  scrapPile(1500, 400, 700, 120, 900); scrapPile(500, 395, 600, 90, 600);
+  for (const [x, y, L, c, f] of [[700, 520, 200, '#7a3a2c', 0], [980, 560, 210, '#5e6a72', 1], [1300, 610, 230, '#8e8a7c', 0], [820, 690, 250, '#a9a290', 1], [1150, 790, 280, '#6b5a3a', 0]]) sedan(x, y, L, c, { rust: 90, flip: f, broken: 1 });
+  scrapPile(900, 980, 900, 160, 900); // the pile right under the cab, seen through the floor window
+  for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = 0.22; g.beginPath(); g.ellipse(1100, 900, 700 - i * 60, 260 - i * 20, 0, Math.PI, Math.PI * 2); g.lineWidth = 5; g.strokeStyle = '#5d4b38'; g.stroke(); g.restore(); }
+};
+// ---- the boom: rises from the lower right (beside the cab) up and out of frame; the stick comes down to the magnet
+const L_BOOM = () => { arm([1990, 1000], [1620, -60], 92, 70); arm([1585, -40], [1480, 300], 60, 46); circle(1480, 300, 24, '#56514a', 3); };
+const MAG = [1480, 318];
+const L_MAG = () => { chain([MAG[0], MAG[1]], [MAG[0], MAG[1] + 60]); chain([MAG[0] - 30, MAG[1] + 60], [MAG[0] - 70, MAG[1] + 100]); chain([MAG[0] + 30, MAG[1] + 60], [MAG[0] + 70, MAG[1] + 100]); magnet(MAG[0], MAG[1] + 100, 110); };
+const L_GLASS = () => { g.save(); g.globalAlpha = 0.14; poly(WIN, '#cfe2ea', 0); g.restore(); g.save(); g.globalAlpha = 0.14; poly([[980, 60], [1120, 56], [880, 900], [740, 900]], '#ffffff', 0); poly([[1200, 54], [1250, 52], [1010, 900], [960, 900]], '#ffffff', 0); g.restore(); };
+// ---- the cab
+const L_CAB = () => {
+  // walls around the glass
+  g.save(); g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...WIN[0]); for (const p of WIN.slice(1)) g.lineTo(...p); g.closePath(); g.fillStyle = '#3a3b3e'; g.fill('evenodd'); g.restore();
+  within(() => { g.beginPath(); g.rect(0, 0, W, H); g.moveTo(...WIN[0]); for (const p of WIN.slice(1)) g.lineTo(...p); g.closePath(); g.clip('evenodd'); g.beginPath(); g.rect(0, 0, W, H); },
+    () => { shadeGrad(0, 0, W, 0, [[0, 'rgba(0,0,0,.4)'], [0.3, 'rgba(0,0,0,.05)'], [1, 'rgba(0,0,0,.25)']]); speckle(0, 0, W, H, 900, ['#2a2b2c', '#55575a', '#6b4a2c'], 0.6, 3, 0.4); });
+  // guard bars on the outside of the front glass (scrap handlers have them), and the cross bar to the floor window
+  for (let k = 1; k < 7; k++) { const u = k / 7, top = [WIN[0][0] + (WIN[1][0] - WIN[0][0]) * u, WIN[0][1] + (WIN[1][1] - WIN[0][1]) * u], bot = [WIN[3][0] + (WIN[2][0] - WIN[3][0]) * u, SPLIT];
+    line([top, bot], 12, INK); line([top, bot], 6, '#4a4c50'); }
+  line([[WIN[3][0] + 10, SPLIT], [WIN[2][0] - 6, SPLIT]], 26, INK); line([[WIN[3][0] + 10, SPLIT], [WIN[2][0] - 6, SPLIT]], 18, '#45474b');
+  poly(WIN, null, 5);
+  // wiper parked on the glass
+  line([[1120, 690], [900, 590]], 8, INK); line([[1120, 690], [900, 590]], 3, '#555');
+  // roof console with the radio and a speaker
+  poly([[400, 0], [1900, 0], [1880, 30], [420, 48]], '#2b2c2e', 3);
+  box(640, 6, 300, 72, '#1e1f21', 3, 6); box(660, 20, 120, 40, '#3c5a46', 2, 3); for (let k = 0; k < 4; k++) circle(810 + k * 30, 40, 9, '#555', 2); // radio
+  box(980, 10, 120, 60, '#222', 2.4, 6); for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) circle(992 + c * 13, 22 + r * 12, 2.6, '#444', 0); // speaker
+  // left pillar: the photo taped to the frame, a yellow sticker
+  g.save(); g.translate(470, 330); g.rotate(-0.06); box(-60, -48, 120, 96, '#f4efe2', 2.6, 2);
+  const kid = (x, y, s) => { circle(x, y, 12 * s, '#fff', 1.8); circle(x - 4 * s, y - 1, 1.6, INK, 0); circle(x + 4 * s, y - 1, 1.6, INK, 0); line([[x, y + 12 * s], [x, y + 36 * s]], 2); line([[x - 10 * s, y + 22 * s], [x + 10 * s, y + 22 * s]], 2); };
+  kid(-22, -22, 1); line([[-34, -26], [-30, -6]], 5, '#7a4a28'); kid(24, -8, 0.75); box(14, -26, 22, 8, '#c0392b', 1.4, 2);
+  g.save(); g.globalAlpha = 0.55; box(-70, -56, 36, 14, '#e8e2c0', 1, 1); box(36, 44, 36, 14, '#e8e2c0', 1, 1); g.restore(); g.restore();
+  // right pillar: the camera monitor
+  box(1760, 380, 120, 96, '#1b1b1c', 3, 8); box(1772, 392, 96, 66, '#3a4a52', 2, 3);
+  // floor, pedals, lunch box
+  poly([[0, 1000], [520, 900], [1880, 900], [W, 1000], [W, H], [0, H]], '#2f3032', 3);
+  within(() => { g.beginPath(); g.moveTo(0, 1000); g.lineTo(520, 900); g.lineTo(1880, 900); g.lineTo(W, 1000); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); }, () => speckle(0, 900, W, H, 900, ['#8a7a62', '#4a4b4d', '#1e1e1f'], 0.6, 3, 0.45));
+  for (const px of [1000, 1110]) { poly([[px, 990], [px + 70, 980], [px + 80, 1030], [px + 6, 1040]], '#1d1d1f', 2.6); }
+  const lb = [250, 900]; box(lb[0], lb[1], 190, 110, '#b8352c', 3, 8); line([[lb[0], lb[1] + 30], [lb[0] + 190, lb[1] + 30]], 2.4); box(lb[0] + 80, lb[1] + 24, 30, 20, '#c9c3b5', 2, 3);
+  line([[lb[0] + 60, lb[1]], [lb[0] + 64, lb[1] - 20], [lb[0] + 126, lb[1] - 20], [lb[0] + 130, lb[1]]], 6, '#2a2a2a');
+  // the seat: high back + headrest behind Steff, cushion under him
+  box(330, 500, 120, 420, '#26272a', 3, 30); box(340, 430, 100, 80, '#26272a', 3, 20);
+  within(() => rrect(330, 500, 120, 420, 30), () => { for (let k = 0; k < 5; k++) line([[340, 560 + k * 70], [440, 560 + k * 70]], 2, 'rgba(255,255,255,.06)'); });
+  box(380, 840, 300, 70, '#26272a', 3, 20); box(470, 910, 60, 90, '#3a3b3e', 2.6, 4); // cushion + suspension post
+  box(470, 990, 200, 20, '#3a3b3e', 2.6, 4);
+};
+// far joystick console (behind Steff's body) and the near one (in front of him)
+const console_ = (x, y, w) => { box(x, y, w, 46, '#1f2022', 3, 10); box(x + w - 70, y - 20, 50, 26, '#2a2b2d', 2.4, 6); };
+const stick = ([kx, ky]) => { box(kx - 8, ky, 16, 70, '#2a2a2a', 2.6, 4); circle(kx, ky - 6, 22, '#1b1b1c', 3); g.save(); g.globalAlpha = 0.35; circle(kx - 7, ky - 13, 6, '#999', 0); g.restore(); circle(kx + 10, ky - 18, 5, '#c0392b', 1.4); };
 motionShot({
-  cam: { z0: 1.04, z1: 1.08, F: [700, 500], P: [26, 4] },
+  cam: { z0: 1.04, z1: 1.08, F: [900, 520], P: [24, 4] },
   layers: [
     { name: 'outside', depth: 0.25, draw: L_OUT },
-    ...L_CL.map((d, i) => ({ name: 'cloud' + i, depth: 0.2, draw: d, move: t => ({ dx: t * (8 + i * 4), dy: 120 }) })),
-    { name: 'boom', depth: 0.5, draw: L_BOOM },
-    { name: 'magnet', depth: 0.5, draw: L_MAG, move: t => ({ px: 1180, py: 160, rot: swing(t, 0.06, 1.5) }) },
-    { name: 'glass', depth: 0.9, draw: L_GLASS },
-    { name: 'reflections', depth: 0.9, draw: L_REFL, move: t => ({ dx: -t * 9 }) },
-    { name: 'cab', depth: 1.0, draw: L_CAB, live: t => {
-      eyes(EYES, 10.7, glanceAt(t, 3.2, 5.4, [6, -5]), blinkAt(t, [1.4, 3.1, 6.3]));
-      [[1560, 850], [1680, 846]].forEach(([gx, gy], i) => { const n = -0.6 + 0.08 * Math.sin(t * 9 + i) + 0.04 * Math.sin(t * 23 + i * 2) + i * 0.4; line([[gx, gy], [gx + Math.cos(n) * 22, gy + Math.sin(n) * 22]], 3, '#b22'); circle(gx, gy, 4, INK, 0); });
-      circle(1458, 664, 6, (Math.floor(t * 1.5) % 2) ? '#ff4a3a' : '#5a1a16', 1.6); } },
-    { name: 'sun', screen: true, live: t => { g.globalCompositeOperation = 'screen'; g.drawImage(SUN, 0, 0, W, H); g.globalCompositeOperation = 'source-over'; dust(t, 600, 60, 1850, 720, 30, '#fff6e0', 0.5); } },
+    { name: 'boom', depth: 0.45, draw: L_BOOM },
+    { name: 'magnet', depth: 0.45, draw: L_MAG, move: t => ({ px: MAG[0], py: MAG[1], rot: swing(t, 0.05, 1.4) }) },
+    { name: 'glass', depth: 0.9, draw: L_GLASS, move: t => ({ dx: -t * 6 }) },
+    { name: 'cab', depth: 1.0, draw() { L_CAB(); console_(700, 760, 200); stick([KNOB[0] + 40, KNOB[1] - 14]); } },
+    { name: 'steff', depth: 1.0, draw() {
+        steff(SX, SY, SS, { pose: 'sit', poseOver: { seat: 0, arms: [[[30, 40], [64, 60]], [[26, 42], [50, 74]]] }, face: 'alert', look: [4, -5] });
+        console_(560, 830, 260); stick(KNOB); },
+      live: t => { const f = FACES_SEEN.find(x => !x.blank); if (f) eyes(f.pts, f.r, glanceAt(t, 1.6, 4.2, [-2, -7]), blinkAt(t, [1.1, 4.6])); } },
+    { name: 'radio', depth: 1.0, live: t => { const on = Math.floor(t * 2) % 2 === 0; circle(925, 22, 7, on ? '#ff4a3a' : '#5a1a16', 1.6); if (on) glow(925, 22, 40, 0.6, '255,80,60'); box(668, 28, 104, 24, on ? '#e8f0c8' : '#9fb090', 0, 2); } },
+    { name: 'dust', screen: true, live: t => dust(t, 560, 60, 1850, 880, 30, '#fff6e0', 0.45) },
   ],
 });
-const SUN = layer(L_SUN);
-motionReady(+(Q.get("dur") || 6));
-
+motionReady(DUR);
 </script></body></html>
