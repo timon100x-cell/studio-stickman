@@ -88,15 +88,15 @@ function plate(pts, col, rust = 10) { // a steel plate with rust, shade and rive
 const PLATE_COLS = ['#6f7478', '#7d6a58', '#5e6468', '#8a5a3c', '#73787b', '#6a4a36', '#808487', '#9a6a42'];
 
 // ---------- the pickup (zombie mobile) ----------
-// dark grey heavy-duty four-door pickup, side view, front to the right; x,y = rear end on the ground; L = length.
+// dark grey heavy-duty four-door pickup, side view, front to the right; x,y = rear end on the ground; L = length. o.armour = full zombie mobile; o.parts = {cage, plough, lamps, extras} for build stages.
 function pickup(x, y, L, o = {}) {
   g.save(); g.translate(x, y); if (o.flip) { g.translate(L, 0); g.scale(-1, 1); }
-  const A = !!o.armour, col = o.col || '#50565b', r = L * 0.092, wx = [L * 0.185, L * 0.815];
+  const A = !!o.armour || !!o.parts, PT = o.parts || { cage: 1, plough: 1, lamps: 1, extras: 1 }, col = o.col || '#50565b', r = L * 0.092, wx = [L * 0.185, L * 0.815];
   const u = L / 600; // line weight unit
   softShadow(L * 0.5 + (A ? L * 0.06 : 0), 2, L * (A ? 0.64 : 0.56), L * 0.022, 0.4);
   const bodyB = -r * 0.95, bedT = -L * 0.262, roof = -L * 0.405;
   // spare tyres standing in the bed (behind the bed wall)
-  if (A) for (const tx of [L * 0.13, L * 0.27]) { circle(tx, bedT - r * 0.35, r * 0.95, '#232120', 2.2 * u); circle(tx, bedT - r * 0.35, r * 0.5, '#5a5856', 1.6 * u); }
+  if (A && PT.extras) for (const tx of [L * 0.13, L * 0.27]) { circle(tx, bedT - r * 0.35, r * 0.95, '#232120', 2.2 * u); circle(tx, bedT - r * 0.35, r * 0.5, '#5a5856', 1.6 * u); }
   // body
   const body = [[L * 0.005, bodyB], [0, -L * 0.13], [L * 0.004, bedT], [L * 0.405, bedT], [L * 0.415, -L * 0.272], [L * 0.44, roof], [L * 0.655, roof], [L * 0.755, -L * 0.278], [L * 0.975, -L * 0.262], [L, -L * 0.215], [L * 1.004, -L * 0.1], [L * 0.995, bodyB]];
   poly(body, col, 2.8 * u);
@@ -142,7 +142,7 @@ function pickup(x, y, L, o = {}) {
     g.save(); g.globalAlpha = 0.35; g.beginPath(); g.arc(w, -r, r * 0.5, Math.PI * 1.1, Math.PI * 1.6); g.lineWidth = 3 * u; g.strokeStyle = '#fff'; g.stroke(); g.restore();
     speckle(w - r, -2 * r, w + r, 0, 60, ['#7a6650', '#9b8a70'], 0.8, 2.6, 0.5); // mud
   }
-  if (A) {
+  if (A && PT.cage) {
     // slatted plates over the side windows + windshield
     for (const wp of wins) {
       const p = wp.map(([a, b], i) => [a + (i === 0 || i === 1 ? -5 : 5) * u, b + (i === 1 || i === 2 ? -5 : 5) * u]);
@@ -153,10 +153,14 @@ function pickup(x, y, L, o = {}) {
     }
     const ws = [[L * 0.655, roof - 2 * u], [L * 0.672, roof - 2 * u], [L * 0.77, -L * 0.282], [L * 0.75, -L * 0.282]];
     plate(ws, '#5d6266', 4);
+  }
+  if (A && PT.lamps) {
     // roof rack with a row of round lamps
     line([[L * 0.46, roof], [L * 0.46, roof - L * 0.035]], 4 * u, '#222'); line([[L * 0.64, roof], [L * 0.64, roof - L * 0.035]], 4 * u, '#222');
     box(L * 0.44, roof - L * 0.045, L * 0.23, 9 * u, '#2a2a2a', 1.8 * u, 2);
     for (let k = 0; k < 6; k++) { const lx = L * 0.465 + k * L * 0.037; box(lx - 3 * u, roof - L * 0.07, 6 * u, L * 0.026, '#2a2a2a', 1.2 * u, 1); circle(lx, roof - L * 0.075, L * 0.016, '#3a3a3a', 2 * u); circle(lx + 2 * u, roof - L * 0.075, L * 0.009, '#efeedd', 1.2 * u); }
+  }
+  if (A && PT.extras) {
     // ladder on the side of the bed
     const lx0 = L * 0.345, lx1 = L * 0.385;
     line([[lx0, bodyB + 4 * u], [lx0, roof + L * 0.03]], 6 * u, '#2a2a2a'); line([[lx1, bodyB + 4 * u], [lx1, roof + L * 0.03]], 6 * u, '#2a2a2a');
@@ -168,6 +172,8 @@ function pickup(x, y, L, o = {}) {
     }
     // patch plate on the door + bed
     plate([[L * 0.06, -L * 0.235], [L * 0.15, -L * 0.238], [L * 0.15, -L * 0.15], [L * 0.06, -L * 0.152]], '#7d6a58', 10);
+  }
+  if (A && PT.plough) {
     // the plough: a wide angled steel blade on the front, hung on chains
     const pl = [[L * 0.985, -L * 0.02], [L * 1.21, -L * 0.008], [L * 1.1, -L * 0.25], [L * 1.035, -L * 0.265], [L * 1.0, -L * 0.18]];
     poly([[L * 0.995, -L * 0.13], [L * 1.08, -L * 0.1], [L * 1.08, -L * 0.07], [L * 0.995, -L * 0.09]], '#3a3a3a', 2 * u); // push frame

@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// crane_gate: from inside the yard: the crane lifts the crushed school bus out of the gate opening with its magnet; the zombie mobile waits in front, engine running
+let TIP = [0, 0];
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [980, 600], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: gateFar },
+  { name: 'fence', depth: 0.55, draw() { gateFence(false); carStack(-60, 652, 5, 160, false); carStack(1200, 652, 5, 160, false); } },
+  { name: 'crane', depth: 0.58, draw() { TIP = crane(1335, 760, 0.62).tip; } },
+  { name: 'bus', depth: 0.58, live: t => { const up = Math.min(1, t / (DUR * 0.7)), L = 360, by = 650 - 90 * up, mx = TIP[0];
+      chain([TIP[0], TIP[1] + 6], [mx, by - 43 - 52]); magnet(mx, by - 43 - 52, 60); crushedBus(mx - L / 2, by, L); } },
+  { name: 'truck', depth: 0.9, draw() { pickup(-260, 1060, 1050, { armour: 1 }); }, live: t => smoke(t, -250, 990, 8, '#6f6a64', 0.3, 140, -160), move: t => ({ dy: Math.sin(t * 22) * 1.5 }) },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

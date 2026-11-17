@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// unlock_night: morning in the break room: the smashed vending machine now has a cardboard sign taped over the glass, covered in scribbled handwriting
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 520], P: [0, 0] }, layers: [
+  { name: 'room', depth: 0.5, draw() { g.fillStyle = '#b9b2a2'; g.fillRect(0, 0, W, 860); speckle(0, 0, W, 860, 900, ['#a39b8a', '#cfc8b8', '#8a8070'], 0.8, 4, 0.35);
+      g.fillStyle = '#8e8a82'; g.fillRect(0, 860, W, H); speckle(0, 860, W, H, 1200, ['#6b675f', '#a9a59c'], 0.6, 4, 0.5);
+      box(160, 300, 300, 200, '#e9e4d8', 3, 2); box(180, 320, 260, 160, '#dfe9ee', 2, 2);
+      box(1380, 560, 380, 300, '#8a6a48', 3, 2); box(1420, 500, 120, 70, '#d8d2c2', 2.4, 6); } },
+  { name: 'machine', depth: 0.65, draw() { box(640, 140, 620, 740, '#9b2a26', 5, 10); within(() => rrect(640, 140, 620, 740, 10), () => { shadeGrad(640, 0, 1260, 0, [[0, 'rgba(255,255,255,.18)'], [1, 'rgba(0,0,0,.3)']]); rustPatches(640, 140, 1260, 880, 30); });
+      box(690, 200, 400, 560, '#2a2a2c', 4, 6); box(1120, 260, 100, 200, '#3a3a3c', 3, 6); for (let k = 0; k < 9; k++) box(1135 + (k % 3) * 28, 280 + Math.floor(k / 3) * 34, 20, 22, '#ccc', 1.4, 3); box(760, 790, 260, 60, '#1d1d1f', 3, 6);
+      // cardboard taped over the broken glass, scribbled marks (no readable letters)
+      g.save(); g.translate(890, 470); g.rotate(-0.03); box(-190, -250, 380, 500, '#c49a64', 3, 3); within(() => rrect(-190, -250, 380, 500, 3), () => { speckle(-190, -250, 190, 250, 300, ['#a87e4e', '#d8b07a'], 0.6, 3, 0.4); line([[-190, 60], [190, 70]], 2, 'rgba(0,0,0,.2)'); });
+      for (let r = 0; r < 9; r++) { const y = -200 + r * 46; g.beginPath(); g.moveTo(-160, y); for (let x = -160; x < 140 - (r % 3) * 40; x += 12) g.lineTo(x, y + Math.sin(x * 0.5 + r) * 6 + rr(-2, 2)); g.lineWidth = 4; g.strokeStyle = r === 0 ? '#9b1d1a' : '#222'; g.stroke(); }
+      line([[-140, -222], [120, -226]], 5, '#9b1d1a');
+      for (const [x, y, a] of [[-190, -250, -0.6], [190, -250, 0.6], [-190, 250, 0.6], [190, 250, -0.6]]) { g.save(); g.translate(x, y); g.rotate(a); box(-50, -14, 100, 28, 'rgba(225,215,170,.8)', 1.4, 2); g.restore(); }
+      g.restore(); } },
+], grade: () => { motionPost(); g.save(); g.globalCompositeOperation = 'screen'; glow(300, 400, 600, 0.2, '255,235,200'); g.restore(); } });
+motionReady(DUR);
+</script></body></html>

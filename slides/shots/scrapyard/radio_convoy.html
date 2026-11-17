@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// radio_convoy: inside the crane cab: Steff in the seat and Dwayne squeezed in beside him, both leaning in to the radio on the roof console, its display lit
+motionShot({ cam: { z0: 1.06, z1: 1.12, F: [820, 360], P: [10, 0] }, layers: [
+  ...cabLayers({}),
+  { name: 'steff', depth: 1.0, draw() { steff(600, 1060, 2.4, { pose: 'sit', poseOver: SEATED, face: 'alert', look: [4, -8], headOff: [10, -4] }); cabConsole(560, 830, 260); cabStick([690, 800]); } },
+  { name: 'dwayne', depth: 1.02, draw() { dwayne(1120, 1090, 2.1, { flip: 1, pose: 'stand', poseOver: { lean: 0.18 }, face: 'alert', look: [-6, -8], headOff: [-14, -4], healed: 1 }); } },
+  { name: 'radio', depth: 1.0, live: t => { blinkingRadio(t); box(668, 28, 104, 24, '#e8f0c8', 0, 2); g.save(); g.globalCompositeOperation = 'screen'; glow(720, 40, 160, 0.5, '220,255,180'); g.restore();
+      FACES_SEEN.forEach((f, i) => eyes(f.pts, f.r, i ? [-6, -8] : [4, -8], blinkAt(t, [1.6 + i * 1.3]))); } },
+] });
+motionReady(DUR);
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// truck_blade: montage: Dwayne holds the wide grey blade steady at the front of the caged pickup while Steff, kneeling, bolts it on with a wrench
+const TX = -380, TL = 1500; // truck: front end at TX + TL
+motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1200, 760], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'truck', depth: 0.6, draw() { pickup(TX, 1030, TL, { parts: { cage: 1 } }); } },
+  { name: 'blade', depth: 0.62, live: t => { const wob = Math.sin(t * 3) * 3; g.save(); g.translate(0, wob); plate([[TX + TL * 0.99, 1000], [TX + TL * 1.2, 1010], [TX + TL * 1.1, 640], [TX + TL * 1.03, 630]], '#6b7075', 26); g.restore(); } },
+  { name: 'dwayne', depth: 0.7, draw() { dwayne(1560, 1050, 1.5, { flip: 1, pose: 'carry', poseOver: { lean: -0.12, arms: [[[-30, 20], [-80, 0]], [[-34, 40], [-84, 40]]] }, face: 'determined', healed: 1 }); } },
+  { name: 'steff', depth: 0.75, draw() { steff(1040, 1060, 1.5, { pose: 'kneel', poseOver: { arms: [[[30, 10], [70, -10]], [[34, 20], [80, 10]]] }, face: 'determined', look: [6, -2] }); },
+    live: t => { const a = Math.sin(t * 5) * 0.4; g.save(); g.translate(1160, 955); g.rotate(-0.8 + a); box(-8, -70, 16, 80, '#9aa0a6', 2.4, 4); box(-20, -86, 40, 22, '#9aa0a6', 2.4, 6); g.restore(); steffEyes(t, [2.8], () => [6, -2]); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

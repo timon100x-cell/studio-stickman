@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// weld_sparks: inside the yard by the blocked gate: Steff welds a plate on the office corner, sparks fly; through the gate mesh a line of infected stand still on the road, listening
+const LINE = Array.from({ length: 9 }, (_, i) => [300 + i * 165 + (i % 2) * 30, 628 + (i % 3) * 6, INF[(i + 2) % INF.length]]);
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1000, 620], P: [10, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw: gateFar },
+  { name: 'crowd', depth: 0.5, live: t => LINE.forEach(([x, y, o], i) => infected(x, y, 0.42, { ...o, pose: 'stand', headOff: [Math.sin(t * 0.8 + i) * 2, 0] })) },
+  { name: 'fence', depth: 0.55, draw() { gateFence(true); carStack(-60, 652, 5, 160, false); carStack(1200, 652, 5, 160, false); crushedBus(800, 652, 360); } },
+  { name: 'office', depth: 1.0, draw() { box(-60, 120, 520, 1000, '#aaa79e', 4, 1); within(() => rrect(-60, 120, 520, 1000, 1), () => { for (let x = -60; x < 460; x += 20) line([[x, 120], [x, 1120]], 2.6, 'rgba(60,55,50,.28)'); }); plateOver(120, 380, 240, 200, '#7d6a58');
+      steff(720, 1110, 1.6, { flip: 1, pose: 'reach', poseOver: { arms: [[[14, 30], [40, 40]], [[30, 6], [80, -6]]] } }); weldMask(FACES_SEEN[FACES_SEEN.length - 1]); },
+    live: t => { weldFlash(t, 440, 560); sparks(t, 440, 560, 90, Math.PI * 0.15, 1.3); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

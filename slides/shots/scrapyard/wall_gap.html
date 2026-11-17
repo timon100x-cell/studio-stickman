@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// wall_gap: night: a top car has slid off the car wall and lies tipped on the gravel; five infected squeeze through the gap into the yard
+const FIVE = [[930, 560, 0.5, 'climb'], [1000, 600, 0.55, 'crouch'], [880, 700, 0.75, 'shamble'], [1060, 760, 0.85, 'walk'], [960, 860, 1.0, 'shamble']];
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 620], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 640, 230); g.fillStyle = '#ad936c'; g.fillRect(0, 650, W, H); speckle(0, 650, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); } },
+  { name: 'wall', depth: 0.45, draw() { carStack(-120, 652, 4, 230); carStack(1160, 652, 4, 230); sedan(840, 652, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
+  { name: 'fallen', depth: 0.55, draw() { sedan(1230, 840, 300, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: 0.32 }); } },
+  { name: 'five', depth: 0.6, live: t => FIVE.forEach(([x, y, s, p], i) => infected(x + Math.sin(t * 1.4 + i) * 6 + (p === 'climb' ? 0 : -t * 8), y + (p === 'climb' ? 0 : t * 6), s, { ...INF[i], pose: p })) },
+  { name: 'near', depth: 1.2, seed: 11, draw() { looseScrap(50, 980, 1090); } },
+], grade: moonNight });
+motionReady(DUR);
+</script></body></html>

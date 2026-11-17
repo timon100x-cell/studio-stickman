@@ -171,3 +171,32 @@ function hands2(x, y, s = 1, sleeve = true) { if (sleeve) { line([[x - 200 * s, 
 function rainOn() { g.save(); g.globalAlpha = 0.5; g.strokeStyle = '#d6e2ea'; g.lineWidth = 2; for (let k = 0; k < 420; k++) { const x = rr(-100, W + 100), y = rr(-50, H), L = rr(30, 70); g.beginPath(); g.moveTo(x, y); g.lineTo(x - L * 0.18, y + L); g.stroke(); } g.restore(); }
 function stormy() { motionPost(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(176,184,196)'; g.fillRect(0, 0, W, H); g.restore(); }
 function nightBlue() { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(70,86,130)'; g.fillRect(0, 0, W, H); g.restore(); motionGrain(18); }
+
+// ---------- batch 3 helpers ----------
+function evening() { motionPost(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(255,206,160)'; g.fillRect(0, 0, W, H); g.restore(); }
+function golden() { motionPost(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(255,228,186)'; g.fillRect(0, 0, W, H); g.restore(); }
+function moonNight() { nightBlue(); g.save(); g.globalCompositeOperation = 'screen'; glow(1500, 120, 500, 0.25, '200,215,255'); g.restore(); }
+function helicopter(x, y, s, t = 0, col = '#4b5a3a') { // army helicopter, side view, flying right
+  g.save(); g.translate(x, y); g.scale(s, s);
+  line([[-60, -6], [-250, -20]], 18, INK); line([[-60, -6], [-250, -20]], 11, col); poly([[-250, -20], [-280, -64], [-262, -66], [-232, -22]], col, 3);
+  const tr = t * 40; line([[-262 + Math.cos(tr) * 26, -40 + Math.sin(tr) * 26], [-262 - Math.cos(tr) * 26, -40 - Math.sin(tr) * 26]], 4, '#222');
+  ellipse(0, 0, 110, 52, col, 3.4); box(30, -40, 70, 44, '#2c3a40', 2.6, 18); line([[-60, 58], [80, 58]], 6, '#222'); line([[-40, 40], [-40, 58]], 4, '#222'); line([[50, 40], [50, 58]], 4, '#222');
+  box(-30, -66, 60, 18, '#333', 2.4, 4); const rw = 300 * Math.abs(Math.cos(t * 30)) + 40; g.save(); g.globalAlpha = 0.55; line([[-rw, -70], [rw, -70]], 6, '#222'); g.restore(); g.save(); g.globalAlpha = 0.18; ellipse(0, -70, 320, 10, '#222', 0); g.restore();
+  g.restore();
+}
+function goggles(f) { // safety goggles over a cast.js face
+  const [a, b] = f.pts, R = f.r * 3.2; line([[a[0] - R * 2.2, a[1]], [b[0] + R * 2.2, b[1]]], 5, '#2a2a2a');
+  for (const p of [a, b]) { circle(p[0], p[1], R, 'rgba(160,190,200,.55)', 3); }
+  line([[a[0] + R, a[1]], [b[0] - R, b[1]]], 4, '#2a2a2a');
+}
+function bladeLying(x, y, w, h, col = '#6b7075') { // a bulldozer blade lying on two blocks, front face toward us
+  box(x + w * 0.12, y - 30, 60, 30, '#7a5a3a', 2.4, 2); box(x + w * 0.78, y - 30, 60, 30, '#7a5a3a', 2.4, 2);
+  const p = [[x, y - 30], [x + w, y - 30], [x + w - 20, y - 30 - h], [x + 20, y - 30 - h]]; plate(p, col, 30);
+  line([[x + 10, y - 30 - h * 0.45], [x + w - 10, y - 30 - h * 0.45]], 3, 'rgba(0,0,0,.4)'); box(x - 6, y - 40, w + 12, 16, '#4e5256', 2.4, 3);
+}
+function torchFlame(t, x, y, dir = Math.PI) { g.save(); g.globalCompositeOperation = 'screen'; const l = 60 + 8 * Math.sin(t * 50);
+  line([[x, y], [x + Math.cos(dir) * l, y + Math.sin(dir) * l]], 14, 'rgba(120,170,255,.8)'); line([[x, y], [x + Math.cos(dir) * l * 0.6, y + Math.sin(dir) * l * 0.6]], 6, '#eaf2ff'); glow(x + Math.cos(dir) * l, y + Math.sin(dir) * l, 120, 0.6, '255,170,80'); g.restore(); }
+function softBlur(px) { // blur everything drawn so far on this layer (one pass, cheap)
+  const c = g.canvas, tmp = document.createElement('canvas'); tmp.width = c.width; tmp.height = c.height; tmp.getContext('2d').drawImage(c, 0, 0);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.filter = `blur(${px * c.width / 1920}px)`; g.drawImage(tmp, 0, 0); g.restore();
+}
