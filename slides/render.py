@@ -11,8 +11,10 @@ Usage:
 
 Two edits:
   shorts (default): slow zoom/pan on every image + GSAP word captions.
-  docu: the long-form look from the owner's reference video (Nov 5): images do NOT move, hard cuts, no captions,
-        plus code-drawn cards. DEFAULT for --format long; override per episode with "_edit" in shots.json.
+  docu: the long-form look from the owner's reference video (Nov 5): hard cuts, no captions, plus code-drawn cards.
+        Since Nov 9 (owner's pick, viewer advice) every picture gets a very slow push-in (zoom 1.00 -> 1.04 over the
+        shot, eased); cards stay still. shots.json "_push": 0.06 changes the amount, "_push": 0 turns it off,
+        and a shot with "push": false stays still. DEFAULT for --format long; override per episode with "_edit" in shots.json.
 Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|map|day" is drawn in code
 instead of needing an image. A script line with "day": "DAY 3" gets a DAY card (the next scene's picture, darkened) in the pause before it
 (tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
@@ -94,6 +96,14 @@ def segment(img, out, dur, size, move):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(img), "-vf", vf,
                         "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), "-tune", "stillimage",
                         str(out)], check=True)
+        return
+    if isinstance(move, float):
+        # docu push-in: zoom 1 -> 1+move around the centre, eased in and out so the cut doesn't jolt
+        z = f"1+{move}*(3*pow(on/{n},2)-2*pow(on/{n},3))"
+        vf = (f"scale={4 * w}:{4 * h}:force_original_aspect_ratio=increase:flags=lanczos,crop={4 * w}:{4 * h},"
+              f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={w}x{h}:fps={FPS},setsar=1,format=yuv420p")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(img), "-vf", vf, "-frames:v", str(n),
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", str(CRF), str(out)], check=True)
         return
     z = {"in": "1.0+0.10*on/{n}", "out": "1.10-0.10*on/{n}", "in_up": "1.0+0.12*on/{n}"}.get(move, "1.10").format(n=n)
     cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
@@ -287,6 +297,7 @@ def main():
     shots = json.loads(shots_file.read_text()) if shots_file.exists() else {}
     # long-form defaults to the docu edit (owner, Nov 5); Shorts keep zoom/pan + captions
     edit = a.edit or shots.get("_edit") or ("docu" if a.format == "long" else "shorts")
+    push = float(shots.get("_push", 0.04))  # docu push-in amount (owner, Nov 9)
     caps = "none" if a.preview else (a.captions or ("none" if edit == "docu" else "gsap"))
     tl = fake_timeline(script) if a.fake_timing else json.loads(Path(a.timeline).read_text())
     t0, t1 = a.t_from, a.t_to if a.t_to is not None else tl["duration"]
@@ -334,7 +345,14 @@ def main():
             img = work / f"missing-{shot}.png"
             placeholder(img, shot, size)
         part = work / f"{k:04d}.mp4"
-        segment(img, part, e - s, size, "still" if edit == "docu" or a.preview else MOVES[k % len(MOVES)])
+        if a.preview:
+            move = "still"
+        elif edit == "docu":
+            entry = shots.get(shot) if isinstance(shot, str) and isinstance(shots.get(shot), dict) else {}
+            move = push if push > 0 and entry.get("push", True) else "still"
+        else:
+            move = MOVES[k % len(MOVES)]
+        segment(img, part, e - s, size, move)
         parts.append(part)
         print(f"{s:7.2f}-{e:7.2f}  {shot}  {'(MISSING)' if shot in missing else img.name}", flush=True)
 

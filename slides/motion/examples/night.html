@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script>
+<script src="../motion.js"></script>
+<script>
+// Example: night at the fence. Slow push-in with depth, the infected sway and lean on the fence, the flashlight
+// trembles and sweeps, their eyes catch the light, a thin cloud drifts, the door lamp hums, Steff blinks.
+const L_SKY = layer(() => { const sk = g.createLinearGradient(0, 0, 0, HORIZON + 100); sk.addColorStop(0, '#0d1424'); sk.addColorStop(0.7, '#22304a'); sk.addColorStop(1, '#3a4660'); g.fillStyle = sk; g.fillRect(0, 0, W, H); });
+const L_CLOUD = layer(() => { g.save(); g.globalAlpha = 0.5; cloud(400, 140, 1.1); g.restore(); });
+const L_FAR = layer(() => { hills();
+  g.fillStyle = '#6e6a62'; g.fillRect(0, HORIZON + 40, W, 120); g.fillStyle = '#58554f'; g.fillRect(0, HORIZON + 100, W, 18);
+  for (let x = 40; x < W; x += 160) box(x, HORIZON + 106, 70, 5, '#d8d2b8', 0, 1);
+  for (const hx of [1180, 1420, 1700]) { poly([[hx, HORIZON + 40], [hx, HORIZON - 30], [hx + 60, HORIZON - 80], [hx + 120, HORIZON - 30], [hx + 120, HORIZON + 40]], '#7a6e5e', 2.2); box(hx + 20, HORIZON - 10, 26, 24, '#3a4250', 1.6, 1); box(hx + 74, HORIZON - 10, 26, 24, '#3a4250', 1.6, 1); }
+  box(1080, HORIZON - 190, 12, 240, '#5a4a38', 2, 1); line([[1040, HORIZON - 170], [1130, HORIZON - 170]], 5, '#5a4a38');
+  line([[0, HORIZON - 150], [1086, HORIZON - 168], [W, HORIZON - 140]], 1.4); line([[0, HORIZON - 140], [1086, HORIZON - 162], [W, HORIZON - 130]], 1.4); });
+const L_GROUND = layer(() => ground());
+const INF = [[1020, 712, '#7b2f2a', '#4a4a52'], [1180, 716, '#3f5a6e', '#3a3a3e'], [1330, 710, '#c9c1ad', '#4a4a52'], [1500, 716, '#5a6b3a', '#30302f'], [1660, 712, '#8a6a4a', '#3d3f48']];
+const L_INF = INF.map(([x, y, sh, pa], i) => layer(() => infected(x, y, 0.82, { shirt: sh, pants: pa, legs: 'stand', arms: [[[-22, 10], [-48, -12]], [[-16, 20], [-44, 4]]] }), 11 + i));
+const L_FENCE = layer(() => { fence(0, W, 720, 250);
+  g.save(); g.globalAlpha = 0.45; g.strokeStyle = '#dfe5ee'; g.lineWidth = 1.1; for (let x = -130; x < W; x += 10) { g.beginPath(); g.moveTo(x, 470); g.lineTo(x + 125, 720); g.moveTo(x + 125, 470); g.lineTo(x, 720); g.stroke(); } g.restore(); });
+const L_OFFICE = layer(() => { g.save(); g.translate(40, 590); g.scale(1.8, 1.8); office(0, 0, 420, 120); g.restore(); box(40 + 270 * 1.8 + 6, 590 + 22, 40, 14, '#3a3a3a', 1.6, 2); });
+const L_YARD = layer(() => { drum(1450, 900, 30, '#3b5566'); drum(1530, 910, 30, '#7a3328'); sedan(1600, 1080, 420, '#8d6a4a', { rust: 120, flip: 1, broken: 1 }); looseScrap(60, 760, 1080); });
+const L_STEFF = layer(() => steff(980, 960, 1.15, { face: 'scared', look: [10, -2], arms: [[[30, 26], [72, 4]], [[16, 44], [30, 86]]], holds: [flashlight(-0.28, 820, 0.17)] }));
+const B = BEAMS[0], M = B.M, BX = (M.a * B.x + M.c * B.y + M.e) / K, BY = (M.b * B.x + M.d * B.y + M.f) / K, BL = B.len * 1.15;
+const L_STARS = layer(() => { for (let i = 0; i < 120; i++) circle(rr(0, W), rr(0, HORIZON - 120), rr(0.6, 1.6), `rgba(235,240,255,${rr(0.3, 0.8)})`, 0); });
+const L_MOON = layer(() => { const mh = g.createRadialGradient(1560, 150, 50, 1560, 150, 260); mh.addColorStop(0, 'rgba(220,225,240,.35)'); mh.addColorStop(1, 'rgba(220,225,240,0)'); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = mh; g.fillRect(1200, 0, 720, 500); g.restore();
+  circle(1560, 150, 58, '#e9e4cf', 2.4, '#6a6858'); within(() => { g.beginPath(); g.arc(1560, 150, 58, 0, 7); }, () => { speckle(1500, 90, 1620, 210, 30, ['#c9c1a4', '#d6ceb2'], 4, 12, 0.6); shadeGrad(1500, 0, 1620, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(60,50,30,.25)']]); }); });
+const L_GRADE = layer(() => { const vg2 = g.createLinearGradient(0, 0, 0, H); vg2.addColorStop(0, 'rgba(60,70,100,1)'); vg2.addColorStop(1, 'rgba(120,130,160,1)'); g.fillStyle = vg2; g.fillRect(0, 0, W, H); });
+const L_VIG = layer(() => { const vg = g.createRadialGradient(W / 2, H * 0.5, H * 0.4, W / 2, H * 0.5, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,8,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); });
+const sway = (t, i) => ({ a: 0.035 * Math.sin(t * 1.3 + i * 1.7) + 0.012 * Math.sin(t * 3.1 + i), dx: 7 * Math.sin(t * 0.9 + i * 2.3), dy: 2.5 * Math.abs(Math.sin(t * 1.3 + i * 1.7)) });
+const infT = (t, i) => { const [x, y] = INF[i], s = sway(t, i); g.translate(x + s.dx, y + s.dy); g.rotate(s.a); g.translate(-x, -y); };
+const lit = (x, y, r, a, c = '255,200,120') => { const gr = g.createRadialGradient(x, y, 4, x, y, r); gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+
+const EYES = figEyes(980, 960, 1.15, [10, -2]);
+const asLayer = (c, name, depth, extra = {}) => ({ name, depth, draw: () => g.drawImage(c, 0, 0, W, H), ...extra });
+motionShot({
+  cam: { z0: 1.04, z1: 1.10, F: [1200, 620], P: [22, 6] },
+  layers: [
+    asLayer(L_SKY, 'sky', 0.05), asLayer(L_CLOUD, 'cloud', 0.05, { move: t => ({ dx: t * 7 }) }),
+    asLayer(L_FAR, 'road', 0.3), asLayer(L_GROUND, 'ground', 0.6),
+    ...L_INF.map((c, i) => asLayer(c, 'infected' + i, 0.62, { move: t => { const s = sway(t, i); return { px: INF[i][0], py: INF[i][1], dx: s.dx, dy: s.dy, rot: s.a }; } })),
+    asLayer(L_FENCE, 'fence', 0.65), asLayer(L_OFFICE, 'office', 0.85), asLayer(L_YARD, 'yard', 1.0),
+    asLayer(L_STEFF, 'steff', 0.9, { live: t => eyes(EYES, 4.8, [0, 0], blinkAt(t, [0.9, 3.7, 6.1])) }),
+  ],
+  grade: t => {
+  // night grade, as in the still
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#4a5a80'; g.fillRect(0, 0, W, H); g.drawImage(L_GRADE, 0, 0, W, H); g.restore();
+  g.save(); g.globalCompositeOperation = 'screen'; const mg = g.createRadialGradient(1560, 150, 40, 1560, 150, 900); mg.addColorStop(0, 'rgba(170,190,230,.18)'); mg.addColorStop(1, 'rgba(170,190,230,0)'); g.fillStyle = mg; g.fillRect(0, 0, W, H); g.restore();
+  const hum = 0.42 * (1 - 0.18 * (Math.sin(t * 31) > 0.93 ? 1 : 0));
+  camOn(0.85); g.globalCompositeOperation = 'screen'; lit(40 + 145 * 1.8, 590 + 54 * 1.8, 200, 0.4); lit(40 + 290 * 1.8, 590 + 24, 280, hum); g.globalCompositeOperation = 'source-over';
+  g.fillStyle = 'rgba(255,214,140,.85)'; g.fillRect(40 + 120 * 1.8 + 4, 590 + 34 * 1.8 + 4, 50 * 1.8 - 8, 40 * 1.8 - 8);
+  for (let k = 0; k < 8; k++) line([[40 + 120 * 1.8 + 4, 590 + 34 * 1.8 + 6 + k * 9], [40 + 170 * 1.8 - 4, 590 + 34 * 1.8 + 6 + k * 9]], 1.6, 'rgba(150,100,50,.6)');
+  g.restore();
+  // flashlight: trembling hand, slow sweep along the fence
+  const ba = -0.28 + 0.07 * Math.sin(t * 0.8) + 0.012 * Math.sin(t * 9.1) + 0.008 * Math.sin(t * 13.7);
+  camOn(0.9); g.globalCompositeOperation = 'screen'; lit(BX, BY + 40, 220, 0.24, '255,215,150');
+  const gr = g.createRadialGradient(BX, BY, 10, BX, BY, BL); gr.addColorStop(0, 'rgba(255,240,190,.62)'); gr.addColorStop(1, 'rgba(255,240,190,0)');
+  g.fillStyle = gr; g.beginPath(); g.moveTo(BX, BY); g.arc(BX, BY, BL, ba - B.spread, ba + B.spread); g.closePath(); g.fill(); g.restore();
+  cam(L_STARS, 0.05); cam(L_MOON, 0.05);
+  // pale eyes catch the light: brighter when the beam points at them
+  INF.forEach(([x, y], i) => { camOn(0.62); infT(t, i); const s = 0.82, hy = y - 252 * s - 2 * s;
+    const ang = Math.atan2(hy - BY, x - BX), hitb = Math.max(0, 1 - Math.abs(ang - ba) / 0.25);
+    for (const ex of [-11, 12]) { circle(x + ex * s, hy, 4.2 * s, '#eef2dc', 0); g.globalAlpha = 0.25 + 0.5 * hitb; circle(x + ex * s, hy, 10 * s, '#eef2dc', 0); g.globalAlpha = 1; }
+    g.restore(); });
+  g.drawImage(L_VIG, 0, 0, W, H);
+  motionGrain(14);
+  }
+});
+
+motionReady(7.5);
+
+</script></body></html>

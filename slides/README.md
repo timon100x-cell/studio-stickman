@@ -43,7 +43,10 @@ How to write the prompts (scene first, short edits, Steff reference sheet, 16:9 
 
 ## Docu edit (long-form, Nov 5): matches the owner's reference video
 Reference: "Zombie Outbreak 30 Days Trapped On The 30th Floor" (owner's Google Drive, 8:12). Measured frame by frame:
-- **Images never move.** No zoom, no pan, no animation: one still per sentence (about 3-4 s), hard cuts.
+- **One picture per sentence** (about 3-4 s), hard cuts. Since Nov 9 2026 (owner's pick, viewer advice) every picture
+  gets a very slow, eased push-in (1.00 -> 1.04). Set `"_push": 0.06` in shots.json for more, `"_push": 0` for the old
+  still look, or `"push": false` on one shot. Cards and DAY cards stay still; small-movement clips (tools/micromove.py)
+  play as they are.
 - **The same set comes back** with the hero in a new pose and new light (wide, then close-up, then the room again at night).
   In shots.json, `"same_as": "<shot>"` tells the Grok prompt list to attach that earlier image so the room stays identical.
 - **No captions.** Narration only, second person, present tense, short sentences, about 158 words a minute, a survival fact
