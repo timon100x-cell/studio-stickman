@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script>
+// mont_office_cut (L058b montage): Steff kneels at a steel plate on two trestles and cuts the look slot with an angle
+// grinder; orange sparks spray across the gravel. Quick montage picture (about 0.5-1 s on screen).
+const DUR = +(Q.get('dur') || 2);
+const PX = 760, PY = 760; // plate top-left
+const SPARK = [1190, 784]; // where the disc meets the plate
+function sparks(t) {
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let k = 0; k < 110; k++) { const p = (t * 2.2 + k * 0.137) % 1, a = -0.25 + ((k * 37) % 50) / 100, v = 260 + (k * 53) % 220;
+    const x = SPARK[0] + Math.cos(a) * v * p, y = SPARK[1] + Math.sin(a) * v * p + 260 * p * p;
+    g.globalAlpha = 1 - p; line([[x, y], [x - Math.cos(a) * 34, y - Math.sin(a) * 34 - 12 * p]], 5, k % 3 ? '#ffb347' : '#fff3b0'); }
+  glow(SPARK[0], SPARK[1], 120, 0.7, '255,170,60'); g.restore();
+}
+motionShot({
+  cam: { z0: 1.05, z1: 1.12, F: [1100, 760], P: [20, 0] },
+  layers: [
+    { name: 'bg', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 560, 200); ground(); scrapPile(1600, 640, 700, 160, 600); } },
+    { name: 'work', depth: 0.75, draw() {
+        for (const tx of [PX + 40, PX + 560]) { line([[tx, PY + 40], [tx - 40, 980]], 10); line([[tx, PY + 40], [tx + 40, 980]], 10); line([[tx, PY + 40], [tx - 40, 980]], 6, '#a3825a'); line([[tx, PY + 40], [tx + 40, 980]], 6, '#a3825a'); }
+        plate([[PX, PY], [PX + 620, PY - 10], [PX + 630, PY + 46], [PX + 6, PY + 56]], '#6f7478', 30);
+        box(PX + 200, PY + 14, 260, 16, '#121517', 2, 3); // the slot, half cut
+        line([[PX + 120, PY + 8], [PX + 120, PY + 48]], 2.4, '#f2efe6'); line([[PX + 520, PY + 2], [PX + 520, PY + 44]], 2.4, '#f2efe6'); // chalk marks
+      } },
+    { name: 'steff', depth: 0.8, draw() {
+        steff(1400, 990, 1.7, { flip: 1, pose: 'kneel', face: 'determined', arms: [[[18, 40], [44, 70]], [[26, 34], [70, 46]]] });
+        // angle grinder in his hands, disc on the slot
+        g.save(); g.translate(1260, 800); g.rotate(-0.15); box(0, -14, 140, 30, '#2f6aa8', 2.6, 8); box(-10, -10, 24, 22, '#333', 2, 4); box(130, -30, 26, 50, '#555', 2.2, 4); g.restore();
+        circle(SPARK[0] + 20, SPARK[1] - 6, 42, '#8d9196', 2.6); circle(SPARK[0] + 20, SPARK[1] - 6, 10, '#333', 1.6);
+        // welding mask down
+        const f = FACES_SEEN[FACES_SEEN.length - 1]; } , live: sparks },
+    { name: 'front', depth: 1.25, draw() { looseScrap(-20, 1000, 1100); } },
+  ],
+  grade: () => gradeLight(),
+});
+motionReady(DUR);
+</script></body></html>

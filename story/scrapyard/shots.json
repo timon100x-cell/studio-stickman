@@ -1430,7 +1430,8 @@
   "cast": [
    "steff"
   ],
-  "grok_file": "sy5-042-rain_cut"
+  "grok_file": "sy5-042-rain_cut",
+  "montage": true
  },
  "rain_sand": {
   "scene": "Close-up of round white stickman hands pouring sand and black charcoal into the cut blue oil drum under the office gutter pipe. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
@@ -1440,7 +1441,8 @@
    "yard"
   ],
   "cast": [],
-  "grok_file": "sy5-043-rain_sand"
+  "grok_file": "sy5-043-rain_sand",
+  "montage": true
  },
  "cutout_rain": {
   "scene": "The finished rain collector from the scrapyard: a short piece of grey roof gutter with a downpipe that runs into an old blue oil drum cut in half, filled with layers of sand and black charcoal, standing on a low steel stand; a short black hose from the bottom of the drum into a big white 1000-litre plastic water tank in a grey metal cage, with a small tap at the bottom. Show it as a cut-out object",
@@ -1581,7 +1583,8 @@
   "cast": [
    "steff"
   ],
-  "grok_file": "sy5-047-office_weld"
+  "grok_file": "sy5-047-office_weld",
+  "montage": true
  },
  "office_slot": {
   "scene": "A dark eye looking out through a narrow slot cut in a welded steel plate over a window.",
@@ -1855,7 +1858,8 @@
   "cast": [
    "steff"
   ],
-  "grok_file": "sy5-062-truck_cage"
+  "grok_file": "sy5-062-truck_cage",
+  "montage": true
  },
  "truck_blade": {
   "scene": "Dwayne holds a wide grey steel bulldozer blade steady while Steff bolts it to the front of the big dark grey pickup, which already has slatted steel plates over its windows.",
@@ -1868,7 +1872,8 @@
   "cast": [
    "steff"
   ],
-  "grok_file": "sy5-063-truck_blade"
+  "grok_file": "sy5-063-truck_blade",
+  "montage": true
  },
  "cutout_truck": {
   "scene": "The finished zombie mobile: a big dark grey heavy-duty four-door pickup truck, dusty and worn, with a dent in the driver door and big off-road tyres; a wide angled grey steel plough cut from a bulldozer blade on the front, hung on chains; welded steel plates with narrow slats over the windshield and every window; a row of round lamps on a roof rack; a ladder on the side of the bed and spare tyres ",
@@ -2251,7 +2256,8 @@
    "yard"
   ],
   "cast": [],
-  "grok_file": "sy5-083-traps_rebar"
+  "grok_file": "sy5-083-traps_rebar",
+  "montage": true
  },
  "cutout_traps": {
   "scene": "The three finished traps from the scrapyard, side by side: a thick wooden board with rusty rebar spikes sticking up; a square pit shown cut open from the side, covered by a thin false floor of rusty sheet metal on a hinge; and a thin wire running low to an old car's red alarm box with a little light on it. Show it as a cut-out object on its own: a plain, flat, neutral light grey background, no gro",
@@ -2324,7 +2330,8 @@
    "dwayne"
   ],
   "cast": [],
-  "grok_file": "sy5-084-traps_wire"
+  "grok_file": "sy5-084-traps_wire",
+  "montage": true
  },
  "card_bp_traps": {
   "card": "blueprint",
@@ -2346,7 +2353,8 @@
    "crane"
   ],
   "cast": [],
-  "grok_file": "sy5-085-zone_stack"
+  "grok_file": "sy5-085-zone_stack",
+  "montage": true
  },
  "zone_top": {
   "scene": "The finished killing zone seen from above: The killing zone: a square pen just outside the gate, walls of rusty cars stacked two high, open on the road side, an old car with alarm lights at the back. Behind it, the gate and the car wall of the scrapyard.",
@@ -2779,5 +2787,131 @@
   ],
   "title": "SWITCH OFF THE TRAPS or KEEP THE GATE SHUT",
   "text": ""
+ },
+ "mont_rain_gutter": {
+  "scene": "Steff on a short ladder bolts a grey downpipe from the office gutter down into the cut blue oil drum.",
+  "camera": "medium shot",
+  "light": "grey overcast daylight",
+  "world": [
+   "yard"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "montage": true
+ },
+ "mont_rain_hose": {
+  "scene": "Close-up of round white stickman hands tightening a hose clamp on a short black hose at the tap of the big white 1000-litre tank in its grey cage. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up on hands and tap",
+  "light": "grey overcast daylight",
+  "world": [
+   "yard"
+  ],
+  "cast": [],
+  "montage": true
+ },
+ "mont_office_measure": {
+  "scene": "Close-up of round white stickman hands holding a yellow tape measure across a rusty steel plate on the gravel, a white chalk mark on the plate. Steff's hands are small round white stickman hands; black flannel sleeve with grey checks.",
+  "camera": "close-up from above",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": [],
+  "montage": true
+ },
+ "mont_office_cut": {
+  "scene": "Steff cuts a narrow slot in a steel plate with an angle grinder, orange sparks spraying across the gravel.",
+  "camera": "medium close-up",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "montage": true
+ },
+ "mont_office_spikes": {
+  "scene": "Steff in a black welding mask welds short sharp spikes onto the waist-high wall of steel plates along the base of the grey office, white sparks.",
+  "camera": "medium shot, low",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "office_out",
+   "welder"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "montage": true
+ },
+ "mont_truck_cut": {
+  "scene": "Dwayne in safety goggles cuts a wide grey bulldozer blade with a cutting torch, orange sparks, on the gravel of the yard.",
+  "camera": "medium shot",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "yard",
+   "dwayne"
+  ],
+  "cast": [],
+  "montage": true
+ },
+ "mont_truck_lamps": {
+  "scene": "Steff on the roof of the dark grey pickup bolts a row of round lamps to the roof rack, a wrench in his hand.",
+  "camera": "medium shot, low",
+  "light": "golden late afternoon light",
+  "world": [
+   "yard",
+   "truck"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "montage": true
+ },
+ "mont_traps_dig": {
+  "scene": "Dwayne digs a square pit in the gravel outside the gate with a shovel, a pile of earth beside it.",
+  "camera": "medium shot",
+  "light": "grey overcast daylight",
+  "world": [
+   "wall",
+   "dwayne"
+  ],
+  "cast": [],
+  "montage": true
+ },
+ "mont_traps_floor": {
+  "scene": "Steff fits a thin rusty sheet-metal floor with a hinge over the square pit, kneeling beside it.",
+  "camera": "medium shot, low",
+  "light": "grey overcast daylight",
+  "world": [
+   "wall"
+  ],
+  "cast": [
+   "steff"
+  ],
+  "montage": true
+ },
+ "mont_zone_magnet": {
+  "scene": "The big black crane magnet comes down onto the roof of a rusty car and grabs it, dust rising.",
+  "camera": "close-up on magnet and car roof",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "crane",
+   "yard"
+  ],
+  "cast": [],
+  "montage": true
+ },
+ "mont_zone_alarm": {
+  "scene": "Dwayne kneels by an old car at the back of the pen and clips wires from an orange alarm box onto a car battery.",
+  "camera": "medium close-up",
+  "light": "sunny midday light, soft haze",
+  "world": [
+   "pen",
+   "dwayne"
+  ],
+  "cast": [],
+  "montage": true
  }
 }

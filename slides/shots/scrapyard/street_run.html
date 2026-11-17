@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script>
+// street_run (L004): panic on Mill Road. People run down the road toward the yard, infected after them;
+// a car stopped on the road with its doors open. Seen from inside the yard, through the fence.
+const DUR = +(Q.get('dur') || 6);
+// a point on the road: u = 0 near (bottom) .. 1 far (bridge), v = -1 left edge .. 1 right edge
+const roadPt = (u, v) => { const y = 1080 - u * (1080 - RIV[1] - 4); const l = roadX(y, RL), r = roadX(y, RR); return [(l + r) / 2 + v * (r - l) / 2, y]; };
+const scaleAt = y => 0.15 + (y - 735) / (1080 - 735) * 0.66;
+// runners: start u, speed (u per s), lane v, look, delay of the chaser
+const PEOPLE = [
+  { u0: 0.62, sp: 0.085, v: -0.35, who: (x, y, s, o) => person(x, y, s, { shirt: '#c9a23a', pants: '#3b4a6a', shoes: '#5a3a22', hairBack: (hx, hy, hr) => circle(hx + hr * 0.6, hy - hr * 0.4, 14, '#6b3a1e', 2.4), ...o }), face: 'scared' },
+  { u0: 0.45, sp: 0.075, v: 0.25, who: (x, y, s, o) => person(x, y, s, { ...RUNNER, ...o }), face: 'scared' },
+  { u0: 0.82, sp: 0.06, v: 0.55, who: (x, y, s, o) => person(x, y, s, { shirt: '#7a8a96', pants: '#2f2f33', shoes: '#222', tie: '#8a2a22', ...o }), face: 'shocked' },
+];
+const CHASERS = [
+  { u0: 0.56, sp: 0.07, v: 0.3, o: CHASER_BIG }, { u0: 0.74, sp: 0.07, v: -0.3, o: CHASER_NURSE }, { u0: 0.95, sp: 0.06, v: 0.5, o: CHASER_TIE },
+];
+function runners(t, chase) {
+  const list = (chase ? CHASERS : PEOPLE).map((p, i) => { const [x, y] = roadPt(Math.max(0.02, p.u0 - p.sp * t), p.v); return { p, i, x, y }; });
+  list.sort((a, b) => a.y - b.y);
+  for (const { p, i, x, y } of list) {
+    const s = scaleAt(y), step = Math.floor(t * 5.5 + i * 1.7) % 2;
+    if (chase) infected(x, y, s, { ...p.o, flip: 1, pose: step ? 'lunge' : 'shamble' });
+    else p.who(x, y, s, { flip: 1, pose: step ? 'run' : 'lunge', face: p.face });
+  }
+}
+motionShot({
+  cam: { z0: 1.05, z1: 1.1, F: [1000, 760], P: [30, 6] },
+  layers: [
+    { name: 'bg', depth: 0.3, draw: MILLROAD.bg },
+    { name: 'mid', depth: 0.7, draw() { MILLROAD.mid();
+        // a car stopped on the road, both doors open
+        const [cx, cy] = roadPt(0.58, 0.45); g.save(); g.translate(cx, cy); g.scale(0.62, 0.62);
+        sedan(-150, 0, 300, '#6b7f8e', { rust: 10 });
+        poly([[-40, -86], [-6, -96], [-2, -36], [-36, -30]], '#6b7f8e', 2.4); poly([[52, -86], [92, -98], [94, -34], [56, -30]], '#6b7f8e', 2.4);
+        g.restore(); } },
+    { name: 'chasers', depth: 0.8, live: t => runners(t, true) },
+    { name: 'people', depth: 0.82, live: t => runners(t, false) },
+    { name: 'fg', depth: 1.15, draw: MILLROAD.fg },
+    { name: 'dust', screen: true, live: t => dust(t, 0, 500, W, 1050, 30) },
+  ],
+  grade: () => gradeLight(),
+});
+motionReady(DUR);
+</script></body></html>

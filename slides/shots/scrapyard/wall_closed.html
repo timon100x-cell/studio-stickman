@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.Q_FORCE = 'light=dusk&' + location.search.slice(1);</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script>
+// wall_closed (L043): end of Day 2/3, the finished car wall runs along the whole fence, two high and staggered,
+// the crushed school bus across the gate, the crane parked inside. Very wide, cars small as toys. Evening.
+const DUR = +(Q.get('dur') || 6);
+const FY = 640; // foot of the fence / wall
+motionShot({
+  cam: { z0: 1.05, z1: 1.09, F: [960, 620], P: [40, 0] },
+  layers: [
+    { name: 'sky', depth: 0.08, draw() { skyLight(); } },
+    { name: 'far', depth: 0.3, draw() { hills();
+        g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 20, W, FY - HORIZON);
+        speckle(0, HORIZON + 20, W, FY, 1200, ['#6b8550', '#94ab70', '#5a7244'], 0.6, 2.4, 0.5);
+        for (let x = -20; x < W + 20; x += rr(16, 30)) pine(x, HORIZON + 34 + rr(-4, 4), rr(40, 70), pick(['#3d5a45', '#35503d', '#466650']));
+        // Mill Road outside the fence
+        poly([[0, FY - 70], [W, FY - 92], [W, FY - 54], [0, FY - 30]], '#6e6a62', 2); } },
+    { name: 'wall', depth: 0.55, draw() {
+        g.fillStyle = '#b39a74'; g.fillRect(0, FY - 8, W, H); // yard gravel starts at the wall
+        fence(-20, W + 20, FY, 150);
+        const L = 132;
+        carStack(-60, FY + 4, 8, L);                // left of the gate
+        box(1150, FY - 150, 10, 150, '#8d9196', 1.6, 1); box(1430, FY - 150, 10, 150, '#8d9196', 1.6, 1); // gate posts
+        crushedBus(1160, FY + 4, 270);
+        carStack(1460, FY + 4, 4, L); } },
+    { name: 'yard', depth: 0.8, draw() {
+        within(() => { g.beginPath(); g.rect(0, FY + 6, W, H); }, () => { shadeGrad(0, FY, 0, H, [[0, '#ad936c'], [1, '#8f7652']]); speckle(0, FY, W, H, 5000, ['#7a6448', '#c8b08a', '#6b5a40', '#9a8a6a'], 0.6, 3, 0.5); });
+        for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = 0.25; g.beginPath(); g.ellipse(960 + i * 30, 1300, 900 - i * 40, 520 - i * 20, 0, Math.PI * 1.05, Math.PI * 1.9); g.lineWidth = 6; g.strokeStyle = '#6b5638'; g.stroke(); g.restore(); } // tyre tracks
+        office(150, 860, 330, 100);
+        scrapPile(1650, 900, 380, 90, 300); drum(560, 900, 14, '#3b5566'); drum(586, 904, 14, '#7a3328');
+        pickup(1240, 950, 300, { flip: 1 });
+        crane(850, 930, 0.55); } },
+    { name: 'dust', screen: true, live: t => dust(t, 0, 300, W, 1000, 30, '#ffd9a0', 0.4) },
+  ],
+  grade: () => gradeLight(),
+});
+motionReady(DUR);
+</script></body></html>

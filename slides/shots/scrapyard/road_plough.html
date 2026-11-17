@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script>
+// road_plough (L081): on Mill Road the zombie mobile ploughs through the infected and throws them aside like snow.
+// Low wide shot from the road edge; the truck drives left to right, infected fly off the plough.
+const DUR = +(Q.get('dur') || 5);
+const TX0 = 60, TY = 905, TL = 820, SPEED = 95; // truck left end at t=0, ground y, length, px per s
+const noseX = t => TX0 + SPEED * t + TL * 1.06; // the plough's front edge
+const CROWD = [[880, 0, CHASER_TIE], [1010, 1, CHASER_BIG], [1130, 0, {}], [1240, 1, CHASER_NURSE], [1390, 0, { shirt: '#4a6a3a' }], [1520, 1, { shirt: '#8a7a6a' }], [1660, 0, {}], [1780, 1, { shirt: '#6a4a3a' }]];
+function crowd(t, near) {
+  CROWD.forEach(([x, lane, o], i) => {
+    if (!!lane !== near) return;
+    const y = TY + (lane ? 40 : -26), s = lane ? 0.62 : 0.52, hit = noseX(t) - x;
+    if (hit < 0) { infected(x + Math.sin(t * 2 + i) * 4, y, s, { ...o, flip: 1 }); return; }
+    // thrown: up and to the side (near lane toward us, far lane away), spinning
+    const u = Math.min(hit / 160, 3), dir = lane ? 1 : -1;
+    g.save(); g.translate(x + u * 120, y - Math.sin(Math.min(u, 1.6) / 1.6 * Math.PI) * 220 + dir * u * 40); g.rotate(u * 1.6 * (i % 2 ? 1 : -1));
+    infected(0, 0, s, { ...o, pose: 'lunge', noShadow: 1 }); g.restore();
+  });
+}
+motionShot({
+  cam: { z0: 1.05, z1: 1.09, F: [1100, 760], P: [60, 0] },
+  layers: [
+    { name: 'sky', depth: 0.08, draw() { skyLight(); } },
+    { name: 'far', depth: 0.3, draw() { hills();
+        g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W, 400);
+        for (let x = -20; x < W + 20; x += rr(18, 34)) pine(x, HORIZON + 60 + rr(-4, 4), rr(60, 110), pick(['#3d5a45', '#35503d', '#466650']));
+        house(120, 760, 260, 170, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(560, 750, 200, 130, '#a8b0b0', '#5a4a3a', { door: 'left', boarded: 1 });
+        house(1380, 760, 240, 150, '#d8cfb8', '#7a3a2c', { door: 'left' });
+        for (const px of [440, 1060, 1720]) pole(px, 790, 330); } },
+    { name: 'road', depth: 0.7, draw() {
+        g.fillStyle = '#8fa36a'; g.fillRect(0, 780, W, 60);
+        box(-20, 830, W + 40, 200, '#6e6a62', 2.4, 0);
+        within(() => rrect(-20, 830, W + 40, 200, 0), () => speckle(0, 830, W, 1030, 2500, ['#5a5750', '#85817a', '#4a4741'], 0.5, 2.2, 0.5));
+        for (let x = 0; x < W; x += 140) box(x, 922, 80, 9, '#e2d9b4', 0, 2);
+        g.fillStyle = '#8fa36a'; g.fillRect(0, 1030, W, 60); } },
+    { name: 'crowd-far', depth: 0.72, live: t => crowd(t, false) },
+    { name: 'truck', depth: 0.75, draw() { pickup(TX0, TY, TL, { armour: 1 }); },
+      move: t => ({ dx: SPEED * t, dy: Math.sin(t * 9) * 2 }),
+      live: t => smoke(t, TX0 + SPEED * t + 20, TY - 70, 8, '#6f6a64', 0.25, 120, -160) },
+    { name: 'crowd-near', depth: 0.78, live: t => crowd(t, true) },
+    { name: 'dust', depth: 0.8, live: t => { for (let k = 0; k < 10; k++) { const p = (t * 0.9 + k / 10) % 1; g.save(); g.globalAlpha = 0.25 * (1 - p); circle(noseX(t) - 40 - p * 300, TY - 10 - p * 50, 20 + p * 50, '#b8a888', 0); g.restore(); } } },
+    { name: 'front', depth: 1.3, draw() { for (let i = 0; i < 160; i++) { const x = rr(-60, W + 60), y = rr(1040, H + 20); line([[x, y], [x + rr(-6, 6), y - rr(14, 40)]], 3, pick(['#4f6b3a', '#6a7f45', '#3d5a35'])); } } },
+  ],
+  grade: () => gradeLight(),
+});
+motionReady(DUR);
+</script></body></html>

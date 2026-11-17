@@ -7,7 +7,7 @@
   "SWITCH OFF THE TRAPS",
   "KEEP THE GATE SHUT"
  ],
- "words": 2231,
+ "words": 2276,
  "lines": [
   {
    "id": "L001",
@@ -351,19 +351,31 @@
    "id": "L050",
    "say": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
    "caption": "You build a rain collector. The gutter runs through sand and charcoal in a cut oil drum, into a thousand liter tank. The filter takes out the grit.",
+   "shot": "card_bp_rain"
+  },
+  {
+   "id": "L050b",
+   "say": "You cut the drum, wash the sand, and fit the hose.",
+   "caption": "You cut the drum, wash the sand, and fit the hose.",
    "shot": "rain_cut",
    "cuts": [
     [
-     5,
+     4,
      "rain_sand"
     ],
     [
-     17,
-     "cutout_rain"
+     8,
+     "mont_rain_gutter"
+    ]
+   ],
+   "after": [
+    [
+     0.2,
+     "mont_rain_hose"
     ],
     [
-     22,
-     "card_bp_rain"
+     0.9,
+     "cutout_rain"
     ]
    ]
   },
@@ -371,7 +383,8 @@
    "id": "L051",
    "say": "The first rain comes. You open the tap, and the water runs out black.",
    "caption": "The first rain comes. You open the tap, and the water runs out black.",
-   "shot": "black_water"
+   "shot": "black_water",
+   "gap": 6.0
   },
   {
    "id": "L052",
@@ -416,19 +429,31 @@
    "id": "L058",
    "say": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a retractable ladder.",
    "caption": "You armor the office. Steel plates over every window, with a slot to look through. A barred door. A waist-high wall of plates with spikes around the base. A hatch in the roof, with a retractable ladder.",
-   "shot": "office_weld",
+   "shot": "card_bp_office"
+  },
+  {
+   "id": "L058b",
+   "say": "Measure, cut, weld. Two days of sparks.",
+   "caption": "Measure, cut, weld. Two days of sparks.",
+   "shot": "mont_office_measure",
    "cuts": [
     [
-     9,
-     "office_slot"
+     1,
+     "mont_office_cut"
     ],
     [
-     15,
+     2,
+     "office_weld"
+    ],
+    [
+     3,
+     "mont_office_spikes"
+    ]
+   ],
+   "after": [
+    [
+     0.4,
      "cutout_office"
-    ],
-    [
-     28,
-     "card_bp_office"
     ]
    ]
   },
@@ -436,7 +461,8 @@
    "id": "L059",
    "say": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
    "caption": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
-   "shot": "locked_out"
+   "shot": "locked_out",
+   "gap": 5.5
   },
   {
    "id": "L060",
@@ -553,21 +579,33 @@
   },
   {
    "id": "L077",
-   "say": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
-   "caption": "Dwayne cuts, you weld. You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
-   "shot": "truck_cage",
+   "say": "You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "caption": "You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "shot": "card_bp_truck"
+  },
+  {
+   "id": "L077b",
+   "say": "Dwayne cuts, you weld. Three days in the shop.",
+   "caption": "Dwayne cuts, you weld. Three days in the shop.",
+   "shot": "mont_truck_cut",
    "cuts": [
+    [
+     2,
+     "truck_cage"
+    ],
     [
      4,
      "truck_blade"
+    ]
+   ],
+   "after": [
+    [
+     0.1,
+     "mont_truck_lamps"
     ],
     [
-     11,
+     0.8,
      "cutout_truck"
-    ],
-    [
-     23,
-     "card_bp_truck"
     ]
    ]
   },
@@ -582,7 +620,8 @@
      11,
      "truck_done"
     ]
-   ]
+   ],
+   "gap": 6.0
   },
   {
    "id": "L079",
@@ -731,19 +770,31 @@
    "id": "L102",
    "say": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
    "caption": "So you and Dwayne build traps. Rebar spike boards. A pit under a false metal floor. And a trip wire on a car alarm, to pull them where you want them.",
+   "shot": "card_bp_traps"
+  },
+  {
+   "id": "L102b",
+   "say": "You bend the rebar, dig the pit, and run the wire.",
+   "caption": "You bend the rebar, dig the pit, and run the wire.",
    "shot": "traps_rebar",
    "cuts": [
     [
-     9,
-     "cutout_traps"
+     4,
+     "mont_traps_dig"
     ],
     [
-     16,
+     7,
+     "mont_traps_floor"
+    ],
+    [
+     8,
      "traps_wire"
-    ],
+    ]
+   ],
+   "after": [
     [
-     24,
-     "card_bp_traps"
+     0.5,
+     "cutout_traps"
     ]
    ]
   },
@@ -751,19 +802,28 @@
    "id": "L103",
    "say": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
    "caption": "Then a killing zone. A pen of car stacks outside the gate, open on one side. A car alarm at the back. The crane reaches over the wall.",
-   "shot": "zone_stack",
+   "shot": "card_bp_zone",
+   "gap": 5.5
+  },
+  {
+   "id": "L103b",
+   "say": "The crane does the heavy lifting. One car at a time.",
+   "caption": "The crane does the heavy lifting. One car at a time.",
+   "shot": "mont_zone_magnet",
    "cuts": [
     [
-     12,
-     "zone_top"
+     3,
+     "zone_stack"
     ],
     [
-     16,
+     6,
+     "mont_zone_alarm"
+    ]
+   ],
+   "after": [
+    [
+     0.5,
      "cutout_zone"
-    ],
-    [
-     22,
-     "card_bp_zone"
     ]
    ]
   },
@@ -771,7 +831,8 @@
    "id": "L104",
    "say": "The alarm calls them in. The pen fills up.",
    "caption": "The alarm calls them in. The pen fills up.",
-   "shot": "zone_alarm"
+   "shot": "zone_alarm",
+   "gap": 6.0
   },
   {
    "id": "L105",

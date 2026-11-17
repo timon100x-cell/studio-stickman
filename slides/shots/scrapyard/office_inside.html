@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/office_room.js"></script>
+<script>
+// office_inside (L022): the empty dark office, seen from the doorway. Lights off, grey daylight through the blinds,
+// dust in the window light, the clock ticks. Nobody here (Dwayne is locked in the storage room at the back).
+const L_ROOM = (() => {
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H); room(); windowYard(470, 250, 360, 250); doorway(980, 300, 230, 400); steelDoor(1320, 330, 160, 370);
+  corkboard(140, 270, 190, 210); filingCabinet(40, 520, 150, 380, 26);
+  circle(910, 230, 30, '#efeadb', 2.4); line([[910, 230], [910, 210]], 2.6); line([[910, 230], [924, 236]], 2.6);
+  box(1240, 220, 60, 74, '#f1ece0', 2, 1); box(1240, 220, 60, 18, '#a33', 2, 1);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) box(1246 + c * 13, 244 + r * 12, 9, 8, 'rgba(0,0,0,.08)', 0.6, 0);
+  box(1600, 820, 90, 100, '#9aa2a6', 2.4, 6); ellipse(1645, 820, 45, 10, '#5d6468', 2.2); line([[1700, 760], [1640, 960]], 5, '#9a7a4a'); line([[1700, 760], [1640, 960]], 2.2);
+  box(1700, 900, 150, 110, '#b08a5a', 2.4, 1); line([[1700, 935], [1850, 935]], 1.6, 'rgba(0,0,0,.4)');
+  g.save(); g.translate(-380, -110); box(1150, 690, 110, 120, '#2b2b2e', 2.4, 14); box(1140, 800, 130, 28, '#2b2b2e', 2.4, 8); line([[1205, 828], [1205, 900]], 7); for (const dx of [-60, 0, 60]) { line([[1205, 900], [1205 + dx, 930]], 6); circle(1205 + dx, 934, 7, '#1c1c1c', 1.6); } g.restore();
+});
+const L_FRONT = (() => {
+  desk(500, 720, 620, 150, 210); crt(600, 560); poly([[618, 574], [736, 570], [740, 658], [622, 662]], '#1c2220', 2.2); // power is out: screen dark
+  box(860, 650, 34, 40, '#2f5a7a', 2, 4); ellipse(877, 650, 17, 5, '#3a2516', 1.4);
+  poly([[930, 700], [1030, 694], [1040, 712], [936, 718]], '#f0ebdc', 1.4); poly([[940, 690], [1036, 686], [1044, 704], [944, 708]], '#f6f2e6', 1.4);
+  box(1000, 640, 70, 34, '#2a2a2a', 2, 6); box(1006, 630, 58, 14, '#3a3a3a', 1.8, 6);
+  line([[560, 700], [540, 610], [600, 580]], 5, '#3a3a3a'); poly([[590, 570], [640, 586], [626, 606], [584, 592]], '#3a3a3a', 2);
+});
+const L_LAMP = (() => { const lg = g.createRadialGradient(625, 620, 5, 625, 680, 220); lg.addColorStop(0, 'rgba(255,230,160,.35)'); lg.addColorStop(1, 'rgba(255,230,160,0)'); g.fillStyle = lg; g.fillRect(380, 560, 500, 300); });
+const L_TUBE = [770, 1150].map(lx => (() => { const gr = g.createRadialGradient(lx, 80, 10, lx, 400, 700); gr.addColorStop(0, 'rgba(255,250,225,.22)'); gr.addColorStop(1, 'rgba(255,250,225,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }));
+// flicker pattern of the right tube: mostly on, a few quick dips
+const flick = t => { const f = [[2.1, 2.18], [2.26, 2.3], [5.0, 5.12], [5.2, 5.24]]; return f.some(([a, b]) => t >= a && t < b) ? 0.15 : 1; };
+
+let LAMP, TUBES;
+motionShot({
+  cam: { z0: 1.03, z1: 1.10, F: [960, 560], P: [18, 4] },
+  layers: [
+    { name: 'room', depth: 0.8, draw: L_ROOM, live: t => {
+      const sa = -Math.PI / 2 + Math.floor(t + 20) * Math.PI / 30; line([[910, 230], [910 + Math.cos(sa) * 25, 230 + Math.sin(sa) * 25]], 1.4, '#b22');
+      dust(t, 470, 250, 900, 720, 26, '#fff8e8', 0.55); } },
+    { name: 'desk+steff', depth: 1.0, draw: L_FRONT, live: t => {
+    } },
+  ],
+  grade: t => {
+    // lights off: cool grey room, the window is the only light
+    g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(150,156,168)'; g.fillRect(0, 0, W, H);
+    const wl = g.createRadialGradient(650, 380, 60, 760, 600, 1100); wl.addColorStop(0, 'rgba(255,255,255,1)'); wl.addColorStop(1, 'rgba(90,96,110,1)'); g.fillStyle = wl; g.fillRect(0, 0, W, H); g.restore();
+    motionPost();
+  },
+});
+motionReady(+(Q.get("dur") || 6));
+
+</script></body></html>

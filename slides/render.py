@@ -17,7 +17,8 @@ Two edits:
         and a shot with "push": false stays still. DEFAULT for --format long; override per episode with "_edit" in shots.json.
 Cards (slides/cards.html): a shots.json entry with "card": "supplies|fact|chart|tower|count|map|day" is drawn in code
 instead of needing an image. A script line with "day": "DAY 3" gets a DAY card (the next scene's picture, darkened) in the pause before it
-(tools/voice.py leaves a 2 s pause before such lines). A line with "cuts": [[word_index, "shot"], ...] switches
+(tools/voice.py leaves a 2 s pause before such lines). A line with "after": [[seconds, "shot"], ...] cuts in the pause after the line (give the next line a long
+"gap"); this is how a build montage ends on its labelled cut-out. A line with "cuts": [[word_index, "shot"], ...] switches
 to another image mid-line, so long lines can show one image per sentence.
 Map cards ("card": "map", "plan": "<place>"): a floor plan with where you are and where you must go; the plan of each
 place is written once in shots.json "_maps" (see slides/cards.html and slides/README.md "Map cards").
@@ -191,7 +192,7 @@ def shot_cuts(tl, t0, t1):
     for i, ln in enumerate(tl["lines"]):
         start = 0.0 if i == 0 else ln["start"] - 0.15  # cut just before the line's first word
         if ln.get("day"):
-            d0 = 0.0 if i == 0 else prev_end + 0.25
+            d0 = 0.0 if i == 0 else max(prev_end + 0.25, start - DAY_GAP)  # a long pause keeps the last picture first
             if start - d0 < 0.8:
                 print(f"WARN {ln.get('id')}: only {start - d0:.1f}s pause for the {ln['day']} card (re-run tools/voice.py)")
             cuts.append([d0, {"card": "day", "text": ln["day"], "next": ln["shot"]}])
@@ -201,6 +202,8 @@ def shot_cuts(tl, t0, t1):
         for wi, shot in ln.get("cuts", []):
             if wi < len(ln["words"]):
                 cuts.append([ln["words"][wi]["start"] - 0.12, shot])
+        for dt, shot in ln.get("after", []):  # cuts in the pause after the line (build montage, then the cut-out)
+            cuts.append([ln["end"] + dt, shot])
         prev_end = ln["end"]
     out = []
     for k, (s, shot) in enumerate(cuts):

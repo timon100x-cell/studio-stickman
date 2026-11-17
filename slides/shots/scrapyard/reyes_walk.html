@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.Q_FORCE = 'light=dusk&' + location.search.slice(1);</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script>
+// reyes_walk (L126): cold dawn. Private Reyes steps out of the trees by Mill Road and walks toward the yard,
+// his left sleeve tied off with a belt, rifle on the sling. Mist on the grass.
+const DUR = +(Q.get('dur') || 5);
+const RX0 = 1330, RY = 930, RS = 1.25, RSP = 34; // start x, ground, scale, px per s (walking left)
+motionShot({
+  cam: { z0: 1.04, z1: 1.1, F: [1240, 700], P: [-30, 0] },
+  layers: [
+    { name: 'sky', depth: 0.08, draw() { skyLight(); } },
+    { name: 'far', depth: 0.3, draw() { hills();
+        g.fillStyle = '#6f8a5a'; g.fillRect(0, HORIZON + 30, W, 400);
+        for (let x = -20; x < W + 20; x += rr(18, 34)) pine(x, HORIZON + 70 + rr(-4, 4), rr(60, 110), pick(['#3d5a45', '#35503d', '#466650']));
+        house(160, 700, 220, 140, '#a8b0b0', '#5a4a3a', { door: 'left', boarded: 1 }); pole(560, 760, 300); } },
+    { name: 'road', depth: 0.6, draw() {
+        g.fillStyle = '#7f9a62'; g.fillRect(0, 700, W, H); speckle(0, 700, W, H, 3000, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5);
+        const RD = [[-40, 1080], [520, 1080], [930, 720], [860, 720]]; poly(RD, '#6e6a62', 2.4); // Mill Road running away on the left
+        within(() => { g.beginPath(); g.moveTo(...RD[0]); for (const p of RD) g.lineTo(...p); g.closePath(); }, () => speckle(0, 720, 1000, H, 1500, ['#5a5750', '#85817a'], 0.5, 2.2, 0.5));
+        for (let k = 0; k < 8; k++) { const u = k / 8, v = u + 0.05; line([[240 - 330 * 0 + (895 - 240) * u, 1080 - 360 * u], [240 + (895 - 240) * v, 1080 - 360 * v]], 8 * (1 - u) + 2, '#e2d9b4'); } } },
+    { name: 'trees', depth: 0.7, draw() { // the tree line he comes out of (right)
+        for (let k = 0; k < 14; k++) { const x = 1180 + k * 60 + rr(-20, 20); pine(x, 900 + rr(-30, 40), rr(380, 520), pick(['#2f4a38', '#35503d', '#2a4232'])); } } },
+    { name: 'reyes', depth: 0.75, live: t => {
+        const x = RX0 - RSP * t, step = Math.floor(t * 2.6) % 2;
+        reyes(x, RY, RS, { flip: 1, pose: step ? 'walk' : 'stand', face: 'tired' });
+        const f = FACES_SEEN.length ? null : null; } },
+    { name: 'near-trees', depth: 0.9, draw() { pine(1820, 1100, 760, '#243a2c'); pine(1640, 1120, 640, '#2a4232'); } },
+    { name: 'mist', screen: true, live: t => { g.save(); for (let k = 0; k < 6; k++) { g.globalAlpha = 0.18; ellipse(((k * 380 + t * 18) % 2400) - 240, 880 + (k % 3) * 40, 420, 40, '#dfe6ee', 0); } g.restore(); } },
+  ],
+  grade: () => { gradeLight(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(190,205,230)'; g.fillRect(0, 0, W, H); g.restore(); },
+});
+motionReady(DUR);
+</script></body></html>
