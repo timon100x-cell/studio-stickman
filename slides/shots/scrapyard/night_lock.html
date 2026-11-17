@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/office_room.js"></script>
+<script src="lib.js"></script>
+<script>
+// night_lock: night in the office: Steff turns a key in the storage room door, a handset in his other hand, one warm lamp against the blue dark
+motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1200, 560], P: [-16, 0] }, layers: [
+  { name: 'room', depth: 0.8, draw() { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); room(); windowYard(470, 250, 360, 250); doorway(980, 300, 230, 400); steelDoor(1320, 330, 160, 370); corkboard(140, 270, 190, 210); filingCabinet(40, 520, 150, 380, 26); desk(500, 720, 620, 150, 210); crt(600, 560);
+      g.save(); g.globalAlpha = 0.85; box(992, 310, 206, 390, '#15161a', 0, 0); box(482, 262, 336, 226, '#1a2236', 0, 0); g.restore(); } },
+  { name: 'steff', depth: 0.9, draw() { steff(1235, 708, 1.15, { pose: 'reach', poseOver: { arms: [[[14, 44], [40, 80]], [[34, 20], [86, 30]]] }, face: 'tired', look: [6, 0] }); handset(1222, 640, 0.38); },
+    live: t => steffEyes(t, [1.5, 4], () => [6, 0]) },
+], grade: () => { nightBlue(); g.save(); g.globalCompositeOperation = 'screen'; glow(560, 600, 420, 0.5, '255,200,120'); glow(560, 600, 60, 0.7, '255,230,180'); g.restore(); } });
+motionReady(DUR);
+</script></body></html>

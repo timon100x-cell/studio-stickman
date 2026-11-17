@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// rain_sand: close-up: Steff's hands pour sand and black charcoal into the cut blue oil drum under the office gutter pipe
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 560], P: [0, 0] }, layers: [
+  { name: 'wall', depth: 0.4, draw() { g.fillStyle = '#aaa79e'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 22) line([[x, 0], [x, H]], 3, 'rgba(60,55,50,.25)'); box(600, -20, 70, 420, '#8d9196', 3, 8); } },
+  { name: 'drum', depth: 0.7, draw() { box(420, 520, 1000, 620, '#2f5a8a', 5, 14); ellipse(920, 520, 500, 90, '#1d3a5a', 5); within(() => { g.beginPath(); g.ellipse(920, 520, 490, 82, 0, 0, 7); }, () => { g.fillStyle = '#d8c690'; g.fillRect(400, 470, 1040, 120); speckle(400, 470, 1440, 600, 400, ['#b8a670', '#2a2624', '#121010'], 1, 5, 0.8); });
+      within(() => rrect(420, 520, 1000, 620, 14), () => { line([[420, 760], [1420, 760]], 10, 'rgba(0,0,0,.3)'); rustPatches(420, 520, 1420, 1140, 60); }); } },
+  { name: 'pour', depth: 0.8, live: t => { g.save(); for (let k = 0; k < 60; k++) { const p = (t * 1.6 + k / 60) % 1; circle(1060 + Math.sin(k) * 14, 260 + p * 260, 4 + (k % 3), k % 4 ? '#2a2624' : '#c8b680', 0); } g.restore();
+      g.save(); g.translate(1100, 200); g.rotate(0.5); box(-120, -80, 260, 150, '#cdbf9a', 4, 20); g.restore(); hands2(1010, 260, 1.2); hands2(1240, 150, 1.2); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

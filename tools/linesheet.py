@@ -53,6 +53,8 @@ def story_order(script, shots):
         for k, (wi, shot) in enumerate(cuts):
             end = cuts[k + 1][0] if k + 1 < len(cuts) else len(words)
             pieces.append((shot, " ".join(words[wi:end])))
+        for _, shot in ln.get("after", []):  # cuts in the pause after the line (montage end, labelled cut-out)
+            pieces.append((shot, "(no voice: pause after the line)"))
         for shot, text in pieces:
             if "card" in (shots.get(shot) or {}) or not text:
                 continue

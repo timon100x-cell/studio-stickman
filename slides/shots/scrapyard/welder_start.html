@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// welder_start: outside the grey office, Steff pulls the cord of the old red welder; a puff of grey smoke; the car wall behind
+const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
+const oX = x => OX + x * OS, oY = y => OY + y * OS;
+
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1100, 700], P: [16, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'office', depth: 0.55, draw() { officeFront(-900, 880, 0.8); } },
+  { name: 'welder', depth: 0.7, draw() { welder(1200, 980, 1.3); } },
+  { name: 'steff', depth: 0.75, live: t => { const p = (t % 1.6) / 1.6, pull = p < 0.3 ? p / 0.3 : 1 - (p - 0.3) / 0.7;
+      steff(1600, 1000, 1.5, { flip: 1, pose: 'stand', poseOver: { lean: 0.1 + 0.15 * pull, arms: [[[-14, 46], [-20, 92]], [[-30, 30 + 20 * pull], [-50 + 40 * pull, 40 + 20 * pull]]] }, face: 'determined' });
+      line([[1340, 880], [1600 - 50 * 1.5 + 60 * pull, 870]], 2.4, '#222'); smoke(t, 1170, 820, 9, '#6f6a64', 0.4, 220, -60); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

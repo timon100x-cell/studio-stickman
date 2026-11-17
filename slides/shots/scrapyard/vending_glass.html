@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// vending_glass: in the small break room: the old vending machine, glass front smashed, shards hanging, a smear of red on one, candy bars inside
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 520], P: [0, 0] }, layers: [
+  { name: 'room', depth: 0.5, draw() { g.fillStyle = '#b9b2a2'; g.fillRect(0, 0, W, 860); speckle(0, 0, W, 860, 900, ['#a39b8a', '#cfc8b8', '#8a8070'], 0.8, 4, 0.35);
+      g.fillStyle = '#8e8a82'; g.fillRect(0, 860, W, H); speckle(0, 860, W, H, 1200, ['#6b675f', '#a9a59c'], 0.6, 4, 0.5);
+      box(160, 300, 300, 200, '#e9e4d8', 3, 2); box(180, 320, 260, 160, '#c9d6dc', 2, 2); // a small window
+      box(1380, 560, 380, 300, '#8a6a48', 3, 2); box(1420, 500, 120, 70, '#d8d2c2', 2.4, 6); /* table + coffee machine */ } },
+  { name: 'machine', depth: 0.65, draw() { box(640, 140, 620, 740, '#9b2a26', 5, 10); within(() => rrect(640, 140, 620, 740, 10), () => { shadeGrad(640, 0, 1260, 0, [[0, 'rgba(255,255,255,.18)'], [1, 'rgba(0,0,0,.3)']]); rustPatches(640, 140, 1260, 880, 30); });
+      box(690, 200, 400, 560, '#2a2a2c', 4, 6);
+      for (let r = 0; r < 5; r++) { line([[690, 300 + r * 100], [1090, 300 + r * 100]], 5, '#777'); for (let c = 0; c < 5; c++) box(705 + c * 78, 248 + r * 100, 60, 46, pick(['#c84', '#48a', '#a33', '#6a4', '#dc4', '#e8e2c8']), 2, 3); }
+      box(1120, 260, 100, 200, '#3a3a3c', 3, 6); for (let k = 0; k < 9; k++) box(1135 + (k % 3) * 28, 280 + Math.floor(k / 3) * 34, 20, 22, '#ccc', 1.4, 3); box(760, 790, 260, 60, '#1d1d1f', 3, 6);
+      // smashed glass: jagged shards still in the frame, the rest gone
+      g.save(); g.globalAlpha = 0.45; for (const P of [[[690, 200], [900, 200], [780, 330], [700, 420]], [[1090, 200], [1090, 520], [990, 380], [1010, 250]], [[690, 760], [690, 600], [790, 700], [900, 760]], [[1090, 760], [960, 760], [1040, 640]]]) poly(P, '#d8eaf2', 2.4); g.restore();
+      g.save(); g.globalAlpha = 0.85; ellipse(1040, 330, 26, 60, '#7a1410', 0, 0.4); ellipse(1050, 390, 10, 22, '#8a1a14', 0, 0.4); g.restore();
+      for (let k = 0; k < 14; k++) { const x = rr(660, 1240), y = rr(890, 990); poly([[x, y], [x + rr(10, 30), y + rr(-6, 6)], [x + rr(4, 16), y + rr(8, 16)]], 'rgba(216,234,242,.7)', 1.4); } } },
+  { name: 'hum', depth: 0.65, live: t => { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.18 + 0.05 * Math.sin(t * 9); box(690, 200, 400, 560, '#fff2c0', 0, 6); g.restore(); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

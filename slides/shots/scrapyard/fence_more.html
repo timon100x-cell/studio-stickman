@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// fence_more: from the road: behind the fence a car drops onto the stack with a burst of dust; on the road more infected walk toward the noise
+let TIP = [0, 0];
+motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 600], P: [20, 0] }, layers: [
+  { name: 'sky', depth: 0.1, draw() { skyLight(); hills(); } },
+  { name: 'yard', depth: 0.4, draw() { scrapPile(400, 600, 800, 220, 900); scrapPile(1500, 590, 800, 240, 900); TIP = crane(1120, 640, 0.7).tip; } },
+  { name: 'wall', depth: 0.5, draw() { carStack(-60, 680, 10, 220); fence(-20, W + 20, 690, 330); } },
+  { name: 'drop', depth: 0.5, live: t => { const p = Math.min(1, t / 0.7), y = 400 + 200 * p * p; if (p < 1) sedan(840, y, 220, '#8e8a7c', { rust: 100, hanging: 1 }); else sedan(840, 600, 220, '#8e8a7c', { rust: 100 }); dustBurst(t, 950, 600, 0.7, 0.9); } },
+  { name: 'road', depth: 0.7, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 690, W, 40); box(-20, 730, W + 40, 360, '#6e6a62', 2.4, 0); speckle(0, 730, W, H, 2500, ['#5a5750', '#85817a'], 0.5, 2.2, 0.5); for (let x = 0; x < W; x += 160) box(x, 900, 90, 10, '#e2d9b4', 0, 2); } },
+  { name: 'crowd', depth: 0.8, live: t => { [[-100, 990, 1.0, 0, 70], [140, 930, 0.85, 1, 60], [1990, 1000, 1.05, 2, -70], [1760, 940, 0.9, 3, -60], [1580, 900, 0.75, 4, -50]].forEach(([x0, y, s, i, v]) =>
+      walker(t, (x, yy, ss, o) => infected(x, yy, ss, { ...INF[i], ...o }), x0, y, s, v, { rate: 2.2, p1: 'shamble', p2: 'walk', k: i, flip: v < 0 ? 1 : 0 })); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

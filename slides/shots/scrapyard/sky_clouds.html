@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// sky_clouds: Day 5: dark rain clouds building over the scrapyard and the pine hills (very wide)
+const CL = Array.from({ length: 9 }, (_, i) => [i * 240 - 100, 80 + (i % 3) * 70, 1.6 + (i % 2) * 0.5]);
+motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 500], P: [20, 0] }, layers: [
+  { name: 'sky', depth: 0.08, draw() { const sk = g.createLinearGradient(0, 0, 0, HORIZON + 80); sk.addColorStop(0, '#4a525c'); sk.addColorStop(1, '#9aa2a8'); g.fillStyle = sk; g.fillRect(0, 0, W, H); } },
+  ...CL.map(([x, y, s], i) => ({ name: 'cloud' + i, depth: 0.12, draw() { g.save(); g.filter = 'brightness(0.55)'; cloud(x, y, s); g.restore(); }, move: t => ({ dx: t * (10 + i * 2) }) })),
+  { name: 'land', depth: 0.4, draw() { hills(); fence(0, W, 740, 70); carStack(-60, 744, 18, 110); g.fillStyle = '#9c8466'; g.fillRect(0, 744, W, H); speckle(0, 744, W, H, 3000, ['#7a6448', '#b2a08a'], 0.6, 3, 0.5);
+      office(240, 870, 300, 90); crane(1200, 930, 0.45); scrapPile(1650, 800, 400, 80, 300); } },
+], grade: stormy });
+motionReady(DUR);
+</script></body></html>

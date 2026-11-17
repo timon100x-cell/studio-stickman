@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// toilet_tank: in the office's small bathroom, Steff lifts the white lid off the toilet tank and looks in
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [900, 560], P: [0, 4] }, layers: [
+  { name: 'room', depth: 0.5, draw() { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, 880); for (let y = 0; y < 880; y += 70) line([[0, y], [W, y]], 2, 'rgba(0,0,0,.15)'); for (let x = 0; x < W; x += 70) line([[x, 0], [x, 880]], 2, 'rgba(0,0,0,.15)');
+      speckle(0, 0, W, 880, 600, ['#b8b4a8', '#9a9688'], 0.8, 3, 0.4); g.fillStyle = '#7d7a72'; g.fillRect(0, 880, W, H);
+      box(1400, 200, 240, 300, '#c9d6dc', 3, 4); box(1420, 220, 200, 260, '#e8eef0', 2, 2); /* frosted window */
+      box(1300, 380, 60, 500, '#b9b4a6', 3, 2); /* shower curtain rail edge */ } },
+  { name: 'toilet', depth: 0.65, draw() { box(980, 470, 300, 230, '#f4f2ea', 4, 10); ellipse(1040, 880, 170, 34, '#e8e6de', 4); box(900, 700, 260, 120, '#f4f2ea', 4, 30); box(1000, 800, 120, 80, '#f4f2ea', 4, 6);
+      g.save(); g.globalAlpha = 0.6; box(1000, 480, 260, 30, '#9fc0d0', 0, 4); g.restore(); } },
+  { name: 'steff', depth: 0.75, draw() { steff(760, 1000, 1.7, { pose: 'reach', poseOver: { lean: 0.25, arms: [[[30, 20], [90, 10]], [[34, 14], [100, -6]]] }, face: 'alert', look: [8, 6] }); },
+    live: t => steffEyes(t, [2.6], () => [8, 6]) },
+  { name: 'lid', depth: 0.68, draw() { g.save(); g.translate(1290, 880); g.rotate(-1.35); box(0, -40, 330, 40, '#f4f2ea', 4, 8); g.restore(); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// cutout_rain: the finished rain collector as a cut-out on a plain neutral background (labels are added by the explain card)
+motionShot({ cam: { z0: 1.0, z1: 1.03, F: [960, 540], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.1, draw: cutoutBg },
+  { name: 'item', depth: 0.3, draw() {
+    g.save(); g.translate(560, 980);
+    box(-400, -900, 400, 900, '#aaa79e', 3, 1); within(() => rrect(-400, -900, 400, 900, 1), () => { for (let i = -392; i < 0; i += 14) line([[i, -900], [i, 0]], 2, 'rgba(60,55,50,.28)'); shadeGrad(-400, 0, 0, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.2)']]); });
+    box(-420, -930, 460, 34, '#7f7b74', 3, 2); box(-420, -900, 500, 18, '#8d9196', 2.4, 4); g.restore();
+    rainCollector(820, 980, 1.25, { level: 0.6 });
+    line([[640, 98], [640, 180], [760, 240], [760, 270]], 22, INK); line([[640, 98], [640, 180], [760, 240], [760, 270]], 15, '#8d9196'); } },
+], grade: () => cutoutPost() });
+motionReady(DUR);
+</script></body></html>

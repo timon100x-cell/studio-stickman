@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/storage.js"></script>
+<script src="lib.js"></script>
+<script>
+// welder_find: the old red welder, revealed under the pulled-back tarp, the brightest thing in the dim storage room
+motionShot({ cam: { z0: 1.12, z1: 1.2, F: [1060, 640], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.4, draw: STORAGE.bg },
+  { name: 'welder', depth: 0.6, draw() { box(700, 430, 760, 360, '#958d7d', 0, 0); welder(1060, 790, 1.45); // tarp pulled back in a heap
+      poly([[1380, 790], [1440, 700], [1560, 690], [1640, 760], [1660, 792]], '#4f7044', 3); } },
+  { name: 'mid', depth: 0.7, draw: STORAGE.mid },
+  { name: 'dust', screen: true, live: t => dust(t, 700, 300, 1500, 820, 60, '#ffe9c0', 0.55) },
+], grade: () => { STORAGE.grade(); g.save(); g.globalCompositeOperation = 'screen'; glow(1060, 640, 380, 0.25, '255,220,160'); g.restore(); } });
+motionReady(DUR);
+</script></body></html>

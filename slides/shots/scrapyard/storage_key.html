@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/storage.js"></script>
+<script src="lib.js"></script>
+<script>
+// storage_key: the storage room door swung open, seen from the doorway: shelves, one bare bulb, a big shape under a green tarp
+motionShot({ cam: { z0: 1.03, z1: 1.09, F: [960, 560], P: [0, 4] }, layers: [
+  { name: 'bg', depth: 0.4, draw: STORAGE.bg }, { name: 'mid', depth: 0.7, draw: STORAGE.mid }, { name: 'fg', depth: 1.15, draw: STORAGE.fg },
+  { name: 'dust', screen: true, live: t => dust(t, 500, 120, 1500, 900, 40, '#ffe9c0', 0.35) },
+], grade: () => STORAGE.grade() });
+motionReady(DUR);
+</script></body></html>

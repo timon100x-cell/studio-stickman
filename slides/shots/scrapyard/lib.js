@@ -146,3 +146,28 @@ function dustBurst(t, x, y, t0, size = 1) { if (t < t0) return; const p = Math.m
   for (let k = 0; k < 12; k++) { const a = Math.PI * (k / 11), r = (60 + p * 260) * size; g.globalAlpha = 0.45 * (1 - p); circle(x + Math.cos(a) * r * (k % 2 ? 1 : -1), y - Math.sin(a) * r * 0.35, (30 + p * 60) * size, '#b9a684', 0); } g.restore(); }
 // a person who walks/runs across the frame: x at time t, poses alternate
 function walker(t, fn, x0, y, s, vx, o = {}) { const x = x0 + vx * t; fn(x, y, s, { ...o, pose: stepPose(t, o.rate || 3, o.p1 || 'walk', o.p2 || 'stand', o.k || 0) }); return x; }
+
+// ---------- batch 2 helpers ----------
+function sparks(t, x, y, n = 110, dir = 0, spread = 0.5) {
+  g.save(); g.globalCompositeOperation = 'screen';
+  for (let k = 0; k < n; k++) { const p = (t * 2.2 + k * 0.137) % 1, a = dir - spread / 2 + ((k * 37) % 50) / 50 * spread, v = 260 + (k * 53) % 220;
+    const px = x + Math.cos(a) * v * p, py = y + Math.sin(a) * v * p + 260 * p * p;
+    g.globalAlpha = 1 - p; line([[px, py], [px - Math.cos(a) * 34, py - Math.sin(a) * 34 - 12 * p]], 5, k % 3 ? '#ffb347' : '#fff3b0'); }
+  glow(x, y, 140, 0.75, '255,190,90'); g.restore();
+}
+function weldFlash(t, x, y) { g.save(); g.globalCompositeOperation = 'screen'; const f = 0.6 + 0.4 * Math.sin(t * 40) * Math.sin(t * 17); glow(x, y, 260, 0.55 * f, '220,235,255'); glow(x, y, 60, 0.9, '255,255,255'); g.restore(); }
+function weldMask(f) { // a black welding mask over a cast.js face (use FACES_SEEN entry)
+  const cx = (f.pts[0][0] + f.pts[1][0]) / 2, cy = f.pts[0][1] + f.r * 1.5, R = f.r * 9.5;
+  box(cx - R * 0.95, cy - R * 0.95, R * 1.9, R * 1.95, '#1d1f22', 3, R * 0.5); box(cx - R * 0.6, cy - R * 0.45, R * 1.2, R * 0.42, '#2f5a46', 2.4, 4);
+}
+function officeYardBg(o = {}) { // behind the office: hills, fence, (car wall from Day 2), gravel
+  skyLight(); hills(); scrapPile(1500, 640, 900, 230, 900); fence(-20, W + 20, 640, 230);
+  if (o.wall !== false) { carStack(-80, 652, 9, 230); }
+  g.fillStyle = '#ad936c'; g.fillRect(0, 650, W, H);
+  within(() => { g.beginPath(); g.rect(0, 650, W, H); }, () => { shadeGrad(0, 650, 0, H, [[0, '#ad936c'], [1, '#8f7652']]); speckle(0, 650, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); });
+}
+function plateOver(wx, wy, ww, wh, col = '#6f7478') { const p = [[wx - 26, wy - 24], [wx + ww + 26, wy - 22], [wx + ww + 24, wy + wh + 26], [wx - 24, wy + wh + 24]]; plate(p, col, 40); box(wx + ww * 0.2, wy + wh * 0.32, ww * 0.6, 16, '#121517', 2, 3); welds([p[0], p[1], p[2], p[3], p[0]], 1.2); }
+function hands2(x, y, s = 1, sleeve = true) { if (sleeve) { line([[x - 200 * s, y + 260 * s], [x - 40 * s, y + 30 * s]], 70 * s, INK); line([[x - 200 * s, y + 260 * s], [x - 40 * s, y + 30 * s]], 58 * s, '#232327'); } circle(x, y, 40 * s, '#fbfbf8', 3.6); }
+function rainOn() { g.save(); g.globalAlpha = 0.5; g.strokeStyle = '#d6e2ea'; g.lineWidth = 2; for (let k = 0; k < 420; k++) { const x = rr(-100, W + 100), y = rr(-50, H), L = rr(30, 70); g.beginPath(); g.moveTo(x, y); g.lineTo(x - L * 0.18, y + L); g.stroke(); } g.restore(); }
+function stormy() { motionPost(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(176,184,196)'; g.fillRect(0, 0, W, H); g.restore(); }
+function nightBlue() { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(70,86,130)'; g.fillRect(0, 0, W, H); g.restore(); motionGrain(18); }

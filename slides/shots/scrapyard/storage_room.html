@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/storage.js"></script>
+<script src="lib.js"></script>
+<script>
+// storage_room: Day 4, storage room: Dwayne pulls the green tarp off something big at the back while Steff watches from the doorway
+motionShot({ cam: { z0: 1.03, z1: 1.08, F: [1000, 600], P: [0, 4] }, layers: [
+  { name: 'bg', depth: 0.4, draw: STORAGE.bg }, { name: 'mid', depth: 0.7, draw: STORAGE.mid },
+  { name: 'dwayne', depth: 0.72, live: t => { const p = Math.min(1, t / 2); dwayne(1400, 790, 0.95, { flip: 1, pose: 'carry', poseOver: { lean: -0.3 * p, arms: [[[-30, 30], [-70, 10]], [[-34, 26], [-76, 0]]] }, face: 'determined' }); } },
+  { name: 'steff', depth: 1.1, draw() { steff(230, 1150, 2.1, { pose: 'stand', face: 'alert', look: [10, -2] }); } },
+  { name: 'fg', depth: 1.15, draw: STORAGE.fg },
+], grade: () => STORAGE.grade() });
+motionReady(DUR);
+</script></body></html>

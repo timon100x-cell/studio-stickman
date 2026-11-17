@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// rain_cut: next to the plain grey office, Steff cuts an old blue oil drum in half with an angle grinder, sparks flying
+const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
+const oX = x => OX + x * OS, oY = y => OY + y * OS;
+
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1200, 760], P: [20, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'office', depth: 0.6, draw() { officeFront(-700, 900, 0.9); } },
+  { name: 'drum', depth: 0.75, draw() { box(1100, 700, 200, 280, '#2f5a8a', 4, 8); within(() => rrect(1100, 700, 200, 280, 8), () => { for (const y of [780, 900]) line([[1100, y], [1300, y]], 6, 'rgba(0,0,0,.3)'); rustPatches(1100, 700, 1300, 980, 30); }); ellipse(1200, 700, 100, 22, '#24476e', 4); line([[1100, 840], [1300, 840]], 4, '#e8e2c8'); } },
+  { name: 'steff', depth: 0.8, draw() { steff(1500, 1000, 1.5, { flip: 1, pose: 'kneel', face: 'determined' }); g.save(); g.translate(1330, 830); g.rotate(0.1); box(0, -14, 140, 30, '#2f6aa8', 2.6, 8); box(-34, -30, 40, 50, '#555', 2.2, 4); g.restore(); circle(1300, 840, 40, '#8d9196', 2.6); }, live: t => sparks(t, 1300, 846, 90, Math.PI * 0.9, 0.7) },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>
