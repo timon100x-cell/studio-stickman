@@ -391,7 +391,57 @@ def quick(rep, ep, film):
     check_prompts(rep)
     check_refvideo(rep)
     check_shotguide(rep)
+    check_motion(rep)
     return script
+
+
+MOTION_DIR = ROOT / "slides/motion"
+
+
+def check_motion(rep):
+    """Moving pictures (slides/motion, owner's OK Nov 17 2026): kit + renderer present, every page is in the format."""
+    A = "motion"
+    need = [MOTION_DIR / "motion.js", MOTION_DIR / "render.mjs", ROOT / "slides/draw/kit.js"]
+    rep.check(A, "motion kit, renderer and drawing kit are present", [str(f.relative_to(ROOT)) for f in need if not f.exists()])
+    problems = []
+    kit = (ROOT / "slides/draw/kit.js").read_text() if need[2].exists() else ""
+    if "let g = " not in kit or "OUT_W_FORCE" not in kit or "Q_FORCE" not in kit:
+        problems.append("slides/draw/kit.js must keep `let g`, OUT_W_FORCE and Q_FORCE (the motion kit swaps g per layer)")
+    for page in sorted(MOTION_DIR.glob("**/*.html")):
+        t = page.read_text()
+        rel = page.relative_to(ROOT)
+        if "motion.js" not in t:
+            problems.append(f"{rel}: does not load motion.js")
+        if not re.search(r"motionReady\([\d.]+\)", t):
+            problems.append(f"{rel}: no motionReady(<seconds>) at the end")
+        for src in re.findall(r'<script src="([^"]+)"', t):
+            if not (page.parent / src).resolve().exists():
+                problems.append(f"{rel}: missing script {src}")
+        if "requestAnimationFrame" in t or "setInterval(" in t or "Date.now()" in t:
+            problems.append(f"{rel}: uses the clock; a frame must depend only on t")
+    rep.check(A, "moving shot pages follow the format (slides/motion/README.md)", problems)
+
+
+def check_motion_render(rep):
+    """--full: every example page draws without errors, is not black, and really moves between two times."""
+    A = "motion"
+    problems = []
+    for page in sorted((MOTION_DIR / "examples").glob("*.html")):
+        try:
+            p = subprocess.run(["node", str(MOTION_DIR / "render.mjs"), str(page), "--stills", "0,3", "--w", "480", "--json"],
+                               capture_output=True, text=True, timeout=300, cwd=ROOT)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            problems.append(f"{page.name}: {e}")
+            continue
+        if p.returncode != 0:
+            problems.append(f"{page.name}: {(p.stderr or p.stdout).strip()[-200:]}")
+            continue
+        st = json.loads(p.stdout.strip().splitlines()[-1])
+        if min(s["mean"] for s in st) < 8:
+            problems.append(f"{page.name}: frame is (almost) black")
+        if st[-1]["diff"] < 0.5:
+            problems.append(f"{page.name}: frames at 0 s and 3 s look the same (nothing moves)")
+    rep.check(A, "moving examples draw, are not black, and move", problems)
 
 
 def check_shotguide(rep):
@@ -759,6 +809,7 @@ def main():
     quick(rep, ep, film)
     check_repo(rep)
     if a.full:
+        check_motion_render(rep)
         full(rep, ep, film, a.clip, a.skip_voice)
     if a.redteam:
         redteam(rep, ep, film)
