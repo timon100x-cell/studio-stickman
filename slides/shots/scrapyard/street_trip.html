@@ -7,6 +7,11 @@
 <script src="lib.js"></script>
 <script>
 // street_trip: the runner trips and falls hard on the asphalt, the three infected right behind him (side view, low)
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 7, 3) },
+{ after: 'road', live: t => { blowingPaper(t, 300, 900, 70, 1); blowingPaper(t, 1400, 830, 55, 0.8, 2); } },
+{ after: 'road', draw() { suitcase(1750, 1000, 1.2); canLying(1000, 930, 1.2); } }
+];
 motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1100, 860], P: [30, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: roadSideFar },
   { name: 'road', depth: 0.6, draw: roadSideRoad },

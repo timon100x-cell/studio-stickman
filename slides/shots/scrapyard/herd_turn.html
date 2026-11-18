@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // herd_turn: cold dawn, extreme wide: far down Mill Road hundreds of infected turn their heads toward the camera
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 93, 3) }
+];
 const HERD = Array.from({ length: 110 }, (_, i) => [rr(BR.x0 - 300, W + 100), BR.y + 10 + rr(0, 50), i]);
 motionShot({ cam: { z0: 1.03, z1: 1.1, F: [1400, 620], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },

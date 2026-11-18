@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // alarm_trip: close-up, cold dawn: a soldier's boot catches the thin trip wire on the gravel; behind, the old car's alarm lights flash
+const DETAIL = [
+{ after: 'back', draw() { bolts(116, 6, 60, 1880, 700, 1050, 1.6); withSeed(117, () => { for (let i = 0; i < 16; i++) { const x = rr(0, W), y = rr(600, 1070); ellipse(x, y, rr(6, 14), rr(4, 8), pick(['#9a968e', '#7a7064', '#b8a888']), 1.4); } }); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.11, F: [900, 700], P: [0, 0] }, layers: [
   { name: 'back', depth: 0.3, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); carEnd(1300, 640, 1100, '#6b6a64'); speckle(0, 640, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); softBlur(8); } },
   { name: 'lights', depth: 0.3, live: t => { if (t < 1 || Math.floor(t * 3) % 2) return; g.save(); g.globalCompositeOperation = 'screen'; for (const dx of [-440, 400]) glow(1300 + dx, 360, 260, 0.9, '255,150,40'); g.restore(); } },

@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // gate_close: the sliding gate shut, the crane parked right against it, a rusty car dropped in front of it; empty road outside
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 29, 3) }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [980, 640], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: gateFar },
   { name: 'fence', depth: 0.55, draw: () => gateFence(true) },

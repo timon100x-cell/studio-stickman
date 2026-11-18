@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // magnet_drop: the big magnet slams flat onto the gravel like a hammer, dust bursting up (low, close to the ground)
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 23, 3) },
+{ after: 'mid', draw() { junk(93, 12, 0, W, 800, 900, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'tyreUp', 'jerry'], [[100, 620, 760, 920], [680, 1260, 760, 960], [1380, 1900, 760, 960]], 1.2); } }
+];
 const MX = 960, GY = 900;
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 800], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw() { yardFar({ office: false }); } },

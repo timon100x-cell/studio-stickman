@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // pa_speaker: a grey loudspeaker horn on a tall pole above the yard, sound rings in the air (Steff's voice booms out)
+const DETAIL = [
+{ after: 'sky', depth: 0.12, live: t => crows(t, 17, 5) },
+{ after: 'sky', depth: 0.4, draw() { for (const [a, b, sag] of [[[960, 420], [-20, 520], 60], [[960, 420], [1940, 470], 50], [[960, 440], [1940, 560], 70]]) { g.beginPath(); g.moveTo(...a); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag, ...b); g.lineWidth = 2.4; g.strokeStyle = '#2a2624'; g.stroke(); } line([[1700, 1080], [1700, 560]], 10, '#6b5038'); line([[1650, 590], [1750, 590]], 7, '#6b5038'); for (const [x, h] of [[60, 260], [170, 340], [1840, 300], [1520, 200]]) pine(x, 1120, h, '#35503d'); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 400], P: [0, -10] }, layers: [
   { name: 'sky', depth: 0.1, draw() { skyLight(); } },
   { name: 'pole', depth: 0.7, draw() { box(930, 380, 40, 760, '#8d9196', 3, 2); within(() => rrect(930, 380, 40, 760, 2), () => shadeGrad(930, 0, 970, 0, [[0, 'rgba(255,255,255,.3)'], [1, 'rgba(0,0,0,.3)']]));

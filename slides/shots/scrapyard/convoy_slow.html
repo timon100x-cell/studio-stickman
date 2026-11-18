@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // convoy_slow: wide from the scrapyard side, through the fence: the army trucks slow down as Mill Road fills with infected
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 69, 3) }
+];
 const CR = Array.from({ length: 22 }, (_, i) => [80 + (i * 211) % 1500, BR.y + 30 + (i % 4) * 12, INF[i % INF.length]]);
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [900, 600], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },

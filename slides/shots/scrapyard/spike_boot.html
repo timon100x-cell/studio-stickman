@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // spike_boot: close-up, low: Steff's brown work boot on the board of rebar spikes; one spike has gone straight through the sole and sticks out of the top by the toes
+const DETAIL = [
+{ after: 'ground', draw() { bolts(112, 10, 60, 1880, 40, 560, 1.8); withSeed(113, () => { for (let i = 0; i < 18; i++) { const x = rr(0, W), y = rr(30, 600); ellipse(x, y, rr(6, 14), rr(4, 8), pick(['#9a968e', '#7a7064', '#b8a888']), 1.4); } }); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.11, F: [960, 620], P: [0, 0] }, layers: [
   { name: 'ground', depth: 0.3, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 5000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 4, 0.5); } },
   { name: 'board', depth: 0.5, draw() { poly([[0, 1080], [1920, 1080], [1920, 760], [0, 820]], '#a3825a', 4); within(() => { g.beginPath(); g.moveTo(0, 1080); g.lineTo(1920, 1080); g.lineTo(1920, 760); g.lineTo(0, 820); g.closePath(); }, () => { for (let k = 0; k < 12; k++) line([[0, 840 + k * 22], [1920, 780 + k * 26]], 2, 'rgba(60,40,20,.35)'); });

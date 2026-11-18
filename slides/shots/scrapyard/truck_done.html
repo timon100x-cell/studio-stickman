@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // truck_done: Day 18: the finished zombie mobile parked in the yard, side view, the armoured office and the car wall behind it
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 61, 3) }
+];
 motionShot({ cam: { z0: 1.03, z1: 1.08, F: [1000, 700], P: [20, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
   { name: 'office', depth: 0.45, draw() { officeFront(-700, 820, 0.7, { armour: 1 }); } },

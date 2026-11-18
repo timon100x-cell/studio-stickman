@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // wall_stack: the crane drops a rusty car onto the first row against the fence, the wall going two high (from behind the crane)
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 31, 3) },
+{ after: 'ground', draw() { junk(95, 16, 0, W, 760, 1060, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'tyreUp', 'rebar', 'oil'], [[0, 260, 760, 1080], [760, 1160, 700, 860]], 1.3); } }
+];
 let TIP = [0, 0];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1100, 600], P: [30, 0] }, layers: [
   { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 700, 300); carStack(380, 712, 7, 230, false); for (let k = 0; k < 2; k++) sedan(380 + k * 235 + 115, 712 - 81, 230, pick(CAR_COLS), { rust: 90 }); } },

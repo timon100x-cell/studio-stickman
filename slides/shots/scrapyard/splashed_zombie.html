@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // splashed_zombie: the magnet hangs a little above the gravel again; under it a flattened infected pressed into a round dent, cartoon flat
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 25, 3) },
+{ after: 'mid', draw() { junk(94, 12, 0, W, 800, 900, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'tyreUp', 'jerry'], [[60, 520, 760, 940], [1260, 1580, 760, 900], [1340, 1900, 760, 960]], 1.2); } }
+];
 const MX = 960;
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 760], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw() { yardFar({ office: false }); } },

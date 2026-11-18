@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // mont_office_measure: close-up from above: Steff's hands hold a yellow tape measure across a rusty steel plate on the gravel, a white chalk mark
+const DETAIL = [
+{ after: 'plate', draw() { line([[1300, 300], [1300, 980]], 3, 'rgba(255,255,255,.55)'); line([[330, 420], [1700, 400]], 3, 'rgba(255,255,255,.5)'); for (const [x, y] of [[260, 1040], [1820, 260], [1780, 1030], [140, 200]]) { circle(x, y, 9, '#8c9196', 2); circle(x + 26, y + 8, 6, '#8c9196', 1.6); } g.save(); g.translate(1480, 1020); g.rotate(-0.3); box(0, -8, 120, 16, '#efe9d8', 1.8, 3); g.restore(); g.save(); g.translate(1700, 120); g.rotate(0.4); box(-60, -40, 120, 80, '#a0662a', 2.4, 20); box(-90, -30, 40, 50, '#a0662a', 2.2, 14); g.restore(); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 540], P: [0, 0] }, layers: [
   { name: 'gravel', depth: 0.3, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 5000, ['#7a6448', '#c8b08a', '#6b5a40', '#9a8a6a'], 0.8, 5, 0.6); } },
   { name: 'plate', depth: 0.55, draw() { plate([[160, 160], [1760, 120], [1800, 940], [120, 980]], '#7d6a58', 120); line([[900, 300], [900, 820]], 8, '#f2efe6'); line([[860, 300], [940, 300]], 8, '#f2efe6'); } },

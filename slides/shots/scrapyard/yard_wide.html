@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // yard_wide: three more infected walk in through the open gate, above them the crane arm rises with its magnet (very wide)
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 27, 3) }
+];
 let TIP = [0, 0];
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 600], P: [30, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: gateFar },

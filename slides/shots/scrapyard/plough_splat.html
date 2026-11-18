@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // plough_splat: the zombie mobile drives down the road toward a small flat-roofed supermarket; one infected is stuck flat across the plough like a bug on a windshield (cartoon, not gory)
+const DETAIL = [
+{ after: 'sky', depth: 0.12, live: t => crows(t, 63, 3) }
+];
 const TX = 120, TY = 930, TL = 1000;
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1200, 720], P: [20, 0] }, layers: [
   { name: 'sky', depth: 0.08, draw() { skyLight(); } },

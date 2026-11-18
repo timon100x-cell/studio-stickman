@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // office_key: close-up: Steff's hand turns a small brass key in the lock of the plain grey office door
+const DETAIL = [
+{ after: 'door', draw() { label(1180, 90, 300, 70, 'OFFICE  ·  STAFF ONLY', '#e9e2cc', '#8a2a22', 22); switchPlate(1560, 520, 1.6); wallCrack(260, 640, 1.6); g.save(); g.globalAlpha = 0.4; for (let k = 0; k < 9; k++) line([[900 + k * 9, 560 + (k % 3) * 8], [960 + k * 11, 600 + (k % 4) * 10]], 1.4, '#3a3632'); g.restore(); poster(1340, 700, 220, 300, 'safety', 0.03); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1000, 540], P: [0, 0] }, layers: [
   { name: 'door', depth: 0.6, draw() { g.fillStyle = '#71767a'; g.fillRect(0, 0, W, H); within(() => { g.beginPath(); g.rect(0, 0, W, H); }, () => { shadeGrad(0, 0, W, 0, [[0, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,.3)']]); speckle(0, 0, W, H, 900, ['#5a5e60', '#8a5a30', '#9aa0a4'], 0.6, 4, 0.4); rustPatches(0, 0, W, H, 40); });
       box(-20, -20, 300, H + 40, '#aaa79e', 4, 0); line([[280, 0], [280, H]], 6); // the wall + door edge

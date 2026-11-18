@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // convoy_bridge: extreme wide: three green army trucks with canvas covers come over the low concrete bridge on Mill Road
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 67, 3) }
+];
 motionShot({ cam: { z0: 1.03, z1: 1.07, F: [1300, 600], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'trucks', depth: 0.4, live: t => { for (let k = 2; k >= 0; k--) armyTruck(1300 + k * 300 - t * 50, BR.y + 40, 260, { flip: 1 }); } },

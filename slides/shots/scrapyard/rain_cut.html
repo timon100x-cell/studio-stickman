@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // rain_cut: next to the plain grey office, Steff cuts an old blue oil drum in half with an angle grinder, sparks flying
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 39, 3) },
+{ after: 'bg', draw() { junk(98, 9, 0, W, 930, 1070, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'can', 'bucket'], [[0, 680, 600, 1080], [940, 1720, 600, 1080]], 1); } }
+];
 const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
 const oX = x => OX + x * OS, oY = y => OY + y * OS;
 

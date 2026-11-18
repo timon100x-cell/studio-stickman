@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // trap_reset: Day 25: Steff kneels on the gravel just outside the gate resetting a spike board; high above him a car hangs from the crane magnet
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 75, 3) }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [900, 640], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: outsideGateBg },
   { name: 'load', depth: 0.45, draw() { chain([1300, -60], [1300, 120]); magnet(1300, 120, 80); sedan(1300 - 260, 330, 520, '#7a3a2c', { rust: 120, hanging: 1 }); }, move: t => ({ px: 1300, py: 0, rot: swing(t, 0.02, 1.1) }) },

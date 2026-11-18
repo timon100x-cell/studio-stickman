@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // walker_turn: the infected stands still on the gravel and lifts its head toward the crane, toward Steff
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 19, 3) }
+];
 motionShot({ cam: { z0: 1.06, z1: 1.14, F: [960, 520], P: [0, -8] }, layers: [
   { name: 'far', depth: 0.3, draw: () => yardFar({ office: false }) },
   { name: 'mid', depth: 0.6, draw: yardMid },

@@ -7,6 +7,10 @@
 <script src="lib.js"></script>
 <script>
 // street_bite: the three infected pile onto the fallen runner in the middle of Mill Road, only his white sneakers stick out (through the fence)
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 9, 4) },
+{ after: 'road', live: t => { blowingPaper(t, 300, 900, 70, 1); blowingPaper(t, 1400, 830, 55, 0.8, 2); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1000, 860], P: [16, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: roadSideFar },
   { name: 'road', depth: 0.6, draw: roadSideRoad },

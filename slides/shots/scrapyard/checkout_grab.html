@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // checkout_grab: Dutch tilt at the checkouts: Frank Hollis (infected boss, heavy, grey comb-over, white shirt and tie, orange vest with a blank name tag) lunges over the counter and grabs Steff's sleeve; Steff pulls away
+const DETAIL = [
+{ after: 'store', draw() { poster(260, 330, 170, 220, 'notice', -0.08); label(560, 250, 240, 70, 'OPEN 7-22', '#c0392b', '#fff', 26); junk(105, 10, 0, W, 900, 1075, ['can', 'paper', 'paper', 'can'], [[1100, 1600, 800, 1080]], 2.4); } }
+];
 const comb = (hx, hy, hr) => { circle(hx, hy, hr, null, 3); for (let k = 0; k < 4; k++) line([[hx - hr * 0.8, hy - hr * 0.35 - k * 7], [hx + hr * 0.7, hy - hr * 0.7 - k * 4]], 4, '#9a9a94'); };
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 560], P: [-10, 0] }, layers: [
   { name: 'store', depth: 0.4, draw: () => tilt(-0.07, () => { g.fillStyle = '#9a968c'; g.fillRect(-200, -200, W + 400, 920); g.fillStyle = '#77736a'; g.fillRect(-200, 720, W + 400, 600);

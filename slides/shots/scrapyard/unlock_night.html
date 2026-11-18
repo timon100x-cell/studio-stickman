@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // unlock_night: morning in the break room: the smashed vending machine now has a cardboard sign taped over the glass, covered in scribbled handwriting
+const DETAIL = [
+{ after: 'room', live: t => { wallClock(270, 120, 50, t); } }, { after: 'room', draw() { trashBin(1300, 1010, 1.5, false, '#4a4f55'); paper(380, 1000, 2.2, 0.3); canLying(1450, 1040, 1.6); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 520], P: [0, 0] }, layers: [
   { name: 'room', depth: 0.5, draw() { g.fillStyle = '#b9b2a2'; g.fillRect(0, 0, W, 860); speckle(0, 0, W, 860, 900, ['#a39b8a', '#cfc8b8', '#8a8070'], 0.8, 4, 0.35);
       g.fillStyle = '#8e8a82'; g.fillRect(0, 860, W, H); speckle(0, 860, W, H, 1200, ['#6b675f', '#a9a59c'], 0.6, 4, 0.5);

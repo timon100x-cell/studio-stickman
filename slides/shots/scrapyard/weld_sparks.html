@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // weld_sparks: inside the yard by the blocked gate: Steff welds a plate on the office corner, sparks fly; through the gate mesh a line of infected stand still on the road, listening
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 51, 3) }
+];
 const LINE = Array.from({ length: 9 }, (_, i) => [300 + i * 165 + (i % 2) * 30, 628 + (i % 3) * 6, INF[(i + 2) % INF.length]]);
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1000, 620], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: gateFar },

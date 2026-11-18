@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // fence_dawn: Day 2, early morning: twelve infected push on the fence from the road side, the mesh bending inward; no car wall yet
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 13, 3) }
+];
 const PUSH = Array.from({ length: 12 }, (_, i) => [90 + i * 152, i % 3, INF[i % INF.length]]);
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 620], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: roadSideFar },

@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // office_weld: Steff in a black welding mask welds a steel plate over a window of the grey office, bright white sparks; only this window is plated so far
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 45, 3) },
+{ after: 'bg', draw() { weedTuft(60, 1060, 1.2); canLying(300, 1060, 1.4); oilStain(1500, 1050, 1.2); } }
+];
 const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
 const oX = x => OX + x * OS, oY = y => OY + y * OS;
 

@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // can_last: close-up: an empty bean can on the break room table with a spoon in it
+const DETAIL = [
+{ after: 'room', draw() { poster(140, 90, 210, 270, 'calendar', -0.02); } }, { after: 'table', live: t => { candle(t, 260, 1010, 1.8); } }, { after: 'table', draw() { g.save(); g.translate(1450, 1000); g.rotate(-1.5); box(-40, -110, 80, 110, '#b8bcc0', 2.4, 4); g.restore(); box(1560, 860, 90, 120, '#b8bcc0', 2.4, 4); line([[1560, 900], [1650, 900]], 2, '#8c9196'); paper(800, 1040, 2.2, 0.4); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 560], P: [0, 0] }, layers: [
   { name: 'room', depth: 0.3, draw() { g.fillStyle = '#b9b2a2'; g.fillRect(0, 0, W, 700); speckle(0, 0, W, 700, 800, ['#a39b8a', '#cfc8b8'], 0.8, 4, 0.35); box(1320, 120, 420, 320, '#9b2a26', 4, 8); box(1360, 160, 280, 240, '#2a2a2c', 3, 4); g.save(); g.globalAlpha = 0.5; g.fillStyle = '#2a2622'; g.fillRect(0, 0, W, 700); g.restore(); } },
   { name: 'table', depth: 0.6, draw() { poly([[-40, 640], [W + 40, 640], [W + 40, H + 40], [-40, H + 40]], '#8a6a48', 4); within(() => { g.beginPath(); g.rect(0, 640, W, 500); }, () => { for (let k = 0; k < 10; k++) line([[-40, 680 + k * 44], [W + 40, 690 + k * 44]], 2, 'rgba(0,0,0,.12)'); speckle(0, 640, W, H, 600, ['#6e5238', '#a8865e'], 0.6, 3, 0.4); });

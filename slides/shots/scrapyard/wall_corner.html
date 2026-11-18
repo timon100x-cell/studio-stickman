@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // wall_corner: close-up from the ground: two rusty car noses jammed tight together at a corner of the car wall, the fence right behind
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 33, 3) }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.11, F: [960, 640], P: [0, 6] }, layers: [
   { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 760, 600); } },
   { name: 'cars', depth: 0.75, draw() { g.fillStyle = '#ad936c'; g.fillRect(0, 760, W, H); speckle(0, 760, W, H, 2000, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5);

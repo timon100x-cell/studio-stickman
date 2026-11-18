@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // run_crane: low wide Dutch tilt: Steff runs across the gravel toward the crane in one boot and one grey sock, an infected right behind him; the armoured office and car wall behind
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 81, 3) }
+];
 const sock = (x, y, s) => { const f = [-70, -40]; ellipse(x + f[0] * s + 6 * s, y + f[1] * s, 20 * s, 11 * s, '#9a9a96', 2.4, 0.3); };
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1000, 700], P: [40, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => tilt(-0.06, () => { officeYardBg(); officeFront(-500, 860, 0.75, { armour: 1 }); }) },

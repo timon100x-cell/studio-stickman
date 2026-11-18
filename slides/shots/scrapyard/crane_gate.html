@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // crane_gate: from inside the yard: the crane lifts the crushed school bus out of the gate opening with its magnet; the zombie mobile waits in front, engine running
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 65, 3) }
+];
 let TIP = [0, 0];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [980, 600], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: gateFar },

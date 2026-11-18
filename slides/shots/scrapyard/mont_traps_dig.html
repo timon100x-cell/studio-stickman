@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // mont_traps_dig: montage: outside the gate Dwayne digs a square pit in the gravel with a shovel held in both hands, a pile of earth beside it
+const DETAIL = [
+{ after: 'bg', draw() { junk(107, 8, 0, W, 900, 1070, ['oil', 'hubcap', 'pipe', 'weed', 'cinder', 'tyre'], [[0, 1200, 900, 1080], [1500, 1760, 820, 1080]], 1); g.save(); g.translate(1820, 1040); g.rotate(-0.4); line([[0, 0], [-160, -40]], 8, '#8a6438'); poly([[-160, -70], [-150, -10], [-175, -40]], '#6b6862', 2); g.restore(); } }
+];
 let BLADE = [0, 0];
 const shovel = (ha) => { const top = [ha[0] - 40, ha[1] - 50], bot = [ha[0] + 120, ha[1] + 90]; line([top, bot], 13, INK); line([top, bot], 8, '#a3825a'); box(top[0] - 12, top[1] - 8, 26, 14, '#2a2a2a', 2, 4);
   g.save(); g.translate(...bot); g.rotate(0.85); poly([[-26, 0], [26, 0], [30, 56], [0, 76], [-30, 56]], '#6f7478', 3); g.restore(); BLADE = at(...bot); };

@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // sky_clouds: Day 5: dark rain clouds building over the scrapyard and the pine hills (very wide)
+const DETAIL = [
+{ after: 'sky', depth: 0.12, live: t => crows(t, 37, 6) },
+{ after: 'land', draw() { junk(97, 14, 0, W, 760, 1000, ['oil', 'tyre', 'pipe', 'sheet', 'weed', 'pallet', 'tyreUp', 'rebar', 'oil', 'puddle'], [[160, 560, 840, 1000], [1060, 1360, 800, 1000]], 1.2); } }
+];
 const CL = Array.from({ length: 9 }, (_, i) => [i * 240 - 100, 80 + (i % 3) * 70, 1.6 + (i % 2) * 0.5]);
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 500], P: [20, 0] }, layers: [
   { name: 'sky', depth: 0.08, draw() { const sk = g.createLinearGradient(0, 0, 0, HORIZON + 80); sk.addColorStop(0, '#4a525c'); sk.addColorStop(1, '#9aa2a8'); g.fillStyle = sk; g.fillRect(0, 0, W, H); } },

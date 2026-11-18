@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // herd_road: Day 28, extreme wide: hundreds of infected come down Mill Road toward the scrapyard
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 91, 3) }
+];
 const HERD = Array.from({ length: 130 }, (_, i) => [rr(BR.x0 - 200, W + 200), BR.y + 10 + rr(0, 50), i]);
 motionShot({ cam: { z0: 1.03, z1: 1.07, F: [1100, 600], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },

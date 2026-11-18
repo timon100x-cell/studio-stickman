@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // traps_rebar: close-up: Steff's round white hands hammer rusty rebar spikes through a thick wooden board
+const DETAIL = [
+{ after: 'ground', draw() { toolbox(200, 470, 2); bucket(1650, 470, 2.4, '#8a8f94'); for (let k = 0; k < 5; k++) line([[1610 + k * 12, 380], [1620 + k * 14, 200]], 7, '#7b4528'); bolts(106, 9, 520, 1500, 180, 500, 1.6); g.save(); g.translate(1500, 1050); g.rotate(-0.2); box(-60, -30, 120, 40, '#a0662a', 2.4, 14); g.restore(); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 640], P: [0, 0] }, layers: [
   { name: 'ground', depth: 0.4, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); for (let k = 0; k < 6; k++) line([[rr(100, 1800), rr(80, 300)], [rr(100, 1800), rr(80, 300)]], 10, '#7a4a2a'); } },
   { name: 'board', depth: 0.6, draw() { poly([[160, 1000], [1760, 1000], [1700, 600], [220, 600]], '#a3825a', 4); within(() => { g.beginPath(); g.moveTo(160, 1000); g.lineTo(1760, 1000); g.lineTo(1700, 600); g.lineTo(220, 600); g.closePath(); }, () => { for (let k = 0; k < 14; k++) line([[160, 620 + k * 28], [1760, 625 + k * 28]], 2, 'rgba(60,40,20,.35)'); });

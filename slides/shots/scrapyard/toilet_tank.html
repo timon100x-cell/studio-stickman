@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // toilet_tank: in the office's small bathroom, Steff lifts the white lid off the toilet tank and looks in
+const DETAIL = [
+{ after: 'room', draw() { wallPipe(-20, 1940, 1010, 14); label(820, 220, 260, 60, 'WASH YOUR HANDS', '#efe9d8', '#2c5aa0', 20); circle(1500, 640, 26, '#f4f1e8', 2.4); box(1494, 640, 12, 44, '#ddd', 1.6, 2); bucket(260, 1060, 2.2, '#c8402f'); line([[300, 1000], [380, 560]], 9, '#8a6438'); box(340, 1040, 130, 18, '#6b6862', 2, 3); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [900, 560], P: [0, 4] }, layers: [
   { name: 'room', depth: 0.5, draw() { g.fillStyle = '#d9d6cc'; g.fillRect(0, 0, W, 880); for (let y = 0; y < 880; y += 70) line([[0, y], [W, y]], 2, 'rgba(0,0,0,.15)'); for (let x = 0; x < W; x += 70) line([[x, 0], [x, 880]], 2, 'rgba(0,0,0,.15)');
       speckle(0, 0, W, 880, 600, ['#b8b4a8', '#9a9688'], 0.8, 3, 0.4); g.fillStyle = '#7d7a72'; g.fillRect(0, 880, W, H);

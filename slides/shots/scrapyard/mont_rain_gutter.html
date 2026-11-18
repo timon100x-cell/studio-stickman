@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // mont_rain_gutter: Steff on a short ladder bolts a grey downpipe from the office gutter down into the cut blue drum
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 41, 3) }
+];
 const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
 const oX = x => OX + x * OS, oY = y => OY + y * OS;
 

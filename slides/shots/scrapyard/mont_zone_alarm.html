@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // mont_zone_alarm: montage medium close-up: Dwayne kneels by the old car at the back of the pen and clips a red wire from the orange alarm box onto the car battery
+const DETAIL = [
+{ after: 'bg', draw() { junk(111, 8, 0, 450, 880, 1070, ['oil', 'hubcap', 'pipe', 'weed', 'cinder', 'tyre', 'can'], [], 1.1); toolbox(1560, 1065, 1.1); } }
+];
 let CLIP = [0, 0];
 const clip = (ha) => { box(ha[0] - 4, ha[1] - 10, 30, 18, '#c0392b', 2, 4); CLIP = at(ha[0] + 26, ha[1]); };
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1000, 760], P: [0, 0] }, layers: [

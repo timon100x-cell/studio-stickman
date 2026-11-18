@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // convoy_jump: wide: one soldier (Reyes) jumps from the back of the overrun first truck and runs for the trees by the river
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 71, 4) }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1300, 640], P: [24, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'truck', depth: 0.4, draw() { armyTruck(560, BR.y + 40, 330, { flip: 1 }); for (let k = 0; k < 8; k++) infected(560 + k * 40, BR.y + 40 - (k % 3 ? 0 : 165), 0.38, { ...INF[k], pose: k % 3 ? 'shamble' : 'crouch' }); } },

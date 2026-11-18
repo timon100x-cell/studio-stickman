@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // mont_office_spikes: low: Steff in a welding mask welds short sharp spikes onto the waist-high plate wall along the office base, white sparks
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 47, 3) }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [900, 700], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
   { name: 'office', depth: 0.6, draw() { officeFront(-300, 1060, 1.35, { armour: 1 }); } },

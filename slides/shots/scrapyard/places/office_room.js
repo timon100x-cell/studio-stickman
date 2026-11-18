@@ -38,6 +38,14 @@ function room() {
   });
   // skirting line
   line([[BW[0], BW[3]], [BW[2], BW[3]]], 3);
+  // lived-in detail (Nov 18): clock, calendar, switch, extinguisher, a plant and a bin
+  if (typeof withSeed === 'function') withSeed(61, () => { // lib.js detail kit (the older office_inside page has its own clock)
+    wallClock(905, 300, 36, 0); poster(392, 300, 66, 100, 'calendar'); switchPlate(1236, 470, 1.2);
+    extinguisher(1650, 860, 1.5); label(1615, 560, 110, 40, 'EXIT  →', '#2f7a4a', '#fff', 15);
+    // plant in the corner
+    poly([[1490, 760], [1550, 760], [1540, 700], [1500, 700]], '#8a4a2a', 2); for (let k = 0; k < 9; k++) { const a = -2.6 + k * 0.33; ellipse(1520 + Math.cos(a) * 34, 680 + Math.sin(a) * 40, 22, 9, k % 2 ? '#4f7a3a' : '#5f8a44', 1.6, a); }
+    paper(1180, 1000, 2, 0.4); paper(300, 960, 1.8, -0.7);
+  });
 }
 function grimeStreaks(x0, y0, x1, y1, n) {
   for (let i = 0; i < n; i++) { const x = rr(x0, x1), y = rr(y0, y1 - 80), L = rr(20, 70); const gr = g.createLinearGradient(0, y, 0, y + L); gr.addColorStop(0, 'rgba(70,55,35,.25)'); gr.addColorStop(1, 'rgba(70,55,35,0)'); g.fillStyle = gr; g.fillRect(x, y, rr(2, 6), L); }

@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // hatch_look: from below: Dwayne's head and shoulders stick out of the open roof hatch, he looks straight down with a flat, unimpressed face
+const DETAIL = [
+{ after: 'sky', depth: 0.12, live: t => crows(t, 49, 4) },
+{ after: 'wall', draw() { g.save(); g.globalAlpha = 0.35; for (let k = 0; k < 7; k++) line([[480 + k * 26, 790 + (k % 3) * 6], [470 + k * 27, 1080]], 6, '#7a3a1c'); g.restore(); line([[1840, 330], [1840, 1080]], 18, INK); line([[1840, 330], [1840, 1080]], 13, '#8c9196'); label(1300, 700, 280, 70, 'NO ENTRY', '#efe9d8', '#9a2a22', 30); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 400], P: [0, -8] }, layers: [
   { name: 'sky', depth: 0.1, draw() { skyLight(); } },
   { name: 'dwayne', depth: 0.6, draw() { within(() => { g.beginPath(); g.rect(0, 0, W, 520); }, () => { dwayne(960, 900, 2.3, { pose: 'stand', face: 'tired', look: [0, 8] }); });

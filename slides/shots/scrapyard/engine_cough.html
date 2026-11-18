@@ -6,6 +6,10 @@
 <script src="lib.js"></script>
 <script>
 // engine_cough: low angle: black smoke coughs from the crane's exhaust; the car hanging from the magnet tilts
+const DETAIL = [
+{ after: 'far', depth: 0.12, live: t => crows(t, 77, 3) },
+{ after: 'far', draw() { junk(114, 9, 0, W, 930, 1070, ['oil', 'tyre', 'pipe', 'hubcap', 'weed', 'cinder', 'sheet'], [[0, 620, 860, 1080], [860, 1500, 860, 1080]], 1.1); } }
+];
 let TIP = [0, 0];
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 500], P: [0, 8] }, layers: [
   { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 760, 300); g.fillStyle = '#a28a66'; g.fillRect(0, 760, W, H); } },

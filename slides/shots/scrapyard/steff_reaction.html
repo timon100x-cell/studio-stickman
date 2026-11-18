@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // steff_reaction: seen from outside the crane through the cab glass: Steff in the seat, both hands on the joysticks, looks up in surprise
+const DETAIL = [
+{ after: 'body', draw() { hazardStripe(-10, 990, 1940, 44); label(1590, 130, 230, 60, 'HOLLIS  03', '#efe9d8', '#1d1d1d', 28); label(1590, 640, 230, 84, 'CAUTION', '#e8b923', '#1d1d1d', 32); label(1590, 750, 230, 56, 'KEEP CLEAR OF BOOM', '#efe9d8', '#8a2a22', 15); label(110, 420, 200, 80, '⚠  360°', '#e8b923', '#1d1d1d', 30); } }
+];
 const GW = [[420, 150], [1500, 130], [1520, 980], [400, 990]]; // the cab's side glass, close
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 520], P: [-20, 6] }, layers: [
   { name: 'inside', depth: 0.7, draw() { g.fillStyle = '#2c2d30'; g.fillRect(0, 0, W, H);

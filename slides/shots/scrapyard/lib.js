@@ -35,6 +35,13 @@ function roadSideFar() {
   house(110, 750, 250, 160, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(600, 745, 190, 120, '#a8b0b0', '#5a4a3a', { door: 'left' });
   house(1300, 752, 230, 150, '#d8cfb8', '#7a3a2c', { door: 'left' }); house(1700, 745, 170, 110, '#8f6a4a', '#4a3a30');
   for (const px of [470, 1080, 1620]) pole(px, 780, 330);
+  withSeed(81, () => { // front gardens: picket bits, mailboxes, bins, a car in a drive, a bike on the grass
+    for (const [x0, x1] of [[60, 420], [560, 820], [1250, 1560], [1660, 1900]]) for (let x = x0; x < x1; x += 22) { line([[x, 766], [x, 744]], 4, INK); line([[x, 766], [x, 744]], 2.4, '#ece6d6'); }
+    for (const [x0, x1] of [[60, 420], [560, 820], [1250, 1560], [1660, 1900]]) { line([[x0, 750], [x1, 750]], 2.6, '#ece6d6'); line([[x0, 760], [x1, 760]], 2.6, '#ece6d6'); }
+    for (const x of [430, 830, 1570, 1640]) mailbox(x, 772, 0.6);
+    sedan(880, 770, 200, '#7a2f2a', { rust: 10 }); trashBin(1235, 770, 0.6); trashBin(1215, 770, 0.6, false, '#4a4f55');
+    weedTuft(980, 772, 0.6); weedTuft(1700, 772, 0.6); for (let x = 20; x < W; x += 60) weedTuft(x + rr(0, 30), 772, 0.4);
+  });
 }
 function roadSideRoad() {
   g.fillStyle = '#8fa36a'; g.fillRect(0, RS.top - 20, W, 30);
@@ -43,6 +50,13 @@ function roadSideRoad() {
   for (let x = 0; x < W; x += 140) box(x, (RS.top + RS.bot) / 2 - 4, 80, 9, '#e2d9b4', 0, 2);
   g.fillStyle = '#8fa36a'; g.fillRect(0, RS.bot, W, H - RS.bot);
   speckle(0, RS.bot, W, H, 1500, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5);
+  withSeed(82, () => { // worn tarmac: cracks, patches, a pothole, a kerb line, verge weeds
+    for (let i = 0; i < 14; i++) roadCrack(rr(0, W - 60), rr(RS.top + 14, RS.bot - 14), rr(0.8, 1.4));
+    for (const [x, y] of [[300, 905], [1460, 812]]) { g.save(); g.globalAlpha = 0.35; box(x, y, 120, 34, '#4f4c46', 0, 3); g.restore(); }
+    pothole(980, 920, 1.2); pothole(1780, 800, 0.8);
+    line([[0, RS.bot + 2], [W, RS.bot + 2]], 5, '#b9b5ab'); line([[0, RS.top - 2], [W, RS.top - 2]], 4, '#b9b5ab');
+    for (let x = 10; x < W; x += 70) weedTuft(x + rr(0, 40), RS.bot + 14, 0.7);
+  });
 }
 // the yard's own fence seen from inside, close: posts + mesh + barbed wire, standing on the gravel strip
 function yardFenceNear(y = 1010, h = 760) { fence(-40, W + 40, y, h); g.fillStyle = '#a28a66'; g.fillRect(0, y, W, H - y); speckle(0, y, W, H, 600, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5); }
@@ -55,6 +69,7 @@ function gateFar() { // outside: road, houses, hills
   for (let x = -20; x < W + 20; x += rr(18, 34)) pine(x, HORIZON + 58 + rr(-4, 4), rr(50, 90), pick(['#3d5a45', '#35503d', '#466650']));
   house(260, 600, 150, 96, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(1420, 596, 140, 90, '#d8cfb8', '#7a3a2c', { door: 'left' });
   box(-20, GATE.y - 44, W + 40, 40, '#6e6a62', 2, 0); for (let x = 0; x < W; x += 90) box(x, GATE.y - 26, 46, 4, '#e2d9b4', 0, 1);
+  withSeed(83, () => { mailbox(430, 600, 0.45); mailbox(1590, 598, 0.45); sedan(1600, 592, 110, '#3c5a7a', { rust: 10 }); trashBin(410, 600, 0.4); for (let i = 0; i < 6; i++) roadCrack(rr(0, W), rr(GATE.y - 40, GATE.y - 8), 0.6); });
 }
 function gateFence(closed) {
   g.fillStyle = '#ad936c'; g.fillRect(0, GATE.y - 4, W, H);
@@ -68,6 +83,9 @@ function gateFence(closed) {
   line([[gx, GATE.y - GATE.h + 6], [gx + GATE.x1 - GATE.x0, GATE.y - 4]], 4, '#6d7175'); line([[gx, GATE.y - 4], [gx + GATE.x1 - GATE.x0, GATE.y - GATE.h + 6]], 4, '#6d7175');
   box(gx, GATE.y - GATE.h + 6, GATE.x1 - GATE.x0, GATE.h - 10, null, 5, 2);
   for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = 0.25; g.beginPath(); g.ellipse(980, 1200, 500 - i * 50, 520 - i * 30, 0, Math.PI * 1.1, Math.PI * 1.9); g.lineWidth = 7; g.strokeStyle = '#6b5638'; g.stroke(); g.restore(); }
+  withSeed(85, () => { for (const [x, t] of [[360, 'NO TRESPASSING'], [1460, 'KEEP OUT']]) { box(x, GATE.y - 130, 150, 44, '#e9e2cc', 2, 2); g.fillStyle = '#9a2a22'; g.font = '800 15px Inter'; g.fillText(t, x + 10, GATE.y - 102); }
+    for (let x = 10; x < W; x += 55) if (x < GATE.x0 - 20 || x > GATE.x1 + 20) weedTuft(x + rr(0, 30), GATE.y + 4, 0.6);
+    junk(86, 16, 0, W, GATE.y + 30, 930, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'rebar', 'pallet', 'tyreUp', 'oil', 'bucket'], [[600, 1360, GATE.y, 1080]], 1.4); });
 }
 
 // ---------- the crane cab, inside (scrap material handler) ----------
@@ -141,7 +159,8 @@ function yardFar(o = {}) {
   if (o.office !== false) office(120, HORIZON - 10, 420, 120);
 }
 function yardMid() { ground(); crushedStack(560, HORIZON + 112, 4, 120); crushedStack(690, HORIZON + 112, 3, 115); scrapPile(1120, HORIZON + 100, 380, 80, 320);
-  sedan(1330, HORIZON + 160, 190, '#a99f82', { rust: 60, flip: 1, broken: 1 }); sedan(1560, HORIZON + 150, 170, '#56656e', { rust: 40 }); }
+  sedan(1330, HORIZON + 160, 190, '#a99f82', { rust: 60, flip: 1, broken: 1 }); sedan(1560, HORIZON + 150, 170, '#56656e', { rust: 40 });
+  junk(84, 22, 0, W, HORIZON + 130, HORIZON + 330, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'rebar', 'pallet', 'tyreUp', 'oil', 'bucket'], [[1300, 1760, HORIZON + 100, HORIZON + 175]], 1.6); }
 function dustBurst(t, x, y, t0, size = 1) { if (t < t0) return; const p = Math.min(1, (t - t0) / 1.4); g.save();
   for (let k = 0; k < 12; k++) { const a = Math.PI * (k / 11), r = (60 + p * 260) * size; g.globalAlpha = 0.45 * (1 - p); circle(x + Math.cos(a) * r * (k % 2 ? 1 : -1), y - Math.sin(a) * r * 0.35, (30 + p * 60) * size, '#b9a684', 0); } g.restore(); }
 // a person who walks/runs across the frame: x at time t, poses alternate
@@ -165,6 +184,7 @@ function officeYardBg(o = {}) { // behind the office: hills, fence, (car wall fr
   if (o.wall !== false) { carStack(-80, 652, 9, 230); }
   g.fillStyle = '#ad936c'; g.fillRect(0, 650, W, H);
   within(() => { g.beginPath(); g.rect(0, 650, W, H); }, () => { shadeGrad(0, 650, 0, H, [[0, '#ad936c'], [1, '#8f7652']]); speckle(0, 650, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); });
+  if (o.junk !== false) { for (let x = 30; x < W; x += 95) weedTuft(x + (x * 37) % 40, 656, 0.55); junk(71, 18, 0, W, 668, 790, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'can', 'weed', 'rebar', 'oil', 'pallet', 'tyreUp', 'jerry', 'bucket'], [], 1.9); }
 }
 function plateOver(wx, wy, ww, wh, col = '#6f7478') { const p = [[wx - 26, wy - 24], [wx + ww + 26, wy - 22], [wx + ww + 24, wy + wh + 26], [wx - 24, wy + wh + 24]]; plate(p, col, 40); box(wx + ww * 0.2, wy + wh * 0.32, ww * 0.6, 16, '#121517', 2, 3); welds([p[0], p[1], p[2], p[3], p[0]], 1.2); }
 function hands2(x, y, s = 1, sleeve = true) { if (sleeve) { line([[x - 200 * s, y + 260 * s], [x - 40 * s, y + 30 * s]], 70 * s, INK); line([[x - 200 * s, y + 260 * s], [x - 40 * s, y + 30 * s]], 58 * s, '#232327'); } circle(x, y, 40 * s, '#fbfbf8', 3.6); }
@@ -236,11 +256,18 @@ function bridgeRoad(o = {}) {
   box(BR.x0, BR.y + 56, BR.x1 - BR.x0, 40, '#b7b2a6', 2.6, 2); for (const px of [BR.x0 + 120, BR.x0 + 400]) box(px, BR.y + 90, 40, 90, '#a8a398', 2.4, 2);
   box(BR.x0, BR.y - 18, BR.x1 - BR.x0, 18, '#c9c4b8', 2.4, 2);
   g.fillStyle = '#8fa36a'; g.fillRect(0, BR.y + 60, BR.x0 - 120, 260); g.fillRect(BR.x1 + 120, BR.y + 60, 400, 260);
+  withSeed(87, () => { // worn road, a warning sign, mailboxes, an abandoned car on the shoulder, field stones and weeds
+    for (let i = 0; i < 10; i++) roadCrack(rr(0, W - 60), rr(BR.y + 8, BR.y + 52), 0.7);
+    mailbox(330, 572, 0.45); mailbox(790, 568, 0.45); roadSign(1170, BR.y + 4, 0.7, 'warn');
+    sedan(30, BR.y + 4, 150, '#7a6a52', { rust: 50, broken: 1 });
+    for (let i = 0; i < 26; i++) { const x = rr(0, BR.x0 - 140), y = rr(BR.y + 70, BR.y + 300); if (R() < 0.7) weedTuft(x, y, perS(y) * 0.9, '#5f7a3a'); else { const k = perS(y); ellipse(x, y, 12 * k, 6 * k, '#9a968e', 1.2 * k); } }
+  });
 }
 // outside the gate: the fence with the car wall behind it, gravel in front (for the trap shots)
 function outsideGateBg() {
   skyLight(); hills(); scrapPile(1400, 600, 900, 220, 900); carStack(-80, 640, 9, 230); fence(-20, W + 20, 660, 300);
   g.fillStyle = '#a28a66'; g.fillRect(0, 660, W, H); within(() => { g.beginPath(); g.rect(0, 660, W, H); }, () => { shadeGrad(0, 660, 0, H, [[0, '#a89070'], [1, '#86704f']]); speckle(0, 660, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); });
+  withSeed(88, () => { for (let x = 10; x < W; x += 60) weedTuft(x + rr(0, 30), 668, 0.6); junk(89, 10, 0, W, 680, 780, ['oil', 'tyre', 'pipe', 'hubcap', 'sheet', 'weed', 'rebar', 'oil', 'tyreUp', 'cinder'], [], 1.6); });
 }
 // inside the zombie mobile, driver's view: the slatted plate over the windshield; outside() is drawn inside the slots
 const SLOTS = [[260, 190, 1400, 46], [260, 300, 1400, 46], [260, 410, 1400, 46]];
@@ -277,10 +304,91 @@ function penFar() {
   for (let x = 0; x < W; x += 120) box(x, PEN.ROAD - 28, 60, 6, '#e2d9b4', 0, 2);
 }
 function penGround(o = {}) { g.fillStyle = '#a28a66'; g.fillRect(0, PEN.ROAD + 20, W, H); speckle(0, PEN.ROAD + 20, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5);
-  poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#8f7a5a', 0); penWall(PEN.L, 6, o.upto || 6); penWall(PEN.R, 6, o.upto || 6); if (!o.noAlarm) carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a'); }
+  poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#8f7a5a', 0);
+  withSeed(90, () => { g.save(); g.globalAlpha = 0.3; for (const dx of [-40, 40]) { g.beginPath(); g.moveTo(960 + dx * 2.2, PEN.NEAR + 80); g.quadraticCurveTo(960 + dx * 1.2, (PEN.NEAR + PEN.ROAD) / 2, 960 + dx * 0.7, PEN.ROAD + 90); g.lineWidth = 14; g.strokeStyle = '#5a4632'; g.stroke(); } g.restore(); for (let i = 0; i < 7; i++) { const y = rr(PEN.ROAD + 120, PEN.NEAR - 40); oilStain(rr(760, 1160), y, penS(y) * 1.6); } for (let i = 0; i < 8; i++) { const y = rr(PEN.ROAD + 100, PEN.NEAR); weedTuft(rr(700, 1220), y, penS(y)); } }); penWall(PEN.L, 6, o.upto || 6); penWall(PEN.R, 6, o.upto || 6); if (!o.noAlarm) carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a'); }
 function penWallTop() { for (let k = 0; k < 5; k++) { const x = -160 + k * 450, c = pick(CAR_COLS); box(x, 960, 410, 180, c, 3, 26); within(() => rrect(x, 960, 410, 180, 26), () => { rustPatches(x, 1000, x + 410, 1140, 50); shadeGrad(0, 1000, 0, 1100, [[0, 'rgba(255,245,225,.25)'], [1, 'rgba(0,0,0,.2)']]); }); box(x + 40, 975, 90, 80, '#2b3036', 2.2, 10); box(x + 280, 975, 90, 80, '#2b3036', 2.2, 10); } box(1700, 760, 40, 340, '#8d9196', 3, 2); }
 function penAlarm(t) { if (Math.floor(t * 2.5) % 2) return; for (const dx of [-126, 108]) glow(PEN.ALARM[0] + dx, PEN.ALARM[1] - 90, 80, 0.85, '255,150,40'); }
 function penCrowd(t, n = 18, seed0 = 0) { const L = Array.from({ length: n }, (_, i) => { const u = ((i * 0.618 + seed0) % 1), y = PEN.ROAD + 120 + u * (PEN.NEAR - PEN.ROAD - 230), w = (PEN.R[1][0] - PEN.L[1][0]) * 0.75 + (y - PEN.ROAD) * 0.6; return [960 + ((i * 0.37) % 1 - 0.5) * w, y, i]; }).sort((a, b) => a[1] - b[1]);
   for (const [x, y, i] of L) infected(x + Math.sin(t * 2 + i) * 4, y, penS(y) * 0.9, { ...INF[i % INF.length], pose: i % 3 ? 'shamble' : 'stand', flip: i % 2 }); }
 // screen position (1920 space) of a point given in the current transform: use inside person({holds}) callbacks
 function at(x, y) { const p = new DOMPoint(x, y).matrixTransform(g.getTransform()), k = W / g.canvas.width; return [p.x * k, p.y * k]; }
+
+// ---------- detail kit (Nov 18, timon: "add more detail, images feel empty") ----------
+// Every helper keeps the page's random sequence intact (withSeed), so adding detail never moves
+// the things that were already approved. y = ground contact point, s = size (1 = near ground at y~1000).
+function withSeed(sd, fn) { const s0 = seed; seed = sd; try { fn(); } finally { seed = s0; } }
+const perS = (y, near = 1000, far = HORIZON) => Math.max(0.18, (y - far) / (near - far));
+function oilStain(x, y, s = 1) { g.save(); g.globalAlpha = 0.28; ellipse(x, y, 70 * s, 16 * s, '#2a2018', 0); g.globalAlpha = 0.22; ellipse(x + 20 * s, y + 3 * s, 34 * s, 8 * s, '#120d09', 0); g.globalAlpha = 0.18; ellipse(x - 10 * s, y - 2 * s, 30 * s, 5 * s, '#5a5e70', 0); g.restore(); }
+function puddle(x, y, s = 1) { ellipse(x, y, 90 * s, 18 * s, '#8fa3ad', 1.6); g.save(); g.globalAlpha = 0.5; ellipse(x - 20 * s, y - 4 * s, 40 * s, 5 * s, '#cfe0e6', 0); g.restore(); }
+function weedTuft(x, y, s = 1, col = '#6f7f3e') { for (let k = -3; k <= 3; k++) line([[x + k * 4 * s, y], [x + k * 9 * s + rr(-4, 4) * s, y - rr(18, 34) * s]], 2.6 * s, k % 2 ? col : '#57662f'); }
+function tyreFlat(x, y, s = 1) { softShadow(x + 6 * s, y + 4 * s, 50 * s, 10 * s, 0.3); ellipse(x, y - 8 * s, 46 * s, 17 * s, '#232120', 2.2 * s); ellipse(x, y - 9 * s, 22 * s, 7 * s, '#4a4440', 1.4 * s); }
+function tyreStand(x, y, s = 1) { softShadow(x, y + 2 * s, 40 * s, 7 * s, 0.3); circle(x, y - 36 * s, 36 * s, '#232120', 2.2 * s); circle(x, y - 36 * s, 17 * s, '#55504b', 1.6 * s); for (let a = 0; a < 6; a++) line([[x + Math.cos(a) * 26 * s, y - 36 * s + Math.sin(a) * 26 * s], [x + Math.cos(a) * 33 * s, y - 36 * s + Math.sin(a) * 33 * s]], 1.4 * s, '#3c3836'); }
+function pallet(x, y, s = 1) { softShadow(x + 70 * s, y + 3 * s, 80 * s, 8 * s, 0.3); for (const dy of [0, -14]) box(x, y - 10 * s + dy * s, 140 * s, 9 * s, '#a07a4a', 1.6 * s, 1); for (const dx of [0, 64, 128]) box(x + dx * s, y - 14 * s, 12 * s, 14 * s, '#8a6438', 1.4 * s, 1); }
+function pipeLying(x, y, s = 1, a = 0, col = '#6b6862') { const L = 130 * s, ex = x + Math.cos(a) * L, ey = y + Math.sin(a) * L * 0.3; line([[x, y], [ex, ey]], 15 * s, INK); line([[x, y], [ex, ey]], 11 * s, col); line([[x, y - 3 * s], [ex, ey - 3 * s]], 2 * s, 'rgba(255,255,255,.25)'); ellipse(ex, ey, 7 * s, 7 * s, '#2c2a28', 1.4 * s); }
+function hubcap(x, y, s = 1) { ellipse(x, y, 22 * s, 8 * s, '#b8bcc0', 1.6 * s); ellipse(x, y, 8 * s, 3 * s, '#7a7e82', 1 * s); }
+function cinder(x, y, s = 1) { softShadow(x + 30 * s, y + 2 * s, 40 * s, 6 * s, 0.3); box(x, y - 16 * s, 34 * s, 16 * s, '#9a4a32', 1.6 * s, 1); box(x + 32 * s, y - 16 * s, 34 * s, 16 * s, '#a85a3a', 1.6 * s, 1); box(x + 14 * s, y - 31 * s, 34 * s, 15 * s, '#8a3f2a', 1.6 * s, 1); }
+function sheetScrap(x, y, s = 1, col = '#7d7a72') { poly([[x, y], [x + 30 * s, y - 26 * s], [x + 90 * s, y - 20 * s], [x + 110 * s, y - 4 * s], [x + 70 * s, y + 4 * s]], col, 1.8 * s); within(() => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30 * s, y - 26 * s); g.lineTo(x + 90 * s, y - 20 * s); g.lineTo(x + 110 * s, y - 4 * s); g.lineTo(x + 70 * s, y + 4 * s); g.closePath(); }, () => rustPatches(x, y - 30 * s, x + 110 * s, y + 6 * s, 10)); }
+function canLying(x, y, s = 1, col = '#b8432f') { box(x, y - 9 * s, 22 * s, 9 * s, col, 1.4 * s, 2 * s); line([[x + 4 * s, y - 5 * s], [x + 18 * s, y - 5 * s]], 1.4 * s, '#eee'); }
+function bucket(x, y, s = 1, col = '#d8a03a') { poly([[x - 18 * s, y - 40 * s], [x + 18 * s, y - 40 * s], [x + 14 * s, y], [x - 14 * s, y]], col, 1.8 * s); ellipse(x, y - 40 * s, 18 * s, 5 * s, '#5a4a2a', 1.4 * s); g.beginPath(); g.arc(x, y - 40 * s, 17 * s, Math.PI, 0); g.lineWidth = 1.4 * s; g.strokeStyle = INK; g.stroke(); }
+function jerrycan(x, y, s = 1, col = '#8a2f22') { box(x, y - 50 * s, 36 * s, 50 * s, col, 2 * s, 4 * s); box(x + 22 * s, y - 58 * s, 9 * s, 9 * s, '#2a2a2a', 1.4 * s, 1); line([[x + 6 * s, y - 44 * s], [x + 20 * s, y - 44 * s]], 4 * s, INK); line([[x + 4 * s, y - 30 * s], [x + 32 * s, y - 8 * s]], 1.6 * s, 'rgba(0,0,0,.4)'); }
+function crate(x, y, s = 1) { box(x, y - 50 * s, 64 * s, 50 * s, '#a88452', 2 * s, 2); for (const dy of [16, 33]) line([[x, y - dy * s], [x + 64 * s, y - dy * s]], 1.2 * s, 'rgba(0,0,0,.35)'); line([[x + 3 * s, y - 3 * s], [x + 61 * s, y - 47 * s]], 3 * s, '#8a6438'); }
+function cone(x, y, s = 1) { poly([[x - 14 * s, y - 2 * s], [x - 4 * s, y - 50 * s], [x + 4 * s, y - 50 * s], [x + 14 * s, y - 2 * s]], '#e2652a', 1.8 * s); box(x - 9 * s, y - 30 * s, 18 * s, 8 * s, '#f1efe6', 0, 1); box(x - 20 * s, y - 4 * s, 40 * s, 5 * s, '#c4521f', 1.4 * s, 1); }
+function paper(x, y, s = 1, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.transform(1, 0, 0, 0.45, 0, 0); box(-14 * s, -18 * s, 28 * s, 36 * s, '#ece8dc', 1.2 * s, 1); for (let k = 0; k < 4; k++) line([[-9 * s, -10 * s + k * 7 * s], [9 * s, -10 * s + k * 7 * s]], 1 * s, 'rgba(0,0,0,.35)'); g.restore(); }
+function rebar(x, y, s = 1, a = -0.1) { line([[x, y], [x + Math.cos(a) * 140 * s, y + Math.sin(a) * 40 * s]], 4 * s, '#6a3c22'); line([[x + 20 * s, y + 6 * s], [x + Math.cos(a) * 120 * s, y + 10 * s + Math.sin(a) * 30 * s]], 3 * s, '#7b4528'); }
+
+const JUNK = { oil: oilStain, puddle, weed: weedTuft, tyre: tyreFlat, tyreUp: tyreStand, pallet, pipe: pipeLying, hubcap, cinder, sheet: sheetScrap, can: canLying, bucket, jerry: jerrycan, crate, cone, paper, rebar };
+// scatter junk on the ground between y0..y1 (sizes follow the perspective), avoiding boxes [x0,x1,ya,yb]
+function junk(sd, n, x0, x1, y0, y1, kinds = ['oil', 'weed', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'can', 'weed', 'rebar'], avoid = [], sz = 1) {
+  withSeed(sd, () => { const L = [];
+    for (let i = 0; i < n * 4 && L.length < n; i++) { const x = rr(x0, x1), y = rr(y0, y1); if (avoid.some(([a, b, c, d]) => x > a && x < b && y > c && y < d)) continue; L.push([x, y, pick(kinds), rr(-0.4, 0.4)]); }
+    L.sort((a, b) => a[1] - b[1]).forEach(([x, y, k, a]) => { const s = perS(y) * sz; if (k === 'pipe') pipeLying(x, y, s, a); else if (k === 'rebar') rebar(x, y, s, a); else if (k === 'paper') paper(x, y, s, a); else JUNK[k](x, y, s); }); });
+}
+// birds flying slowly across the sky (live layer); flap = wing beat
+function crows(t, sd = 3, n = 4, area = [200, 1700, 80, 300], col = '#2a2624') {
+  withSeed(sd, () => { for (let i = 0; i < n; i++) { const x0 = rr(area[0], area[1]), y0 = rr(area[2], area[3]), v = rr(18, 40) * (R() < 0.5 ? 1 : -1), s = rr(1.1, 1.7), ph = rr(0, 6);
+    const x = x0 + v * t, y = y0 + Math.sin(t * 0.8 + ph) * 8, f = Math.sin(t * 9 + ph) * 7 * s;
+    g.beginPath(); g.moveTo(x - 14 * s, y - f); g.quadraticCurveTo(x - 6 * s, y - 4 * s - f * 0.4, x, y); g.quadraticCurveTo(x + 6 * s, y - 4 * s - f * 0.4, x + 14 * s, y - f); g.lineWidth = 3 * s; g.strokeStyle = col; g.stroke(); } });
+}
+// ---------- road detail ----------
+function roadCrack(x, y, s = 1) { line([[x, y], [x + 20 * s, y - 4 * s], [x + 34 * s, y + 3 * s], [x + 58 * s, y - 2 * s]], 1.6 * s, 'rgba(20,18,16,.55)'); line([[x + 20 * s, y - 4 * s], [x + 26 * s, y - 14 * s]], 1.2 * s, 'rgba(20,18,16,.5)'); }
+function pothole(x, y, s = 1) { ellipse(x, y, 34 * s, 9 * s, '#4c4a46', 1.4 * s); g.save(); g.globalAlpha = 0.4; ellipse(x + 4 * s, y + 2 * s, 24 * s, 5 * s, '#2a2826', 0); g.restore(); }
+function mailbox(x, y, s = 1) { line([[x, y], [x, y - 70 * s]], 6 * s, '#5a4632'); box(x - 18 * s, y - 92 * s, 36 * s, 24 * s, '#3c5a7a', 1.8 * s, 9 * s); line([[x + 16 * s, y - 92 * s], [x + 16 * s, y - 104 * s], [x + 26 * s, y - 104 * s]], 2.4 * s, '#c84a3a'); }
+function trashBin(x, y, s = 1, tipped = false, col = '#3d5a3f') { g.save(); g.translate(x, y); if (tipped) g.rotate(-1.45); box(-20 * s, -64 * s, 40 * s, 64 * s, col, 2 * s, 3 * s); box(-23 * s, -70 * s, 46 * s, 9 * s, '#2d4430', 1.8 * s, 2 * s); line([[-10 * s, -54 * s], [-10 * s, -8 * s]], 1.2 * s, 'rgba(0,0,0,.3)'); line([[10 * s, -54 * s], [10 * s, -8 * s]], 1.2 * s, 'rgba(0,0,0,.3)'); g.restore(); if (tipped) { for (let k = 0; k < 4; k++) paper(x + (40 + k * 22) * s, y - rr(0, 6) * s, s * 0.8, rr(-1, 1)); canLying(x + 70 * s, y, s); } }
+function roadSign(x, y, s = 1, kind = 'stop') { line([[x, y], [x, y - 120 * s]], 4 * s, '#8a8f94'); if (kind === 'stop') { const P = []; for (let k = 0; k < 8; k++) P.push([x + Math.cos(k * Math.PI / 4 + Math.PI / 8) * 22 * s, y - 132 * s + Math.sin(k * Math.PI / 4 + Math.PI / 8) * 22 * s]); poly(P, '#c0392b', 1.8 * s); } else if (kind === 'warn') { poly([[x, y - 160 * s], [x + 24 * s, y - 120 * s], [x - 24 * s, y - 120 * s]], '#e8c13a', 1.8 * s); line([[x, y - 148 * s], [x, y - 132 * s]], 3 * s, INK); circle(x, y - 126 * s, 1.6 * s, INK, 0); } else box(x - 30 * s, y - 150 * s, 60 * s, 30 * s, '#2e6b45', 1.8 * s, 2); }
+function suitcase(x, y, s = 1, col = '#6b3a2a') { box(x, y - 26 * s, 56 * s, 26 * s, col, 1.8 * s, 3 * s); box(x + 20 * s, y - 31 * s, 16 * s, 6 * s, '#222', 1.2 * s, 2); }
+// ---------- indoor detail ----------
+function wallClock(x, y, r = 34, t = 0) { circle(x, y, r, '#f4f1e8', 3); circle(x, y, r * 0.86, null, 1.2); for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; line([[x + Math.cos(a) * r * 0.72, y + Math.sin(a) * r * 0.72], [x + Math.cos(a) * r * 0.82, y + Math.sin(a) * r * 0.82]], 2, INK); }
+  const hand = (a, L, w, c = INK) => line([[x, y], [x + Math.sin(a) * L, y - Math.cos(a) * L]], w, c); hand(2.1, r * 0.45, 4); hand(5.2, r * 0.65, 3); hand(t * Math.PI * 2 / 60 * 6 + 1, r * 0.75, 1.4, '#c0392b'); circle(x, y, 3, INK, 0); }
+function poster(x, y, w, h, kind = 'safety', rot = 0) { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(rot); g.translate(-w / 2, -h / 2); box(0, 0, w, h, '#efe9d8', 2, 1);
+  if (kind === 'safety') { box(w * 0.08, h * 0.06, w * 0.84, h * 0.2, '#2f7a4a', 0, 1); poly([[w / 2, h * 0.34], [w * 0.7, h * 0.66], [w * 0.3, h * 0.66]], '#e8c13a', 1.6); line([[w / 2, h * 0.43], [w / 2, h * 0.55]], 3, INK); for (let k = 0; k < 3; k++) line([[w * 0.15, h * (0.75 + k * 0.07)], [w * 0.85, h * (0.75 + k * 0.07)]], 1.2, 'rgba(0,0,0,.4)'); }
+  else if (kind === 'calendar') { box(w * 0.08, h * 0.05, w * 0.84, h * 0.4, '#7a9ab0', 1.2, 1); poly([[w * 0.08, h * 0.45], [w * 0.4, h * 0.2], [w * 0.6, h * 0.35], [w * 0.92, h * 0.12], [w * 0.92, h * 0.45]], '#5a7a52', 0); for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) box(w * (0.1 + c * 0.14), h * (0.52 + r * 0.11), w * 0.1, h * 0.08, (r * 6 + c) < 17 ? '#e7dfcf' : '#fff', 0.8, 0); for (let k = 0; k < 17; k++) line([[w * (0.1 + (k % 6) * 0.14), h * (0.52 + Math.floor(k / 6) * 0.11)], [w * (0.2 + (k % 6) * 0.14), h * (0.6 + Math.floor(k / 6) * 0.11)]], 1.2, '#b03a2a'); }
+  else if (kind === 'map') { box(w * 0.06, h * 0.06, w * 0.88, h * 0.88, '#e4dcc0', 1, 1); line([[w * 0.1, h * 0.7], [w * 0.4, h * 0.5], [w * 0.6, h * 0.55], [w * 0.9, h * 0.25]], 3, '#c84a3a'); line([[w * 0.2, h * 0.1], [w * 0.3, h * 0.9]], 2, '#7a9ab0'); circle(w * 0.6, h * 0.55, 5, '#c84a3a', 1); }
+  else { for (let k = 0; k < 6; k++) line([[w * 0.12, h * (0.15 + k * 0.12)], [w * (0.5 + 0.35 * ((k * 7) % 3) / 2), h * (0.15 + k * 0.12)]], 1.6, 'rgba(0,0,0,.45)'); }
+  circle(w / 2, 4, 3, '#c0392b', 1); g.restore(); }
+function wallCrack(x, y, s = 1) { line([[x, y], [x + 14 * s, y + 22 * s], [x + 8 * s, y + 44 * s], [x + 20 * s, y + 70 * s]], 1.6 * s, 'rgba(30,26,22,.6)'); line([[x + 8 * s, y + 44 * s], [x - 8 * s, y + 58 * s]], 1.2 * s, 'rgba(30,26,22,.5)'); }
+function wallStain(x, y, w, h) { g.save(); g.globalAlpha = 0.14; ellipse(x, y, w, h, '#5a4a32', 0); g.globalAlpha = 0.1; ellipse(x + w * 0.2, y + h * 0.5, w * 0.6, h * 0.9, '#3a2e20', 0); g.restore(); }
+function extinguisher(x, y, s = 1) { box(x - 6 * s, y - 120 * s, 50 * s, 10 * s, '#7a7e82', 1.6 * s, 1); box(x, y - 104 * s, 38 * s, 96 * s, '#c0392b', 2.2 * s, 12 * s); box(x + 8 * s, y - 118 * s, 20 * s, 14 * s, '#2a2a2a', 1.6 * s, 2); box(x + 6 * s, y - 70 * s, 26 * s, 26 * s, '#efe9d8', 1.2 * s, 1); line([[x + 28 * s, y - 112 * s], [x + 50 * s, y - 96 * s], [x + 44 * s, y - 60 * s]], 3 * s, INK); }
+function switchPlate(x, y, s = 1) { box(x, y, 22 * s, 34 * s, '#ece8dc', 1.6 * s, 2); box(x + 7 * s, y + 10 * s, 8 * s, 14 * s, '#d8d2c2', 1.2 * s, 1); }
+function wallPipe(x0, x1, y, w = 10, col = '#8c9196') { line([[x0, y], [x1, y]], w + 3, INK); line([[x0, y], [x1, y]], w, col); for (let x = x0 + 60; x < x1; x += 180) box(x - 6, y - w / 2 - 4, 12, w + 8, '#6c7176', 1.4, 1); }
+function floorBits(sd, n, x0, x1, y0, y1, kinds = ['paper', 'paper', 'can', 'oil'], avoid = []) { junk(sd, n, x0, x1, y0, y1, kinds, avoid, 0.9); }
+function flies(t, x, y, n = 4) { for (let i = 0; i < n; i++) { const a = t * (3 + i) + i * 2, px = x + Math.cos(a) * (20 + i * 6), py = y + Math.sin(a * 1.3) * (12 + i * 3); circle(px, py, 2.2, '#1b1714', 0); } }
+function dustMotes(t, x0, x1, y0, y1, n = 26, sd = 9) { withSeed(sd, () => { g.save(); g.globalCompositeOperation = 'screen'; for (let i = 0; i < n; i++) { const x = rr(x0, x1) + Math.sin(t * 0.6 + i) * 14, y = y0 + ((rr(0, 1) * (y1 - y0) - t * 8 * (0.5 + R())) % (y1 - y0) + (y1 - y0)) % (y1 - y0); g.globalAlpha = 0.35 + 0.3 * Math.sin(t * 2 + i); circle(x, y, rr(1.2, 2.6), '#fff4d8', 0); } g.restore(); }); }
+// ---------- detail layers: DETAIL = [{after, draw|live, depth?}] from details.py ----------
+if (typeof motionShot === 'function') { const _motionShot = motionShot; motionShot = function (spec) {
+  spec.layers.forEach((l, i) => { if (!l.seed) l.seed = 11 + i; }); // keep each approved layer's random sequence
+  if (typeof DETAIL !== 'undefined') DETAIL.forEach((d, k) => { const i = spec.layers.findIndex(l => l.name === d.after), at = i < 0 ? 0 : i + 1;
+    spec.layers.splice(at, 0, { name: 'detail' + k, seed: 700 + k, depth: d.depth ?? (spec.layers[Math.max(0, i)] || {}).depth ?? 0.3, ...(d.draw ? { draw: d.draw } : {}), ...(d.live ? { live: d.live } : {}) }); });
+  return _motionShot(spec); }; }
+// a sheet of paper tumbling along the ground in the wind (live)
+function blowingPaper(t, x0, y, vx = 90, s = 1, ph = 0) { const x = ((x0 + vx * t) % (W + 200) + W + 200) % (W + 200) - 100, hop = Math.abs(Math.sin(t * 2.4 + ph)) * 26 * s;
+  g.save(); g.translate(x, y - hop); g.rotate(Math.sin(t * 3 + ph) * 0.8); g.transform(1, 0, 0, 0.35 + 0.65 * Math.abs(Math.cos(t * 2 + ph)), 0, 0); box(-14 * s, -18 * s, 28 * s, 36 * s, '#ece8dc', 1.2 * s, 1); for (let k = 0; k < 4; k++) line([[-9 * s, -10 * s + k * 7 * s], [9 * s, -10 * s + k * 7 * s]], 1 * s, 'rgba(0,0,0,.35)'); g.restore();
+  g.save(); g.globalAlpha = 0.18; ellipse(x, y + 2, 14 * s, 3 * s, '#000', 0); g.restore(); }
+function hazardStripe(x, y, w, h) { box(x, y, w, h, '#e8b923', 2, 2); within(() => rrect(x, y, w, h, 2), () => { for (let k = -h; k < w; k += 28) poly([[x + k, y + h], [x + k + 14, y + h], [x + k + 14 + h, y], [x + k + h, y]], '#1d1d1d', 0); }); box(x, y, w, h, 'rgba(0,0,0,0)', 2, 2); }
+function label(x, y, w, h, txt, bg = '#efe9d8', fg = '#1d1d1d', size = 16) { box(x, y, w, h, bg, 1.8, 2); g.fillStyle = fg; g.font = `800 ${size}px Inter`; g.textAlign = 'center'; g.fillText(txt, x + w / 2, y + h / 2 + size * 0.36); g.textAlign = 'left'; }
+function candle(t, x, y, s = 1) { box(x - 12 * s, y - 60 * s, 24 * s, 60 * s, '#efe6c8', 1.8 * s, 3 * s); ellipse(x, y, 30 * s, 8 * s, '#8a8f94', 1.6 * s); line([[x, y - 60 * s], [x, y - 68 * s]], 2 * s, INK);
+  const f = 1 + 0.15 * Math.sin(t * 13) + 0.1 * Math.sin(t * 7.3); g.save(); g.translate(x, y - 70 * s); g.scale(1, f); g.beginPath(); g.moveTo(0, -22 * s); g.quadraticCurveTo(9 * s, -4 * s, 0, 4 * s); g.quadraticCurveTo(-9 * s, -4 * s, 0, -22 * s); g.fillStyle = '#ffcf5a'; g.fill(); g.restore(); glow(x, y - 76 * s, 160 * s * f, 0.45, '255,200,110'); }
+function ventBox(x, y, s = 1) { box(x, y - 70 * s, 60 * s, 70 * s, '#8c9196', 2 * s, 2); for (let k = 1; k < 5; k++) line([[x + 6 * s, y - 70 * s + k * 13 * s], [x + 54 * s, y - 70 * s + k * 13 * s]], 1.6 * s, '#5a5e62'); box(x - 6 * s, y - 80 * s, 72 * s, 12 * s, '#7a7e82', 2 * s, 2); }
+function aerial(x, y, s = 1) { line([[x, y], [x, y - 220 * s]], 4 * s, '#5a5e62'); for (const [h, w] of [[200, 70], [170, 55], [140, 40]]) line([[x - w * s, y - h * s], [x + w * s, y - h * s]], 3 * s, '#5a5e62'); }
+function airFreshener(t, x, y, s = 1) { const a = Math.sin(t * 2.2) * 0.25; g.save(); g.translate(x, y); g.rotate(a); line([[0, 0], [0, 60 * s]], 1.6 * s, '#d8d2c2'); poly([[0, 58 * s], [26 * s, 100 * s], [12 * s, 100 * s], [30 * s, 132 * s], [-30 * s, 132 * s], [-12 * s, 100 * s], [-26 * s, 100 * s]], '#3f8a4a', 2 * s); g.restore(); }
+function bolts(sd, n, x0, x1, y0, y1, s = 1) { withSeed(sd, () => { for (let i = 0; i < n; i++) { const x = rr(x0, x1), y = rr(y0, y1); circle(x, y, 6 * s, '#8c9196', 1.4 * s); circle(x, y, 2.4 * s, '#5a5e62', 0); } }); }
+function toolbox(x, y, s = 1, col = '#c0392b') { box(x, y - 60 * s, 130 * s, 60 * s, col, 2.2 * s, 4 * s); box(x, y - 60 * s, 130 * s, 16 * s, '#a52f22', 2 * s, 4 * s); box(x + 45 * s, y - 76 * s, 40 * s, 12 * s, '#2a2a2a', 1.6 * s, 3 * s); box(x + 58 * s, y - 46 * s, 14 * s, 10 * s, '#d8d2c2', 1.2 * s, 2); }

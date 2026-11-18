@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // truck_cab: inside the zombie mobile, from the dash: Dwayne in the passenger seat, arms crossed, staring ahead, unbothered; the slatted rear window behind him
+const DETAIL = [
+{ after: 'cab', draw() { g.save(); g.translate(260, 900); g.rotate(-0.2); box(0, 0, 180, 130, '#e8dfc0', 2, 2); line([[20, 40], [160, 30], [120, 100]], 3, '#c84a3a'); line([[60, 0], [70, 130]], 2, '#7a9ab0'); g.restore(); g.save(); g.translate(500, 1010); g.rotate(-1.4); box(-20, -80, 40, 80, '#a8d0e0', 2, 6); box(-10, -96, 20, 16, '#2c5aa0', 1.6, 2); g.restore(); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1100, 520], P: [0, 0] }, layers: [
   { name: 'cab', depth: 0.5, draw() { g.fillStyle = '#3a3b3e'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 600, ['#2a2b2c', '#55575a'], 0.6, 3, 0.4);
       box(560, 140, 1100, 300, '#5d6266', 4, 20); for (let k = 0; k < 3; k++) { box(620, 180 + k * 86, 980, 34, '#9bb4c0', 2.4, 4); within(() => rrect(620, 180 + k * 86, 980, 34, 4), () => { g.fillStyle = '#7f9a62'; g.fillRect(620, 200 + k * 86, 980, 20); }); }

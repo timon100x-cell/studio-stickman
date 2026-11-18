@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // chopper_watch: low angle from the yard: Steff and Dwayne stand on the flat roof of the armoured office, looking up at the sky; the helicopter tiny in the distance
+const DETAIL = [
+{ after: 'sky', depth: 0.12, live: t => crows(t, 59, 2) }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [960, 500], P: [0, -6] }, layers: [
   { name: 'sky', depth: 0.1, draw() { skyLight(); } },
   { name: 'heli', depth: 0.15, live: t => helicopter(1500 + t * 60, 170, 0.18, t) },

@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // blood_drops: three small dark red drops on the grey floor in front of the closed grey metal storage room door
+const DETAIL = [
+{ after: 'door', draw() { label(340, 260, 220, 56, 'STORAGE', '#e9e2cc', '#1d1d1d', 26); extinguisher(1650, 760, 1.6); poster(40, 220, 180, 250, 'safety', -0.03); switchPlate(1430, 420, 1.4); paper(1300, 960, 2, 0.3); paper(300, 1000, 1.8, -0.5); } }
+];
 motionShot({ cam: { z0: 1.05, z1: 1.12, F: [960, 760], P: [0, 6] }, layers: [
   { name: 'door', depth: 0.5, draw() { g.fillStyle = '#aaa79e'; g.fillRect(0, 0, W, 640); box(560, -40, 800, 680, '#6d7275', 4, 2); within(() => rrect(560, -40, 800, 680, 2), () => { shadeGrad(560, 0, 1360, 0, [[0, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,.3)']]); speckle(560, 0, 1360, 640, 400, ['#5a5e60', '#8a5a30'], 0.6, 3, 0.4); });
       box(1220, 280, 90, 30, '#c9c3b5', 3, 6); box(520, 620, 880, 30, '#5a5754', 3, 2);

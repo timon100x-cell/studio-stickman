@@ -6,6 +6,9 @@
 <script src="lib.js"></script>
 <script>
 // truck_plow2: inside the yard, low wide: the zombie mobile ploughs through the last infected, Dwayne shouting behind the slatted windshield (shout marks)
+const DETAIL = [
+{ after: 'bg', depth: 0.12, live: t => crows(t, 87, 3) }
+];
 const TX0 = -200, TY = 1000, TL = 1200, SPEED = 120, nose = t => TX0 + SPEED * t + TL * 1.06;
 const LAST = [[900, 0], [1050, 1], [1200, 0], [1340, 1], [1500, 0], [1650, 1]];
 motionShot({ cam: { z0: 1.05, z1: 1.09, F: [1100, 700], P: [40, 0] }, layers: [

@@ -7,6 +7,9 @@
 <script src="lib.js"></script>
 <script>
 // handset_floor: Dwayne's yellow handset on the grey concrete office floor by the desk, his white hard hat beside it, nobody around
+const DETAIL = [
+{ after: 'floor', draw() { paper(560, 720, 2.4, 0.4); paper(760, 820, 2, -0.6); paper(1180, 860, 2.2, 0.9); g.save(); g.globalAlpha = 0.75; ellipse(420, 600, 220, 60, '#5a3a22', 0); g.restore(); g.save(); g.translate(330, 520); g.rotate(-1.4); box(-60, -50, 120, 100, '#f1efe6', 3, 14); box(56, -24, 34, 50, 'rgba(0,0,0,0)', 9, 14); ellipse(0, -50, 60, 14, '#5a3a22', 2.4); g.restore(); g.beginPath(); g.moveTo(-20, 980); g.bezierCurveTo(500, 900, 900, 1060, 1940, 930); g.lineWidth = 12; g.strokeStyle = '#1f1f20'; g.stroke(); line([[1600, 700], [1660, 640]], 6, '#2c5aa0'); } }
+];
 motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 700], P: [20, 0] }, layers: [
   { name: 'floor', depth: 0.5, draw() { g.fillStyle = '#8e8a82'; g.fillRect(0, 0, W, H); within(() => { g.beginPath(); g.rect(0, 0, W, H); }, () => { shadeGrad(0, 0, 0, H, [[0, '#6e6a62'], [1, '#9a968e']]); speckle(0, 0, W, H, 3000, ['#6b675f', '#a9a59c', '#5a564f'], 0.6, 4, 0.5); });
       line([[0, 300], [W, 280]], 3, 'rgba(0,0,0,.25)'); line([[0, 760], [W, 740]], 3, 'rgba(0,0,0,.25)');
