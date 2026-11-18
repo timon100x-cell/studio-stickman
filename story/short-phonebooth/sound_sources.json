@@ -1,0 +1,75 @@
+{
+ "_doc": "Phone booth Short: Mixkit sounds (tools/mixkit.py sync story/short-phonebooth/sound_sources.json). Everyday sounds only, no music, no stingers (timon Nov 6 + Nov 18).",
+ "sfx/phone_ring_old": {
+  "id": 1357,
+  "type": "sfx",
+  "title": "Old telephone ring",
+  "alt": [
+   1356
+  ]
+ },
+ "sfx/handle_click": {
+  "id": 2858,
+  "type": "sfx",
+  "title": "Gear metallic lock sound",
+  "alt": [
+   2857
+  ]
+ },
+ "sfx/gate_latch": {
+  "id": 1924,
+  "type": "sfx",
+  "title": "Gate latch click"
+ },
+ "sfx/radio_static": {
+  "id": 2561,
+  "type": "sfx",
+  "title": "Radio static fx"
+ },
+ "sfx/crickets": {
+  "id": 1789,
+  "type": "sfx",
+  "title": "Summer night crickets loop"
+ },
+ "sfx/wind": {
+  "id": 2658,
+  "type": "sfx",
+  "title": "Wind blowing ambience",
+  "alt": [
+   1177
+  ]
+ },
+ "sfx/fluorescent_flicker": {
+  "id": 2594,
+  "type": "sfx",
+  "title": "Electric buzz glitch",
+  "alt": [
+   2595
+  ]
+ },
+ "sfx/steam": {
+  "id": 1458,
+  "type": "sfx",
+  "title": "Steam swoosh"
+ },
+ "sfx/zombie_breath": {
+  "id": 2233,
+  "type": "sfx",
+  "title": "Single zombie breath"
+ },
+ "sfx/zombie_grunt": {
+  "id": 297,
+  "type": "sfx",
+  "title": "Angry zombie grunting"
+ },
+ "sfx/wood_creak": {
+  "id": 337,
+  "type": "sfx",
+  "title": "Wooden floorboard creak"
+ },
+ "sfx/keys": {
+  "id": 1558,
+  "type": "sfx",
+  "title": "Keys moving"
+ }
+}

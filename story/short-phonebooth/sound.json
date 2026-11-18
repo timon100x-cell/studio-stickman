@@ -1,0 +1,166 @@
+{
+ "_doc": "Phone booth Short cue sheet. Voice + everyday sounds only: NO music (timon Nov 18: scary music under the voice is very annoying), no scary stingers.",
+ "voice_fx": {},
+ "beds": [
+  {
+   "file": "sfx/crickets",
+   "gain_db": -30,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/wind",
+   "gain_db": -34,
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "end": true
+   },
+   "fade": 1.0
+  },
+  {
+   "file": "sfx/phone_ring_old",
+   "gain_db": -20,
+   "from": {
+    "word": [
+     "L01",
+     "ringing"
+    ]
+   },
+   "to": {
+    "cut": "L05"
+   },
+   "fade": 0.05
+  },
+  {
+   "file": "sfx/radio_static",
+   "gain_db": -44,
+   "from": {
+    "cut": "L06"
+   },
+   "to": {
+    "cut": "L17"
+   },
+   "fade": 0.3
+  },
+  {
+   "file": "sfx/fluorescent_flicker",
+   "gain_db": -36,
+   "from": {
+    "cut": "L08"
+   },
+   "to": {
+    "cut": "L10"
+   },
+   "fade": 0.4
+  },
+  {
+   "file": "sfx/fluorescent_flicker",
+   "gain_db": -36,
+   "from": {
+    "cut": "L11"
+   },
+   "to": {
+    "cut": "L14"
+   },
+   "fade": 0.4
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/steam",
+   "at": {
+    "word": [
+     "L02",
+     "died"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/gate_latch",
+   "at": {
+    "word": [
+     "L03",
+     "belt"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/zombie_breath",
+   "at": {
+    "word": [
+     "L04",
+     "Listening"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "cut": "L05"
+   },
+   "offset": 0.15,
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/zombie_grunt",
+   "at": {
+    "word": [
+     "L07",
+     "missing"
+    ]
+   },
+   "gain_db": -30,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/wood_creak",
+   "at": {
+    "word": [
+     "L10",
+     "creaks"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/zombie_breath",
+   "at": {
+    "word": [
+     "L10",
+     "hand"
+    ]
+   },
+   "gain_db": -22,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/keys",
+   "at": {
+    "word": [
+     "L13",
+     "keys"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/handle_click",
+   "at": {
+    "cut": "L17"
+   },
+   "offset": 0.3,
+   "gain_db": -20
+  }
+ ]
+}

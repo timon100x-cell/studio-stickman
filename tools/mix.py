@@ -288,7 +288,7 @@ def main():
                     "-b:v", "2600k", "-maxrate", "3200k", "-bufsize", "6000k", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(phone)], check=True)
     for f in (master, phone):
-        print(f"{f.relative_to(ROOT)}  {f.stat().st_size / 1e6:.1f} MB")
+        print(f"{f.resolve().relative_to(ROOT)}  {f.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":
