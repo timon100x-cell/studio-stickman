@@ -407,6 +407,10 @@ def check_motion(rep):
     kit = (ROOT / "slides/draw/kit.js").read_text() if need[2].exists() else ""
     if "let g = " not in kit or "OUT_W_FORCE" not in kit or "Q_FORCE" not in kit:
         problems.append("slides/draw/kit.js must keep `let g`, OUT_W_FORCE and Q_FORCE (the motion kit swaps g per layer)")
+    ink = ROOT / "slides/draw/ink.js"   # the default INK look (owner's pick Nov 18 2026)
+    it = ink.read_text() if ink.exists() else ""
+    if "const Ink" not in it or "close" not in it or "INK = '#0d0b0a'" not in it:
+        problems.append("slides/draw/ink.js must define the Ink object with black outlines and Ink.close (default look)")
     for page in sorted(MOTION_DIR.glob("**/*.html")):
         t = page.read_text()
         rel = page.relative_to(ROOT)
