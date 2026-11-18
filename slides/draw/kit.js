@@ -249,7 +249,7 @@ function sedan(x, y, L, col, opts = {}) {
 
 // ---------- the crane (scrap handler on tracks) ----------
 const Y = '#e3a92b', YD = '#b77d17', YL = '#f4c95a';
-function crane(x, y, s) {
+function crane(x, y, s, o = {}) { // o.empty: nobody in the cab
   // x,y = ground point under the middle of the tracks; s = scale
   g.save(); g.translate(x, y); g.scale(s, s);
   // ground shadow
@@ -311,7 +311,7 @@ function crane(x, y, s) {
   within(() => rrect(wx0, wy0, ww, wh, 4), () => {
     // cab interior: seat back, Steff, joystick
     box(wx0 + 46, wy0 + 60, 70, 80, '#2b2b2b', 1.6, 6);
-    steffBust(wx0 + 70, wy0 + 66, 0.95);
+    if (!o.empty) steffBust(wx0 + 70, wy0 + 66, 0.95);
     shadeGrad(wx0, wy0, wx0 + ww, wy0 + wh, [[0, 'rgba(200,230,245,.30)'], [0.35, 'rgba(200,230,245,.0)'], [0.6, 'rgba(200,230,245,.0)'], [0.75, 'rgba(200,230,245,.22)'], [1, 'rgba(200,230,245,.05)']]);
     g.save(); g.globalAlpha = 0.25; poly([[wx0 + 10, wy0], [wx0 + 40, wy0], [wx0 + 4, wy0 + wh], [wx0 - 26, wy0 + wh]], '#eaf4fa', 0); g.restore();
   });

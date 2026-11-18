@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/office_room.js"></script>
+<script src="lib.js"></script>
+<script>
+// handset_talk: cold dawn in the office: Steff and Dwayne lean over the handset on the desk, listening
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [820, 600], P: [0, 0] }, layers: [
+  { name: 'room', depth: 0.5, draw() { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); room(); windowYard(470, 250, 360, 250); doorway(980, 300, 230, 400); steelDoor(1320, 330, 160, 370); corkboard(140, 270, 190, 210); filingCabinet(40, 520, 150, 380, 26); } },
+  { name: 'two', depth: 0.6, draw() { steff(680, 840, 1.2, { pose: 'stand', poseOver: { lean: 0.32, arms: [[[24, 40], [50, 78]], [[30, 40], [60, 80]]] }, face: 'alert', look: [6, 8] }); dwayne(1150, 840, 1.2, { flip: 1, pose: 'stand', poseOver: { lean: 0.32, arms: [[[24, 40], [50, 78]], [[30, 40], [60, 80]]] }, face: 'alert', look: [6, 8], healed: 1 }); },
+    live: t => FACES_SEEN.forEach((f, i) => eyes(f.pts, f.r, [i ? -6 : 6, 8], blinkAt(t, [1.6 + i * 1.4]))) },
+  { name: 'desk', depth: 0.65, draw() { desk(500, 720, 620, 150, 210); crt(600, 560); handset(850, 715, 0.42); } },
+  { name: 'led', depth: 0.65, live: t => { if (Math.floor(t * 2) % 2) return; glow(853, 645, 26, 0.8, '255,80,60'); } },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

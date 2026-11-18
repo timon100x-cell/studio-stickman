@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// roof_rest: sunset: Steff and Dwayne sit side by side on the flat office roof, two dark silhouettes (cowboy hat, bald head with mustache) against the orange sky
+motionShot({ cam: { z0: 1.03, z1: 1.07, F: [960, 600], P: [0, 0] }, layers: [
+  { name: 'sky', depth: 0.1, draw() { shadeGrad(0, 0, 0, H, [[0, '#3a2a4a'], [0.45, '#d8643a'], [0.7, '#f4a94a'], [1, '#f6d08a']]); g.fillStyle = '#3a2a4a'; circle(1340, 700, 120, '#ffd27a', 0); g.save(); g.globalCompositeOperation = 'screen'; glow(1340, 700, 420, 0.5, '255,200,120'); g.restore(); } },
+  { name: 'land', depth: 0.3, draw() { g.save(); hills(); for (let x = -20; x < W + 20; x += rr(16, 30)) pine(x, 790 + rr(-4, 4), rr(50, 90), '#000'); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(40,20,30,.85)'; g.fillRect(0, 0, W, H); g.restore(); } },
+  { name: 'roof', depth: 0.6, draw() { box(-40, 820, W + 80, 300, '#1e1418', 0, 0); box(-40, 810, W + 80, 24, '#2a1c20', 0, 0); } },
+  { name: 'two', depth: 0.62, draw() { steff(820, 840, 1.25, { pose: 'sit', poseOver: { seat: 0 }, face: 'calm' }); dwayne(1060, 840, 1.25, { pose: 'sit', poseOver: { seat: 0 }, face: 'calm', healed: 1 });
+      g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#1a1014'; g.fillRect(0, 0, W, H); g.restore(); } },
+], grade: t => motionPost() });
+motionReady(DUR);
+</script></body></html>

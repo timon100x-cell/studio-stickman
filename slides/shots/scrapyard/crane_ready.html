@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// crane_ready: POV from the crane seat at dawn: Steff's round white hand on the black joystick; through the glass a car hangs from the magnet above the pen where a small soldier stands
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [900, 600], P: [0, 0] }, layers: [
+  { name: 'outside', depth: 0.25, draw() { cabOutside(); box(1050, 640, 520, 220, '#8f7a5a', 0, 0); for (let k = 0; k < 4; k++) { carEnd(1080 + k * 10, 860 - k * 60, 120 - k * 12, pick(CAR_COLS)); carEnd(1540 - k * 10, 860 - k * 60, 120 - k * 12, pick(CAR_COLS)); }
+      reyes(1300, 780, 0.28, { pose: 'stand', face: 'tired' }); } },
+  { name: 'boom', depth: 0.45, draw: cabBoom },
+  { name: 'load', depth: 0.45, draw() { cabMagnet(); sedan(CAB.MAG[0] - 150, CAB.MAG[1] + 230, 300, '#7a3a2c', { rust: 120, hanging: 1 }); }, move: t => ({ px: CAB.MAG[0], py: CAB.MAG[1], rot: swing(t, 0.02, 1.2) }) },
+  { name: 'glass', depth: 0.9, draw: cabGlass, move: t => ({ dx: -t * 6 }) },
+  { name: 'cab', depth: 1.0, draw() { cabRoomShell({ noLunch: true }); cabConsole(560, 830, 360); cabStick([760, 800]); } },
+  { name: 'hand', depth: 1.05, live: t => hands2(762, 790 + Math.sin(t * 2) * 3, 1.0) },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

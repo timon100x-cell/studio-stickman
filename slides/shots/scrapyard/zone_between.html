@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// zone_between: cold dawn, from the gate looking out: the killing zone pen, spike boards on the ground, a thin trip wire, and beyond Mill Road the dark tree line
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 600], P: [0, -8] }, layers: [
+  { name: 'far', depth: 0.25, draw: penFar },
+  { name: 'pen', depth: 0.55, draw() { penGround(); spikeBoard(760, 820, 0.45); spikeBoard(1180, 760, 0.38); line([[PEN.ALARM[0] - 150, PEN.ALARM[1] - 40], [PEN.ALARM[0] - 520, PEN.ALARM[1] - 180]], 1.6, '#ddd'); } },
+  { name: 'lights', depth: 0.55, live: t => { g.save(); g.globalAlpha = 0.5; penAlarm(t * 0.3); g.restore(); } },
+  { name: 'top', depth: 1.2, draw() { penWallTop(); box(120, 0, 44, 1080, '#8d9196', 3, 2); } },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// alarm_trip: close-up, cold dawn: a soldier's boot catches the thin trip wire on the gravel; behind, the old car's alarm lights flash
+motionShot({ cam: { z0: 1.05, z1: 1.11, F: [900, 700], P: [0, 0] }, layers: [
+  { name: 'back', depth: 0.3, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); carEnd(1300, 640, 1100, '#6b6a64'); speckle(0, 640, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); softBlur(8); } },
+  { name: 'lights', depth: 0.3, live: t => { if (t < 1 || Math.floor(t * 3) % 2) return; g.save(); g.globalCompositeOperation = 'screen'; for (const dx of [-440, 400]) glow(1300 + dx, 360, 260, 0.9, '255,150,40'); g.restore(); } },
+  { name: 'boot', depth: 0.7, live: t => { const p = Math.min(1, t / 1), x = 700 + 120 * p;
+      box(x - 40, -40, 260, 760, '#56613a', 5, 20); box(x - 60, 560, 300, 60, '#4a5530', 4, 8);
+      poly([[x - 70, 600], [x + 250, 600], [x + 260, 760], [x + 540, 780], [x + 560, 880], [x - 70, 880]], '#1f1d1b', 5); box(x - 80, 870, 650, 36, '#111', 4, 10); for (let k = 0; k < 5; k++) line([[x - 30 + k * 40, 640], [x - 10 + k * 40, 760]], 4, '#3a3a38');
+      const wy = 860; g.beginPath(); g.moveTo(-40, 880); g.quadraticCurveTo(x + 400, wy + (p > 0.6 ? -40 : 10), W + 40, 860); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 3; g.strokeStyle = '#e8e4d4'; g.stroke(); } },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

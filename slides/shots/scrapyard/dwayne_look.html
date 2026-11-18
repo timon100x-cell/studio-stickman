@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/office_room.js"></script>
+<script src="lib.js"></script>
+<script>
+// dwayne_look: close-up, cold dawn: Dwayne looks down at the long healed scar on his left forearm, quiet, mouth closed under his grey mustache
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 500], P: [0, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw() { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); room(); windowYard(470, 250, 360, 250); softBlur(8); g.save(); g.globalAlpha = 0.35; g.fillStyle = '#1a1e26'; g.fillRect(0, 0, W, H); g.restore(); } },
+  { name: 'dwayne', depth: 0.7, draw() { dwayne(760, 1900, 4.6, { pose: 'stand', face: 'sad', look: [6, 8], headOff: [6, 8], healed: 1, poseOver: { arms: [[[-4, 46], [-2, 94]], [[6, 46], [8, 94]]] } }); },
+    live: t => { const f = FACES_SEEN[FACES_SEEN.length - 1]; if (f) eyes(f.pts, f.r, [6, 8], blinkAt(t, [2.8])); } },
+  { name: 'arm', depth: 0.8, draw() { g.save(); g.translate(0, 30); line([[1900, 1200], [1500, 960]], 140, INK); line([[1900, 1200], [1500, 960]], 120, '#77797c'); box(1440, 900, 120, 140, '#6a6c6f', 4, 18);
+      line([[1480, 960], [1080, 940]], 112, INK); line([[1480, 960], [1080, 940]], 98, '#f4f1e8'); line([[1380, 954], [1120, 942]], 9, '#c48a7a'); for (let k = 0; k < 6; k++) { const x = 1360 - k * 46, y = 953 - k * 2; line([[x, y - 14], [x - 4, y + 14]], 3, '#a87068'); } circle(1020, 936, 80, '#fbfbf8', 5); g.restore(); } },
+], grade: coldDawn });
+motionReady(DUR);
+</script></body></html>

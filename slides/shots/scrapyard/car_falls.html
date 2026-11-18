@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="places/millroad.js"></script>
+<script src="lib.js"></script>
+<script>
+// car_falls: from the top of the car wall: the falling car hits the pen wall, the near stack tips over, and infected stumble through the gap toward the yard
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [700, 700], P: [0, -10] }, layers: [
+  { name: 'far', depth: 0.25, draw: penFar },
+  { name: 'pen', depth: 0.55, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, PEN.ROAD + 20, W, H); speckle(0, PEN.ROAD + 20, W, H, 4000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5);
+      poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#8f7a5a', 0); penWall(PEN.R, 6); carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a');
+      const [a, b] = PEN.L; for (let k = 5; k >= 2; k--) { const p = lerpP(a, b, k / 5), s = penS(p[1]), w = 330 * s; carEnd(p[0], p[1], w, pick(CAR_COLS)); carEnd(p[0], p[1] - w * 0.6 + 4, w * 0.97, pick(CAR_COLS)); } } },
+  { name: 'tip', depth: 0.58, live: t => { const p = Math.min(1, t / 0.8), q = lerpP(PEN.L[0], PEN.L[1], 0.25);
+      g.save(); g.translate(q[0] - 60, q[1]); g.rotate(-1.1 * p); carEnd(0, 0, 300, '#5e6a72'); g.restore(); g.save(); g.translate(q[0] - 220 * p, q[1] - 260 + 240 * p * p); g.rotate(-0.6 * p); sedan(-200, 0, 400, '#7a3a2c', { rust: 120 }); g.restore(); dustBurst(t, q[0] - 120, q[1], 0.8, 1.6); } },
+  { name: 'through', depth: 0.6, live: t => { for (let i = 0; i < 5; i++) { const u = Math.max(0, Math.min(1, (t - 1 - i * 0.25) / 3.5)), x = 500 - 300 * u + i * 40, y = 640 + 280 * u + i * 12; if (t > 1 + i * 0.25) infected(x, y, penS(Math.min(y, PEN.NEAR)) * 0.95, { ...INF[i + 2], pose: stepPose(t, 2.4, 'shamble', 'walk', i % 2), flip: 1 }); } } },
+  { name: 'top', depth: 1.2, draw: penWallTop },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

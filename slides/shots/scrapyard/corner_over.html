@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// corner_over: six infected climb over the corner of the car wall and run across the gravel at the armoured office; the spiked plate wall catches two
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [20, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'office', depth: 0.5, draw() { officeFront(780, 900, 0.75, { armour: 1 }); } },
+  { name: 'six', depth: 0.6, live: t => {
+      infected(220, 652 - 160, 0.5, { ...INF[0], pose: 'climb' }); infected(380, 652 - 160, 0.5, { ...INF[1], pose: 'crouch' });
+      for (let i = 0; i < 2; i++) { const u = Math.min(1, t / 3 + i * 0.2); infected(300 + 420 * u + i * 80, 760 + i * 60, 0.75, { ...INF[i + 2], pose: stepPose(t, 4, 'run', 'lunge', i) }); }
+      for (let i = 0; i < 2; i++) infected(880 + i * 340, 905, 0.72, { ...INF[i + 5], pose: 'lunge', poseOver: { lean: 0.5 + 0.05 * Math.sin(t * 6 + i) } }); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>

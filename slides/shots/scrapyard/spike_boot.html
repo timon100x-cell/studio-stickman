@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
+<script src="../../motion/motion.js"></script>
+<script src="lib.js"></script>
+<script>
+// spike_boot: close-up, low: Steff's brown work boot on the board of rebar spikes; one spike has gone straight through the sole and sticks out of the top by the toes
+motionShot({ cam: { z0: 1.05, z1: 1.11, F: [960, 620], P: [0, 0] }, layers: [
+  { name: 'ground', depth: 0.3, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 0, W, H); speckle(0, 0, W, H, 5000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 4, 0.5); } },
+  { name: 'board', depth: 0.5, draw() { poly([[0, 1080], [1920, 1080], [1920, 760], [0, 820]], '#a3825a', 4); within(() => { g.beginPath(); g.moveTo(0, 1080); g.lineTo(1920, 1080); g.lineTo(1920, 760); g.lineTo(0, 820); g.closePath(); }, () => { for (let k = 0; k < 12; k++) line([[0, 840 + k * 22], [1920, 780 + k * 26]], 2, 'rgba(60,40,20,.35)'); });
+      for (const x of [140, 380, 1540, 1780]) { line([[x, 900], [x + 10, 600]], 22, INK); line([[x, 900], [x + 10, 600]], 14, '#7a4a2a'); } } },
+  { name: 'boot', depth: 0.7, live: t => { const q = Math.sin(t * 14) * 2 * Math.max(0, 1 - t / 2);
+      g.save(); g.translate(q, 0);
+      box(700, -40, 300, 700, '#3e5d8a', 5, 20); for (let k = 0; k < 8; k++) line([[710, k * 80], [990, k * 80 + 10]], 2, 'rgba(0,0,0,.15)'); // jeans
+      poly([[640, 640], [1020, 640], [1040, 820], [1500, 840], [1560, 900], [1540, 960], [640, 960]], '#6b4426', 5); // boot
+      within(() => { g.beginPath(); g.moveTo(640, 640); g.lineTo(1020, 640); g.lineTo(1040, 820); g.lineTo(1500, 840); g.lineTo(1560, 900); g.lineTo(1540, 960); g.lineTo(640, 960); g.closePath(); }, () => { shadeGrad(0, 640, 0, 960, [[0, 'rgba(255,240,210,.18)'], [1, 'rgba(0,0,0,.3)']]); speckle(640, 640, 1560, 960, 300, ['#4a2e1a', '#8a6040'], 0.6, 3, 0.5); });
+      box(630, 950, 940, 40, '#3a2516', 4, 10); for (let k = 0; k < 4; k++) line([[760 + k * 50, 700], [780 + k * 50, 820]], 4, '#3a2516');
+      line([[1305, 838], [1310, 690]], 26, INK); line([[1305, 838], [1310, 690]], 16, '#7a4a2a'); poly([[1290, 700], [1310, 650], [1330, 700]], '#7a4a2a', 4); g.save(); g.globalAlpha = 0.5; ellipse(1306, 842, 22, 8, '#2a1a10', 0); g.restore(); // the spike through the toes
+      g.restore(); } },
+], grade: overcast });
+motionReady(DUR);
+</script></body></html>
