@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L17 "Run on three, or hang up the phone?"  CHOICE CARD on the darkened booth: two big buttons, the receiver swings.
+motionShot({
+  cam: { z0: 1.0, z1: 1.03, F: [540, 960], P: [0, 0] },
+  layers: [
+    { name: 'scene', depth: 0.4, draw() { I.sky(H, [[0, '#0e1228'], [1, '#2a3358']]); PB.lot(1500); PB.booth(340, 1700, 400, 1180, { offHook: true });
+      PB.crowdAt(3, -40, 300, 1650, 1500, 4, 540, 1); PB.crowdAt(2, 790, 1100, 1650, 1500, 4, 540, 3);
+      g.save(); g.globalAlpha = .55; g.fillStyle = '#05060c'; g.fillRect(-200, -200, W + 400, H + 400); g.restore(); } },
+    { name: 'hanging', depth: 0.4, draw() { I.ln([[555, 900], [560, 1150]], 4); PB.receiver(560, 1230, 1.2); }, move: t => ({ px: 555, py: 900, rot: swing(t, 0.18, 2) }) },
+    { name: 'buttons', depth: 0, screen: true, live: t => {
+      const pop = k => Math.min(1, Math.max(0, (t - k) * 4));
+      g.textAlign = 'center';
+      g.fillStyle = '#ffffff'; g.font = '800 64px "DejaVu Sans"'; g.lineWidth = 12; g.strokeStyle = '#0d0b0a';
+      g.strokeText('WHAT DO YOU DO?', 540, 360); g.fillText('WHAT DO YOU DO?', 540, 360);
+      for (const [k, y, c, txt] of [[0.2, 520, '#d8402e', 'RUN ON THREE'], [0.5, 700, '#2e6ad8', 'HANG UP']]) {
+        const s = pop(k); if (!s) continue; g.save(); g.translate(540, y); g.scale(s, s);
+        I.shape([[-400, -70], [400, -70], [400, 70], [-400, 70]], c, 6); g.fillStyle = '#fff'; g.font = '800 70px "DejaVu Sans"'; g.fillText(txt, 0, 26); g.restore(); }
+      if (t > 1) { g.fillStyle = '#ffd34d'; g.font = '800 46px "DejaVu Sans"'; g.strokeText('COMMENT BELOW', 540, 1640); g.fillText('COMMENT BELOW', 540, 1640); } } },
+  ],
+  grade: () => I.grade('night', .14, .6),
+});
+motionReady(5.8);
+</script></body></html>

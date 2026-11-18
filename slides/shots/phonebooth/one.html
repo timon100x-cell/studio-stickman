@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L14 Ray: "One."  EXTREME CLOSE-UP on Steff's eyes, STRONG DUTCH, a sweat drop runs down. 3x lines.
+const F = { dir: 1, look: 0, scared: true, brow: true };
+motionShot({
+  cam: { z0: 1.0, z1: 1.06, F: [540, 900], P: [0, 0], rot0: 0.24, rot1: 0.27 },
+  layers: [
+    { name: 'back', depth: 0.3, draw() { I.sky(H, [[0, '#1a2440'], [1, '#2c3a5a']]); I.glow(540, 600, 900, '#d8ffe8', .3); } },
+    { name: 'face', depth: 0.8, draw() { I.close(() => I.head(540, 1180, 900, F), 2.2); } },
+    { name: 'sweat', depth: 0.8, live: t => { const y = 640 + t * 160; I.close(() => I.shape([[230, y - 30], [250, y + 10], [230, y + 24], [210, y + 10]], '#d8f0ff'), 1.4); } },
+  ],
+  grade: () => I.grade('night', .12, .75),
+});
+motionReady(0.9);
+</script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L02 "An hour ago, your truck died at pump three. The booth was closer than the shop."  WIDE, EYE LEVEL, DUSK.
+// Steam from the open hood, Steff walks toward the lit booth, the shop on the left. Horizon at eye level (y 1080).
+const HZ = 1080, k = 1.15;
+let HEAD; const ST = { dir: 1, look: .45, brow: true, legs: [[-22], [20]], armF: [26, 40, 40, 80], armB: [-22, 40, -34, 80] };
+motionShot({
+  cam: { z0: 1.03, z1: 1.08, F: [700, 1250], P: [-20, 0] },
+  layers: [
+    { name: 'sky', depth: 0.05, draw() { I.sky(1100, [[0, '#3c3458'], [0.55, '#8a6a86'], [1, '#e0a07c']]); I.circ(860, 620, 70, '#f2dcc0', 3.5); I.glow(860, 620, 320, '#f6d0a8', .35); } },
+    { name: 'far', depth: 0.25, draw() {
+      I.shape([[-80, 1060], [260, 1010], [620, 1050], [900, 1000], [1200, 1060], [1200, 1100], [-80, 1100]], '#5c4a66', 3);
+      // canopy + shop on the left, booth far right
+      I.rect(-60, 760, 640, 50, '#d8d4c8'); for (const x of [20, 500]) I.rect(x, 810, 24, 290, '#9a9890');
+      PB.shop(40, 1100, 300, 200, { sign: 'GAS · FOOD', signSize: 22 });
+      PB.booth(880, 1100, 90, 260, { glowA: .6 });
+    } },
+    { name: 'ground', depth: 0.5, draw() { PB.lot(1100, '#6a5a6e', '#3e3446'); I.haze(1100, 70, '#f0c0a8', .3); PB.pump(360, 1250, (1250 - 1080) * 1.15 / 186 * 0.9); } },
+    { name: 'truck', depth: 0.7, draw() {
+      const s = 1.9, x0 = -60, y0 = 1700, nose = x0 + 384 * s;
+      PB.shadow(x0 + 190 * s, y0, 190 * s); PB.truck(x0, y0, s, 1);
+      I.rect(80, 1240, 90, 120, '#2a2a2a', 3); g.fillStyle = '#e8d8a0'; g.font = '800 70px "DejaVu Sans"'; g.textAlign = 'center'; g.fillText('3', 125, 1325); I.ln([[125, 1360], [125, 1560]], 5);
+    } },
+    { name: 'steam', depth: 0.7, live: t => smoke(t, 610, 1590, 10, '#e8e2dc', 0.4, 360, 80) },
+    { name: 'steff', depth: 0.75, draw() { const y = 1380; PB.shadow(800, y, 26); HEAD = I.steff(800, y, (y - HZ) * k / 308, ST); },
+      move: t => ({ dx: t * 12, dy: Math.abs(Math.sin(t * 5)) * -4 }) },
+  ],
+  grade: () => I.grade('dusk', .14, .55),
+});
+motionReady(5.2);
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L11 "You look at the shop window."  POV WHIP PAN: Steff turns fast; the booth frame and lot sweep past with speed lines,
+// settling on the lit shop window.
+motionShot({
+  cam: { z0: 1.06, z1: 1.03, F: [540, 1000], P: [0, 0] },
+  layers: [
+    { name: 'lot', depth: 0.4, draw() { I.sky(1000, [[0, '#0d1126'], [1, '#283258']]); PB.lot(1180, '#363e56', '#20242f');
+      PB.shop(-1500, 1180, 600, 420, {}); PB.pump(-500, 1220, 1.1); PB.shop(220, 1180, 640, 460, { signSize: 40 }); },
+      move: t => { const p = Math.min(1, t / 0.9); const e = 1 - Math.pow(1 - p, 3); return { dx: 1700 * (1 - e) }; } },
+    { name: 'speed', depth: 1, screen: true, live: t => { const p = Math.min(1, t / 0.9); if (p >= 1) return; g.save(); g.globalAlpha = (1 - p) * .55;
+      for (let i = 0; i < 26; i++) { const y = 100 + i * 70; I.ln([[-100, y], [W + 100, y + 6]], 3 + (i % 3) * 2, '#c8d4f0', .2); } g.restore(); } },
+    { name: 'frame', depth: 1.2, draw() { I.close(() => { I.rect(-60, -200, 80, H + 400, PB.FRAME); I.rect(-200, 1700, W + 400, 44, PB.FRAME); }, 1.5); },
+      move: t => { const p = Math.min(1, t / 0.9); const e = 1 - Math.pow(1 - p, 3); return { dx: 2600 * (1 - e) - 40 }; } },
+  ],
+  grade: () => I.grade('night', .16, .6),
+});
+motionReady(1.8);
+</script></body></html>

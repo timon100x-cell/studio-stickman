@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L03 "You tied the folding door shut with your belt. Now you hold up your jeans with one hand."
+// CLOSE-UP, HIGH ANGLE looking down, slight dutch. The belt round the two door handles; Steff's hand grips his jeans.
+motionShot({
+  cam: { z0: 1.03, z1: 1.09, F: [540, 900], P: [0, 0], rot0: 0.06, rot1: 0.08 },
+  layers: [
+    { name: 'outside', depth: 0.3, draw() { I.sky(H, [[0, '#18203a'], [1, '#2a3456']]); PB.lot(300, '#323a52', '#262c40');
+      g.save(); g.globalAlpha = .6; PB.crowd(4, 60, 1020, 820, 1.4, 540, 1); g.restore(); } },
+    { name: 'door', depth: 0.6, draw() { I.close(() => {
+      for (const x of [0, 560]) { I.rect(x + 40, -100, 480, 1500, 'rgba(170,215,205,.18)'); I.rect(x + 40, -100, 40, 1500, PB.FRAME); I.rect(x + 480, -100, 40, 1500, PB.FRAME); }
+      I.rect(-100, 700, W + 200, 40, PB.FRAME);
+      for (const x of [470, 610]) I.rect(x - 22, 520, 44, 260, '#b8bcc0');    // handles
+      // belt: loops round both handles, buckle in the middle
+      I.ln([[440, 560], [640, 560], [640, 610], [440, 610], [440, 560]], 4.5);
+      I.shape([[420, 545], [660, 545], [660, 580], [420, 580]], '#4a2e1c'); I.shape([[420, 600], [660, 600], [660, 635], [420, 635]], '#4a2e1c');
+      I.rect(515, 535, 50, 110, '#d8b860');
+    }, 1.6); } },
+    { name: 'steff', depth: 1.0, draw() { I.close(() => {
+      I.shape([[120, 2100], [140, 1480], [940, 1480], [960, 2100]], '#3e5f8e');         // jeans waist, seen from above
+      g.save(); g.globalAlpha = .45; for (let x = 200; x < 900; x += 90) I.ln([[x, 1500], [x - 20, 2000]], 2, '#2a4a70'); g.restore();
+      I.shape([[100, 1480], [980, 1480], [960, 1300], [120, 1300]], '#26262b');            // flannel hem
+      I.shape([[900, 2200], [760, 1640], [880, 1580], [1100, 2100]], '#26262b');   // flannel sleeve
+      PB.fist(720, 1560, 110, '#f1ece2', -0.4);                                     // hand clamps the waistband
+    }, 1.4); }, move: t => ({ dy: Math.sin(t * 2) * 6 }) },
+  ],
+  grade: () => { I.glow(540, 300, 900, '#d8ffe8', .2); I.grade('night', .14, .65); },
+});
+motionReady(5.6);
+</script></body></html>

@@ -99,6 +99,13 @@ const PB = (() => {
     rayHead(x, hy, r, o);
     return { x, y: hy, r };
   }
+  // a closed hand in the ink style (round fist with three knuckle bumps), for close-ups
+  function fist(x, y, r, c = '#f1ece2', a = 0) {
+    g.save(); g.translate(x, y); g.rotate(a);
+    I.circ(0, 0, r, c, undefined, r * 1.15);
+    for (let i = 0; i < 3; i++) I.ln([[-r * 0.55 + i * r * 0.5, -r * 0.55], [-r * 0.45 + i * r * 0.5, -r * 0.2]], 3);
+    g.restore();
+  }
   function keys(x, y, s = 1) {
     I.circ(x, y, 14 * s, null, 3);
     for (const [dx, a] of [[-6, 0.3], [4, -0.2], [12, 0.6]]) { g.save(); g.translate(x + dx * s, y + 12 * s); g.rotate(a); I.rect(-5 * s, 0, 10 * s, 40 * s, '#c8b060', 2.5); g.restore(); }
@@ -118,5 +125,5 @@ const PB = (() => {
     const shirts = ['#6d7a5c', '#7a5c5c', '#5c6a7a', '#7a705a', '#5a5a66', '#8a6a4a'];
     for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + 0.5) / n + rr(-20, 20), yy = y + rr(-6, 6), ss = s * rr(.95, 1.04); shadow(x, yy, 30 * ss); I.infected(x, yy, ss, { dir: x < tx ? 1 : -1, shirt: shirts[(i + seedShirt) % shirts.length], reach: rr(-10, 20) }); }
   }
-  return { INF, sAt, shadow, crowdAt, ringMarks, booth, payphone, receiver, lot, shop, pump, truck, ray, rayHead, keys, crowd, GLASS, FRAME, BOOTH_LIGHT };
+  return { fist, INF, sAt, shadow, crowdAt, ringMarks, booth, payphone, receiver, lot, shop, pump, truck, ray, rayHead, keys, crowd, GLASS, FRAME, BOOTH_LIGHT };
 })();
