@@ -17,7 +17,9 @@ const args = process.argv.slice(2);
 const page = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > 0 ? args[i + 1] : d; };
 if (!page || !fs.existsSync(page)) { console.error('usage: render.mjs <page.html> --out x.mp4 | --stills 0,1,2'); process.exit(2); }
-const W = +opt('w', opt('stills') ? 1280 : 2560), H = Math.round(W * 9 / 16);
+// vertical pages (window.PORTRAIT = 1, for Shorts) render 9:16: default 1440x2560 video, 720x1280 stills
+const PORTRAIT = /window\.PORTRAIT\s*=\s*1/.test(fs.readFileSync(page, 'utf8'));
+const W = +opt('w', PORTRAIT ? (opt('stills') ? 720 : 1440) : (opt('stills') ? 1280 : 2560)), H = Math.round(W * (PORTRAIT ? 16 / 9 : 9 / 16));
 const query = opt('q', '');
 const name = path.basename(page, '.html') + (query ? '-' + query.replace(/[^a-z0-9]+/gi, '_') : '');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -67,7 +69,8 @@ if (stills) {
   const inputs = files.flatMap(f => ['-i', f]);
   const cols = Math.min(3, files.length);
   const layout = files.map((_, i) => `${(i % cols) ? Array.from({ length: i % cols }, () => 'w0').join('+') : '0'}_${Math.floor(i / cols) ? Array.from({ length: Math.floor(i / cols) }, () => 'h0').join('+') : '0'}`).join('|');
-  const fc = files.length > 1 ? `xstack=inputs=${files.length}:layout=${layout}:fill=black,scale=1920:-2` : 'scale=1920:-2';
+  const sw = PORTRAIT ? 1080 * Math.min(3, files.length) : 1920;
+  const fc = files.length > 1 ? `xstack=inputs=${files.length}:layout=${layout}:fill=black,scale=${Math.min(sw, 2400)}:-2` : `scale=${PORTRAIT ? 1080 : 1920}:-2`;
   spawnSync('ffmpeg', ['-v', 'error', '-y', ...inputs, '-filter_complex', fc, '-frames:v', '1', sheet], { stdio: 'inherit' });
   console.log(files.join('\n') + '\n' + sheet);
 } else {

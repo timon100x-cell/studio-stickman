@@ -2,8 +2,10 @@
 // Detailed 2D look test: Scrapyard "magnet_swing" drawn entirely in code (canvas 2D).
 // Units are a 1920x1080 design grid; the canvas is scaled to the output size (default 2560x1440).
 const Q = new URLSearchParams(window.Q_FORCE || location.search);
-const OUT_W = +(Q.get('w') || window.OUT_W_FORCE || 2560), OUT_H = Math.round(OUT_W * 9 / 16);
-const W = 1920, H = 1080, K = OUT_W / W;
+// Vertical Shorts: a page that sets window.PORTRAIT = 1 before kit.js (or ?portrait=1) gets a 1080x1920 design grid.
+const PORTRAIT = !!(window.PORTRAIT || Q.get('portrait'));
+const OUT_W = +(Q.get('w') || window.OUT_W_FORCE || (PORTRAIT ? 1440 : 2560)), OUT_H = Math.round(OUT_W * (PORTRAIT ? 16 / 9 : 9 / 16));
+const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, K = OUT_W / W;
 const cv = document.getElementById('c'); cv.width = OUT_W; cv.height = OUT_H;
 let g = cv.getContext('2d'); g.scale(K, K); g.lineJoin = 'round'; g.lineCap = 'round';
 

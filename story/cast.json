@@ -79,5 +79,11 @@
     "speed": 0.95,
     "fx": "highpass=f=500,lowpass=f=3000,acompressor=threshold=0.15:ratio=4,volume=1.4",
     "note": "helicopter crew through a megaphone (car dealership)."
+  },
+  "ray_phone": {
+    "voice": "am_santa",
+    "speed": 0.92,
+    "fx": "asetrate=24000*0.86,aresample=24000,atempo=1.1628,vibrato=f=5:d=0.06,highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "note": "Ray, older gas station clerk, over the payphone (phone booth Short): same lower grandpa voice as Scrapyard Dwayne (timon, Nov 18 2026) + phone filter"
   }
 }

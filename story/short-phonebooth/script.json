@@ -2,7 +2,7 @@
  "title": "I LOCKED MYSELF IN A PHONE BOOTH",
  "episode": 1,
  "format": "short: standalone vertical zombie Short, ink look test (~63 s)",
- "narrator": "open: same as Scrapyard unless timon picks another",
+ "narrator": "Lewis deep (same as Scrapyard)",
  "music": "none (voice + everyday sounds only)",
  "choice": [
   "RUN ON THREE",
@@ -12,7 +12,7 @@
   {
    "id": "L01",
    "shot": "booth_ringing",
-   "camera": "wide, night",
+   "camera": "WIDE, LOW ANGLE (camera near the ground, booth towers up), night",
    "say": "You're locked in a glass phone booth. Fourteen of them outside. And the payphone starts ringing.",
    "caption": "You're locked in a glass phone booth. 14 of them outside. And the payphone starts ringing.",
    "keys": [
@@ -23,7 +23,7 @@
   {
    "id": "L02",
    "shot": "truck_dead",
-   "camera": "wide, dusk",
+   "camera": "WIDE, eye level, dusk: dead truck at pump 3, steam from the hood, booth in the distance",
    "say": "An hour ago, your truck died at pump three. The booth was closer than the shop.",
    "caption": "An hour ago, your truck died at pump 3. The booth was closer than the shop.",
    "keys": [
@@ -33,7 +33,7 @@
   {
    "id": "L03",
    "shot": "belt_door",
-   "camera": "medium, night (neon)",
+   "camera": "CLOSE-UP, HIGH ANGLE looking down at the belt tied round the folding door, slight dutch",
    "say": "You tied the folding door shut with your belt. Now you hold up your jeans with one hand.",
    "caption": "You tied the folding door shut with your belt. Now you hold up your jeans with one hand.",
    "keys": [
@@ -43,7 +43,7 @@
   {
    "id": "L04",
    "shot": "heads_turn",
-   "camera": "wide from inside the booth, night",
+   "camera": "FISH-EYE from inside the booth: ringing phone in front, every head outside turns in",
    "say": "And when the phone rings, they stop. Every head turns to the sound. Listening.",
    "caption": "When the phone rings, they stop. Every head turns to the sound. Listening.",
    "keys": [
@@ -54,7 +54,7 @@
   {
    "id": "L05",
    "shot": "pick_up",
-   "camera": "hand close-up",
+   "camera": "EXTREME CLOSE-UP (POV): Steff's hand lifts the receiver",
    "say": "You pick up.",
    "caption": "You pick up.",
    "keys": [
@@ -64,17 +64,28 @@
   {
    "id": "L06",
    "shot": "voice_hat",
-   "camera": "face close-up",
-   "say": "A man's voice. Calm. Nice hat, cowboy.",
-   "caption": "A man's voice. Calm. \"Nice hat, cowboy.\"",
+   "camera": "FACE CLOSE-UP, DUTCH ANGLE, eyes glance to the side",
+   "say": "A man's voice. Calm.",
+   "caption": "A man's voice. Calm.",
+   "keys": [
+    "Calm"
+   ]
+  },
+  {
+   "id": "L06b",
+   "shot": "voice_hat",
+   "camera": "FACE CLOSE-UP, DUTCH ANGLE, eyes glance to the side",
+   "say": "Nice hat, cowboy.",
+   "caption": "\"Nice hat, cowboy.\"",
    "keys": [
     "hat"
-   ]
+   ],
+   "who": "ray_phone"
   },
   {
    "id": "L07",
    "shot": "missing_shoe",
-   "camera": "POV through the glass, feet close-up",
+   "camera": "POV FISH-EYE down through the glass at the feet outside: one bare foot",
    "say": "He counts them with you. Fourteen. One is missing a shoe.",
    "caption": "He counts them with you. 14. One is missing a shoe.",
    "keys": [
@@ -84,7 +95,7 @@
   {
    "id": "L08",
    "shot": "shop_wide",
-   "camera": "wide, night (shop glow)",
+   "camera": "LONG LENS across the lot to the lit shop, eye level",
    "say": "His name is Ray. Night shift, in the shop across the lot.",
    "caption": "His name is Ray. Night shift, in the shop across the lot.",
    "keys": [
@@ -94,18 +105,19 @@
   {
    "id": "L09",
    "shot": "ray_plan",
-   "camera": "face close-up (Steff listening)",
-   "say": "I'll distract them so you can run, he says. On three, run to the shop.",
-   "caption": "\"I'll distract them so you can run,\" he says. \"On three, run to the shop.\"",
+   "camera": "OVER THE SHOULDER: Steff's hat brim + receiver in front, the shop small beyond the crowd",
+   "say": "I'll distract them so you can run. On three, run to the shop.",
+   "caption": "\"I'll distract them so you can run. On three, run to the shop.\"",
    "keys": [
     "distract",
     "three"
-   ]
+   ],
+   "who": "ray_phone"
   },
   {
    "id": "L10",
    "shot": "glass_creak",
-   "camera": "close-up of a grey hand on the glass",
+   "camera": "CLOSE-UP from inside, dutch the other way: grey hand on the glass, crack grows",
    "say": "Behind you, the glass creaks under someone's hand.",
    "caption": "Behind you, the glass creaks under someone's hand.",
    "keys": [
@@ -115,7 +127,7 @@
   {
    "id": "L11",
    "shot": "look_shop",
-   "camera": "POV across the lot to the shop window",
+   "camera": "POV whip: Steff turns, booth frame sweeps past",
    "say": "You look at the shop window.",
    "caption": "You look at the shop window.",
    "keys": [
@@ -125,7 +137,7 @@
   {
    "id": "L12",
    "shot": "ray_reveal",
-   "camera": "medium (Ray in the window)",
+   "camera": "POV LONG LENS through the glass: Ray in the window, phone on his shoulder, jacket on",
    "say": "Ray is there. Phone on his shoulder. Jacket on.",
    "caption": "Ray is there. Phone on his shoulder. Jacket on.",
    "keys": [
@@ -135,7 +147,7 @@
   {
    "id": "L13",
    "shot": "ray_keys",
-   "camera": "object close-up",
+   "camera": "INSERT CLOSE-UP: tow truck keys in Ray's hand at the back door",
    "say": "Tow truck keys in his hand. Standing by the back door.",
    "caption": "Tow truck keys in his hand. Standing by the back door.",
    "keys": [
@@ -146,17 +158,18 @@
   {
    "id": "L14",
    "shot": "one",
-   "camera": "face close-up (Steff)",
-   "say": "One, he says.",
-   "caption": "\"One,\" he says.",
+   "camera": "EXTREME CLOSE-UP on Steff's eyes, strong dutch",
+   "say": "One.",
+   "caption": "\"One.\"",
    "keys": [
     "One"
-   ]
+   ],
+   "who": "ray_phone"
   },
   {
    "id": "L15",
    "shot": "bait",
-   "camera": "wide (crowd between booth and shop)",
+   "camera": "HIGH ANGLE WIDE over the whole lot: booth, crowd, Ray slipping out the back",
    "say": "He doesn't need you inside. He needs them chasing you.",
    "caption": "He doesn't need you inside. He needs them chasing you.",
    "keys": [
@@ -166,12 +179,13 @@
   {
    "id": "L16",
    "shot": "two",
-   "camera": "extreme close-up (the receiver)",
+   "camera": "EXTREME CLOSE-UP FISH-EYE on the receiver's earpiece",
    "say": "Two.",
    "caption": "\"Two.\"",
    "keys": [
     "Two"
-   ]
+   ],
+   "who": "ray_phone"
   },
   {
    "id": "L17",
@@ -184,5 +198,8 @@
     "HANG UP"
    ]
   }
- ]
+ ],
+ "narrator_cast": "lewis",
+ "voice": "bm_lewis",
+ "speed": 0.95
 }

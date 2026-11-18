@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L04 "And when the phone rings, they stop. Every head turns to the sound. Listening."
+// FISH-EYE from INSIDE the booth: glass bars bend, the ringing payphone huge in front, every face outside looks in.
+const FACES = [[90, 760, 1.9], [300, 700, 1.7], [540, 680, 1.6], [770, 700, 1.7], [990, 770, 1.9], [180, 1080, 2.6], [900, 1090, 2.6]];
+motionShot({
+  cam: { z0: 1.02, z1: 1.07, F: [540, 900], P: [0, 0] },
+  layers: [
+    { name: 'outside', depth: 0.3, draw() {
+      I.sky(1200, [[0, '#0d1126'], [1, '#2a3358']]); I.stars(25, 500);
+      PB.lot(900); I.rect(600, 640, 420, 260, '#5a4c44'); I.rect(640, 700, 200, 130, '#f2d79a'); I.glow(740, 765, 300, '#ffd890', .35); I.rect(580, 610, 460, 44, '#b23a2c');
+      I.haze(900, 90, '#6a7ab0', .35); } },
+    ...FACES.map(([x, y, s], k) => ({ name: 'inf' + k, depth: k > 4 ? 0.75 : 0.55, draw() { seed = 80 + k; I.close(() => I.infected(x, y + 400 * s / 2.6, s, { dir: x < 540 ? 1 : -1, shirt: ['#6d7a5c', '#7a5c5c', '#5c6a7a', '#7a705a', '#5a5a66', '#8a6a4a', '#6a5c7a'][k], reach: -20 }), 1.4); },
+      move: t => ({ px: x, py: y + 400, rot: (x < 540 ? 1 : -1) * 0.05 * Math.min(1, t / 2.2) + Math.sin(t * 0.8 + k) * 0.006 }) })),
+    { name: 'glass', depth: 0.9, draw() {
+      g.save(); g.fillStyle = 'rgba(170,215,205,.12)'; g.fillRect(0, 0, W, H); g.restore();
+      I.glow(540, 300, 700, '#d8ffe8', .18);
+      for (const x of [-20, 1100]) I.rect(x - 30, -100, 60, H + 200, PB.FRAME);
+      I.rect(-100, 1080, W + 200, 40, PB.FRAME); I.rect(-100, -40, W + 200, 120, '#203030');
+      for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = .18; I.ln([[100 + i * 150, 200], [260 + i * 150, 40]], 3, '#ffffff', .2); g.restore(); }
+    } },
+    { name: 'phone', depth: 1.2, draw() { I.close(() => { PB.payphone(360, 1420, 2.6); }, 1.5); } },
+    { name: 'ring', depth: 1.2, live: t => PB.ringMarks(t, 360 - 70 * 2.6, 1420 - 40 * 2.6, 2.2) },
+    { name: 'brim', depth: 1.35, draw() { I.close(() => { I.hat(980, 1990, 300, -1); }, 1.4); } },
+  ],
+  grade: () => { fisheye(0.35); I.grade('night', .18, .75); },
+});
+motionReady(3.8);
+</script></body></html>

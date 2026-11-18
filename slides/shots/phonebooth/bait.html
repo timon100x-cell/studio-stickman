@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.PORTRAIT = 1;</script>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../../motion/motion.js"></script><script src="props.js"></script>
+<script>
+const I = Ink;
+// L15 "He doesn't need you inside. He needs them chasing you."  HIGH ANGLE WIDE (looking down on the whole lot):
+// the booth glowing near us, the crowd between it and the shop, Ray slipping out of the back door with the keys.
+// Camera slowly rises/pulls back; the crowd sways; Ray's back-door light pulses.
+motionShot({
+  cam: { z0: 1.1, z1: 1.03, F: [540, 1100], P: [0, 30] },
+  layers: [
+    { name: 'ground', depth: 0.4, draw() {
+      g.fillStyle = '#121626'; g.fillRect(-200, -200, W + 400, 420);
+      PB.lot(200, '#323a52', '#262c40');
+      for (let i = 0; i < 7; i++) I.ln([[-100, 320 + i * i * 34], [W + 100, 300 + i * i * 34]], 2, 'rgba(10,12,20,.4)', .3);
+      I.ln([[120, 1900], [420, 560]], 6, '#d8c86a'); I.ln([[960, 1900], [700, 560]], 6, '#d8c86a');   // painted lane lines
+      // shop far away (small) + its back door at the side
+      I.rect(260, 330, 560, 230, '#5a4c44'); I.rect(240, 300, 600, 40, '#b23a2c');
+      I.rect(300, 400, 280, 120, '#f2d79a'); I.glow(440, 460, 260, '#ffd890', .4); I.rect(640, 400, 90, 160, '#e8c88a');
+      I.rect(820, 430, 90, 130, '#5a4c44'); I.rect(840, 450, 50, 110, '#3a2c24', 3);                   // back door annex
+      // tow truck behind the shop
+      PB.truck(900, 600, 0.5, 1);
+      I.rect(840, 545, 40, 30, '#e0a040', 2.5);
+      for (const x of [360, 720]) PB.pump(x, 760, 0.8);
+    } },
+    { name: 'ray', depth: 0.45, draw() { const h = PB.ray(870, 560, 0.55, { dir: 1, look: .4 }); PB.keys(h.x + 30, h.y + 40, 0.5); } },
+    { name: 'doorlight', depth: 0.45, live: t => I.glow(865, 500, 120, '#ffd890', .35 + .1 * Math.sin(t * 3)) },
+    ...[0, 1, 2].map(k => ({ name: 'crowd' + k, depth: 0.55 + k * 0.08, draw() { seed = 120 + k; PB.crowd([6, 5, 4][k], [120, 80, 180][k], [960, 1000, 900][k], [900, 1100, 1300][k], [0.85, 1.0, 1.15][k], 300, k); },
+      move: t => ({ px: 540, py: 1000, rot: Math.sin(t * 0.8 + k) * 0.006 }) })),
+    { name: 'booth', depth: 0.8, draw() { PB.booth(130, 1780, 260, 640, { glowA: .5, offHook: true, inside() { I.steff(220, 1760, 1.4, { dir: 1, look: .4, armF: [10, -20, 14, -54] }); PB.receiver(268, 1392, 0.62, 0.35); I.ln([[262, 1430], [300, 1520], [320, 1480]], 2.5); } }); } },
+  ],
+  grade: () => I.grade('night', .18, .6),
+});
+motionReady(3.4);
+</script></body></html>

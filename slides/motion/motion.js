@@ -22,7 +22,10 @@ const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 function camOn(f) {
   const { z0, z1, F, P } = MOTION.cam, E = MOTION.E;
   const z = z0 + (z1 - z0) * E * f, dx = (E - 0.5) * -2 * P[0] * f, dy = (E - 0.5) * -2 * P[1] * f;
-  g.save(); g.translate(F[0] + dx, F[1] + dy); g.scale(z, z); g.translate(-F[0], -F[1]);
+  // dutch angle: the whole picture tilts by rot0 -> rot1 (radians) around the screen centre, same for every depth
+  const { rot0 = 0, rot1 = rot0 } = MOTION.cam, rot = rot0 + (rot1 - rot0) * E;
+  g.save(); if (rot) { g.translate(W / 2, H / 2); g.rotate(rot); const a = Math.abs(rot), sc = Math.cos(a) + Math.max(W / H, H / W) * Math.sin(a); g.scale(sc, sc); g.translate(-W / 2, -H / 2); }
+  g.translate(F[0] + dx, F[1] + dy); g.scale(z, z); g.translate(-F[0], -F[1]);
 }
 function cam(c, f) { camOn(f); g.drawImage(c, 0, 0, W, H); g.restore(); }
 function startFrame(t, T) {
@@ -50,6 +53,26 @@ function motionPost() { // kit.js post() without the per-pixel grain
   const vg = g.createRadialGradient(W / 2, H * 0.48, H * 0.45, W / 2, H * 0.5, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,8,0,.42)');
   g.fillStyle = vg; g.fillRect(0, 0, W, H);
   motionGrain(16);
+}
+
+// fish-eye lens (barrel bulge): call first thing in a shot's grade, before the tint/vignette. k 0.2 mild .. 0.5 strong.
+// Remaps the finished frame once per frame with a pre-built pixel map (fine for HyperFrames at 1440x2560).
+let FISH = null;
+function fisheye(k = 0.35) {
+  if (!FISH || FISH.k !== k) {
+    const cx = OUT_W / 2, cy = OUT_H / 2, rm = Math.hypot(cx, cy), map = new Int32Array(OUT_W * OUT_H);
+    for (let y = 0; y < OUT_H; y++) for (let x = 0; x < OUT_W; x++) {
+      const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy) / rm, f = 1 + k * (r * r - 1);
+      const sx = Math.round(cx + dx * f), sy = Math.round(cy + dy * f);
+      map[y * OUT_W + x] = sx >= 0 && sy >= 0 && sx < OUT_W && sy < OUT_H ? sy * OUT_W + sx : -1;
+    }
+    FISH = { k, map };
+  }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  const src = g.getImageData(0, 0, OUT_W, OUT_H), out = g.createImageData(OUT_W, OUT_H);
+  const a = new Uint32Array(src.data.buffer), b = new Uint32Array(out.data.buffer), m = FISH.map;
+  for (let i = 0; i < m.length; i++) b[i] = m[i] < 0 ? 0xff000000 : a[m[i]];
+  g.putImageData(out, 0, 0); g.restore();
 }
 
 // ---------- small moving things ----------
@@ -87,7 +110,7 @@ const swing = (t, amp = 0.045, sp = 1.9) => Math.sin(t * sp) * amp + Math.sin(t 
 
 // ---------- the shot format ----------
 // motionShot({
-//   cam: { z0, z1, F: [x, y], P: [dx, dy] },          // optional, default = slow 4% push-in
+//   cam: { z0, z1, F: [x, y], P: [dx, dy], rot0, rot1 }, // optional, default = slow 4% push-in; rot = dutch tilt (radians)
 //   layers: [ { name, depth, draw() {...},            // drawn once
 //               move: t => ({ dx, dy, rot, px, py, alpha }),   // optional: moves this layer (rot around px,py)
 //               live: t => {...},                     // optional: per-frame drawing in this layer's space
