@@ -1,0 +1,188 @@
+{
+ "title": "THERE'S A LINE OUTSIDE MY PORTA-POTTY",
+ "episode": 1,
+ "format": "short: standalone vertical zombie Short, ink look test (~62 s)",
+ "narrator": "same as Scrapyard unless timon picks another",
+ "music": "none (voice + everyday sounds only)",
+ "choice": [
+  "HOLD THE DOOR",
+  "RUN FOR THE TRUCK"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "queue_wide",
+   "camera": "wide, dusk",
+   "say": "There's a line outside your porta-potty. Nineteen people. None of them need to go.",
+   "caption": "There's a line outside your porta-potty. Nineteen people. None of them need to go.",
+   "keys": [
+    "line",
+    "Nineteen"
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "festival_run",
+   "camera": "wide, dusk",
+   "say": "Saturday, a country festival. You stepped in for one minute. You came out to the crowd biting the crowd.",
+   "caption": "Saturday, a country festival. You stepped in for one minute. You came out to the crowd biting the crowd.",
+   "keys": [
+    "biting"
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "back_inside",
+   "camera": "medium, lamp",
+   "say": "So you stepped right back in.",
+   "caption": "So you stepped right back in.",
+   "keys": [
+    "back in"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "lock_sticker",
+   "camera": "object close-up, lamp",
+   "say": "Between you and them: a plastic door, a lock that says OCCUPIED, and a sticker. Cleaned every Monday, seven A M.",
+   "caption": "Between you and them: a plastic door, a lock that says OCCUPIED, and a sticker: CLEANED EVERY MONDAY, 7 AM.",
+   "keys": [
+    "OCCUPIED",
+    "MONDAY"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "vent_pov",
+   "camera": "POV through the roof vent, night",
+   "say": "They don't try the handle. They just wait. Like everyone who ever waited for one of these.",
+   "caption": "They don't try the handle. They just wait. Like everyone who ever waited for one of these.",
+   "keys": [
+    "wait"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "heat_face",
+   "camera": "face close-up, lamp (hot)",
+   "say": "By Sunday noon, it's an oven. You last about three days without water. In here, maybe two.",
+   "caption": "By Sunday noon it's an oven. You last about 3 days without water. In here, maybe 2.",
+   "keys": [
+    "three days",
+    "two"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "boots_brace",
+   "camera": "medium (boots on the door), lamp",
+   "say": "You brace your boots on the door and count. Eleven. Fifteen. Nineteen.",
+   "caption": "You brace your boots on the door and count. 11. 15. 19.",
+   "keys": [
+    "Nineteen"
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "truck_arrives",
+   "camera": "wide, dawn",
+   "say": "Monday. Seven sharp. The cleaning truck.",
+   "caption": "Monday. 7 sharp. The cleaning truck.",
+   "keys": [
+    "Monday",
+    "truck"
+   ]
+  },
+  {
+   "id": "L09",
+   "shot": "driver_close",
+   "camera": "face close-up, dawn",
+   "say": "The driver climbs out. Orange vest. White, empty eyes.",
+   "caption": "The driver climbs out. Orange vest. White, empty eyes.",
+   "keys": [
+    "eyes"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "driver_skips",
+   "camera": "wide, dawn",
+   "say": "He walks right past the line. He never had to wait.",
+   "caption": "He walks right past the line. He never had to wait.",
+   "keys": [
+    "past"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "keys_close",
+   "camera": "object close-up, dawn",
+   "say": "He lifts his ring of keys.",
+   "caption": "He lifts his ring of keys.",
+   "keys": [
+    "keys"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "lock_click",
+   "camera": "object close-up, inside",
+   "say": "Click.",
+   "caption": "Click.",
+   "keys": [
+    "Click"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "lock_vacant",
+   "camera": "extreme close-up, inside",
+   "say": "The little sign slides from red... to green.",
+   "caption": "The little sign slides from red to green.",
+   "keys": [
+    "green"
+   ]
+  },
+  {
+   "id": "L14",
+   "shot": "vacant_word",
+   "camera": "extreme close-up, inside",
+   "say": "Vacant.",
+   "caption": "VACANT.",
+   "keys": [
+    "VACANT"
+   ]
+  },
+  {
+   "id": "L15",
+   "shot": "truck_running",
+   "camera": "POV through the vent, dawn",
+   "say": "His truck is still running. Thirty steps away.",
+   "caption": "His truck is still running. 30 steps away.",
+   "keys": [
+    "running"
+   ]
+  },
+  {
+   "id": "L16",
+   "shot": "door_inch",
+   "camera": "medium from inside, dawn light in the crack",
+   "say": "And the door opens an inch.",
+   "caption": "And the door opens an inch.",
+   "keys": [
+    "inch"
+   ]
+  },
+  {
+   "id": "L17",
+   "shot": "choice",
+   "camera": "choice card",
+   "say": "Hold the door, or run for the truck?",
+   "caption": "HOLD THE DOOR or RUN FOR THE TRUCK?",
+   "keys": [
+    "HOLD",
+    "RUN"
+   ]
+  }
+ ]
+}
