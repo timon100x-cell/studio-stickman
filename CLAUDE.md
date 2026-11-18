@@ -25,6 +25,11 @@ art style family, our own story and characters, darker mood is fine; never copy 
 - Code-drawn pictures MOVE (owner's OK Nov 17 2026): drawn as depth layers with moving parts (swinging loads,
   smoke, flicker, eyes, beams) and rendered with HyperFrames. Format + commands: slides/motion/README.md.
   Everything that moves gets its own layer; Steff always on his own layer.
+- DEFAULT LOOK = the INK look (owner's pick Nov 18 2026, matched to his supermarket reference video, style only):
+  `slides/draw/ink.js` (`Ink.*`): simple cartoon shapes, THICK BLACK outlines, plain black-dot eyes, one mood tint per
+  scene (dusk / night / lamp), soft glows, haze, vignette, grain. The closer the shot, the thicker the line: close-ups
+  draw inside `Ink.close(...)` (3x). Examples: slides/motion/examples/ink_*.html. The detailed Scrapyard look
+  (kit.js/world.js/cast.js) stays available only when the owner asks for it. Cards keep the blueprint style unless he says so.
 - The same room comes back with Steff in a new pose: in shots.json `"same_as": "<shot>"`, and the owner uses Grok's edit on that image.
 - Map cards (owner's OK Nov 8 2026): 3-4 blueprint floor plans per long-form showing where Steff is, where he must go and
   the key items; each place is drawn once in shots.json `"_maps"` with every exit (slides/README.md "Map cards").

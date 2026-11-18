@@ -72,7 +72,31 @@ Helpers in motion.js: `swing(t, amp, speed)` (hanging things), `smoke(t, x, y)`,
 the layers, in drawing order), `layer(fn)` for an extra canvas, `camOn(depth)` / `cam(canvas, depth)` for drawing
 by hand inside a custom `grade`.
 
-The four examples (yard, crane cab, office, night at the fence) are the approved test clip.
+The four examples yard, crane cab, office and night at the fence are the approved Nov 17 test clip (detailed look); ink_* are the ink look.
+
+## The ink look (default for new videos, owner's pick Nov 18 2026)
+
+`slides/draw/ink.js` puts the approved ink style in one object, `Ink`, so its names never clash with kit.js/world.js.
+Load it after kit.js (it draws on the same `g`, so it works inside motion layers):
+
+```html
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script><script src="../motion.js"></script>
+```
+
+- Lines: `Ink.shape(pts, fill)`, `Ink.rect`, `Ink.circ`, `Ink.ln(pts)` are hand-wobbly with thick black outlines.
+  `Ink.close(() => ...)` draws 3x thicker lines for close-ups (**the closer the shot, the thicker the line**).
+  `Ink.weight(v)` changes the base weight for a whole page (default 2.1).
+- People: `Ink.steff(x, feetY, scale, opts)` (stick body, black flannel, jeans, boots, cowboy hat; returns the head
+  `{x, y, r}`), `Ink.head(x, y, r, opts)` for close-ups, `Ink.blink(x, y, r, opts)` in a `live(t)` to shut the eyes,
+  `Ink.infected(x, feetY, scale, opts)`. Eyes are always plain black dots. opts: `dir`, `look`, `scared`, `brow`, `mouth: 'o'`, arms.
+- Places: `Ink.sky`, `Ink.crane` (returns the hook point; draw `Ink.load` on its own layer and swing it), `Ink.stackCars`,
+  `Ink.car`, `Ink.scrapPile`, `Ink.tyres`, `Ink.fence`, `Ink.floodlight`, `Ink.glow`, `Ink.haze`, `Ink.beam`, `Ink.stars`.
+- Look: end with `grade: () => Ink.grade('dusk' | 'night' | 'lamp' | 'day', tint, vignette)`.
+- Cream info card helpers (`Ink.card`, `Ink.jug`) exist, but the blueprint cards stay the default until the owner says otherwise.
+
+Examples: `examples/ink_yard.html` (dusk, swinging load, lamp pulse, blink) and `examples/ink_peek.html` (close-up,
+3x lines, Steff rises above a car roof and blinks). Test pictures + the reference comparison:
+`/mnt/project-files/supermarket-style/`.
 
 ## Checks
 

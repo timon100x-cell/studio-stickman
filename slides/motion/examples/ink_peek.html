@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../../draw/kit.js"></script><script src="../../draw/ink.js"></script>
+<script src="../motion.js"></script>
+<script>
+// Example, INK look close-up (owner's OK Nov 18 2026): Steff peeks over a car roof at night. Close-up parts use
+// Ink.close() = 3x thicker lines (owner's pick: the closer the shot, the thicker the line). His head rises slowly
+// above the roof edge, he blinks once; the crane's load sways in the dark.
+const I = Ink;
+let HOOK;
+const FACE = { dir: 1, scared: true, look: .28, brow: true };
+motionShot({
+  cam: { z0: 1.02, z1: 1.07, F: [900, 640], P: [10, 6] },
+  layers: [
+    { name: 'sky', depth: 0.06, draw() {
+      I.sky(700, [[0, '#141a33'], [1, '#2e3a5e']]); I.stars(30); I.circ(1600, 170, 52, '#d9dde6', 3.5); I.glow(1600, 170, 260, '#c8d4f0', .35); } },
+    { name: 'far', depth: 0.3, draw() {
+      I.stackCars(80, 720, ['#323c55', '#3a3f58', '#2d3550', '#363d55']); HOOK = I.crane(1300, 700, '#2b3150', false);
+      I.stackCars(1500, 720, ['#343b56', '#2e3550']); I.haze(640, 80, '#5a6a9a', .35); } },
+    { name: 'load', depth: 0.3, draw() { I.load(HOOK[0], HOOK[1]); }, move: t => ({ px: HOOK[0], py: HOOK[1], rot: swing(t, 0.04, 1.2) }) },
+    // Steff's head on its own layer, clipped at the roof edge (in design units), rising 40 px over the shot
+    { name: 'steff', depth: 0.9, draw() { g.save(); g.beginPath(); g.rect(0, 0, W, 776); g.clip(); I.close(() => I.head(900, 700, 210, FACE)); g.restore(); },
+      move: t => ({ dy: 40 * (1 - Math.min(1, t / 3)) }),
+      live: t => { if (blinkAt(t, [3.6])) { g.save(); g.beginPath(); g.rect(0, 0, W, 776); g.clip(); I.close(() => I.blink(900, 700, 210, FACE)); g.restore(); } } },
+    { name: 'roof', depth: 1.0, draw() {
+      I.shape([[-60, 800], [300, 760], [1000, 748], [1700, 770], [1980, 800], [1980, 1140], [-60, 1140]], '#4c5a7a');
+      I.ln([[-40, 830], [1960, 830]], 3); I.rect(600, 860, 300, 18, '#3b4766', 3);
+      I.close(() => I.shape([[-60, 776], [1980, 776], [1980, 800], [-60, 800]], '#56658a', 3.5)); } },
+  ],
+  grade: () => { I.glow(880, 600, 520, '#6a7ab0', .2); I.grade('night', .2, .65); },
+});
+motionReady(5);
+</script></body></html>
