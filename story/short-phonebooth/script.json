@@ -95,9 +95,10 @@
    "id": "L09",
    "shot": "ray_plan",
    "camera": "face close-up (Steff listening)",
-   "say": "While you talk, they stay still, he says. On three, run to the shop.",
-   "caption": "\"While you talk, they stay still,\" he says. \"On three, run to the shop.\"",
+   "say": "I'll distract them so you can run, he says. On three, run to the shop.",
+   "caption": "\"I'll distract them so you can run,\" he says. \"On three, run to the shop.\"",
    "keys": [
+    "distract",
     "three"
    ]
   },

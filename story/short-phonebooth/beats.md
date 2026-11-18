@@ -16,7 +16,7 @@ Ray: gas station clerk, red work shirt with name patch, brown jacket, alive.
 | 6 | "Nice hat, cowboy." He can see you | From where? |
 | 7 | He counts them with you; one is missing a shoe | How close is he? |
 | 8 | Ray, night shift, in the shop across the lot | Can he help? |
-| 9 | His plan: keep talking, they stay still; on three, run to the shop | Is it safe? |
+| 9 | His plan: "I'll distract them so you can run"; on three, run to the shop | Is it safe? |
 | 10 | But the glass creaks behind you (time runs out) | |
 | 11 | TURN (slow, 5 short lines): you look; Ray, jacket on, keys in hand, at the back door | |
 | 12 | "One." He needs them chasing you, not you inside | |
