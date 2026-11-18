@@ -1,0 +1,187 @@
+{
+ "title": "I LOCKED MYSELF IN A PHONE BOOTH",
+ "episode": 1,
+ "format": "short: standalone vertical zombie Short, ink look test (~63 s)",
+ "narrator": "open: same as Scrapyard unless timon picks another",
+ "music": "none (voice + everyday sounds only)",
+ "choice": [
+  "RUN ON THREE",
+  "HANG UP"
+ ],
+ "lines": [
+  {
+   "id": "L01",
+   "shot": "booth_ringing",
+   "camera": "wide, night",
+   "say": "You're locked in a glass phone booth. Fourteen of them outside. And the payphone starts ringing.",
+   "caption": "You're locked in a glass phone booth. 14 of them outside. And the payphone starts ringing.",
+   "keys": [
+    "phone booth",
+    "ringing"
+   ]
+  },
+  {
+   "id": "L02",
+   "shot": "truck_dead",
+   "camera": "wide, dusk",
+   "say": "An hour ago, your truck died at pump three. The booth was closer than the shop.",
+   "caption": "An hour ago, your truck died at pump 3. The booth was closer than the shop.",
+   "keys": [
+    "died"
+   ]
+  },
+  {
+   "id": "L03",
+   "shot": "belt_door",
+   "camera": "medium, night (neon)",
+   "say": "You tied the folding door shut with your belt. Now you hold up your jeans with one hand.",
+   "caption": "You tied the folding door shut with your belt. Now you hold up your jeans with one hand.",
+   "keys": [
+    "belt"
+   ]
+  },
+  {
+   "id": "L04",
+   "shot": "heads_turn",
+   "camera": "wide from inside the booth, night",
+   "say": "And when the phone rings, they stop. Every head turns to the sound. Listening.",
+   "caption": "When the phone rings, they stop. Every head turns to the sound. Listening.",
+   "keys": [
+    "stop",
+    "Listening"
+   ]
+  },
+  {
+   "id": "L05",
+   "shot": "pick_up",
+   "camera": "hand close-up",
+   "say": "You pick up.",
+   "caption": "You pick up.",
+   "keys": [
+    "pick up"
+   ]
+  },
+  {
+   "id": "L06",
+   "shot": "voice_hat",
+   "camera": "face close-up",
+   "say": "A man's voice. Calm. Nice hat, cowboy.",
+   "caption": "A man's voice. Calm. \"Nice hat, cowboy.\"",
+   "keys": [
+    "hat"
+   ]
+  },
+  {
+   "id": "L07",
+   "shot": "missing_shoe",
+   "camera": "POV through the glass, feet close-up",
+   "say": "He counts them with you. Fourteen. One is missing a shoe.",
+   "caption": "He counts them with you. 14. One is missing a shoe.",
+   "keys": [
+    "shoe"
+   ]
+  },
+  {
+   "id": "L08",
+   "shot": "shop_wide",
+   "camera": "wide, night (shop glow)",
+   "say": "His name is Ray. Night shift, in the shop across the lot.",
+   "caption": "His name is Ray. Night shift, in the shop across the lot.",
+   "keys": [
+    "Ray"
+   ]
+  },
+  {
+   "id": "L09",
+   "shot": "ray_plan",
+   "camera": "face close-up (Steff listening)",
+   "say": "While you talk, they stay still, he says. On three, run to the shop.",
+   "caption": "\"While you talk, they stay still,\" he says. \"On three, run to the shop.\"",
+   "keys": [
+    "three"
+   ]
+  },
+  {
+   "id": "L10",
+   "shot": "glass_creak",
+   "camera": "close-up of a grey hand on the glass",
+   "say": "Behind you, the glass creaks under someone's hand.",
+   "caption": "Behind you, the glass creaks under someone's hand.",
+   "keys": [
+    "creaks"
+   ]
+  },
+  {
+   "id": "L11",
+   "shot": "look_shop",
+   "camera": "POV across the lot to the shop window",
+   "say": "You look at the shop window.",
+   "caption": "You look at the shop window.",
+   "keys": [
+    "window"
+   ]
+  },
+  {
+   "id": "L12",
+   "shot": "ray_reveal",
+   "camera": "medium (Ray in the window)",
+   "say": "Ray is there. Phone on his shoulder. Jacket on.",
+   "caption": "Ray is there. Phone on his shoulder. Jacket on.",
+   "keys": [
+    "Jacket"
+   ]
+  },
+  {
+   "id": "L13",
+   "shot": "ray_keys",
+   "camera": "object close-up",
+   "say": "Tow truck keys in his hand. Standing by the back door.",
+   "caption": "Tow truck keys in his hand. Standing by the back door.",
+   "keys": [
+    "keys",
+    "back door"
+   ]
+  },
+  {
+   "id": "L14",
+   "shot": "one",
+   "camera": "face close-up (Steff)",
+   "say": "One, he says.",
+   "caption": "\"One,\" he says.",
+   "keys": [
+    "One"
+   ]
+  },
+  {
+   "id": "L15",
+   "shot": "bait",
+   "camera": "wide (crowd between booth and shop)",
+   "say": "He doesn't need you inside. He needs them chasing you.",
+   "caption": "He doesn't need you inside. He needs them chasing you.",
+   "keys": [
+    "chasing you"
+   ]
+  },
+  {
+   "id": "L16",
+   "shot": "two",
+   "camera": "extreme close-up (the receiver)",
+   "say": "Two.",
+   "caption": "\"Two.\"",
+   "keys": [
+    "Two"
+   ]
+  },
+  {
+   "id": "L17",
+   "shot": "choice",
+   "camera": "choice card",
+   "say": "Run on three, or hang up the phone?",
+   "caption": "RUN ON THREE or HANG UP?",
+   "keys": [
+    "RUN",
+    "HANG UP"
+   ]
+  }
+ ]
+}
