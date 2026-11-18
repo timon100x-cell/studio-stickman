@@ -1,8 +1,8 @@
 {
  "music/clean_soul": {
   "file": "clean_soul.mp3",
-  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
-  "title": "Clean Soul",
+  "licence": "CC BY 4.0, credit: \"Clean Soul\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License",
+  "title": "Clean Soul - Kevin MacLeod (incompetech.com)",
   "type": "music",
   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clean%20Soul.mp3"
  },
@@ -64,8 +64,8 @@
  },
  "music/night_vigil": {
   "file": "night_vigil.mp3",
-  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
-  "title": "Night Vigil",
+  "licence": "CC BY 4.0, credit: \"Night Vigil\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License",
+  "title": "Night Vigil - Kevin MacLeod (incompetech.com)",
   "type": "music",
   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20Vigil.mp3"
  },
@@ -93,8 +93,8 @@
  },
  "music/unseen_horrors": {
   "file": "unseen_horrors.mp3",
-  "licence": "Kevin MacLeod (incompetech.com), CC BY 4.0 - credit in the video description",
-  "title": "Unseen Horrors",
+  "licence": "CC BY 4.0, credit: \"Unseen Horrors\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License",
+  "title": "Unseen Horrors - Kevin MacLeod (incompetech.com)",
   "type": "music",
   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Unseen%20Horrors.mp3"
  },
@@ -137,6 +137,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1330/1330.wav"
  },
+ "sfx/can_drop": {
+  "file": "can_drop.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 389,
+  "title": "Falling empty can",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/389/389.wav"
+ },
  "sfx/car_alarm": {
   "file": "car_alarm.wav",
   "licence": "Made in-house with ffmpeg (no third-party rights)",
@@ -151,6 +159,14 @@
   "title": "Car door slam",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1564/1564.wav"
+ },
+ "sfx/car_drop": {
+  "file": "car_drop.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1687,
+  "title": "Dramatic metal explosion impact",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1687/1687.wav"
  },
  "sfx/chair": {
   "file": "chair.wav",
@@ -167,6 +183,22 @@
   "title": "Trailer screaming people annihilation",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/351/351.wav"
+ },
+ "sfx/collapse": {
+  "file": "collapse.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2958,
+  "title": "Collapsing structure",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2958/2958.wav"
+ },
+ "sfx/crane_engine": {
+  "file": "crane_engine.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 802,
+  "title": "Construction machine motor passing",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/802/802.wav"
  },
  "sfx/door_close": {
   "file": "door_close.wav",
@@ -199,6 +231,14 @@
   "title": "Train door open",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1637/1637.wav"
+ },
+ "sfx/drawer": {
+  "file": "drawer.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 834,
+  "title": "Opening tool drawer hard",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/834/834.wav"
  },
  "sfx/emergency_alert": {
   "file": "emergency_alert.wav",
@@ -255,6 +295,14 @@
   "title": "Sweeping glass debris",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/172/172.wav"
+ },
+ "sfx/grinder": {
+  "file": "grinder.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 822,
+  "title": "Machine grinder working",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/822/822.wav"
  },
  "sfx/heartbeat": {
   "file": "heartbeat.wav",
@@ -319,6 +367,14 @@
   "title": "Keys moving and clicking",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2838/2838.wav"
+ },
+ "sfx/knock_metal": {
+  "file": "knock_metal.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 197,
+  "title": "Knocking on a thick wooden door",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/197/197.wav"
  },
  "sfx/knock_wood": {
   "file": "knock_wood.wav",
@@ -456,6 +512,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
  },
+ "sfx/sand": {
+  "file": "sand.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2498,
+  "title": "Body impact falling into the sand",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2498/2498.wav"
+ },
  "sfx/scream_male": {
   "file": "scream_male.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -536,6 +600,22 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1636/1636.wav"
  },
+ "sfx/truck_engine": {
+  "file": "truck_engine.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1623,
+  "title": "Truck start engine",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1623/1623.wav"
+ },
+ "sfx/truck_horn": {
+  "file": "truck_horn.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 720,
+  "title": "Truck horn",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/720/720.wav"
+ },
  "sfx/truck_keys": {
   "file": "truck_keys.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -559,6 +639,22 @@
   "title": "Water flowing ambience loop",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/3126/3126.wav"
+ },
+ "sfx/weld": {
+  "file": "weld.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2603,
+  "title": "Electric welding and sparkles",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2603/2603.wav"
+ },
+ "sfx/wind": {
+  "file": "wind.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1267,
+  "title": "Wind in the top of the mountain",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1267/1267.wav"
  },
  "sfx/winter_wind_loop": {
   "file": "winter_wind_loop.wav",
