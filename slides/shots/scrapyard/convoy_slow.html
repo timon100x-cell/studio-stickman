@@ -11,7 +11,7 @@ const CR = Array.from({ length: 22 }, (_, i) => [80 + (i * 211) % 1500, BR.y + 3
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [900, 600], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'trucks', depth: 0.4, live: t => { const v = Math.max(0, 40 - t * 10); for (let k = 2; k >= 0; k--) armyTruck(700 + k * 290 - v * t * 0.5, BR.y + 40, 260, { flip: 1 }); } },
-  { name: 'crowd', depth: 0.42, live: t => CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => infected(x + t * (i % 2 ? 10 : -6), y + 20, 0.42, { ...o, pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: x > 800 ? 1 : 0 })) },
+  { name: 'crowd', depth: 0.42, live: t => CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => infected(x + t * (i % 2 ? 10 : -6), y + 20, 0.3, { ...o, pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: x > 800 ? 1 : 0 })) },
   { name: 'mesh', depth: 1.2, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 960, W, H); meshFront(0.3, 46, [200, 1700]); } },
 ], grade: t => motionPost() });
 motionReady(DUR);

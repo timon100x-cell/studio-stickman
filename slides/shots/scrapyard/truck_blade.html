@@ -6,7 +6,7 @@
 <script src="lib.js"></script>
 <script>
 // truck_blade: montage: Dwayne holds the wide grey blade steady at the front of the caged pickup while Steff, kneeling, bolts it on with a wrench
-const TX = -380, TL = 1500; // truck: front end at TX + TL
+const TX = -110, TL = 1275; // truck: front end at TX + TL
 motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1200, 760], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
   { name: 'truck', depth: 0.6, draw() { pickup(TX, 1030, TL, { parts: { cage: 1 } }); } },

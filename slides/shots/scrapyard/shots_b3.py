@@ -132,13 +132,13 @@ motionShot({ cam: { z0: 1.06, z1: 1.12, F: [900, 700], P: [0, 0] }, layers: [
 "truck_cage": {"what": "montage: in the yard Steff, in a black welding mask, welds slatted steel plates over the pickup's windows, sparks flying; no plough yet", "js": r"""
 motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1000, 640], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'truck', depth: 0.6, draw() { pickup(80, 1020, 1500, { parts: { cage: 1 } }); welder(1820, 1030, 0.7); } },
-  { name: 'steff', depth: 0.7, draw() { steff(1330, 1040, 1.45, { flip: 1, pose: 'reach', poseOver: { arms: [[[-14, 30], [-40, 40]], [[-30, 0], [-80, -20]]] } }); weldMask(FACES_SEEN[FACES_SEEN.length - 1]); line([[1800, 960], [1500, 1030], [1270, 920]], 3, '#222'); },
-    live: t => { weldFlash(t, 1170, 520); sparks(t, 1170, 520, 90, Math.PI * 0.5, 1.4); } },
+  { name: 'truck', depth: 0.6, draw() { pickup(276, 930, 1230, { parts: { cage: 1 } }); welder(1820, 1030, 0.7); } },
+  { name: 'steff', depth: 0.7, draw() { steff(1330, 1040, 1.45, { flip: 1, pose: 'reach', poseOver: { arms: [[[-14, 30], [-40, 40]], [[-30, 0], [-80, -20]]] } }); weldMask(FACES_SEEN[FACES_SEEN.length - 1]); line([[1800, 960], [1500, 1030], [1420, 730]], 3, '#222'); },
+    live: t => { weldFlash(t, 1420, 700); sparks(t, 1420, 700, 90, Math.PI * 0.5, 1.4); } },
 ], grade: t => motionPost() });"""},
 
 "truck_blade": {"what": "montage: Dwayne holds the wide grey blade steady at the front of the caged pickup while Steff, kneeling, bolts it on with a wrench", "js": r"""
-const TX = -380, TL = 1500; // truck: front end at TX + TL
+const TX = -110, TL = 1275; // truck: front end at TX + TL
 motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1200, 760], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
   { name: 'truck', depth: 0.6, draw() { pickup(TX, 1030, TL, { parts: { cage: 1 } }); } },
@@ -151,7 +151,7 @@ motionShot({ cam: { z0: 1.06, z1: 1.12, F: [1200, 760], P: [0, 0] }, layers: [
 "mont_truck_lamps": {"what": "montage, low golden light: Steff stands on the pickup roof bolting a row of round lamps to the roof rack, wrench in hand", "js": r"""
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [700, 420], P: [0, -6] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'truck', depth: 0.6, draw() { pickup(-340, 1100, 1700, { armour: 1 }); } },
+  { name: 'truck', depth: 0.6, draw() { pickup(21, 839, 1060, { armour: 1 }); } },
   { name: 'steff', depth: 0.65, draw() { steff(620, 410, 1.25, { pose: 'crouch', poseOver: { arms: [[[30, 20], [60, 50]], [[30, 30], [70, 60]]] }, face: 'determined', look: [6, 6] }); },
     live: t => { const a = Math.sin(t * 6) * 0.5; g.save(); g.translate(700, 370); g.rotate(0.6 + a); box(-6, -60, 12, 70, '#9aa0a6', 2, 4); box(-16, -74, 32, 18, '#9aa0a6', 2, 5); g.restore(); steffEyes(t, [2.1], () => [6, 6]); } },
 ], grade: golden });"""},
@@ -209,7 +209,7 @@ motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1200, 720], P: [20, 0] }, layers: [
     live: t => { for (let x = -((t * 400) % 140); x < W; x += 140) box(x, 922, 80, 9, '#e2d9b4', 0, 2); } },
   { name: 'truck', depth: 0.75, draw() { pickup(TX, TY, TL, { armour: 1 });
       // the flattened infected across the blade, arms and legs spread
-      g.save(); g.translate(TX + TL * 1.12, TY - 20); g.rotate(-0.38); infected(0, 0, 0.95, { ...CHASER_TIE, pose: 'stand', poseOver: { arms: [[[40, -20], [96, -70]], [[40, -20], [96, -76]]] }, face: 'shocked', noShadow: 1 }); g.restore(); },
+      g.save(); g.translate(TX + TL * 1.12, TY - 20); g.rotate(-0.38); infected(0, 0, 1.18, { ...CHASER_TIE, pose: 'stand', poseOver: { arms: [[[40, -20], [96, -70]], [[40, -20], [96, -76]]] }, face: 'shocked', noShadow: 1 }); g.restore(); },
     move: t => ({ dy: Math.sin(t * 9) * 2 }), live: t => smoke(t, TX + 10, TY - 70, 8, '#6f6a64', 0.25, 120, -160) },
   { name: 'front', depth: 1.3, draw() { for (let i = 0; i < 160; i++) { const x = rr(-60, W + 60), y = rr(1040, H + 20); line([[x, y], [x + rr(-6, 6), y - rr(14, 40)]], 3, pick(['#4f6b3a', '#6a7f45', '#3d5a35'])); } } },
 ], grade: () => gradeLight() });"""},

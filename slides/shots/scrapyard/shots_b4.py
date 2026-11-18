@@ -84,7 +84,7 @@ const CR = Array.from({ length: 22 }, (_, i) => [80 + (i * 211) % 1500, BR.y + 3
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [900, 600], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'trucks', depth: 0.4, live: t => { const v = Math.max(0, 40 - t * 10); for (let k = 2; k >= 0; k--) armyTruck(700 + k * 290 - v * t * 0.5, BR.y + 40, 260, { flip: 1 }); } },
-  { name: 'crowd', depth: 0.42, live: t => CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => infected(x + t * (i % 2 ? 10 : -6), y + 20, 0.42, { ...o, pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: x > 800 ? 1 : 0 })) },
+  { name: 'crowd', depth: 0.42, live: t => CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => infected(x + t * (i % 2 ? 10 : -6), y + 20, 0.3, { ...o, pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: x > 800 ? 1 : 0 })) },
   { name: 'mesh', depth: 1.2, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 960, W, H); meshFront(0.3, 46, [200, 1700]); } },
 ], grade: t => motionPost() });"""},
 
@@ -94,15 +94,15 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 600], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw() { skyLight(); hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W, 400); for (let x = -20; x < W + 20; x += rr(18, 34)) pine(x, HORIZON + 60, rr(60, 110), '#3d5a45');
       box(-20, 900, W + 40, 200, '#6e6a62', 2.4, 0); } },
   { name: 'truck', depth: 0.5, draw() { armyTruck(260, 1000, 1250, { flip: 1 }); }, move: t => ({ dx: Math.sin(t * 6) * 3 }) },
-  { name: 'on', depth: 0.52, live: t => { for (const [x, i] of SW.slice(0, 7)) { const y = 1000 - 1250 * 0.5 + 10 + (i % 2) * 20; infected(x * 0.8 + 300 + Math.sin(t * 3 + i) * 10, y + Math.sin(t * 5 + i) * 6, 0.85, { ...INF[i % INF.length], pose: i % 2 ? 'crouch' : 'climb', flip: i % 2 }); }
-      for (const [x, i] of SW.slice(7)) infected(x, 1030 + (i % 3) * 20, 1.0, { ...INF[i % INF.length], pose: 'climb', poseOver: { arms: [[[-8, -36], [6, -86 + Math.sin(t * 6 + i) * 10]], [[22, -30], [30, -64 + Math.cos(t * 6 + i) * 10]]] }, flip: i % 2 }); } },
+  { name: 'on', depth: 0.52, live: t => { for (const [x, i] of [[770, 0], [980, 1], [1190, 2], [1400, 3]]) { const y = 1000 - 1250 * 0.5 + 10 + (i % 2) * 20; infected(x + Math.sin(t * 3 + i) * 10, y + Math.sin(t * 5 + i) * 6, 1.3, { ...INF[i % INF.length], pose: i % 2 ? 'crouch' : 'climb', flip: i % 2 }); }
+      for (const [x, i] of SW.slice(7)) infected(x, 1030 + (i % 3) * 20, 1.4, { ...INF[i % INF.length], pose: 'climb', poseOver: { arms: [[[-8, -36], [6, -86 + Math.sin(t * 6 + i) * 10]], [[22, -30], [30, -64 + Math.cos(t * 6 + i) * 10]]] }, flip: i % 2 }); } },
 ], grade: t => motionPost() });"""},
 
 "convoy_jump": {"what": "wide: one soldier (Reyes) jumps from the back of the overrun first truck and runs for the trees by the river", "places": ["millroad"], "js": r"""
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1300, 640], P: [24, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
-  { name: 'truck', depth: 0.4, draw() { armyTruck(560, BR.y + 40, 330, { flip: 1 }); for (let k = 0; k < 8; k++) infected(560 + k * 40, BR.y + 40 - (k % 3 ? 0 : 150), 0.42, { ...INF[k], pose: k % 3 ? 'shamble' : 'crouch' }); } },
-  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 150, y = BR.y + 120 + t * 30; reyes(x, y, 0.55, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
+  { name: 'truck', depth: 0.4, draw() { armyTruck(560, BR.y + 40, 330, { flip: 1 }); for (let k = 0; k < 8; k++) infected(560 + k * 40, BR.y + 40 - (k % 3 ? 0 : 165), 0.38, { ...INF[k], pose: k % 3 ? 'shamble' : 'crouch' }); } },
+  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 150, y = BR.y + 120 + t * 30; reyes(x, y, 0.47, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
   { name: 'trees', depth: 0.7, draw() { for (let k = 0; k < 7; k++) pine(1500 + k * 70, 900 + (k % 2) * 30, 300, pick(['#2f4a35', '#35503d'])); g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); } },
 ], grade: t => motionPost() });"""},
 

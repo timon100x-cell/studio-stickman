@@ -94,8 +94,8 @@ const TX0 = -200, TY = 1000, TL = 1200, SPEED = 120, nose = t => TX0 + SPEED * t
 const LAST = [[900, 0], [1050, 1], [1200, 0], [1340, 1], [1500, 0], [1650, 1]];
 motionShot({ cam: { z0: 1.05, z1: 1.09, F: [1100, 700], P: [40, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'last', depth: 0.6, live: t => LAST.forEach(([x, lane], i) => { const hit = nose(t) - x; if (hit < 0) { infected(x, TY - 20 + lane * 30, 0.8, { ...INF[i], flip: 1, pose: 'shamble' }); return; }
-      const u = Math.min(hit / 160, 3); g.save(); g.translate(x + u * 120, TY - Math.sin(Math.min(u, 1.6) / 1.6 * Math.PI) * 260); g.rotate(u * 1.6 * (i % 2 ? 1 : -1)); infected(0, 0, 0.8, { ...INF[i], pose: 'lunge', noShadow: 1 }); g.restore(); }) },
+  { name: 'last', depth: 0.6, live: t => LAST.forEach(([x, lane], i) => { const hit = nose(t) - x; if (hit < 0) { infected(x, TY - 20 + lane * 30, 1.4, { ...INF[i], flip: 1, pose: 'shamble' }); return; }
+      const u = Math.min(hit / 160, 3); g.save(); g.translate(x + u * 120, TY - Math.sin(Math.min(u, 1.6) / 1.6 * Math.PI) * 260); g.rotate(u * 1.6 * (i % 2 ? 1 : -1)); infected(0, 0, 1.4, { ...INF[i], pose: 'lunge', noShadow: 1 }); g.restore(); }) },
   { name: 'truck', depth: 0.65,
     live: t => { pickup(TX0 + SPEED * t, TY + Math.sin(t * 9) * 2, TL, { armour: 1 }); const x = TX0 + SPEED * t + TL * 0.7, y = TY - TL * 0.42; g.save(); g.globalAlpha = 0.9; for (let k = 0; k < 5; k++) { const a = -1.2 + k * 0.3, r = 70 + 14 * Math.sin(t * 20 + k); line([[x + Math.cos(a) * 40, y + Math.sin(a) * 40], [x + Math.cos(a) * r, y + Math.sin(a) * r]], 7, '#1d1d1d'); } g.restore(); smoke(t, TX0 + SPEED * t + 20, TY - 70, 8, '#6f6a64', 0.25, 120, -160); } },
   { name: 'dust', depth: 0.7, live: t => { for (let k = 0; k < 10; k++) { const p = (t * 0.9 + k / 10) % 1; g.save(); g.globalAlpha = 0.25 * (1 - p); circle(nose(t) - 40 - p * 300, TY - 10 - p * 50, 20 + p * 50, '#b8a888', 0); g.restore(); } } },
