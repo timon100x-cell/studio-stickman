@@ -219,10 +219,11 @@ let CLIP = [0, 0];
 const clip = (ha) => { box(ha[0] - 4, ha[1] - 10, 30, 18, '#c0392b', 2, 4); CLIP = at(ha[0] + 26, ha[1]); };
 motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1000, 760], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: outsideGateBg },
-  { name: 'car', depth: 0.6, draw() { carEnd(760, 1040, 1100, '#6b5a3a'); box(1060, 860, 220, 150, '#2a2a2c', 3, 8); box(1080, 840, 40, 26, '#c0392b', 2, 3); box(1220, 840, 40, 26, '#333', 2, 3); box(1120, 720, 160, 110, '#ee7d22', 3, 10); circle(1200, 760, 18, '#ffcf6a', 2); line([[1250, 830], [1240, 846]], 5, '#222'); } },
-  { name: 'dwayne', depth: 0.7, live: t => { const k = Math.min(1, t / 1.6); dwayne(1440, 1060, 1.5, { flip: 1, pose: 'kneel', poseOver: { arms: [[[24, 30], [56, 30]], [[30, 0], [64 - 10 * k, -20 + 34 * k]]] }, face: 'determined', healed: 1, holds: [null, clip] });
-      g.beginPath(); g.moveTo(1150, 830); g.quadraticCurveTo(1180, 900, CLIP[0], CLIP[1]); g.lineWidth = 6; g.strokeStyle = '#c0392b'; g.stroke();
-      if (Math.floor(t * 2.5) % 2 === 0 && t > 1.6) { g.save(); g.globalCompositeOperation = 'screen'; glow(1200, 760, 140, 0.8, '255,170,60'); g.restore(); } } },
+  { name: 'car', depth: 0.6, draw() { carEnd(760, 1040, 520, '#6b5a3a'); box(900, 820, 90, 56, '#ee7d22', 2.6, 8); circle(945, 838, 10, '#ffcf6a', 1.6);
+      box(1100, 950, 130, 90, '#2a2a2c', 3, 6); box(1110, 936, 26, 16, '#c0392b', 1.8, 2); box(1194, 936, 26, 16, '#333', 1.8, 2); line([[1207, 936], [1200, 900], [990, 860]], 4, '#222'); } },
+  { name: 'dwayne', depth: 0.7, live: t => { const k = Math.min(1, t / 1.6); dwayne(1360, 1050, 1.5, { flip: 1, pose: 'kneel', poseOver: { arms: [[[24, 30], [56, 30]], [[30, 10], [70 - 6 * k, 24 + 26 * k]]] }, face: 'determined', healed: 1, holds: [null, clip] });
+      g.beginPath(); g.moveTo(990, 850); g.quadraticCurveTo(1060, 980, CLIP[0], CLIP[1]); g.lineWidth = 5; g.strokeStyle = '#c0392b'; g.stroke();
+      if (Math.floor(t * 2.5) % 2 === 0 && t > 1.6) { g.save(); g.globalCompositeOperation = 'screen'; glow(945, 838, 110, 0.8, '255,170,60'); g.restore(); } } },
 ], grade: t => motionPost() });"""},
 
 "cutout_zone": {"what": "cut-out: the finished killing zone like a model on a plain background: a pen of car walls two high on three sides, open on the road side, the alarm car at the back", "js": r"""
@@ -230,6 +231,13 @@ motionShot({ cam: { z0: 1.0, z1: 1.03, F: [960, 540], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.1, draw: cutoutBg },
   { name: 'item', depth: 0.3, draw() { g.save(); g.translate(0, 40); softShadow(960, PEN.NEAR + 20, 760, 40, 0.3); poly([PEN.L[1], PEN.R[1], PEN.R[0], PEN.L[0]], '#a28a66', 3); speckle(PEN.L[0][0], PEN.ROAD + 90, PEN.R[0][0], PEN.NEAR, 600, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5);
       penWall(PEN.L, 6); penWall(PEN.R, 6); carEnd(PEN.ALARM[0], PEN.ALARM[1], 300, '#6b5a3a'); g.restore(); } },
+  { name: 'crowd', depth: 0.3, live: t => { g.save(); g.translate(0, 40); const cx = 680, cy = 640, w = 220, P = [[560, 560], [520, 780], [930, 590], [1250, 780], [1170, 850], [700, 860], [1080, 620], [1300, 660]];
+      const person = ([x, y], i) => infected(x + Math.sin(t * 2 + i) * 4, y, penS(y) * 0.9, { ...INF[i % INF.length], pose: i % 3 ? 'shamble' : 'stand', flip: x > 960 ? 1 : 0 });
+      P.filter(q => q[1] < cy).sort((a, b) => a[1] - b[1]).forEach(person);
+      // the dropped car: flat on the ones under it, arms and legs sticking out from under it
+      for (const [dx, a, c] of [[-128, -1.2, '#4a6a3a'], [-122, -0.5, '#9a2f28'], [122, 1.1, '#3f4a52'], [126, 0.5, '#8a7a6a'], [-30, 0.15, '#e6e2d6'], [40, -0.2, '#6a4a3a']]) { g.save(); g.translate(cx + dx, cy - 6); g.rotate(a); line([[0, 0], [0, 48]], 12, INK); line([[0, 0], [0, 46]], 7, c); circle(0, 52, 9, '#9aa08e', 2); g.restore(); }
+      carEnd(cx, cy, w, '#5e6a72'); g.save(); g.globalAlpha = 0.35 + 0.1 * Math.sin(t * 2); for (let k = 0; k < 5; k++) circle(cx - 140 + k * 70, cy - 20 - (k % 2) * 16, 34, '#b9a684', 0); g.restore();
+      P.filter(q => q[1] >= cy).sort((a, b) => a[1] - b[1]).forEach((q, i) => person(q, i + 5)); g.restore(); } },
   { name: 'lights', depth: 0.3, live: t => { g.save(); g.translate(0, 40); penAlarm(t); g.restore(); } },
 ], grade: () => cutoutPost() });"""},
 
