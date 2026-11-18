@@ -11,12 +11,12 @@ motionShot({
   cam: { z0: 1.04, z1: 1.1, F: [540, 960], P: [0, -30] },
   layers: [
     { name: 'wall', depth: 0.4, draw() { g.fillStyle = '#cfe8df'; g.fillRect(-200, -200, W + 400, H + 400); I.close(() => { I.rect(560, 300, 600, 1300, '#8d9496'); I.rect(640, 400, 420, 240, '#c9d6c8');
-      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) I.rect(660 + c * 130, 760 + r * 130, 90, 90, '#d8d2c0'); }, 2); } },
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) I.rect(660 + c * 130, 760 + r * 130, 90, 90, '#d8d2c0'); }, 4.5); } },
     { name: 'hand', depth: 0.8, draw() { I.close(() => {
       g.save(); g.translate(420, 980); g.rotate(-0.08); PB.receiver(0, 0, 6.5); g.restore();
       PB.fist(430, 1060, 150, '#f1ece2', -0.1);
       I.shape([[250, 2100], [330, 1180], [530, 1180], [600, 2100]], '#26262b');     // flannel sleeve
-    }, 2); }, move: t => ({ dy: -Math.min(1, t / 1.2) * 120, dx: -Math.min(1, t / 1.2) * 40 }) },
+    }, 4.5); }, move: t => ({ dy: -Math.min(1, t / 1.2) * 120, dx: -Math.min(1, t / 1.2) * 40 }) },
     { name: 'ring', depth: 0.8, live: t => { if (t < 0.5) PB.ringMarks(t, 420, 700, 4); } },
   ],
   grade: () => { fisheye(0.18); I.grade('night', .1, .6); },

@@ -12,8 +12,8 @@ motionShot({
   cam: { z0: 1.0, z1: 1.06, F: [540, 900], P: [0, 0], rot0: 0.24, rot1: 0.27 },
   layers: [
     { name: 'back', depth: 0.3, draw() { I.sky(H, [[0, '#1a2440'], [1, '#2c3a5a']]); I.glow(540, 600, 900, '#d8ffe8', .3); } },
-    { name: 'face', depth: 0.8, draw() { I.close(() => I.head(540, 1180, 900, F), 2.2); } },
-    { name: 'sweat', depth: 0.8, live: t => { const y = 640 + t * 160; I.close(() => I.shape([[230, y - 30], [250, y + 10], [230, y + 24], [210, y + 10]], '#d8f0ff'), 1.4); } },
+    { name: 'face', depth: 0.8, draw() { I.close(() => I.head(540, 1000, 430, F), 6); } },
+    { name: 'sweat', depth: 0.8, live: t => { const y = 900 + t * 140; I.close(() => I.shape([[200, y - 30], [224, y + 14], [200, y + 30], [176, y + 14]], '#d8f0ff'), 1.5); } },
   ],
   grade: () => I.grade('night', .12, .75),
 });

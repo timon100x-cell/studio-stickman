@@ -12,15 +12,15 @@ motionShot({
   cam: { z0: 1.03, z1: 1.1, F: [560, 900], P: [0, 0] },
   layers: [
     { name: 'room', depth: 0.3, draw() { g.fillStyle = '#7a5a40'; g.fillRect(-200, -200, W + 400, H + 400);
-      I.close(() => { I.rect(140, 160, 700, 1700, '#5a3a26'); I.rect(170, 900, 640, 30, '#8a8a8a'); I.rect(380, 40, 230, 90, '#2a7a3a'); }, 1.6);
+      I.close(() => { I.rect(140, 160, 700, 1700, '#5a3a26'); I.rect(170, 900, 640, 30, '#8a8a8a'); I.rect(380, 40, 230, 90, '#2a7a3a'); }, 3);
       g.fillStyle = '#e8ffe0'; g.font = '800 64px "DejaVu Sans"'; g.textAlign = 'center'; g.fillText('EXIT', 495, 108); I.glow(495, 90, 260, '#90ff90', .25); } },
-    { name: 'jacket', depth: 0.7, draw() { I.close(() => { I.shape([[600, 2200], [700, 1300], [1100, 1200], [1200, 2200]], '#5a3a26'); I.shape([[640, 1500], [760, 1260], [880, 1300], [760, 1560]], '#a8392e'); }, 1.6); } },
+    { name: 'jacket', depth: 0.7, draw() { I.close(() => { I.shape([[600, 2200], [700, 1300], [1100, 1200], [1200, 2200]], '#5a3a26'); I.shape([[640, 1500], [760, 1260], [880, 1300], [760, 1560]], '#a8392e'); }, 3); } },
     { name: 'handFront', depth: 0.86, draw() { I.close(() => {
       PB.fist(760, 1110, 130, '#e8ddc8', 0.3);
       g.save(); g.globalAlpha = .5; for (let i = 0; i < 5; i++) I.dot(720 + i * 26, 1150 + (i % 2) * 22, 6, '#b89a78'); g.restore();   // age spots
       I.shape([[820, 1200], [1100, 1150], [1150, 1500], [880, 1520]], '#5a3a26');                  // sleeve
-    }, 1.6); } },
-    { name: 'keysBehind', depth: 0.85, draw() { I.close(() => PB.keys(640, 1020, 4.2), 1.4); }, move: t => ({ px: 640, py: 1020, rot: swing(t, 0.12, 2.4) }) },
+    }, 3); } },
+    { name: 'keysBehind', depth: 0.85, draw() { I.close(() => PB.keys(640, 1020, 4.2), 3); }, move: t => ({ px: 640, py: 1020, rot: swing(t, 0.12, 2.4) }) },
   ],
   grade: () => { I.glow(500, 300, 900, '#ffd890', .25); I.grade('lamp', .14, .6); },
 });

@@ -15,19 +15,19 @@ motionShot({
     { name: 'back', depth: 0.3, draw() {
       g.fillStyle = '#9fc8bc'; g.fillRect(-300, -300, W + 600, H + 600);
       I.sky(H, [[0, '#1a2440'], [1, '#2c3a5a']]);
-      g.save(); g.globalAlpha = .55; seed = 5; for (const [x, y] of [[90, 380], [880, 300], [980, 1350], [60, 1500]]) I.close(() => { I.circ(x, y, 150, '#7f8a74'); I.dot(x - 30, y - 10, 14); I.dot(x + 30, y - 10, 14); I.ln([[x - 30, y + 60], [x + 30, y + 55]], 3); }, 2); g.restore();
+      g.save(); g.globalAlpha = .55; seed = 5; for (const [x, y] of [[90, 380], [880, 300], [980, 1350], [60, 1500]]) I.close(() => { I.circ(x, y, 150, '#7f8a74'); I.dot(x - 30, y - 10, 14); I.dot(x + 30, y - 10, 14); I.ln([[x - 30, y + 60], [x + 30, y + 55]], 3); }, 3); g.restore();
       I.glow(520, 700, 900, '#d8ffe8', .35);
-      I.close(() => { for (const x of [70, 1010]) I.rect(x - 30, -300, 60, H + 600, PB.FRAME); I.rect(-300, 1560, W + 600, 40, PB.FRAME); I.rect(-300, 120, W + 600, 30, PB.FRAME); }, 1.5);
+      I.close(() => { for (const x of [70, 1010]) I.rect(x - 30, -300, 60, H + 600, PB.FRAME); I.rect(-300, 1560, W + 600, 40, PB.FRAME); I.rect(-300, 120, W + 600, 30, PB.FRAME); }, 3);
     } },
     { name: 'steff', depth: 0.8, draw() { I.close(() => {
       I.shape([[200, 2300], [260, 1500], [520, 1380], [800, 1500], [860, 2300]], '#26262b');
       I.head(520, 960, 310, F);
-      }); } },
-    { name: 'glance', depth: 0.8, draw() { I.close(() => I.head(520, 960, 310, { ...F, look: -0.3 })); }, move: t => ({ alpha: t > 1.0 && t < 2.5 ? 1 : 0 }) },
-    { name: 'blink', depth: 0.8, live: t => { if (blinkAt(t, [2.9])) I.close(() => I.blink(520, 960, 310, F)); } },
+      }, 3); } },
+    { name: 'glance', depth: 0.8, draw() { I.close(() => I.head(520, 960, 310, { ...F, look: -0.3 }), 3); }, move: t => ({ alpha: t > 1.0 && t < 2.5 ? 1 : 0 }) },
+    { name: 'blink', depth: 0.8, live: t => { if (blinkAt(t, [2.9])) I.close(() => I.blink(520, 960, 310, F), 3); } },
     { name: 'receiver', depth: 0.8, draw() { I.close(() => {
       g.save(); g.translate(830, 990); g.rotate(-0.35); I.shape([[-40, -230], [40, -230], [58, -160], [30, -130], [30, 130], [58, 160], [40, 230], [-40, 230], [-62, 160], [-30, 130], [-30, -130], [-62, -160]], '#26282a'); g.restore();
-      I.circ(880, 1020, 62, '#f1ece2'); I.ln([[880, 1080], [800, 1400], [720, 1700]], 6); }); } },
+      I.circ(880, 1020, 62, '#f1ece2'); I.ln([[880, 1080], [800, 1400], [720, 1700]], 6); }, 3); } },
   ],
   grade: () => I.grade('night', .12, .7),
 });

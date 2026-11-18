@@ -18,7 +18,7 @@ motionShot({
     { name: 'crowd', depth: 0.5, draw() { seed = 300; PB.crowdAt(5, 480, 1060, 1220, HZ, 1.15, 760, 2); PB.crowdAt(3, 520, 1080, 1420, HZ, 1.15, 760, 4); },
       move: t => ({ px: 760, py: 1300, rot: Math.sin(t * 0.7) * .006 }) },
     { name: 'glass', depth: 0.8, draw() { g.save(); g.fillStyle = 'rgba(170,215,205,.1)'; g.fillRect(-200, -200, W + 400, H + 400); g.restore();
-      I.close(() => { I.rect(1000, -200, 70, H + 400, PB.FRAME); I.rect(-200, 1580, W + 400, 44, PB.FRAME); }, 1.5); } },
+      I.close(() => { I.rect(1000, -200, 70, H + 400, PB.FRAME); I.rect(-200, 1580, W + 400, 44, PB.FRAME); }, 3); } },
     { name: 'steff', depth: 1.15, draw() { I.close(() => {
       I.shape([[-200, 2200], [-160, 1500], [120, 1380], [420, 1460], [520, 2200]], '#26262b');       // shoulder, flannel
       g.save(); g.globalAlpha = .4; for (let i = 0; i < 6; i++) I.ln([[-100 + i * 100, 1450], [-120 + i * 100, 2100]], 8, '#4b4b52'); g.restore();
@@ -26,7 +26,7 @@ motionShot({
       I.hat(180, 1060, 340, -1);
       g.save(); g.translate(500, 1060); g.rotate(0.25); PB.receiver(0, 0, 4.2); g.restore();
       I.circ(520, 1320, 70, '#f1ece2');
-    }, 1.6); }, move: t => ({ dy: Math.sin(t * 1.6) * 5 }) },
+    }, 4.5); }, move: t => ({ dy: Math.sin(t * 1.6) * 5 }) },
   ],
   grade: () => I.grade('night', .16, .65),
 });

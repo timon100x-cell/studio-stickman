@@ -15,7 +15,7 @@ motionShot({
     { name: 'outside', depth: 0.3, draw() {
       I.sky(H, [[0, '#121830'], [1, '#2a3456']]);
       g.save(); g.globalAlpha = .7; I.close(() => { I.circ(560, 560, 330, '#9aa38a'); I.dot(460, 540, 34); I.dot(640, 540, 34); I.ln([[470, 720], [560, 700], [650, 730]], 4);
-        I.shape([[180, 2100], [260, 1000], [860, 1000], [960, 2100]], '#5c6a7a'); }, 2); g.restore();
+        I.shape([[180, 2100], [260, 1000], [860, 1000], [960, 2100]], '#5c6a7a'); }, 3); g.restore();
       g.save(); g.globalAlpha = .35; g.fillStyle = '#121830'; g.fillRect(0, 0, W, H); g.restore(); } },
     { name: 'hand', depth: 0.6, draw() { I.close(() => {
       const X = 600, Y = 1180;   // palm centre
@@ -26,11 +26,11 @@ motionShot({
       I.shape([[X + 95, Y + 10], [X + 190, Y - 70], [X + 225, Y - 50], [X + 150, Y + 60]], '#b7bfa4');
       I.circ(X, Y, 120, '#b7bfa4', undefined, 112);
       g.save(); g.globalAlpha = .28; g.fillStyle = '#ffffff'; for (const [dx, l, a] of [[-78, 170, -0.25], [-30, 215, -0.08], [22, 205, 0.06], [70, 165, 0.2]]) { g.save(); g.translate(X + dx, Y - 60); g.rotate(a); g.fillRect(-16, -l + 6, 32, 34); g.restore(); } g.restore();
-    }, 2.2); }, move: t => ({ dy: t * 30 }) },
+    }, 3); }, move: t => ({ dy: t * 30 }) },
     { name: 'glass', depth: 0.7, draw() {
       g.save(); g.fillStyle = 'rgba(170,215,205,.13)'; g.fillRect(-200, -200, W + 400, H + 400); g.restore();
       for (let i = 0; i < 5; i++) { g.save(); g.globalAlpha = .2; I.ln([[80 + i * 200, 400], [300 + i * 200, 120]], 4, '#ffffff', .2); g.restore(); }
-      I.close(() => { I.rect(-200, 1640, W + 400, 70, PB.FRAME); I.rect(950, -200, 80, H + 400, PB.FRAME); }, 1.5); } },
+      I.close(() => { I.rect(-200, 1640, W + 400, 70, PB.FRAME); I.rect(950, -200, 80, H + 400, PB.FRAME); }, 3); } },
     { name: 'crack', depth: 0.7, live: t => { const p = Math.min(1, Math.max(0, (t - 0.6) / 2)); g.save(); g.globalAlpha = .9;
       for (const c of CRACK) { const n = Math.max(1, Math.round((c.length - 1) * p)); if (p > 0) I.ln(c.slice(0, n + 1), 7, '#eef8f4', .5); } g.restore(); } },
     { name: 'light', depth: 0.9, live: t => I.glow(300, 300, 700, '#d8ffe8', .15) },

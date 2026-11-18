@@ -20,11 +20,11 @@ motionShot({
         if (i === 3 && d > 0) { I.shape([[x + d - 20, y - 34], [x + d + 40, y - 34], [x + d + 70, y - 6], [x + d + 66, y + 4], [x + d - 20, y + 4]], '#b7bfa4'); for (let q = 0; q < 4; q++) I.circ(x + d + 46 + q * 7, y - 16 + q * 4, 8, '#b7bfa4', 2.5); }   // bare grey foot
         else I.shape([[x + d - 22, y - 34], [x + d + 30, y - 34], [x + d + 56, y], [x + d - 22, y]], '#2e2a29');
       }
-    }, 1.5); }, move: t => ({ px: x, py: y, rot: Math.sin(t * 0.9 + i) * 0.01 }) })),
+    }, 3); }, move: t => ({ px: x, py: y, rot: Math.sin(t * 0.9 + i) * 0.01 }) })),
     { name: 'glass', depth: 0.9, draw() { g.save(); g.fillStyle = 'rgba(170,215,205,.14)'; g.fillRect(-200, -200, W + 400, H + 400); g.restore();
-      I.close(() => { I.rect(-200, 1560, W + 400, 500, '#1c2626'); I.rect(-200, 120, W + 400, 50, PB.FRAME); }, 1.5);
+      I.close(() => { I.rect(-200, 1560, W + 400, 500, '#1c2626'); I.rect(-200, 120, W + 400, 50, PB.FRAME); }, 3);
       for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = .15; I.ln([[100 + i * 260, 900], [300 + i * 260, 600]], 4, '#ffffff', .2); g.restore(); } } },
-    { name: 'mark', depth: 0.55, live: t => { if (t > 1.3) { g.save(); g.globalAlpha = Math.min(1, (t - 1.3) * 3) * .9; I.close(() => I.circ(690, 1310, 110, null), 1.2); g.restore(); } } },
+    { name: 'mark', depth: 0.55, live: t => { if (t > 1.3) { g.save(); g.globalAlpha = Math.min(1, (t - 1.3) * 3) * .9; I.close(() => I.circ(690, 1310, 110, null), 3); g.restore(); } } },
   ],
   grade: () => { fisheye(0.3); I.grade('night', .16, .7); },
 });
