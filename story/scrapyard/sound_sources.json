@@ -1,0 +1,153 @@
+{
+ "_doc": "Mixkit picks for story/scrapyard/sound.json (download: .venv/bin/python -I tools/mixkit.py sync story/scrapyard/sound_sources.json). Music from incompetech.com (Kevin MacLeod, CC BY 4.0). sfx/radio_beep and sfx/car_alarm are made locally with ffmpeg.",
+ "sfx/crane_engine": {
+  "id": 802,
+  "type": "sfx",
+  "title": "Construction machine motor passing"
+ },
+ "sfx/truck_engine": {
+  "id": 1623,
+  "type": "sfx",
+  "title": "Truck start engine"
+ },
+ "sfx/metal_hit": {
+  "id": 2980,
+  "type": "sfx",
+  "title": "Factory metal hard hit"
+ },
+ "sfx/car_drop": {
+  "id": 1687,
+  "type": "sfx",
+  "title": "Dramatic metal explosion impact",
+  "alt": [
+   2958
+  ]
+ },
+ "sfx/collapse": {
+  "id": 2958,
+  "type": "sfx",
+  "title": "Collapsing structure"
+ },
+ "sfx/metal_hammer": {
+  "id": 833,
+  "type": "sfx",
+  "title": "Metal hammer hit"
+ },
+ "sfx/metal_plate": {
+  "id": 3158,
+  "type": "sfx",
+  "title": "Thin metal plate drop"
+ },
+ "sfx/weld": {
+  "id": 2603,
+  "type": "sfx",
+  "title": "Electric welding and sparkles",
+  "alt": [
+   824,
+   814
+  ]
+ },
+ "sfx/grinder": {
+  "id": 822,
+  "type": "sfx",
+  "title": "Machine grinder working",
+  "alt": [
+   823
+  ]
+ },
+ "sfx/truck_horn": {
+  "id": 720,
+  "type": "sfx",
+  "title": "Truck horn",
+  "alt": [
+   719
+  ]
+ },
+ "sfx/radio_static": {
+  "id": 2561,
+  "type": "sfx",
+  "title": "Radio static fx"
+ },
+ "sfx/door_key": {
+  "id": 2842,
+  "type": "sfx",
+  "title": "Door key in door lock"
+ },
+ "sfx/shut_lock": {
+  "id": 2849,
+  "type": "sfx",
+  "title": "Shut and lock"
+ },
+ "sfx/metal_door": {
+  "id": 201,
+  "type": "sfx",
+  "title": "Prison metal door close"
+ },
+ "sfx/knock_metal": {
+  "id": 197,
+  "type": "sfx",
+  "title": "Knocking on a thick wooden door"
+ },
+ "sfx/car_door": {
+  "id": 1564,
+  "type": "sfx",
+  "title": "Car door slam"
+ },
+ "sfx/heli_far": {
+  "id": 2715,
+  "type": "sfx",
+  "title": "Helicopter flying far away"
+ },
+ "sfx/rain": {
+  "id": 2393,
+  "type": "sfx",
+  "title": "Light rain loop"
+ },
+ "sfx/water_flow": {
+  "id": 3126,
+  "type": "sfx",
+  "title": "Water flowing ambience loop"
+ },
+ "sfx/sand": {
+  "id": 2498,
+  "type": "sfx",
+  "title": "Body impact falling into the sand"
+ },
+ "sfx/can_drop": {
+  "id": 389,
+  "type": "sfx",
+  "title": "Falling empty can"
+ },
+ "sfx/pen": {
+  "id": 2367,
+  "type": "sfx",
+  "title": "Writing with a pen on paper"
+ },
+ "sfx/wind": {
+  "id": 1267,
+  "type": "sfx",
+  "title": "Wind in the top of the mountain"
+ },
+ "sfx/drawer": {
+  "id": 834,
+  "type": "sfx",
+  "title": "Opening tool drawer hard"
+ },
+ "sfx/glass_sweep": {
+  "id": 172,
+  "type": "sfx",
+  "title": "Sweeping glass debris"
+ },
+ "sfx/radio_beep": {
+  "id": null,
+  "type": "sfx",
+  "title": "Emergency broadcast beep",
+  "local": "made with ffmpeg"
+ },
+ "sfx/car_alarm": {
+  "id": null,
+  "type": "sfx",
+  "title": "Car alarm siren sweep",
+  "local": "made with ffmpeg"
+ }
+}

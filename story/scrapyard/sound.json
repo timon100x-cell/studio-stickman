@@ -1,0 +1,895 @@
+{
+ "_doc": "Scrapyard long-form. timon's rules: no scary stingers, only everyday action sounds (crane, welder, tools, doors, engines); music follows the mood, lightly scary in danger, peaceful in calm moments, a little louder in the build montages; DAY cards silent. Music: Kevin MacLeod (incompetech.com, CC BY 4.0). SFX: Mixkit (sound_sources.json); radio_beep + car_alarm made with ffmpeg.",
+ "voice_fx": {},
+ "music": {
+  "gain_db": -13,
+  "fade_in": 1.0,
+  "fade_out": 3.0,
+  "duck_db": 3,
+  "tracks": [
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "t": 0
+    },
+    "to": {
+     "cut": "L020"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L020"
+    },
+    "to": {
+     "cut": "L030"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L030"
+    },
+    "to": {
+     "cut": "L044"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L044"
+    },
+    "to": {
+     "line": "L050b"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "line": "L050b"
+    },
+    "to": {
+     "cut": "L051"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L051"
+    },
+    "to": {
+     "line": "L058b"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "line": "L058b"
+    },
+    "to": {
+     "cut": "L059"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L059"
+    },
+    "to": {
+     "cut": "L064"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L064"
+    },
+    "to": {
+     "cut": "L068"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L068"
+    },
+    "to": {
+     "line": "L077b"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "line": "L077b"
+    },
+    "to": {
+     "cut": "L078"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L078"
+    },
+    "to": {
+     "cut": "L089"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L089"
+    },
+    "to": {
+     "cut": "L099"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L099"
+    },
+    "to": {
+     "line": "L102b"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "line": "L102b"
+    },
+    "to": {
+     "cut": "L104"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L104"
+    },
+    "to": {
+     "cut": "L106"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L106"
+    },
+    "to": {
+     "cut": "L112"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L112"
+    },
+    "to": {
+     "cut": "L117"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/clean_soul",
+    "from": {
+     "cut": "L117"
+    },
+    "to": {
+     "cut": "L120"
+    },
+    "xfade": 2.5,
+    "trim_db": -4
+   },
+   {
+    "file": "music/night_vigil",
+    "from": {
+     "cut": "L120"
+    },
+    "to": {
+     "cut": "L128"
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   },
+   {
+    "file": "music/unseen_horrors",
+    "from": {
+     "cut": "L128"
+    },
+    "to": {
+     "end": true
+    },
+    "xfade": 2.5,
+    "trim_db": 0
+   }
+  ],
+  "dips": [
+   {
+    "at": {
+     "line": "L025"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L044"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L046"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L056"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L068"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L074"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L078"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L089"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L099"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L106"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L112"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   },
+   {
+    "at": {
+     "line": "L120"
+    },
+    "pre": 2.3,
+    "dur": 0.2,
+    "depth_db": -60
+   }
+  ]
+ },
+ "beds": [
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "t": 0
+   },
+   "to": {
+    "cut": "L005"
+   },
+   "gain_db": -28,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L015"
+   },
+   "to": {
+    "cut": "L020"
+   },
+   "gain_db": -28,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L025"
+   },
+   "to": {
+    "cut": "L029"
+   },
+   "gain_db": -30,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/rain",
+   "from": {
+    "cut": "L051"
+   },
+   "to": {
+    "cut": "L056"
+   },
+   "gain_db": -26,
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/heli_far",
+   "from": {
+    "line": "L072"
+   },
+   "to": {
+    "cut": "L074"
+   },
+   "gain_db": -28,
+   "fade": 2.0
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L081"
+   },
+   "to": {
+    "cut": "L083"
+   },
+   "gain_db": -30,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L087"
+   },
+   "to": {
+    "cut": "L089"
+   },
+   "gain_db": -32,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L089"
+   },
+   "to": {
+    "word": [
+     "L098",
+     "off"
+    ]
+   },
+   "gain_db": -32,
+   "fade": 0.3
+  },
+  {
+   "file": "sfx/car_alarm",
+   "from": {
+    "cut": "L104"
+   },
+   "to": {
+    "cut": "L105"
+   },
+   "gain_db": -32,
+   "fade": 0.3
+  },
+  {
+   "file": "sfx/crane_engine",
+   "from": {
+    "cut": "L115"
+   },
+   "to": {
+    "cut": "L117"
+   },
+   "gain_db": -30,
+   "fade": 0.8
+  },
+  {
+   "file": "sfx/wind",
+   "from": {
+    "cut": "L117"
+   },
+   "to": {
+    "cut": "L120"
+   },
+   "gain_db": -32,
+   "fade": 1.5
+  },
+  {
+   "file": "sfx/car_alarm",
+   "from": {
+    "word": [
+     "L128",
+     "alarm"
+    ]
+   },
+   "to": {
+    "end": true
+   },
+   "gain_db": -26,
+   "fade": 0.1
+  }
+ ],
+ "cues": [
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "line": "L005"
+   },
+   "gain_db": -30,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/radio_beep",
+   "at": {
+    "word": [
+     "L005",
+     "beep"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "line": "L006"
+   },
+   "gain_db": -30,
+   "offset": 0.6,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/shut_lock",
+   "at": {
+    "word": [
+     "L010",
+     "lock"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L016"
+   },
+   "gain_db": -12
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L018"
+   },
+   "gain_db": -16,
+   "offset": 2.0
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L018"
+   },
+   "gain_db": -17,
+   "offset": 2.9
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "line": "L018"
+   },
+   "gain_db": -18,
+   "offset": 3.8
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L019",
+     "drop"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/door_key",
+   "at": {
+    "line": "L021"
+   },
+   "gain_db": -22,
+   "offset": 3.0
+  },
+  {
+   "sfx": "sfx/knock_metal",
+   "at": {
+    "word": [
+     "L024",
+     "knock"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "line": "L026"
+   },
+   "gain_db": -22,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "word": [
+     "L028",
+     "rings"
+    ]
+   },
+   "gain_db": -14
+  },
+  {
+   "sfx": "sfx/door_key",
+   "at": {
+    "word": [
+     "L030",
+     "turn"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/shut_lock",
+   "at": {
+    "word": [
+     "L040",
+     "lock"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "line": "L042"
+   },
+   "gain_db": -26,
+   "offset": -0.9,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/grinder",
+   "at": {
+    "line": "L050b"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/sand",
+   "at": {
+    "line": "L050b"
+   },
+   "gain_db": -22,
+   "offset": 1.4
+  },
+  {
+   "sfx": "sfx/truck_engine",
+   "at": {
+    "word": [
+     "L056",
+     "coughs"
+    ]
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/grinder",
+   "at": {
+    "line": "L058b"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/weld",
+   "at": {
+    "line": "L058b"
+   },
+   "gain_db": -22,
+   "offset": 0.7
+  },
+  {
+   "sfx": "sfx/weld",
+   "at": {
+    "line": "L059"
+   },
+   "gain_db": -24
+  },
+  {
+   "sfx": "sfx/knock_metal",
+   "at": {
+    "word": [
+     "L059",
+     "knocks"
+    ]
+   },
+   "gain_db": -18,
+   "fx": "behind_door"
+  },
+  {
+   "sfx": "sfx/weld",
+   "at": {
+    "line": "L063"
+   },
+   "gain_db": -26
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L064",
+     "slides"
+    ]
+   },
+   "gain_db": -24,
+   "fx": "far"
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -22,
+   "offset": 0.3
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -23,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "line": "L066"
+   },
+   "gain_db": -22,
+   "offset": 1.8
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L067",
+     "drops"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "line": "L074"
+   },
+   "gain_db": -28,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/grinder",
+   "at": {
+    "line": "L077b"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/weld",
+   "at": {
+    "line": "L077b"
+   },
+   "gain_db": -22,
+   "offset": 0.8
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L080",
+     "drop"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/truck_engine",
+   "at": {
+    "line": "L080"
+   },
+   "gain_db": -24,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/car_door",
+   "at": {
+    "line": "L089"
+   },
+   "gain_db": -24,
+   "offset": 0.5
+  },
+  {
+   "sfx": "sfx/truck_horn",
+   "at": {
+    "word": [
+     "L096",
+     "horn"
+    ]
+   },
+   "gain_db": -10
+  },
+  {
+   "sfx": "sfx/metal_hammer",
+   "at": {
+    "line": "L102b"
+   },
+   "gain_db": -22
+  },
+  {
+   "sfx": "sfx/grinder",
+   "at": {
+    "line": "L102b"
+   },
+   "gain_db": -24,
+   "offset": 1.0
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "line": "L103b"
+   },
+   "gain_db": -20,
+   "offset": 0.6
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L105",
+     "drops"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/car_drop",
+   "at": {
+    "word": [
+     "L109",
+     "falls"
+    ]
+   },
+   "gain_db": -16
+  },
+  {
+   "sfx": "sfx/collapse",
+   "at": {
+    "word": [
+     "L109",
+     "tips"
+    ]
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/metal_hit",
+   "at": {
+    "word": [
+     "L113",
+     "hold"
+    ]
+   },
+   "gain_db": -18
+  },
+  {
+   "sfx": "sfx/metal_plate",
+   "at": {
+    "line": "L114"
+   },
+   "gain_db": -20,
+   "offset": 0.5
+  },
+  {
+   "sfx": "sfx/truck_engine",
+   "at": {
+    "line": "L116"
+   },
+   "gain_db": -20
+  },
+  {
+   "sfx": "sfx/radio_static",
+   "at": {
+    "word": [
+     "L120",
+     "voice"
+    ]
+   },
+   "gain_db": -26,
+   "fx": "phone"
+  },
+  {
+   "sfx": "sfx/pen",
+   "at": {
+    "word": [
+     "L111",
+     "written"
+    ]
+   },
+   "gain_db": -24
+  }
+ ]
+}
