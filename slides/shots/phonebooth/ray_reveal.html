@@ -8,9 +8,9 @@
 const I = Ink;
 // L12 "Ray is there. Phone on his shoulder. Jacket on."  POV ACROSS THE LOT, long lens (shop fills the frame),
 // seen through the booth glass with its dark frame in front. Ray's head turns a little toward you; shop light buzzes.
-let RW, RH; const RF = { dir: -1, look: .3 };
+let RW, RH, HZ; const RF = { dir: -1, look: .3 };
 motionShot({
-  cam: { z0: 1.02, z1: 1.12, F: [470, 900], P: [0, 0] },
+  cam: { z0: 1.02, z1: 1.18, F: [395, 960], P: [0, 0] },
   layers: [
     { name: 'sky', depth: 0.1, draw() { I.sky(800, [[0, '#0d1126'], [1, '#262f52']]); I.stars(20, 400); } },
     { name: 'shop', depth: 0.3, draw() {
@@ -23,16 +23,16 @@ motionShot({
       I.ln([[-100, 1300], [W + 100, 1300]], 4);
     } },
     { name: 'ray', depth: 0.3, draw() {
-      const x = RW.wx + RW.ww * 0.62, y = RW.wy + RW.wh - 10;
+      const x = RW.wx + RW.ww * 0.62, y = 1300 - 118 * 1.45;
       g.save(); g.beginPath(); g.rect(RW.wx, RW.wy, RW.ww, RW.wh); g.clip();
-      RH = PB.ray(x, y, 2.0, { ...RF, arm(xx, shY, s) { I.ln([[xx - 28 * s, shY + 8 * s], [xx - 52 * s, shY + 60 * s]], 5 * s); } });
+      RH = PB.ray(x, y, 1.45, { ...RF, arm(xx, shY, s) { I.ln([[xx - 28 * s, shY + 8 * s], [xx - 52 * s, shY + 60 * s]], 5 * s); } });
       // receiver tucked between ear and shoulder
-      g.save(); g.translate(RH.x + RH.r * 1.12, RH.y + RH.r * 0.55); g.rotate(-0.3); PB.receiver(0, 0, 1.25); g.restore();
+      g.save(); g.translate(RH.x + RH.r * 1.12, RH.y + RH.r * 0.55); g.rotate(-0.3); PB.receiver(0, 0, 0.95); g.restore();
       I.rect(RW.wx, RW.wy + RW.wh - 70, RW.ww, 70, '#7a5a3c'); g.restore(); I.rect(RW.wx, RW.wy, RW.ww, RW.wh, null);
     } },
     { name: 'buzz', depth: 0.3, live: t => { const on = Math.sin(t * 23) > 0.9 ? 0.2 : 0.45; I.glow(RW.wx + RW.ww / 2, RW.wy + RW.wh / 2, RW.ww * 0.9, '#ffd890', on * 0.5); } },
     { name: 'pumps', depth: 0.55, draw() { PB.pump(160, 1520, 1.6); PB.pump(940, 1520, 1.6); I.haze(1450, 120, '#6a7ab0', .25); } },
-    { name: 'backs', depth: 0.7, draw() { PB.crowd(3, 120, 1000, 1800, 2.1, 540, 3); }, move: t => ({ px: 540, py: 1800, rot: Math.sin(t * 0.8) * 0.008 }) },
+    { name: 'backs', depth: 0.7, draw() { HZ = RH.y; PB.crowdAt(1, 0, 260, 1640, HZ, 1.05 * 278 / 244, 540, 3); PB.crowdAt(1, 760, 1060, 1600, HZ, 1.05 * 278 / 244, 540, 4); }, move: t => ({ px: 540, py: 1800, rot: Math.sin(t * 0.8) * 0.008 }) },
     { name: 'booth', depth: 1.2, draw() {
       g.save(); g.fillStyle = 'rgba(170,215,205,.10)'; g.fillRect(-200, -200, W + 400, H + 400); g.restore();
       I.close(() => { I.rect(-160, -200, 160, H + 400, PB.FRAME); I.rect(1000, -200, 200, H + 400, PB.FRAME); I.rect(-200, 1680, W + 400, 50, PB.FRAME); }, 1.5);

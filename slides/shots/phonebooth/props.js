@@ -105,9 +105,18 @@ const PB = (() => {
     I.rect(x - 14 * s, y + 40 * s, 28 * s, 34 * s, '#2a2a2a', 2.5);   // tow truck fob
   }
   // a crowd of infected standing at feet line y, across [x0, x1], facing tx (x they look at)
+  // SIZE RULE (timon, Nov 18 2026: "check the heights", zombies must not float). Everyone is about as tall as Steff.
+  // Ink.infected at scale s stands ~278*s tall, Ink.steff ~308*s, so an infected next to Steff gets s * INF.
+  // On a picture with horizon hz: a person whose feet are at y is (y - hz) * k tall, k = height / camera height
+  // (k ~ 1.15 at eye level, ~4 for a knee-high low angle, ~0.28 for the high angle). sAt() turns that into a scale.
+  const INF = 308 / 278;
+  const sAt = (y, hz, k, base = 278) => Math.max(0.05, (y - hz) * k / base);
+  function shadow(x, y, w) { g.save(); g.globalAlpha = .35; g.fillStyle = '#05060c'; g.beginPath(); g.ellipse(x, y + 2, w, w * 0.22, 0, 0, 7); g.fill(); g.restore(); }
+  // crowd standing on ground with horizon hz and size factor k (sizes follow sAt); feet line y
+  function crowdAt(n, x0, x1, y, hz, k, tx, seedShirt = 0) { return crowd(n, x0, x1, y, sAt(y, hz, k), tx, seedShirt); }
   function crowd(n, x0, x1, y, s, tx, seedShirt = 0) {
     const shirts = ['#6d7a5c', '#7a5c5c', '#5c6a7a', '#7a705a', '#5a5a66', '#8a6a4a'];
-    for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + 0.5) / n + rr(-20, 20); I.infected(x, y + rr(-8, 8), s * rr(.92, 1.06), { dir: x < tx ? 1 : -1, shirt: shirts[(i + seedShirt) % shirts.length], reach: rr(-10, 20) }); }
+    for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + 0.5) / n + rr(-20, 20), yy = y + rr(-6, 6), ss = s * rr(.95, 1.04); shadow(x, yy, 30 * ss); I.infected(x, yy, ss, { dir: x < tx ? 1 : -1, shirt: shirts[(i + seedShirt) % shirts.length], reach: rr(-10, 20) }); }
   }
-  return { ringMarks, booth, payphone, receiver, lot, shop, pump, truck, ray, rayHead, keys, crowd, GLASS, FRAME, BOOTH_LIGHT };
+  return { INF, sAt, shadow, crowdAt, ringMarks, booth, payphone, receiver, lot, shop, pump, truck, ray, rayHead, keys, crowd, GLASS, FRAME, BOOTH_LIGHT };
 })();

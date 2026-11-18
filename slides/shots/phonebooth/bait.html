@@ -20,15 +20,15 @@ motionShot({
       // shop far away (small) + its back door at the side
       I.rect(260, 330, 560, 230, '#5a4c44'); I.rect(240, 300, 600, 40, '#b23a2c');
       I.rect(300, 400, 280, 120, '#f2d79a'); I.glow(440, 460, 260, '#ffd890', .4); I.rect(640, 400, 90, 160, '#e8c88a');
-      I.rect(820, 430, 90, 130, '#5a4c44'); I.rect(840, 450, 50, 110, '#3a2c24', 3);                   // back door annex
+      I.rect(820, 470, 90, 130, '#5a4c44'); I.rect(840, 490, 50, 110, '#3a2c24', 3);                   // back door annex
       // tow truck behind the shop
       PB.truck(900, 600, 0.5, 1);
       I.rect(840, 545, 40, 30, '#e0a040', 2.5);
       for (const x of [360, 720]) PB.pump(x, 760, 0.8);
     } },
-    { name: 'ray', depth: 0.45, draw() { const h = PB.ray(870, 560, 0.55, { dir: 1, look: .4 }); PB.keys(h.x + 30, h.y + 40, 0.5); } },
-    { name: 'doorlight', depth: 0.45, live: t => I.glow(865, 500, 120, '#ffd890', .35 + .1 * Math.sin(t * 3)) },
-    ...[0, 1, 2].map(k => ({ name: 'crowd' + k, depth: 0.55 + k * 0.08, draw() { seed = 120 + k; PB.crowd([6, 5, 4][k], [120, 80, 180][k], [960, 1000, 900][k], [900, 1100, 1300][k], [0.85, 1.0, 1.15][k], 300, k); },
+    { name: 'ray', depth: 0.45, draw() { const rs = (600 - 200) * 431 / 1560 / 304; const h = PB.ray(868, 600 - 118 * rs, rs, { dir: 1, look: .4 }); I.ln([[860, 600 - 118 * rs], [855, 600]], 4); I.ln([[876, 600 - 118 * rs], [882, 600]], 4); PB.keys(h.x + 22, h.y + 30, 0.36); } },
+    { name: 'doorlight', depth: 0.45, live: t => I.glow(865, 540, 120, '#ffd890', .35 + .1 * Math.sin(t * 3)) },
+    ...[0, 1, 2].map(k => ({ name: 'crowd' + k, depth: 0.55 + k * 0.08, draw() { seed = 120 + k; PB.crowdAt([6, 5, 4][k], [120, 80, 180][k], [960, 1000, 900][k], [900, 1100, 1300][k], 200, 431 / 1560, 300, k); },
       move: t => ({ px: 540, py: 1000, rot: Math.sin(t * 0.8 + k) * 0.006 }) })),
     { name: 'booth', depth: 0.8, draw() { PB.booth(130, 1780, 260, 640, { glowA: .5, offHook: true, inside() { I.steff(220, 1760, 1.4, { dir: 1, look: .4, armF: [10, -20, 14, -54] }); PB.receiver(268, 1392, 0.62, 0.35); I.ln([[262, 1430], [300, 1520], [320, 1480]], 2.5); } }); } },
   ],
