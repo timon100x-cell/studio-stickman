@@ -197,14 +197,13 @@ motionShot({ cam: { z0: 1.04, z1: 1.09, F: [980, 600], P: [0, 0] }, layers: [
 const TX = 120, TY = 930, TL = 1000;
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1200, 720], P: [20, 0] }, layers: [
   { name: 'sky', depth: 0.08, draw() { skyLight(); } },
-  { name: 'far', depth: 0.3, draw() { hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W * 2, 400);
+  { name: 'far', depth: 0.3, live: t => { g.save(); g.translate(-t * 30, 0); hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W * 2, 400);
       for (let x = -20; x < W * 2; x += rr(18, 34)) pine(x, HORIZON + 60 + rr(-4, 4), rr(60, 110), pick(['#3d5a45', '#35503d', '#466650']));
       house(200, 770, 220, 140, '#c9b48a', '#6b4a3a', { chimney: 1 });
       // the supermarket: one storey, flat roof, blank sign board, glass front
       box(1500, 560, 760, 220, '#d8d2c2', 4, 2); box(1500, 540, 760, 30, '#8d9196', 3, 2); box(1640, 470, 420, 80, '#e9e4d8', 3, 4); box(1660, 488, 380, 44, '#c84a3a', 2, 3);
       for (let k = 0; k < 5; k++) box(1540 + k * 140, 620, 110, 160, '#5a6e78', 2.6, 2); box(1860, 640, 120, 140, '#2a3236', 2.6, 2);
-      for (const px of [900, 1420]) pole(px, 790, 330); },
-    move: t => ({ dx: -t * 30 }) },
+      for (const px of [900, 1420]) pole(px, 790, 330); g.restore(); } },
   { name: 'road', depth: 0.7, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 780, W, 60); box(-20, 830, W + 40, 200, '#6e6a62', 2.4, 0);
       within(() => rrect(-20, 830, W + 40, 200, 0), () => speckle(0, 830, W, 1030, 2500, ['#5a5750', '#85817a', '#4a4741'], 0.5, 2.2, 0.5)); g.fillStyle = '#8fa36a'; g.fillRect(0, 1030, W, 60); },
     live: t => { for (let x = -((t * 400) % 140); x < W; x += 140) box(x, 922, 80, 9, '#e2d9b4', 0, 2); } },
