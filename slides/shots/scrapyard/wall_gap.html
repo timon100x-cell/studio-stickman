@@ -5,17 +5,25 @@
 <script src="../../motion/motion.js"></script>
 <script src="lib.js"></script>
 <script>
-// wall_gap: night: a top car has slid off the car wall and lies tipped on the gravel; five infected squeeze through the gap into the yard
+// wall_gap: night, from OUTSIDE on Mill Road: a top car has slid off the car wall outward, flattened a section of the fence and lies on top of it; five infected climb over the car and squeeze through the gap
 const DETAIL = [
-{ after: 'far', draw() { junk(101, 14, 0, W, 900, 1060, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'rebar'], [[760, 1140, 760, 1080], [1180, 1620, 820, 1080]], 1.3); } }
+{ after: 'fence', draw() { junk(101, 8, 0, W, 880, 1060, ['oil', 'paper', 'hubcap', 'can', 'weed'], [[700, 1320, 800, 1000]], 1.3); } }
 ];
-const FIVE = [[930, 560, 0.5, 'climb'], [1000, 600, 0.55, 'crouch'], [880, 700, 0.75, 'shamble'], [1060, 760, 0.85, 'walk'], [960, 860, 1.0, 'shamble']];
-motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 620], P: [0, 0] }, layers: [
-  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 640, 230); g.fillStyle = '#ad936c'; g.fillRect(0, 650, W, H); speckle(0, 650, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); } },
-  { name: 'wall', depth: 0.45, draw() { carStack(-120, 652, 4, 230); carStack(1160, 652, 4, 230); sedan(840, 652, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
-  { name: 'fallen', depth: 0.55, draw() { sedan(1230, 840, 300, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: 0.32 }); } },
-  { name: 'five', depth: 0.6, live: t => FIVE.forEach(([x, y, s, p], i) => infected(x + Math.sin(t * 1.4 + i) * 6 + (p === 'climb' ? 0 : -t * 8), y + (p === 'climb' ? 0 : t * 6), s, { ...INF[i], pose: p })) },
-  { name: 'near', depth: 1.2, seed: 11, draw() { looseScrap(50, 980, 1090); } },
+const FIVE = [[1000, 770, 0.36, 'walk'], [1080, 772, 0.36, 'shamble'], [960, 800, 0.5, 'crouch'], [520, 1000, 0.6, 'walk'], [300, 1030, 0.62, 'shamble']];
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [980, 760], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); g.fillStyle = '#7a6a52'; g.fillRect(0, 640, W, 160); } },
+  { name: 'wall', depth: 0.45, draw() { carStack(-120, 790, 4, 230); carStack(1190, 790, 4, 230); sedan(870, 790, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
+  { name: 'fence', depth: 0.5, draw() { fence(-20, 790, 800, 330); fence(1210, W + 20, 800, 330);
+      g.fillStyle = '#7f9a62'; g.fillRect(0, 800, W, 70); speckle(0, 800, W, 870, 700, ['#6b8550', '#94ab70'], 0.6, 2.4, 0.5);
+      box(-20, 870, W + 40, 230, '#5e5a54', 2.4, 0); within(() => rrect(-20, 870, W + 40, 230, 0), () => speckle(0, 870, W, H, 2000, ['#4f4c46', '#77736b'], 0.5, 2.2, 0.5));
+      for (let x = 0; x < W; x += 140) box(x, 975, 80, 9, '#cfc6a2', 0, 2);
+      // the flattened fence section, lying on the verge, posts bent over
+      const F = [[790, 800], [1210, 800], [1290, 905], [720, 905]];
+      within(() => { g.beginPath(); g.moveTo(...F[0]); for (const q of F) g.lineTo(...q); g.closePath(); }, () => { g.fillStyle = 'rgba(40,50,40,.35)'; g.fillRect(600, 790, 760, 130); g.save(); g.globalAlpha = 0.95; g.strokeStyle = '#c9ccd0'; g.lineWidth = 1.6; for (let x = 640; x < 1320; x += 12) { g.beginPath(); g.moveTo(x, 800); g.lineTo(x + 60, 905); g.moveTo(x + 60, 800); g.lineTo(x, 905); g.stroke(); } g.restore(); });
+      line([F[3], F[2]], 4, '#c9ccd0'); for (const [a, b] of [[[790, 800], [720, 905]], [[1000, 800], [1005, 905]], [[1210, 800], [1290, 905]]]) line([a, b], 7, '#8d9196');
+      line([[792, 800], [792, 470]], 6, '#8d9196'); line([[1208, 800], [1208, 470]], 6, '#8d9196'); /* torn-off ends */ } },
+  { name: 'fallen', depth: 0.55, draw() { sedan(770, 915, 340, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: -0.07 }); } },
+  { name: 'five', depth: 0.6, live: t => FIVE.forEach(([x, y, s, p], i) => infected(x + (p === 'climb' ? Math.sin(t * 1.4) * 6 : t * 10), y, s, { ...INF[i], pose: p })) },
 ], grade: moonNight });
 motionReady(DUR);
 </script></body></html>

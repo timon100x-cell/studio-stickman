@@ -5,16 +5,16 @@
 <script src="../../motion/motion.js"></script>
 <script src="lib.js"></script>
 <script>
-// traps_fire: outside the gate: infected fall into the pit as its false floor gives way; others stumble onto the rebar spike boards
+// traps_fire: close-up outside the scrapyard fence, near the killing zone: infected fall into the pit as its false floor gives way; others stumble onto the rebar spike boards
 const DETAIL = [
 { after: 'bg', depth: 0.12, live: t => crows(t, 85, 3) }
 ];
-motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 720], P: [0, 0] }, layers: [
+motionShot({ cam: { z0: 1.42, z1: 1.5, F: [1000, 860], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: outsideGateBg },
   { name: 'pit', depth: 0.6, draw() { pitTrap(620, 960, 1.2); spikeBoard(1400, 1000, 1.0); } },
-  { name: 'fall', depth: 0.62, live: t => { const p = Math.min(1, t / 1.4);
+  { name: 'fall', depth: 0.62, live: t => { const p = Math.min(1, t / 3.6);
       within(() => { g.beginPath(); g.rect(0, 0, W, 946); }, () => { g.save(); g.translate(700, 900 + 260 * p * p); g.rotate(0.5 * p); infected(0, 0, 1.0, { ...INF[3], pose: 'defend', noShadow: 1 }); g.restore(); });
-      infected(1330, 990, 1.0, { ...INF[0], pose: 'lunge', poseOver: { lean: 0.7 } }); infected(1560, 1000, 0.95, { ...INF[4], pose: 'crouch' }); infected(300, 1000, 1.0, { ...INF[2], pose: stepPose(t, 3, 'shamble', 'walk') }); } },
+      infected(1330, 990, 1.0, { ...INF[0], pose: 'lunge', poseOver: { lean: 0.7 } }); infected(1500, 1000, 0.95, { ...INF[4], pose: 'crouch' }); infected(440 + t * 12, 1000, 1.0, { ...INF[2], pose: stepPose(t, 3, 'shamble', 'walk') }); } },
 ], grade: overcast });
 motionReady(DUR);
 </script></body></html>

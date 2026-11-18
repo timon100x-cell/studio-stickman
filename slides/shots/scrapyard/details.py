@@ -61,9 +61,9 @@ DETAILS = {
     # ---- batch 3 ----
     "weld_sparks": crows('far', 51, 3),
     "plates_done": crows('bg', 53, 3),
-    "wall_gap": "{ after: 'far', draw() { junk(101, 14, 0, W, 900, 1060, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'rebar'], [[760, 1140, 760, 1080], [1180, 1620, 820, 1080]], 1.3); } }",
+    "wall_gap": "{ after: 'fence', draw() { junk(101, 8, 0, W, 880, 1060, ['oil', 'paper', 'hubcap', 'can', 'weed'], [[700, 1320, 800, 1000]], 1.3); } }",
     "gap_fix": ",\n".join([crows('far', 55, 3),
-        "{ after: 'ground', draw() { junk(102, 16, 0, W, 760, 1060, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'tyreUp', 'rebar', 'oil'], [[0, 260, 760, 1080], [1460, 1920, 900, 1080]], 1.3); } }"]),
+        "{ after: 'ground', draw() { junk(102, 16, 0, W, 760, 1060, ['oil', 'tyre', 'pipe', 'hubcap', 'cinder', 'sheet', 'weed', 'pallet', 'tyreUp', 'rebar', 'oil'], [[0, 260, 760, 1080], [760, 1300, 780, 1010]], 1.3); } }"]),
     "unlock_night": "{ after: 'room', live: t => { wallClock(270, 120, 50, t); } }, { after: 'room', draw() { trashBin(1300, 1010, 1.5, false, '#4a4f55'); paper(380, 1000, 2.2, 0.3); canLying(1450, 1040, 1.6); } }",
     "chopper_high": ",\n".join([crows('sky', 57, 3), "{ after: 'heli', depth: 0.8, draw() { ventBox(470, 860, 1.4); aerial(1100, 840, 1.3); ventBox(1500, 830, 1); } }"]),
     "chopper_watch": crows('sky', 59, 2),

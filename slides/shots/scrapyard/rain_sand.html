@@ -5,13 +5,21 @@
 <script src="../../motion/motion.js"></script>
 <script src="lib.js"></script>
 <script>
-// rain_sand: close-up: Steff's hands pour sand and black charcoal into the cut blue oil drum under the office gutter pipe
-motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 560], P: [0, 0] }, layers: [
-  { name: 'wall', depth: 0.4, draw() { g.fillStyle = '#aaa79e'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 22) line([[x, 0], [x, H]], 3, 'rgba(60,55,50,.25)'); box(600, -20, 70, 420, '#8d9196', 3, 8); } },
-  { name: 'drum', depth: 0.7, draw() { box(420, 520, 1000, 620, '#2f5a8a', 5, 14); ellipse(920, 520, 500, 90, '#1d3a5a', 5); within(() => { g.beginPath(); g.ellipse(920, 520, 490, 82, 0, 0, 7); }, () => { g.fillStyle = '#d8c690'; g.fillRect(400, 470, 1040, 120); speckle(400, 470, 1440, 600, 400, ['#b8a670', '#2a2624', '#121010'], 1, 5, 0.8); });
-      within(() => rrect(420, 520, 1000, 620, 14), () => { line([[420, 760], [1420, 760]], 10, 'rgba(0,0,0,.3)'); rustPatches(420, 520, 1420, 1140, 60); }); } },
-  { name: 'pour', depth: 0.8, live: t => { g.save(); for (let k = 0; k < 60; k++) { const p = (t * 1.6 + k / 60) % 1; circle(1060 + Math.sin(k) * 14, 260 + p * 260, 4 + (k % 3), k % 4 ? '#2a2624' : '#c8b680', 0); } g.restore();
-      g.save(); g.translate(1100, 200); g.rotate(0.5); box(-120, -80, 260, 150, '#cdbf9a', 4, 20); g.restore(); hands2(1010, 260, 1.2); hands2(1240, 150, 1.2); } },
+// rain_sand: next to the grey office: Steff, whole body, tips a sack of washed sand into the cut blue drum under the gutter pipe; a sack of black charcoal waits at his feet
+const OX = 260, OY = 900, OS = 0.9; // office front placement (single storey)
+const oX = x => OX + x * OS, oY = y => OY + y * OS;
+
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1150, 700], P: [20, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'office', depth: 0.6, draw() { officeFront(-700, 900, 0.9); } },
+  { name: 'drum', depth: 0.75, draw() {
+      const PIPE = [[610, 452], [700, 452], [800, 540], [800, 690]]; line(PIPE, 26, INK); line(PIPE, 18, '#8d9196'); /* downpipe from the gutter */
+      box(700, 760, 230, 220, '#2f5a8a', 4, 8); within(() => rrect(700, 760, 230, 220, 8), () => { line([[700, 860], [930, 860]], 6, 'rgba(0,0,0,.3)'); rustPatches(700, 760, 930, 980, 24); });
+      ellipse(815, 760, 115, 24, '#1d3a5a', 4); within(() => { g.beginPath(); g.ellipse(815, 762, 106, 19, 0, 0, 7); }, () => { g.fillStyle = '#d8c690'; g.fillRect(700, 740, 240, 50); speckle(700, 740, 930, 790, 120, ['#b8a670', '#2a2624'], 1, 4, 0.8); });
+      g.save(); g.translate(1050, 990); box(-60, -110, 120, 110, '#2a2826', 3.4, 14); box(-40, -126, 80, 24, '#2a2826', 3, 8); g.fillStyle = '#d8d0b8'; g.font = '900 22px Inter'; g.fillText('CHAR', -30, -50); g.restore(); /* charcoal sack */ } },
+  { name: 'steff', depth: 0.8, draw() { steff(1250, 1000, 1.5, { flip: 1, pose: 'reach', poseOver: { lean: 0.2, arms: [[[26, -24], [62, -56]], [[30, -10], [74, -20]]] }, face: 'determined', look: [-8, 6] }); } },
+  { name: 'sack', depth: 0.81, draw() { g.save(); g.translate(1070, 640); g.rotate(-0.55); box(-150, -60, 230, 130, '#cdbf9a', 4, 22); line([[-120, -30], [40, -30]], 2, 'rgba(0,0,0,.25)'); g.fillStyle = '#7a6a48'; g.font = '900 26px Inter'; g.fillText('SAND', -70, 20); g.restore(); },
+    live: t => { for (let k = 0; k < 50; k++) { const p = (t * 1.5 + k / 50) % 1; circle(905 + Math.sin(k * 3) * 10 - p * 30, 690 + p * 70, 3 + (k % 3), k % 5 ? '#c8b680' : '#9a8a60', 0); } } },
 ], grade: overcast });
 motionReady(DUR);
 </script></body></html>

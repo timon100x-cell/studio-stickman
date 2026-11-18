@@ -81,15 +81,15 @@
     "note": "helicopter crew through a megaphone (car dealership)."
   },
   "dwayne": {
-    "voice": "am_fenrir",
-    "speed": 0.92,
-    "fx": "asetrate=24000*0.95,aresample=24000,atempo=1.0526",
-    "note": "Dwayne, 50s, scrapyard office man, gruff and tired, in person (scrapyard)"
+    "voice": "am_santa",
+    "speed": 0.9,
+    "fx": "asetrate=24000*0.86,aresample=24000,atempo=1.1628,vibrato=f=5:d=0.06",
+    "note": "Dwayne, 50s, scrapyard office man: lower grandpa voice (timon, Nov 18 2026; was am_fenrir)"
   },
   "dwayne_radio": {
-    "voice": "am_fenrir",
-    "speed": 0.95,
-    "fx": "asetrate=24000*0.95,aresample=24000,atempo=1.0526,highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
+    "voice": "am_santa",
+    "speed": 0.92,
+    "fx": "asetrate=24000*0.86,aresample=24000,atempo=1.1628,vibrato=f=5:d=0.06,highpass=f=300,lowpass=f=3400,acompressor=threshold=0.2:ratio=3",
     "note": "Dwayne over the yellow handset, Day 1 warning (scrapyard)"
   },
   "radio": {

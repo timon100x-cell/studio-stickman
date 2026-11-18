@@ -14,7 +14,7 @@ const HERD = Array.from({ length: 130 }, (_, i) => [rr(BR.x0 - 200, W + 200), BR
 motionShot({ cam: { z0: 1.03, z1: 1.07, F: [1100, 600], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'herd', depth: 0.4, live: t => HERD.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, i]) => infected(x - t * 30 - (i % 9) * 120, y, 0.26 + (y - BR.y) / 400, { ...INF[i % INF.length], pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: 1, noShadow: 1 })) },
-  { name: 'fence', depth: 1.0, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 900, W, H); fence(-20, W + 20, 900, 520); } },
+  { name: 'near', depth: 1.0, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); speckle(0, 960, W, H, 900, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5); for (let x = 10; x < W; x += 50) weedTuft(x + rr(0, 30), 960 + 8, 1.1, '#5f7a3a'); } },
 ], grade: overcast });
 motionReady(DUR);
 </script></body></html>

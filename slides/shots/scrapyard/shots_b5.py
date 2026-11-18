@@ -47,12 +47,12 @@ motionShot({ cam: { z0: 1.04, z1: 1.09, F: [700, 700], P: [0, -10] }, layers: [
 
 "run_crane": {"what": "low wide Dutch tilt: Steff runs across the gravel toward the crane in one boot and one grey sock, an infected right behind him; the armoured office and car wall behind", "js": r"""
 const sock = (x, y, s) => { const f = [-70, -40]; ellipse(x + f[0] * s + 6 * s, y + f[1] * s, 20 * s, 11 * s, '#9a9a96', 2.4, 0.3); };
-motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1000, 700], P: [40, 0] }, layers: [
+motionShot({ cam: { z0: 1.5, z1: 1.58, F: [1060, 690], P: [30, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => tilt(-0.06, () => { officeYardBg(); officeFront(-500, 860, 0.75, { armour: 1 }); }) },
-  { name: 'crane', depth: 0.45, draw: () => tilt(-0.06, () => crane(1700, 900, 0.75, { empty: 1 })) },
+  { name: 'crane', depth: 0.5, draw: () => tilt(-0.06, () => crane(1560, 930, 2.1, { empty: 1 })) },
   { name: 'chase', depth: 0.7, live: t => tilt(-0.06, () => { const x = 1000 + t * 40, run = Math.floor(t * 5) % 2;
       infected(x - 420, 1010, 1.4, { ...RUNNER, pose: run ? 'lunge' : 'run' });
-      steff(x, 1010, 1.4, { pose: run ? 'run' : 'walk', face: 'scared', look: [8, 0] }); if (run) sock(x, 1010, 1.4); steffEyes(t, [2.2], () => [8, 0]); }) },
+      steff(x, 1010, 1.4, { pose: run ? 'run' : 'walk', face: 'scared', look: [8, 0] }); if (run) sock(x, 1010, 1.4); }) },
 ], grade: overcast });"""},
 
 "filter_fix": {"what": "evening, long shadows: the crane's flat round magnet hanging still and empty on its chains, nothing under it", "js": r"""
@@ -67,26 +67,26 @@ const HERD = Array.from({ length: 130 }, (_, i) => [rr(BR.x0 - 200, W + 200), BR
 motionShot({ cam: { z0: 1.03, z1: 1.07, F: [1100, 600], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'herd', depth: 0.4, live: t => HERD.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, i]) => infected(x - t * 30 - (i % 9) * 120, y, 0.26 + (y - BR.y) / 400, { ...INF[i % INF.length], pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: 1, noShadow: 1 })) },
-  { name: 'fence', depth: 1.0, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 900, W, H); fence(-20, W + 20, 900, 520); } },
+  { name: 'near', depth: 1.0, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); speckle(0, 960, W, H, 900, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5); for (let x = 10; x < W; x += 50) weedTuft(x + rr(0, 30), 960 + 8, 1.1, '#5f7a3a'); } },
 ], grade: overcast });"""},
 
 "corner_over": {"what": "six infected climb over the corner of the car wall and run across the gravel at the armoured office; the spiked plate wall catches two", "js": r"""
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [20, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'office', depth: 0.5, draw() { officeFront(780, 900, 0.75, { armour: 1 }); } },
+  { name: 'office', depth: 0.5, draw() { officeFront(780, 900, 0.75, { armour: 1, ladderUp: 1 }); } },
   { name: 'six', depth: 0.6, live: t => {
       infected(220, 652 - 160, 0.5, { ...INF[0], pose: 'climb' }); infected(380, 652 - 160, 0.5, { ...INF[1], pose: 'crouch' });
       for (let i = 0; i < 2; i++) { const u = Math.min(1, t / 3 + i * 0.2); infected(300 + 420 * u + i * 80, 760 + i * 60, 0.75, { ...INF[i + 2], pose: stepPose(t, 4, 'run', 'lunge', i) }); }
       for (let i = 0; i < 2; i++) infected(880 + i * 340, 905, 0.72, { ...INF[i + 5], pose: 'lunge', poseOver: { lean: 0.5 + 0.05 * Math.sin(t * 6 + i) } }); } },
 ], grade: overcast });"""},
 
-"traps_fire": {"what": "outside the gate: infected fall into the pit as its false floor gives way; others stumble onto the rebar spike boards", "js": r"""
-motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 720], P: [0, 0] }, layers: [
+"traps_fire": {"what": "close-up outside the scrapyard fence, near the killing zone: infected fall into the pit as its false floor gives way; others stumble onto the rebar spike boards", "js": r"""
+motionShot({ cam: { z0: 1.42, z1: 1.5, F: [1000, 860], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: outsideGateBg },
   { name: 'pit', depth: 0.6, draw() { pitTrap(620, 960, 1.2); spikeBoard(1400, 1000, 1.0); } },
-  { name: 'fall', depth: 0.62, live: t => { const p = Math.min(1, t / 1.4);
+  { name: 'fall', depth: 0.62, live: t => { const p = Math.min(1, t / 3.6);
       within(() => { g.beginPath(); g.rect(0, 0, W, 946); }, () => { g.save(); g.translate(700, 900 + 260 * p * p); g.rotate(0.5 * p); infected(0, 0, 1.0, { ...INF[3], pose: 'defend', noShadow: 1 }); g.restore(); });
-      infected(1330, 990, 1.0, { ...INF[0], pose: 'lunge', poseOver: { lean: 0.7 } }); infected(1560, 1000, 0.95, { ...INF[4], pose: 'crouch' }); infected(300, 1000, 1.0, { ...INF[2], pose: stepPose(t, 3, 'shamble', 'walk') }); } },
+      infected(1330, 990, 1.0, { ...INF[0], pose: 'lunge', poseOver: { lean: 0.7 } }); infected(1500, 1000, 0.95, { ...INF[4], pose: 'crouch' }); infected(440 + t * 12, 1000, 1.0, { ...INF[2], pose: stepPose(t, 3, 'shamble', 'walk') }); } },
 ], grade: overcast });"""},
 
 "truck_plow2": {"what": "inside the yard, low wide: the zombie mobile ploughs through the last infected, Dwayne shouting behind the slatted windshield (shout marks)", "js": r"""

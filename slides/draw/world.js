@@ -250,10 +250,11 @@ function officeFront(x, y, s, o = {}) {
     for (const by of [-330, -190, -50]) { box(784, by, 192, 18, '#4a4e52', 2.4, 2); welds([[784, by + 9], [976, by + 9]], 1); }
     box(930, -200, 22, 46, '#c9b46a', 2, 3);
     // ladder to a roof hatch (left end)
-    const lx = -60;
-    line([[lx, 10], [lx, -Hh - 90]], 9, INK); line([[lx + 54, 10], [lx + 54, -Hh - 90]], 9, INK);
-    line([[lx, 10], [lx, -Hh - 90]], 5, '#8d9196'); line([[lx + 54, 10], [lx + 54, -Hh - 90]], 5, '#8d9196');
-    for (let yy = -20; yy > -Hh - 80; yy -= 44) { line([[lx, yy], [lx + 54, yy]], 7, INK); line([[lx, yy], [lx + 54, yy]], 3.5, '#8d9196'); }
+    // o.ladderUp: the retractable ladder is pulled up, its foot out of reach (timon, Nov 18)
+    const lx = -60, lb = o.ladderUp ? -Hh * 0.82 : 10;
+    line([[lx, lb], [lx, -Hh - 90]], 9, INK); line([[lx + 54, lb], [lx + 54, -Hh - 90]], 9, INK);
+    line([[lx, lb], [lx, -Hh - 90]], 5, '#8d9196'); line([[lx + 54, lb], [lx + 54, -Hh - 90]], 5, '#8d9196');
+    for (let yy = lb - 30; yy > -Hh - 80; yy -= 44) { line([[lx, yy], [lx + 54, yy]], 7, INK); line([[lx, yy], [lx + 54, yy]], 3.5, '#8d9196'); }
     box(40, -Hh - 66, 120, 32, '#5d6266', 2.6, 2); // hatch on the roof
     // waist-high wall of mismatched plates with short spikes, leaning against the walls
     const parts = [[-30, 760], [1000, 1530]];
@@ -382,15 +383,19 @@ function carEnd(x, y, w, col) {
   box(x - w / 2 - 2, y - h * 0.3, w + 4, h * 0.1, '#5c5c58', 1.8, 2);
 }
 function crushedBus(x, y, L) {
-  // a crushed flat yellow school bus, side view
-  const h = L * 0.12;
+  // a wrecked yellow school bus, side view, full height (timon Nov 18: a bus is ~2 cars high), roof dented, windows smashed
+  const h = L * 0.26, wr = L * 0.05, b = y - wr * 0.9; // body bottom sits on the wheels
   softShadow(x + L / 2, y + 2, L * 0.54, 14, 0.35);
-  poly([[x, y], [x + 8, y - h], [x + L * 0.5, y - h * 1.15], [x + L - 10, y - h * 0.95], [x + L, y - h * 0.3], [x + L - 4, y]], '#e2b030', 3);
-  within(() => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y - h); g.lineTo(x + L * 0.5, y - h * 1.15); g.lineTo(x + L - 10, y - h * 0.95); g.lineTo(x + L, y - h * 0.3); g.lineTo(x + L - 4, y); g.closePath(); }, () => {
-    shadeGrad(0, y - h * 1.2, 0, y, [[0, 'rgba(255,245,200,.3)'], [1, 'rgba(90,50,0,.35)']]); rustPatches(x, y - h * 1.2, x + L, y, 80);
-    g.fillStyle = INK; g.fillRect(x, y - h * 0.42, L, 6); g.fillRect(x, y - h * 0.25, L, 4);
-    for (let wx = x + 30; wx < x + L - 60; wx += 52) box(wx, y - h * 0.95, 40, h * 0.4, '#2b3036', 1.6, 2);
+  const P = [[x, b], [x + 4, b - h], [x + L * 0.35, b - h * 1.0], [x + L * 0.5, b - h * 0.9], [x + L * 0.62, b - h * 0.98], [x + L * 0.86, b - h * 0.98], [x + L * 0.9, b - h * 0.62], [x + L, b - h * 0.55], [x + L, b]];
+  const path = () => { g.beginPath(); g.moveTo(...P[0]); for (const q of P) g.lineTo(...q); g.closePath(); };
+  poly(P, '#e2b030', 3);
+  within(path, () => {
+    shadeGrad(0, b - h, 0, b, [[0, 'rgba(255,245,200,.3)'], [1, 'rgba(90,50,0,.35)']]); rustPatches(x, b - h, x + L, b, 90);
+    g.fillStyle = INK; g.fillRect(x, b - h * 0.4, L, Math.max(3, L * 0.012)); g.fillRect(x, b - h * 0.18, L, Math.max(2, L * 0.008));
+    const ww = L * 0.085, gap = L * 0.025;
+    for (let wx = x + L * 0.04; wx < x + L * 0.82; wx += ww + gap) { const sag = wx > x + L * 0.38 && wx < x + L * 0.6 ? h * 0.08 : 0; box(wx, b - h * 0.88 + sag, ww, h * 0.36 - sag, '#2b3036', 1.6, 2); }
+    box(x + L * 0.88, b - h * 0.9, L * 0.06, h * 0.75, '#2b3036', 1.6, 2); // door
   });
-  for (const wx of [x + L * 0.16, x + L * 0.8]) { ellipse(wx, y - 6, 30, 16, '#242221', 2.2); }
-  g.fillStyle = '#1b1714'; g.font = '900 22px Inter'; g.fillText('SCHOOL BUS', x + L * 0.38, y - h * 0.55);
+  for (const wx of [x + L * 0.17, x + L * 0.8]) { circle(wx, y - wr, wr, '#242221', 2.4); circle(wx, y - wr, wr * 0.45, '#6b6a66', 1.6); }
+  g.fillStyle = '#1b1714'; g.font = `900 ${Math.round(L * 0.05)}px Inter`; g.fillText('SCHOOL BUS', x + L * 0.3, b - h * 0.23);
 }

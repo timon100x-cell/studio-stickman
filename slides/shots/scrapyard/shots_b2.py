@@ -81,7 +81,8 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [1200, 560], P: [-16, 0] }, layers: [
 "storage_room": {"what": "Day 4, storage room: Dwayne pulls the green tarp off something big at the back while Steff watches from the doorway", "places": ["storage"], "js": r"""
 motionShot({ cam: { z0: 1.03, z1: 1.08, F: [1000, 600], P: [0, 4] }, layers: [
   { name: 'bg', depth: 0.4, draw: STORAGE.bg }, { name: 'mid', depth: 0.7, draw: STORAGE.mid },
-  { name: 'dwayne', depth: 0.72, live: t => { const p = Math.min(1, t / 2); dwayne(1400, 790, 0.95, { flip: 1, pose: 'carry', poseOver: { lean: -0.3 * p, arms: [[[-30, 30], [-70, 10]], [[-34, 26], [-76, 0]]] }, face: 'determined' }); } },
+  { name: 'dwayne', depth: 0.72, live: t => { const p = Math.min(1, t / 2); dwayne(700, 800, 0.95, { pose: 'carry', poseOver: { lean: -0.25 * p, arms: [[[34, 24], [78, 8]], [[30, 30], [74, 18]]] }, face: 'determined', look: [10, 0] });
+      poly([[752, 606], [930, 540], [880, 700], [800, 790], [770, 690]], '#4f7044', 2.4); line([[760, 640], [880, 600]], 1.6, 'rgba(0,0,0,.35)'); line([[775, 690], [860, 660]], 1.6, 'rgba(0,0,0,.35)'); /* the tarp corner in his hands */ } },
   { name: 'steff', depth: 1.1, draw() { steff(230, 1150, 2.1, { pose: 'stand', face: 'alert', look: [10, -2] }); } },
   { name: 'fg', depth: 1.15, draw: STORAGE.fg },
 ], grade: () => STORAGE.grade() });"""},
@@ -109,11 +110,23 @@ motionShot({ cam: { z0: 1.04, z1: 1.1, F: [900, 560], P: [0, 4] }, layers: [
       speckle(0, 0, W, 880, 600, ['#b8b4a8', '#9a9688'], 0.8, 3, 0.4); g.fillStyle = '#7d7a72'; g.fillRect(0, 880, W, H);
       box(1400, 200, 240, 300, '#c9d6dc', 3, 4); box(1420, 220, 200, 260, '#e8eef0', 2, 2); /* frosted window */
       box(1300, 380, 60, 500, '#b9b4a6', 3, 2); /* shower curtain rail edge */ } },
-  { name: 'toilet', depth: 0.65, draw() { box(980, 470, 300, 230, '#f4f2ea', 4, 10); ellipse(1040, 880, 170, 34, '#e8e6de', 4); box(900, 700, 260, 120, '#f4f2ea', 4, 30); box(1000, 800, 120, 80, '#f4f2ea', 4, 6);
-      g.save(); g.globalAlpha = 0.6; box(1000, 480, 260, 30, '#9fc0d0', 0, 4); g.restore(); } },
-  { name: 'steff', depth: 0.75, draw() { steff(760, 1000, 1.7, { pose: 'reach', poseOver: { lean: 0.25, arms: [[[30, 20], [90, 10]], [[34, 14], [100, -6]]] }, face: 'alert', look: [8, 6] }); },
-    live: t => steffEyes(t, [2.6], () => [8, 6]) },
-  { name: 'lid', depth: 0.68, draw() { g.save(); g.translate(1290, 880); g.rotate(-1.35); box(0, -40, 330, 40, '#f4f2ea', 4, 8); g.restore(); } },
+  { name: 'toilet', depth: 0.65, draw() {
+      const C = '#f4f2ea', S = '#d8d5ca';
+      box(1190, 600, 26, 120, '#9aa2a6', 3, 4); /* water pipe from the wall */
+      box(1000, 420, 320, 210, C, 4, 10); within(() => rrect(1000, 420, 320, 210, 10), () => { shadeGrad(1000, 0, 1320, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.12)']]); g.fillStyle = S; g.fillRect(1000, 600, 320, 30); });
+      box(1012, 424, 296, 22, '#9fc0d0', 2, 4); /* the water you see, lid off */
+      box(970, 470, 34, 14, '#b9bcbf', 2.4, 4); /* flush handle */
+      // bowl, seen from the front: rounded body narrowing to the pedestal
+      g.beginPath(); g.moveTo(985, 690); g.bezierCurveTo(985, 800, 1080, 820, 1100, 860); g.lineTo(1095, 900); g.lineTo(1225, 900); g.lineTo(1220, 860); g.bezierCurveTo(1240, 820, 1335, 800, 1335, 690); g.closePath();
+      g.fillStyle = C; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+      within(() => { g.beginPath(); g.moveTo(985, 690); g.bezierCurveTo(985, 800, 1080, 820, 1100, 860); g.lineTo(1095, 900); g.lineTo(1225, 900); g.lineTo(1220, 860); g.bezierCurveTo(1240, 820, 1335, 800, 1335, 690); g.closePath(); }, () => shadeGrad(0, 690, 0, 900, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.18)']]));
+      ellipse(1160, 900, 90, 14, S, 3);
+      ellipse(1160, 680, 182, 44, C, 4); /* seat ring */ ellipse(1160, 684, 124, 26, '#cfd6d8', 3); ellipse(1160, 690, 90, 16, '#a9c3cf', 2);
+      ellipse(1160, 668, 182, 14, 'rgba(0,0,0,0)', 0);
+    } },
+  { name: 'steff', depth: 0.75, draw() { steff(820, 1000, 1.7, { pose: 'reach', poseOver: { lean: 0.15, arms: [[[30, -10], [70, -50]], [[34, -16], [80, -60]]] }, face: 'alert', look: [8, 8] }); },
+    live: t => steffEyes(t, [2.6], () => [8, 8]) },
+  { name: 'lid', depth: 0.78, draw() { g.save(); g.translate(1000, 520); g.rotate(-0.5); box(-20, -30, 330, 34, '#f4f2ea', 4, 8); box(-20, 4, 330, 10, '#d8d5ca', 2, 3); g.restore(); circle(1025, 537, 13, '#f4f4f0', 3); } },
 ], grade: overcast });"""},
 
 "power_out": {"what": "noon: the office lights die, the vending machine in the break-room doorway goes black and dead", "places": ["office_room"], "js": r"""
@@ -140,13 +153,18 @@ motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1200, 760], P: [20, 0] }, layers: [
   { name: 'steff', depth: 0.8, draw() { steff(1500, 1000, 1.5, { flip: 1, pose: 'kneel', face: 'determined' }); g.save(); g.translate(1330, 830); g.rotate(0.1); box(0, -14, 140, 30, '#2f6aa8', 2.6, 8); box(-34, -30, 40, 50, '#555', 2.2, 4); g.restore(); circle(1300, 840, 40, '#8d9196', 2.6); }, live: t => sparks(t, 1300, 846, 90, Math.PI * 0.9, 0.7) },
 ], grade: overcast });"""},
 
-"rain_sand": {"what": "close-up: Steff's hands pour sand and black charcoal into the cut blue oil drum under the office gutter pipe", "js": r"""
-motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 560], P: [0, 0] }, layers: [
-  { name: 'wall', depth: 0.4, draw() { g.fillStyle = '#aaa79e'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 22) line([[x, 0], [x, H]], 3, 'rgba(60,55,50,.25)'); box(600, -20, 70, 420, '#8d9196', 3, 8); } },
-  { name: 'drum', depth: 0.7, draw() { box(420, 520, 1000, 620, '#2f5a8a', 5, 14); ellipse(920, 520, 500, 90, '#1d3a5a', 5); within(() => { g.beginPath(); g.ellipse(920, 520, 490, 82, 0, 0, 7); }, () => { g.fillStyle = '#d8c690'; g.fillRect(400, 470, 1040, 120); speckle(400, 470, 1440, 600, 400, ['#b8a670', '#2a2624', '#121010'], 1, 5, 0.8); });
-      within(() => rrect(420, 520, 1000, 620, 14), () => { line([[420, 760], [1420, 760]], 10, 'rgba(0,0,0,.3)'); rustPatches(420, 520, 1420, 1140, 60); }); } },
-  { name: 'pour', depth: 0.8, live: t => { g.save(); for (let k = 0; k < 60; k++) { const p = (t * 1.6 + k / 60) % 1; circle(1060 + Math.sin(k) * 14, 260 + p * 260, 4 + (k % 3), k % 4 ? '#2a2624' : '#c8b680', 0); } g.restore();
-      g.save(); g.translate(1100, 200); g.rotate(0.5); box(-120, -80, 260, 150, '#cdbf9a', 4, 20); g.restore(); hands2(1010, 260, 1.2); hands2(1240, 150, 1.2); } },
+"rain_sand": {"what": "next to the grey office: Steff, whole body, tips a sack of washed sand into the cut blue drum under the gutter pipe; a sack of black charcoal waits at his feet", "js": OFFICE + r"""
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [1150, 700], P: [20, 0] }, layers: [
+  { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
+  { name: 'office', depth: 0.6, draw() { officeFront(-700, 900, 0.9); } },
+  { name: 'drum', depth: 0.75, draw() {
+      const PIPE = [[610, 452], [700, 452], [800, 540], [800, 690]]; line(PIPE, 26, INK); line(PIPE, 18, '#8d9196'); /* downpipe from the gutter */
+      box(700, 760, 230, 220, '#2f5a8a', 4, 8); within(() => rrect(700, 760, 230, 220, 8), () => { line([[700, 860], [930, 860]], 6, 'rgba(0,0,0,.3)'); rustPatches(700, 760, 930, 980, 24); });
+      ellipse(815, 760, 115, 24, '#1d3a5a', 4); within(() => { g.beginPath(); g.ellipse(815, 762, 106, 19, 0, 0, 7); }, () => { g.fillStyle = '#d8c690'; g.fillRect(700, 740, 240, 50); speckle(700, 740, 930, 790, 120, ['#b8a670', '#2a2624'], 1, 4, 0.8); });
+      g.save(); g.translate(1050, 990); box(-60, -110, 120, 110, '#2a2826', 3.4, 14); box(-40, -126, 80, 24, '#2a2826', 3, 8); g.fillStyle = '#d8d0b8'; g.font = '900 22px Inter'; g.fillText('CHAR', -30, -50); g.restore(); /* charcoal sack */ } },
+  { name: 'steff', depth: 0.8, draw() { steff(1250, 1000, 1.5, { flip: 1, pose: 'reach', poseOver: { lean: 0.2, arms: [[[26, -24], [62, -56]], [[30, -10], [74, -20]]] }, face: 'determined', look: [-8, 6] }); } },
+  { name: 'sack', depth: 0.81, draw() { g.save(); g.translate(1070, 640); g.rotate(-0.55); box(-150, -60, 230, 130, '#cdbf9a', 4, 22); line([[-120, -30], [40, -30]], 2, 'rgba(0,0,0,.25)'); g.fillStyle = '#7a6a48'; g.font = '900 26px Inter'; g.fillText('SAND', -70, 20); g.restore(); },
+    live: t => { for (let k = 0; k < 50; k++) { const p = (t * 1.5 + k / 50) % 1; circle(905 + Math.sin(k * 3) * 10 - p * 30, 690 + p * 70, 3 + (k % 3), k % 5 ? '#c8b680' : '#9a8a60', 0); } } },
 ], grade: overcast });"""},
 
 "mont_rain_gutter": {"what": "Steff on a short ladder bolts a grey downpipe from the office gutter down into the cut blue drum", "js": OFFICE + r"""

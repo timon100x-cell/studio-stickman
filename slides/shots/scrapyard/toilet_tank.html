@@ -14,11 +14,23 @@ motionShot({ cam: { z0: 1.04, z1: 1.1, F: [900, 560], P: [0, 4] }, layers: [
       speckle(0, 0, W, 880, 600, ['#b8b4a8', '#9a9688'], 0.8, 3, 0.4); g.fillStyle = '#7d7a72'; g.fillRect(0, 880, W, H);
       box(1400, 200, 240, 300, '#c9d6dc', 3, 4); box(1420, 220, 200, 260, '#e8eef0', 2, 2); /* frosted window */
       box(1300, 380, 60, 500, '#b9b4a6', 3, 2); /* shower curtain rail edge */ } },
-  { name: 'toilet', depth: 0.65, draw() { box(980, 470, 300, 230, '#f4f2ea', 4, 10); ellipse(1040, 880, 170, 34, '#e8e6de', 4); box(900, 700, 260, 120, '#f4f2ea', 4, 30); box(1000, 800, 120, 80, '#f4f2ea', 4, 6);
-      g.save(); g.globalAlpha = 0.6; box(1000, 480, 260, 30, '#9fc0d0', 0, 4); g.restore(); } },
-  { name: 'steff', depth: 0.75, draw() { steff(760, 1000, 1.7, { pose: 'reach', poseOver: { lean: 0.25, arms: [[[30, 20], [90, 10]], [[34, 14], [100, -6]]] }, face: 'alert', look: [8, 6] }); },
-    live: t => steffEyes(t, [2.6], () => [8, 6]) },
-  { name: 'lid', depth: 0.68, draw() { g.save(); g.translate(1290, 880); g.rotate(-1.35); box(0, -40, 330, 40, '#f4f2ea', 4, 8); g.restore(); } },
+  { name: 'toilet', depth: 0.65, draw() {
+      const C = '#f4f2ea', S = '#d8d5ca';
+      box(1190, 600, 26, 120, '#9aa2a6', 3, 4); /* water pipe from the wall */
+      box(1000, 420, 320, 210, C, 4, 10); within(() => rrect(1000, 420, 320, 210, 10), () => { shadeGrad(1000, 0, 1320, 0, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.12)']]); g.fillStyle = S; g.fillRect(1000, 600, 320, 30); });
+      box(1012, 424, 296, 22, '#9fc0d0', 2, 4); /* the water you see, lid off */
+      box(970, 470, 34, 14, '#b9bcbf', 2.4, 4); /* flush handle */
+      // bowl, seen from the front: rounded body narrowing to the pedestal
+      g.beginPath(); g.moveTo(985, 690); g.bezierCurveTo(985, 800, 1080, 820, 1100, 860); g.lineTo(1095, 900); g.lineTo(1225, 900); g.lineTo(1220, 860); g.bezierCurveTo(1240, 820, 1335, 800, 1335, 690); g.closePath();
+      g.fillStyle = C; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+      within(() => { g.beginPath(); g.moveTo(985, 690); g.bezierCurveTo(985, 800, 1080, 820, 1100, 860); g.lineTo(1095, 900); g.lineTo(1225, 900); g.lineTo(1220, 860); g.bezierCurveTo(1240, 820, 1335, 800, 1335, 690); g.closePath(); }, () => shadeGrad(0, 690, 0, 900, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.18)']]));
+      ellipse(1160, 900, 90, 14, S, 3);
+      ellipse(1160, 680, 182, 44, C, 4); /* seat ring */ ellipse(1160, 684, 124, 26, '#cfd6d8', 3); ellipse(1160, 690, 90, 16, '#a9c3cf', 2);
+      ellipse(1160, 668, 182, 14, 'rgba(0,0,0,0)', 0);
+    } },
+  { name: 'steff', depth: 0.75, draw() { steff(820, 1000, 1.7, { pose: 'reach', poseOver: { lean: 0.15, arms: [[[30, -10], [70, -50]], [[34, -16], [80, -60]]] }, face: 'alert', look: [8, 8] }); },
+    live: t => steffEyes(t, [2.6], () => [8, 8]) },
+  { name: 'lid', depth: 0.78, draw() { g.save(); g.translate(1000, 520); g.rotate(-0.5); box(-20, -30, 330, 34, '#f4f2ea', 4, 8); box(-20, 4, 330, 10, '#d8d5ca', 2, 3); g.restore(); circle(1025, 537, 13, '#f4f4f0', 3); } },
 ], grade: overcast });
 motionReady(DUR);
 </script></body></html>

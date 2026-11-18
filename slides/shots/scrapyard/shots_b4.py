@@ -22,13 +22,12 @@ motionShot({ cam: { z0: 1.04, z1: 1.09, F: [900, 600], P: [14, 0] }, layers: [
 
 "checkout_grab": {"what": "Dutch tilt at the checkouts: Frank Hollis (infected boss, heavy, grey comb-over, white shirt and tie, orange vest with a blank name tag) lunges over the counter and grabs Steff's sleeve; Steff pulls away", "js": r"""
 const comb = (hx, hy, hr) => { circle(hx, hy, hr, null, 3); for (let k = 0; k < 4; k++) line([[hx - hr * 0.8, hy - hr * 0.35 - k * 7], [hx + hr * 0.7, hy - hr * 0.7 - k * 4]], 4, '#9a9a94'); };
-motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 560], P: [-10, 0] }, layers: [
+motionShot({ cam: { z0: 1.75, z1: 1.83, F: [1170, 650], P: [-6, 0] }, layers: [
   { name: 'store', depth: 0.4, draw: () => tilt(-0.07, () => { g.fillStyle = '#9a968c'; g.fillRect(-200, -200, W + 400, 920); g.fillStyle = '#77736a'; g.fillRect(-200, 720, W + 400, 600);
       for (let k = 0; k < 4; k++) box(100 + k * 460, 40, 240, 26, '#e8e6dc', 2, 4); box(0, 260, 1920, 120, '#c9c4b8', 2, 2); g.fillStyle = '#c84a3a'; g.fillRect(0, 300, 1920, 30); }) },
   { name: 'frank', depth: 0.6, live: t => tilt(-0.07, () => { const p = Math.sin(t * 4) * 6; infected(900 + p, 1040, 1.8, { ...CHASER_TIE, wide: 1.35, vest: '#ee7d22', headTop: comb, pose: 'lunge', poseOver: { arms: [[[40, -6], [100, -12]], [[44, 0], [112, -4]]] } }); }) },
   { name: 'counter', depth: 0.65, draw: () => tilt(-0.07, () => { box(-60, 860, 1100, 260, '#5a5e64', 4, 6); box(-60, 840, 1100, 40, '#8d9196', 3, 4); box(120, 760, 220, 90, '#2a2a2c', 3, 6); box(150, 776, 160, 50, '#3c5a46', 2, 3); }) },
-  { name: 'steff', depth: 0.7, live: t => tilt(-0.07, () => { const pull = Math.min(1, t / 1.5); steff(1330 + 40 * pull, 1060, 1.6, { flip: 1, pose: 'run', poseOver: { arms: [[[-30, 30], [-14, 64]], [[30, 10], [70, 4]]] }, face: 'scared', look: [-8, 0] });
-      steffEyes(t, [2.4], () => [-8, 0]); g.save(); g.globalAlpha = 0.9; line([[1190, 900], [1210, 880]], 5, '#232327'); g.restore(); }) },
+  { name: 'steff', depth: 0.7, live: t => tilt(-0.07, () => { const pull = Math.min(1, t / 1.5); steff(1330 + 40 * pull, 1060, 1.6, { flip: 1, pose: 'run', poseOver: { arms: [[[-30, 30], [-14, 64]], [[30, 10], [70, 4]]] }, face: 'scared', look: [-8, 0] }); g.save(); g.globalAlpha = 0.9; line([[1190, 900], [1210, 880]], 5, '#232327'); g.restore(); }) },
 ], grade: dimGrey });"""},
 
 "truck_cab": {"what": "inside the zombie mobile, from the dash: Dwayne in the passenger seat, arms crossed, staring ahead, unbothered; the slatted rear window behind him", "js": r"""
@@ -76,16 +75,16 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 500], P: [0, 0] }, layers: [
 motionShot({ cam: { z0: 1.03, z1: 1.07, F: [1300, 600], P: [20, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'trucks', depth: 0.4, live: t => { for (let k = 2; k >= 0; k--) armyTruck(1300 + k * 300 - t * 50, BR.y + 40, 260, { flip: 1 }); } },
-  { name: 'fence', depth: 1.0, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 900, W, H); speckle(0, 900, W, H, 600, ['#7a6448', '#c8b08a'], 0.6, 3, 0.5); fence(-20, W + 20, 900, 520); } },
+  { name: 'near', depth: 1.0, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); speckle(0, 960, W, H, 900, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5); for (let x = 10; x < W; x += 50) weedTuft(x + rr(0, 30), 960 + 8, 1.1, '#5f7a3a'); } },
 ], grade: t => motionPost() });"""},
 
-"convoy_slow": {"what": "wide from the scrapyard side, through the fence: the army trucks slow down as Mill Road fills with infected", "places": ["millroad"], "js": r"""
+"convoy_slow": {"what": "wide, out on Mill Road away from the yard: the army trucks slow down as Mill Road fills with infected", "places": ["millroad"], "js": r"""
 const CR = Array.from({ length: 22 }, (_, i) => [80 + (i * 211) % 1500, BR.y + 30 + (i % 4) * 12, INF[i % INF.length]]);
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [900, 600], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'trucks', depth: 0.4, live: t => { const v = Math.max(0, 40 - t * 10); for (let k = 2; k >= 0; k--) armyTruck(700 + k * 290 - v * t * 0.5, BR.y + 40, 260, { flip: 1 }); } },
   { name: 'crowd', depth: 0.42, live: t => CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => infected(x + t * (i % 2 ? 10 : -6), y + 20, 0.3, { ...o, pose: stepPose(t, 2, 'shamble', 'walk', i % 2), flip: x > 800 ? 1 : 0 })) },
-  { name: 'mesh', depth: 1.2, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 960, W, H); meshFront(0.3, 46, [200, 1700]); } },
+  { name: 'near', depth: 1.2, draw() { g.fillStyle = '#8fa36a'; g.fillRect(0, 980, W, H); speckle(0, 980, W, H, 900, ['#5f7a44', '#a6b97e', '#4f6638'], 0.6, 3, 0.5); for (let x = 10; x < W; x += 50) weedTuft(x + rr(0, 30), 980 + 8, 1.1, '#5f7a3a'); } },
 ], grade: t => motionPost() });"""},
 
 "convoy_overrun": {"what": "medium: infected swarm over the first army truck, hands all over its canvas cover", "js": r"""
@@ -102,8 +101,8 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [960, 600], P: [0, 0] }, layers: [
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1300, 640], P: [24, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'truck', depth: 0.4, draw() { armyTruck(560, BR.y + 40, 330, { flip: 1 }); for (let k = 0; k < 8; k++) infected(560 + k * 40, BR.y + 40 - (k % 3 ? 0 : 165), 0.38, { ...INF[k], pose: k % 3 ? 'shamble' : 'crouch' }); } },
-  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 150, y = BR.y + 120 + t * 30; reyes(x, y, 0.47, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
-  { name: 'trees', depth: 0.7, draw() { for (let k = 0; k < 7; k++) pine(1500 + k * 70, 900 + (k % 2) * 30, 300, pick(['#2f4a35', '#35503d'])); g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); } },
+  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 120, y = BR.y + 76; reyes(x, y, 0.42, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
+  { name: 'trees', depth: 0.45, draw() { for (let k = 0; k < 7; k++) pine(1580 + k * 55, BR.y + 84 + (k % 2) * 6, 230, pick(['#2f4a35', '#35503d'])); } },
 ], grade: t => motionPost() });"""},
 
 "horn_press": {"what": "driver's view in the zombie mobile: Steff's round white hand slams down on the middle of the steering wheel; through the windshield slots a crowd of infected on the road", "js": r"""
@@ -113,15 +112,17 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [700, 760], P: [0, 0] }, layers: [
   { name: 'hand', depth: 0.9, live: t => { const hit = t > 1 ? Math.min(1, (t - 1) * 8) : 0, y = 920 - 260 * (1 - hit); hands2(640, y, 2.2); if (hit >= 1 && t < 1.5) { g.save(); g.globalAlpha = 0.6; for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.4; line([[640 + Math.cos(a) * 110, y + Math.sin(a) * 110], [640 + Math.cos(a) * 170, y + Math.sin(a) * 170]], 6, '#fff'); } g.restore(); } } },
 ], grade: t => motionPost() });"""},
 
-"convoy_leave": {"what": "extreme wide from the gate: half the crowd on Mill Road has turned toward us; far behind them the last army truck reverses back over the bridge", "places": ["millroad"], "js": r"""
-const CR = Array.from({ length: 26 }, (_, i) => [60 + (i * 167) % 1800, 640 + (i % 5) * 60, INF[i % INF.length]]);
-motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1400, 620], P: [0, 0] }, layers: [
+"convoy_leave": {"what": "extreme wide on Mill Road (no fence, away from the yard): the first two army trucks stand dead in the road, soldiers lying on the ground beside them; half the crowd has turned toward us; behind the two, the last truck reverses back over the bridge", "places": ["millroad"], "js": r"""
+const CR = Array.from({ length: 18 }, (_, i) => [i % 2 ? 1380 + (i * 97) % 520 : 20 + (i * 113) % 560, 860 + (i % 5) * 44, INF[i % INF.length]]);
+const DOWN = [[880, 0.32, 0], [1000, 0.32, 1], [1200, 0.32, 0]]; // soldiers lying on the road by the two stopped trucks
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1200, 640], P: [0, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
-  { name: 'truck', depth: 0.35, live: t => armyTruck(1350 + t * 40, BR.y + 40, 260, { flip: 1 }) },
-  { name: 'crowd', depth: 0.6, live: t => { g.fillStyle = '#6e6a62'; CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => { const turned = i % 2 === 0, s = 0.5 + (y - 640) / 600; infected(x + (turned ? 0 : Math.sin(t + i) * 4), y + (turned ? t * 10 : 0), s, { ...o, pose: turned ? 'walk' : 'stand', flip: turned ? 0 : 1, headOff: turned ? [0, 0] : [8, 0] }); }); } },
-  { name: 'gate', depth: 1.2, draw() { g.fillStyle = '#a28a66'; g.fillRect(0, 1000, W, H); for (const px of [40, 1880]) box(px - 18, 0, 36, 1080, '#8d9196', 3, 2); } },
+  { name: 'last', depth: 0.33, live: t => armyTruck(1500 + t * 40, BR.y + 40, 260, { flip: 1 }) },
+  { name: 'stopped', depth: 0.36, draw() { armyTruck(720, BR.y + 46, 260, { flip: 1 }); armyTruck(1040, BR.y + 46, 260, { flip: 1 });
+      DOWN.forEach(([x, sc, f]) => { g.save(); g.translate(x, BR.y + 56); g.rotate(f ? Math.PI / 2 : -Math.PI / 2); reyes(0, 0, sc, { pose: 'stand', face: 'calm', noShadow: 1, flip: f }); g.restore(); });
+      for (let k = 0; k < 5; k++) infected(780 + k * 95, BR.y + 50, 0.3, { ...INF[k + 3], pose: k % 2 ? 'crouch' : 'shamble', flip: k % 2 }); } },
+  { name: 'crowd', depth: 0.6, live: t => { CR.slice().sort((a, b) => a[1] - b[1]).forEach(([x, y, o], i) => { const turned = i % 3 !== 0, s = 0.42 + (y - 860) / 700; infected(x + (turned ? 0 : Math.sin(t + i) * 4), y + (turned ? t * 10 : 0), s, { ...o, pose: turned ? 'walk' : 'stand', flip: turned ? 0 : 1, headOff: turned ? [0, 0] : [8, 0] }); }); } },
 ], grade: t => motionPost() });"""},
-
 "engine_off": {"what": "close-up on the dash: Steff's hand turns the ignition key off; the photo of Jenna and Max tucked into the dash in front; slats of the windshield plate above", "js": r"""
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1100, 640], P: [0, 0] }, layers: [
   { name: 'cab', depth: 0.6, live: t => { truckWindshield(() => roadAhead(6, t)); g.save(); g.globalAlpha = 0.25; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.restore(); } },
@@ -241,15 +242,24 @@ motionShot({ cam: { z0: 1.0, z1: 1.03, F: [960, 540], P: [0, 0] }, layers: [
   { name: 'lights', depth: 0.3, live: t => { g.save(); g.translate(0, 40); penAlarm(t); g.restore(); } },
 ], grade: () => cutoutPost() });"""},
 
-"zone_drop": {"what": "the pen is full: the crane's magnet drops a car on top, dust exploding", "places": ["millroad"], "js": r"""
-motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [0, -10] }, layers: [
+"zone_drop": {"what": "the killing zone: the crane's magnet has dropped a car on top of the infected in the pen, arms and legs stick out under it; around it lie flattened infected from earlier drops (cartoon, not gory)", "places": ["millroad"], "js": r"""
+const T = DUR * 0.3, CYL = 650;
+// a flattened infected lying in a round dent (same cartoon as splashed_zombie)
+const flat = (x, y, s, o) => { ellipse(x, y, 150 * s, 32 * s, '#8a7254', 2.4); ellipse(x, y + 3, 132 * s, 24 * s, '#7a6244', 0);
+  g.save(); g.translate(x + 105 * s, y); g.scale(1, 0.34); g.rotate(-Math.PI / 2); infected(-30 * s, 0, 0.75 * s, { ...o, pose: 'stand', poseOver: { arms: [[[-40, 30], [-90, 50]], [[40, 30], [90, 50]]], legs: [[[-30, -60], [-60, -4]], [[30, -60], [60, -4]]] }, noShadow: 1 }); g.restore(); };
+const star = (x, y, t) => { g.save(); g.translate(x, y); g.rotate(t * 3); poly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const r = i % 2 ? 6 : 15, b = i * Math.PI / 5; return [Math.cos(b) * r, Math.sin(b) * r]; }), '#f2d45a', 2); g.restore(); };
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 680], P: [0, -10] }, layers: [
   { name: 'far', depth: 0.25, draw: penFar },
-  { name: 'pen', depth: 0.55, draw: () => penGround() },
-  { name: 'crowd', depth: 0.6, live: t => { if (t < DUR * 0.45) penCrowd(t, 20); } },
+  { name: 'pen', depth: 0.55, draw() { penGround(); flat(560, 820, 1.1, INF[1]); flat(1330, 700, 0.9, INF[4]); flat(700, 610, 0.7, INF[6]); flat(1180, 880, 1.2, INF[2]); } },
+  { name: 'crowd', depth: 0.6, live: t => { if (t < T) penCrowd(t, 14); } },
   { name: 'lights', depth: 0.55, live: penAlarm },
-  { name: 'drop', depth: 0.62, live: t => { const T = DUR * 0.45, p = Math.min(1, t / T), y = 120 + 600 * p * p;
-      if (t < T) { chain([960, -60], [960, -10 - 200 * (1 - p)]); magnet(960, -10 - 200 * (1 - p), 90); }
-      carEnd(960, y, 360, '#5e6a72'); dustBurst(t, 960, 720, T, 2.2); } },
+  { name: 'drop', depth: 0.62, live: t => { const p = Math.min(1, t / T), y = 120 + (CYL - 120) * p * p;
+      if (t < T) { chain([960, -60], [960, -10 - 200 * (1 - p)]); magnet(960, -10 - 200 * (1 - p), 90); carEnd(960, y, 290, '#5e6a72'); return; }
+      for (const [dx, side, o] of [[-125, -1, INF[0]], [-75, -1, INF[3]], [80, 1, INF[5]], [130, 1, INF[7]]]) { const a = [960 + dx, CYL - 6], b = [960 + dx + side * 70, CYL + 30];
+        line([a, b], 18, INK); line([a, b], 11, o.pants || '#4a4a52'); ellipse(b[0] + side * 8, b[1] + 2, 20, 11, o.shoes || '#2a2624', 2.2); }
+      for (const [dx, side] of [[-100, -1], [110, 1]]) { const a = [960 + dx, CYL - 20], b = [960 + dx + side * 60, CYL + 10]; line([a, b], 14, INK); line([a, b], 8, '#7b2f2a'); circle(b[0], b[1] + 3, 11, '#9aa58c', 2.2); }
+      carEnd(960, CYL, 290, '#5e6a72'); dustBurst(t, 960, CYL - 20, T, 2.2);
+      for (let k = 0; k < 4; k++) { const b = t * 2 + k * Math.PI / 2; star(960 + Math.cos(b) * 230, CYL - 260 + Math.sin(b) * 26, t); } } },
   { name: 'top', depth: 1.2, draw: penWallTop },
 ], grade: overcast });"""},
 }

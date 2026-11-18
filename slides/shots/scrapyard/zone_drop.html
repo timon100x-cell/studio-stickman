@@ -6,15 +6,24 @@
 <script src="places/millroad.js"></script>
 <script src="lib.js"></script>
 <script>
-// zone_drop: the pen is full: the crane's magnet drops a car on top, dust exploding
-motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [0, -10] }, layers: [
+// zone_drop: the killing zone: the crane's magnet has dropped a car on top of the infected in the pen, arms and legs stick out under it; around it lie flattened infected from earlier drops (cartoon, not gory)
+const T = DUR * 0.3, CYL = 650;
+// a flattened infected lying in a round dent (same cartoon as splashed_zombie)
+const flat = (x, y, s, o) => { ellipse(x, y, 150 * s, 32 * s, '#8a7254', 2.4); ellipse(x, y + 3, 132 * s, 24 * s, '#7a6244', 0);
+  g.save(); g.translate(x + 105 * s, y); g.scale(1, 0.34); g.rotate(-Math.PI / 2); infected(-30 * s, 0, 0.75 * s, { ...o, pose: 'stand', poseOver: { arms: [[[-40, 30], [-90, 50]], [[40, 30], [90, 50]]], legs: [[[-30, -60], [-60, -4]], [[30, -60], [60, -4]]] }, noShadow: 1 }); g.restore(); };
+const star = (x, y, t) => { g.save(); g.translate(x, y); g.rotate(t * 3); poly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const r = i % 2 ? 6 : 15, b = i * Math.PI / 5; return [Math.cos(b) * r, Math.sin(b) * r]; }), '#f2d45a', 2); g.restore(); };
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 680], P: [0, -10] }, layers: [
   { name: 'far', depth: 0.25, draw: penFar },
-  { name: 'pen', depth: 0.55, draw: () => penGround() },
-  { name: 'crowd', depth: 0.6, live: t => { if (t < DUR * 0.45) penCrowd(t, 20); } },
+  { name: 'pen', depth: 0.55, draw() { penGround(); flat(560, 820, 1.1, INF[1]); flat(1330, 700, 0.9, INF[4]); flat(700, 610, 0.7, INF[6]); flat(1180, 880, 1.2, INF[2]); } },
+  { name: 'crowd', depth: 0.6, live: t => { if (t < T) penCrowd(t, 14); } },
   { name: 'lights', depth: 0.55, live: penAlarm },
-  { name: 'drop', depth: 0.62, live: t => { const T = DUR * 0.45, p = Math.min(1, t / T), y = 120 + 600 * p * p;
-      if (t < T) { chain([960, -60], [960, -10 - 200 * (1 - p)]); magnet(960, -10 - 200 * (1 - p), 90); }
-      carEnd(960, y, 360, '#5e6a72'); dustBurst(t, 960, 720, T, 2.2); } },
+  { name: 'drop', depth: 0.62, live: t => { const p = Math.min(1, t / T), y = 120 + (CYL - 120) * p * p;
+      if (t < T) { chain([960, -60], [960, -10 - 200 * (1 - p)]); magnet(960, -10 - 200 * (1 - p), 90); carEnd(960, y, 290, '#5e6a72'); return; }
+      for (const [dx, side, o] of [[-125, -1, INF[0]], [-75, -1, INF[3]], [80, 1, INF[5]], [130, 1, INF[7]]]) { const a = [960 + dx, CYL - 6], b = [960 + dx + side * 70, CYL + 30];
+        line([a, b], 18, INK); line([a, b], 11, o.pants || '#4a4a52'); ellipse(b[0] + side * 8, b[1] + 2, 20, 11, o.shoes || '#2a2624', 2.2); }
+      for (const [dx, side] of [[-100, -1], [110, 1]]) { const a = [960 + dx, CYL - 20], b = [960 + dx + side * 60, CYL + 10]; line([a, b], 14, INK); line([a, b], 8, '#7b2f2a'); circle(b[0], b[1] + 3, 11, '#9aa58c', 2.2); }
+      carEnd(960, CYL, 290, '#5e6a72'); dustBurst(t, 960, CYL - 20, T, 2.2);
+      for (let k = 0; k < 4; k++) { const b = t * 2 + k * Math.PI / 2; star(960 + Math.cos(b) * 230, CYL - 260 + Math.sin(b) * 26, t); } } },
   { name: 'top', depth: 1.2, draw: penWallTop },
 ], grade: overcast });
 motionReady(DUR);

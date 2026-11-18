@@ -13,8 +13,8 @@ const DETAIL = [
 motionShot({ cam: { z0: 1.04, z1: 1.08, F: [1300, 640], P: [24, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: bridgeRoad },
   { name: 'truck', depth: 0.4, draw() { armyTruck(560, BR.y + 40, 330, { flip: 1 }); for (let k = 0; k < 8; k++) infected(560 + k * 40, BR.y + 40 - (k % 3 ? 0 : 165), 0.38, { ...INF[k], pose: k % 3 ? 'shamble' : 'crouch' }); } },
-  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 150, y = BR.y + 120 + t * 30; reyes(x, y, 0.47, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
-  { name: 'trees', depth: 0.7, draw() { for (let k = 0; k < 7; k++) pine(1500 + k * 70, 900 + (k % 2) * 30, 300, pick(['#2f4a35', '#35503d'])); g.fillStyle = '#8fa36a'; g.fillRect(0, 960, W, H); } },
+  { name: 'reyes', depth: 0.5, live: t => { const x = 920 + t * 120, y = BR.y + 76; reyes(x, y, 0.42, { pose: stepPose(t, 4, 'run', 'walk'), face: 'scared' }); } },
+  { name: 'trees', depth: 0.45, draw() { for (let k = 0; k < 7; k++) pine(1580 + k * 55, BR.y + 84 + (k % 2) * 6, 230, pick(['#2f4a35', '#35503d'])); } },
 ], grade: t => motionPost() });
 motionReady(DUR);
 </script></body></html>

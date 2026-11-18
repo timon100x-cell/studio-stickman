@@ -6,7 +6,7 @@ const LINE = Array.from({ length: 9 }, (_, i) => [300 + i * 165 + (i % 2) * 30, 
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1000, 620], P: [10, 0] }, layers: [
   { name: 'far', depth: 0.3, draw: gateFar },
   { name: 'crowd', depth: 0.5, live: t => LINE.forEach(([x, y, o], i) => infected(x, y, 0.42, { ...o, pose: 'stand', headOff: [Math.sin(t * 0.8 + i) * 2, 0] })) },
-  { name: 'fence', depth: 0.55, draw() { gateFence(true); carStack(-60, 652, 5, 160, false); carStack(1200, 652, 5, 160, false); crushedBus(800, 652, 360); } },
+  { name: 'fence', depth: 0.55, draw() { gateFence(true); carStack(-60, 652, 5, 160); carStack(1200, 652, 5, 160); crushedBus(810, 652, 370); } },
   { name: 'office', depth: 1.0, draw() { box(-60, 120, 520, 1000, '#aaa79e', 4, 1); within(() => rrect(-60, 120, 520, 1000, 1), () => { for (let x = -60; x < 460; x += 20) line([[x, 120], [x, 1120]], 2.6, 'rgba(60,55,50,.28)'); }); plateOver(120, 380, 240, 200, '#7d6a58');
       steff(720, 1110, 1.6, { flip: 1, pose: 'reach', poseOver: { arms: [[[14, 30], [40, 40]], [[30, 6], [80, -6]]] } }); weldMask(FACES_SEEN[FACES_SEEN.length - 1]); },
     live: t => { weldFlash(t, 440, 560); sparks(t, 440, 560, 90, Math.PI * 0.15, 1.3); } },
@@ -19,14 +19,22 @@ motionShot({ cam: { z0: 1.03, z1: 1.08, F: [960, 640], P: [16, 0] }, layers: [
   { name: 'dust', screen: true, live: t => dust(t, 0, 300, W, 1000, 30, '#ffe2b0', 0.45) },
 ], grade: evening });"""},
 
-"wall_gap": {"what": "night: a top car has slid off the car wall and lies tipped on the gravel; five infected squeeze through the gap into the yard", "js": r"""
-const FIVE = [[930, 560, 0.5, 'climb'], [1000, 600, 0.55, 'crouch'], [880, 700, 0.75, 'shamble'], [1060, 760, 0.85, 'walk'], [960, 860, 1.0, 'shamble']];
-motionShot({ cam: { z0: 1.04, z1: 1.1, F: [960, 620], P: [0, 0] }, layers: [
-  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 640, 230); g.fillStyle = '#ad936c'; g.fillRect(0, 650, W, H); speckle(0, 650, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); } },
-  { name: 'wall', depth: 0.45, draw() { carStack(-120, 652, 4, 230); carStack(1160, 652, 4, 230); sedan(840, 652, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
-  { name: 'fallen', depth: 0.55, draw() { sedan(1230, 840, 300, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: 0.32 }); } },
-  { name: 'five', depth: 0.6, live: t => FIVE.forEach(([x, y, s, p], i) => infected(x + Math.sin(t * 1.4 + i) * 6 + (p === 'climb' ? 0 : -t * 8), y + (p === 'climb' ? 0 : t * 6), s, { ...INF[i], pose: p })) },
-  { name: 'near', depth: 1.2, seed: 11, draw() { looseScrap(50, 980, 1090); } },
+"wall_gap": {"what": "night, from OUTSIDE on Mill Road: a top car has slid off the car wall outward, flattened a section of the fence and lies on top of it; five infected climb over the car and squeeze through the gap", "js": r"""
+const FIVE = [[1000, 770, 0.36, 'walk'], [1080, 772, 0.36, 'shamble'], [960, 800, 0.5, 'crouch'], [520, 1000, 0.6, 'walk'], [300, 1030, 0.62, 'shamble']];
+motionShot({ cam: { z0: 1.04, z1: 1.1, F: [980, 760], P: [0, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); g.fillStyle = '#7a6a52'; g.fillRect(0, 640, W, 160); } },
+  { name: 'wall', depth: 0.45, draw() { carStack(-120, 790, 4, 230); carStack(1190, 790, 4, 230); sedan(870, 790, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
+  { name: 'fence', depth: 0.5, draw() { fence(-20, 790, 800, 330); fence(1210, W + 20, 800, 330);
+      g.fillStyle = '#7f9a62'; g.fillRect(0, 800, W, 70); speckle(0, 800, W, 870, 700, ['#6b8550', '#94ab70'], 0.6, 2.4, 0.5);
+      box(-20, 870, W + 40, 230, '#5e5a54', 2.4, 0); within(() => rrect(-20, 870, W + 40, 230, 0), () => speckle(0, 870, W, H, 2000, ['#4f4c46', '#77736b'], 0.5, 2.2, 0.5));
+      for (let x = 0; x < W; x += 140) box(x, 975, 80, 9, '#cfc6a2', 0, 2);
+      // the flattened fence section, lying on the verge, posts bent over
+      const F = [[790, 800], [1210, 800], [1290, 905], [720, 905]];
+      within(() => { g.beginPath(); g.moveTo(...F[0]); for (const q of F) g.lineTo(...q); g.closePath(); }, () => { g.fillStyle = 'rgba(40,50,40,.35)'; g.fillRect(600, 790, 760, 130); g.save(); g.globalAlpha = 0.95; g.strokeStyle = '#c9ccd0'; g.lineWidth = 1.6; for (let x = 640; x < 1320; x += 12) { g.beginPath(); g.moveTo(x, 800); g.lineTo(x + 60, 905); g.moveTo(x + 60, 800); g.lineTo(x, 905); g.stroke(); } g.restore(); });
+      line([F[3], F[2]], 4, '#c9ccd0'); for (const [a, b] of [[[790, 800], [720, 905]], [[1000, 800], [1005, 905]], [[1210, 800], [1290, 905]]]) line([a, b], 7, '#8d9196');
+      line([[792, 800], [792, 470]], 6, '#8d9196'); line([[1208, 800], [1208, 470]], 6, '#8d9196'); /* torn-off ends */ } },
+  { name: 'fallen', depth: 0.55, draw() { sedan(770, 915, 340, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: -0.07 }); } },
+  { name: 'five', depth: 0.6, live: t => FIVE.forEach(([x, y, s, p], i) => infected(x + (p === 'climb' ? Math.sin(t * 1.4) * 6 : t * 10), y, s, { ...INF[i], pose: p })) },
 ], grade: moonNight });"""},
 
 "plates_hold": {"what": "night, inside the dark office: the steel plate over the window shakes under the blows, grey fingers poke through the look slot; Steff sits on the floor against the desk, awake", "places": ["office_room"], "js": r"""
@@ -39,15 +47,26 @@ motionShot({ cam: { z0: 1.05, z1: 1.1, F: [700, 480], P: [0, 0] }, layers: [
   { name: 'steff', depth: 0.95, draw() { steff(1380, 900, 1.25, { pose: 'sit', face: 'alert', look: [-8, -2] }); }, live: t => steffEyes(t, [2.2], () => [-8, -2]) },
 ], grade: () => { nightBlue(); g.save(); g.globalCompositeOperation = 'screen'; glow(650, 340, 300, 0.25, '190,205,255'); g.restore(); } });"""},
 
-"gap_fix": {"what": "cold dawn: the crane lowers a rusty car into the gap in the car wall, dust bursts up", "js": r"""
-motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1100, 600], P: [30, 0] }, layers: [
-  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 700, 300); carStack(300, 712, 3, 230); carStack(1270, 712, 3, 230); sedan(1035, 712, 230, '#6b5a3a', { rust: 120, broken: 1 }); } },
-  { name: 'ground', depth: 0.6, draw() { g.fillStyle = '#ad936c'; g.fillRect(0, 710, W, H); speckle(0, 710, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); sedan(1500, 900, 330, '#5e6a72', { rust: 140, dent: 1, broken: 1, rot: 0.3 }); } },
-  { name: 'load', depth: 0.62, live: t => { const p = Math.min(1, t / (DUR * 0.55)), x = 1150, y = 380 + 251 * p * p;
-      chain([x, -40], [x, y - 120]); magnet(x, y - 120, 70); sedan(x - 115, Math.min(y, 712 - 81), 230, '#7a3a2c', { rust: 120, hanging: p < 1 ? 1 : 0 }); dustBurst(t, x, 680, DUR * 0.55, 0.9); } },
+"gap_fix": {"what": "cold dawn inside the yard by the patched gap: the crane has dropped a rusty car flat on the five infected, legs and arms stick out from under it (cartoon, not gory), dust settling", "js": r"""
+const T = DUR * 0.32, CX = 1000, CY = 930, CL = 360;
+const FIVE5 = [[880, 0.5], [960, 0.5], [1050, 0.52], [1140, 0.5], [1230, 0.52]];
+motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1100, 700], P: [30, 0] }, layers: [
+  { name: 'far', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 700, 300); carStack(300, 712, 3, 230); carStack(1270, 712, 3, 230); sedan(1035, 712, 230, '#6b5a3a', { rust: 120, broken: 1 }); sedan(1035 + 117, 712 - 81, 230, '#4a5a4a', { rust: 120, hanging: 1 }); } },
+  { name: 'ground', depth: 0.6, draw() { g.fillStyle = '#ad936c'; g.fillRect(0, 710, W, H); speckle(0, 710, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); } },
+  { name: 'drop', depth: 0.65, live: t => { const p = Math.min(1, t / T), y = 260 + (CY - 260) * p * p;
+      if (p < 1) { FIVE5.forEach(([x, sc], i) => infected(x, CY, sc, { ...INF[i], pose: 'stand', face: 'shocked' })); chain([CX, -40], [CX, y - 150]); magnet(CX, y - 150, 80); sedan(CX - CL / 2, y, CL, '#7a3a2c', { rust: 140, hanging: 1 }); return; }
+      // flattened under the car: shoes and hands sticking out (cartoon)
+      FIVE5.forEach(([x], i) => { const o = INF[i]; const lx = x - 40 + (i % 2) * 30, side = i % 2 ? 1 : -1;
+        const L1 = [[lx, CY - 14], [lx + side * 80, CY + 34]], L2 = [[lx + 22, CY - 14], [lx + 22 + side * 64, CY + 44]];
+        for (const Lg of [L1, L2]) { line(Lg, 20, INK); line(Lg, 13, o.pants || '#4a4a52'); ellipse(Lg[1][0] + side * 8, Lg[1][1] + 2, 22, 12, o.shoes || '#2a2624', 2.4); }
+        if (i % 2 === 0) { const A = [[x + 10, CY - 10], [x + 30 - side * 50, CY + 50]]; line(A, 15, INK); line(A, 9, o.shirt || '#7b2f2a'); circle(A[1][0], A[1][1] + 4, 13, '#9aa58c', 2.4); } });
+      sedan(CX - CL / 2, CY - 8, CL, '#7a3a2c', { rust: 140, dent: 1, broken: 1 });
+      const a = t - T; if (a < 2.5) { dustBurst(t, CX, CY, T, 1.4); }
+      for (let k = 0; k < 4; k++) { const b = t * 2 + k * Math.PI / 2, sx = CX + Math.cos(b) * 220, sy = CY - 150 + Math.sin(b) * 26;
+        g.save(); g.translate(sx, sy); g.rotate(t * 3); poly([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => { const r = i % 2 ? 7 : 18, c = i * Math.PI / 5; return [Math.cos(c) * r, Math.sin(c) * r]; }), '#f2d45a', 2); g.restore(); }
+      chain([CX, -40], [CX, 260 - 150 - (t - T) * 60]); magnet(CX, 260 - 150 - (t - T) * 60, 80); } },
   { name: 'crane', depth: 1.1, draw() { crane(-60, 1180, 1.7); } },
 ], grade: coldDawn });"""},
-
 "dwayne_scar": {"what": "close-up: Dwayne's bare forearm, the towel unwrapped and hanging, a long straight healing scar, no bite marks; his orange vest at the edge", "places": ["office_room"], "js": r"""
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [1100, 560], P: [0, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw() { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); room(); windowYard(470, 250, 360, 250); desk(500, 720, 620, 150, 210); crt(600, 560); g.save(); g.globalAlpha = 0.45; g.fillStyle = '#2a2622'; g.fillRect(0, 0, W, H); g.restore(); } },

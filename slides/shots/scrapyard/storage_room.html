@@ -9,7 +9,8 @@
 // storage_room: Day 4, storage room: Dwayne pulls the green tarp off something big at the back while Steff watches from the doorway
 motionShot({ cam: { z0: 1.03, z1: 1.08, F: [1000, 600], P: [0, 4] }, layers: [
   { name: 'bg', depth: 0.4, draw: STORAGE.bg }, { name: 'mid', depth: 0.7, draw: STORAGE.mid },
-  { name: 'dwayne', depth: 0.72, live: t => { const p = Math.min(1, t / 2); dwayne(1400, 790, 0.95, { flip: 1, pose: 'carry', poseOver: { lean: -0.3 * p, arms: [[[-30, 30], [-70, 10]], [[-34, 26], [-76, 0]]] }, face: 'determined' }); } },
+  { name: 'dwayne', depth: 0.72, live: t => { const p = Math.min(1, t / 2); dwayne(700, 800, 0.95, { pose: 'carry', poseOver: { lean: -0.25 * p, arms: [[[34, 24], [78, 8]], [[30, 30], [74, 18]]] }, face: 'determined', look: [10, 0] });
+      poly([[752, 606], [930, 540], [880, 700], [800, 790], [770, 690]], '#4f7044', 2.4); line([[760, 640], [880, 600]], 1.6, 'rgba(0,0,0,.35)'); line([[775, 690], [860, 660]], 1.6, 'rgba(0,0,0,.35)'); /* the tarp corner in his hands */ } },
   { name: 'steff', depth: 1.1, draw() { steff(230, 1150, 2.1, { pose: 'stand', face: 'alert', look: [10, -2] }); } },
   { name: 'fg', depth: 1.15, draw: STORAGE.fg },
 ], grade: () => STORAGE.grade() });

@@ -249,23 +249,25 @@ function bridgeRoad(o = {}) {
   skyLight(); hills(); g.fillStyle = '#7f9a62'; g.fillRect(0, HORIZON + 30, W, 400);
   for (let x = -20; x < W + 20; x += rr(16, 30)) pine(x, HORIZON + 60 + rr(-4, 4), rr(60, 110), pick(['#3d5a45', '#35503d', '#466650']));
   house(140, 560, 170, 110, '#c9b48a', '#6b4a3a', { chimney: 1 }); house(620, 556, 150, 100, '#d8cfb8', '#7a3a2c', { door: 'left' }); pole(420, 580, 200); pole(980, 580, 200);
-  poly([[BR.x0 - 40, BR.y + 90], [BR.x1 + 60, BR.y + 90], [BR.x1 + 120, BR.y + 200], [BR.x0 - 120, BR.y + 200]], '#5c7a88', 2.4); // river
-  within(() => { g.beginPath(); g.rect(BR.x0 - 120, BR.y + 90, 800, 110); }, () => { for (let k = 0; k < 12; k++) line([[BR.x0 + rr(-80, 560), BR.y + rr(100, 190)], [BR.x0 + rr(-80, 560) + 50, BR.y + rr(100, 190)]], 3, 'rgba(255,255,255,.35)'); });
+  // the river runs the full width of the picture under the road (timon, Nov 18); grassy banks above and below
+  g.fillStyle = '#8fa36a'; g.fillRect(0, BR.y + 56, W, H - BR.y);
+  poly([[-20, BR.y + 84], [W + 20, BR.y + 80], [W + 20, BR.y + 200], [-20, BR.y + 206]], '#5c7a88', 2.4); // river
+  within(() => { g.beginPath(); g.rect(-20, BR.y + 84, W + 40, 122); }, () => { shadeGrad(0, BR.y + 84, 0, BR.y + 206, [[0, 'rgba(0,0,0,.18)'], [1, 'rgba(255,255,255,.08)']]); for (let k = 0; k < 46; k++) { const x = rr(-20, W), y = BR.y + rr(98, 194); line([[x, y], [x + rr(30, 70), y]], 3, 'rgba(255,255,255,.35)'); } });
+  for (let x = -10; x < W; x += rr(30, 70)) { ellipse(x, BR.y + 84, rr(10, 22), 5, '#7d8a5a', 1.2); ellipse(x + 20, BR.y + 204, rr(10, 22), 5, '#7d8a5a', 1.2); } // reeds/bank stones
   box(-20, BR.y, W + 40, 60, '#6e6a62', 2.4, 0); within(() => rrect(-20, BR.y, W + 40, 60, 0), () => speckle(0, BR.y, W, BR.y + 60, 900, ['#5a5750', '#85817a'], 0.5, 2, 0.5));
   for (let x = 0; x < W; x += 110) box(x, BR.y + 27, 54, 5, '#e2d9b4', 0, 2);
   box(BR.x0, BR.y + 56, BR.x1 - BR.x0, 40, '#b7b2a6', 2.6, 2); for (const px of [BR.x0 + 120, BR.x0 + 400]) box(px, BR.y + 90, 40, 90, '#a8a398', 2.4, 2);
   box(BR.x0, BR.y - 18, BR.x1 - BR.x0, 18, '#c9c4b8', 2.4, 2);
-  g.fillStyle = '#8fa36a'; g.fillRect(0, BR.y + 60, BR.x0 - 120, 260); g.fillRect(BR.x1 + 120, BR.y + 60, 400, 260);
   withSeed(87, () => { // worn road, a warning sign, mailboxes, an abandoned car on the shoulder, field stones and weeds
     for (let i = 0; i < 10; i++) roadCrack(rr(0, W - 60), rr(BR.y + 8, BR.y + 52), 0.7);
     mailbox(330, 572, 0.45); mailbox(790, 568, 0.45); roadSign(1170, BR.y + 4, 0.7, 'warn');
     sedan(30, BR.y + 4, 150, '#7a6a52', { rust: 50, broken: 1 });
-    for (let i = 0; i < 26; i++) { const x = rr(0, BR.x0 - 140), y = rr(BR.y + 70, BR.y + 300); if (R() < 0.7) weedTuft(x, y, perS(y) * 0.9, '#5f7a3a'); else { const k = perS(y); ellipse(x, y, 12 * k, 6 * k, '#9a968e', 1.2 * k); } }
+    for (let i = 0; i < 26; i++) { const x = rr(0, W), y = rr(BR.y + 220, BR.y + 320); if (R() < 0.7) weedTuft(x, y, perS(y) * 0.9, '#5f7a3a'); else { const k = perS(y); ellipse(x, y, 12 * k, 6 * k, '#9a968e', 1.2 * k); } }
   });
 }
 // outside the gate: the fence with the car wall behind it, gravel in front (for the trap shots)
 function outsideGateBg() {
-  skyLight(); hills(); scrapPile(1400, 600, 900, 220, 900); carStack(-80, 640, 9, 230); fence(-20, W + 20, 660, 300);
+  skyLight(); hills(); carStack(-80, 640, 9, 230); fence(-20, W + 20, 660, 300); fence(-16, W + 20, 660, 300); // no scrap pile (timon, Nov 18); fence drawn twice so it reads clearly in FRONT of the car wall
   g.fillStyle = '#a28a66'; g.fillRect(0, 660, W, H); within(() => { g.beginPath(); g.rect(0, 660, W, H); }, () => { shadeGrad(0, 660, 0, H, [[0, '#a89070'], [1, '#86704f']]); speckle(0, 660, W, H, 3000, ['#7a6448', '#c8b08a', '#6b5a40'], 0.6, 3, 0.5); });
   withSeed(88, () => { for (let x = 10; x < W; x += 60) weedTuft(x + rr(0, 30), 668, 0.6); junk(89, 10, 0, W, 680, 780, ['oil', 'tyre', 'pipe', 'hubcap', 'sheet', 'weed', 'rebar', 'oil', 'tyreUp', 'cinder'], [], 1.6); });
 }

@@ -4,38 +4,38 @@
 <script src="../../draw/kit.js"></script><script src="../../draw/figures.js"></script><script src="../../draw/cast.js"></script><script src="../../draw/world.js"></script>
 <script src="../../motion/motion.js"></script>
 <script>
-// locked_out (L059, L062): Steff stares at the barred door he just welded shut, from the outside. Through the bars,
-// his water bottle stands on the floor inside. The weld seam still glows and smokes. Office is single storey.
+// locked_out (L059, L062; new joke Nov 18, timon: the ladder is there, so "locked out" made no sense):
+// Steff welds a plate over the last window, no slot. Dwayne was looking out of it: knocks from inside.
+// The fresh weld seam glows. Office is single storey.
 const DUR = +(Q.get('dur') || 6);
-const OX = -560, OY = 1000, OS = 1.5; // office placement: door centre lands at x ~760
+const OX = -560, OY = 1000, OS = 1.5;
 const dX = x => OX + x * OS, dY = y => OY + y * OS;
+const PL = [[dX(1122), dY(-366)], [dX(1408), dY(-362)], [dX(1404), dY(-142)], [dX(1126), dY(-146)]]; // the new plate, no slot yet
 motionShot({
-  cam: { z0: 1.04, z1: 1.1, F: [900, 700], P: [-24, 4] },
+  cam: { z0: 1.04, z1: 1.1, F: [1300, 640], P: [-24, 4] },
   layers: [
     { name: 'bg', depth: 0.3, draw() { skyLight(); hills(); fence(-20, W + 20, 560, 200); ground(); } },
     { name: 'office', depth: 0.7, draw() {
         officeFront(OX, OY, OS, { armour: 1 });
-        // the door: a dark hallway behind the bars, the water bottle on the floor inside
-        const x0 = dX(800), x1 = dX(962), y0 = dY(-372), y1 = dY(-4);
-        box(x0, y0, x1 - x0, y1 - y0, '#2a2622', 0, 0);
-        within(() => rrect(x0, y0, x1 - x0, y1 - y0, 0), () => { shadeGrad(0, y0, 0, y1, [[0, '#24201c'], [1, '#3c362e']]); box(x0, y1 - 60, x1 - x0, 60, '#4a443a', 0, 0); });
-        const bx = dX(905), by = dY(-6); box(bx - 22, by - 100, 44, 100, 'rgba(190,225,240,.9)', 2.4, 8); box(bx - 11, by - 118, 22, 20, '#2f6ab0', 2, 3);
-        line([[bx - 9, by - 80], [bx - 9, by - 20]], 3, 'rgba(255,255,255,.75)');
-        for (let px = 806; px < 972; px += 30) { line([[dX(px), y0], [dX(px), y1]], 9 * OS, INK); line([[dX(px), y0], [dX(px), y1]], 5 * OS, '#7a7e82'); }
-        for (const yy of [-330, -190, -50]) { box(dX(784), dY(yy), 192 * OS, 18 * OS, '#4a4e52', 2.4, 2); }
-        box(dX(930), dY(-200), 22 * OS, 46 * OS, '#c9b46a', 2, 3); },
-      live: t => { // fresh weld seam down the door edge: hot glow + a little smoke
-        const sx = dX(976), y0 = dY(-384), y1 = dY(0);
+        poly(PL, '#6f747a', 3.4);
+        within(() => { g.beginPath(); g.moveTo(...PL[0]); for (const q of PL) g.lineTo(...q); g.closePath(); }, () => { rustPatches(PL[0][0], PL[0][1], PL[2][0], PL[2][1], 14); shadeGrad(PL[0][0], 0, PL[1][0], 0, [[0, 'rgba(255,255,255,.12)'], [1, 'rgba(0,0,0,.2)']]); });
+        // a stool and a cold coffee cup by the window: Dwayne's spot
+      },
+      live: t => { // fresh weld seam all round the plate: hot glow + smoke; knocks from the inside
         g.save(); g.globalAlpha = 0.75 + 0.2 * Math.sin(t * 3);
-        line([[sx, y0], [sx, y1]], 14, '#ff9a3a'); line([[sx, y0], [sx, y1]], 5, '#fff0b0'); g.restore();
-        for (let k = 0; k < 14; k++) circle(sx, y0 + (y1 - y0) * k / 13, 4.5, '#c2552a', 1.4);
-        smoke(t, sx, dY(-200), 7, '#8a8580', 0.22, 220, 40); } },
+        const loop = [...PL, PL[0]]; line(loop, 13, '#ff9a3a'); line(loop, 4, '#fff0b0'); g.restore();
+        smoke(t, PL[1][0], PL[1][1] + 40, 7, '#8a8580', 0.22, 220, 40);
+        const cx = (PL[0][0] + PL[2][0]) / 2, cy = (PL[0][1] + PL[2][1]) / 2;
+        for (const tk of [0.6, 1.0, 1.4, 3.2, 3.6, 4.0]) { const a = (t - tk) / 0.35; if (a < 0 || a > 1) continue;
+          g.save(); g.globalAlpha = 1 - a; g.lineWidth = 7; g.strokeStyle = INK; g.lineCap = 'round';
+          for (const sgn of [-1, 1]) { g.beginPath(); g.arc(cx, cy, 90 + a * 70, sgn < 0 ? Math.PI * 0.8 : -Math.PI * 0.2, sgn < 0 ? Math.PI * 1.2 : Math.PI * 0.2); g.stroke(); }
+          g.restore(); } } },
     { name: 'steff', depth: 0.95, draw() {
-        steff(1430, 1075, 2.25, { flip: 1, pose: 'stand', face: 'shocked',
+        steff(1690, 1075, 2.25, { flip: 1, pose: 'stand', face: 'shocked', look: [-10, -4],
           arms: [[[-6, 46], [-2, 94]], [[14, 44], [22, 90]]] });
-        // his welding mask, hanging from the near hand
-        g.save(); g.translate(1512, 846); g.rotate(0.2); poly([[-34, -20], [30, -26], [36, 26], [-28, 30]], '#1d1f22', 3); box(-12, -6, 30, 12, '#3a6a52', 1.6, 2); g.restore(); },
-      live: t => { const f = FACES_SEEN[FACES_SEEN.length - 1]; if (f) eyes(f.pts, f.r, [0, 0], blinkAt(t, [2.6]), '#fbfbf8'); } },
+        // welding mask pushed up, the torch hanging from the near hand
+        g.save(); g.translate(1772, 846); g.rotate(0.2); poly([[-34, -20], [30, -26], [36, 26], [-28, 30]], '#1d1f22', 3); box(-12, -6, 30, 12, '#3a6a52', 1.6, 2); g.restore(); },
+      live: t => { const f = FACES_SEEN[FACES_SEEN.length - 1]; if (f) eyes(f.pts, f.r, [-6, -2], blinkAt(t, [2.6]), '#fbfbf8'); } },
     { name: 'front', depth: 1.25, draw() { looseScrap(-20, 980, 1100); } },
   ],
   grade: () => gradeLight(),

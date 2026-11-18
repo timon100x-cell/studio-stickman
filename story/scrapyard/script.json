@@ -459,8 +459,8 @@
   },
   {
    "id": "L059",
-   "say": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
-   "caption": "On the third day you weld the barred door shut. From the outside. Your water bottle is on the inside.",
+   "say": "On the third day you weld a plate over the last window. No slot. Then somebody knocks on it from the inside. Dwayne was looking out of that window.",
+   "caption": "On the third day you weld a plate over the last window. No slot. Then somebody knocks on it from the inside. Dwayne was looking out of that window.",
    "shot": "locked_out",
    "gap": 5.5
   },
@@ -479,8 +479,8 @@
   },
   {
    "id": "L062",
-   "say": "It takes an hour and ten liters of diesel to cut it open again.",
-   "caption": "It takes an hour and ten liters of diesel to cut it open again.",
+   "say": "It takes an hour and ten liters of diesel to cut him a slot to look out.",
+   "caption": "It takes an hour and ten liters of diesel to cut him a slot to look out.",
    "shot": "locked_out"
   },
   {
@@ -579,8 +579,8 @@
   },
   {
    "id": "L077",
-   "say": "You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
-   "caption": "You turn it into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "say": "You decide to turn the pickup truck into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
+   "caption": "You decide to turn the pickup truck into a zombie mobile. A welded cage over the windows, gaps too small for a hand. A plough cut from a bulldozer blade. Steel skirts over the wheels.",
    "shot": "card_bp_truck"
   },
   {
@@ -662,8 +662,8 @@
   },
   {
    "id": "L085",
-   "say": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. The boss.",
-   "caption": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. The boss.",
+   "say": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. Your boss.",
+   "caption": "At the checkouts, one gets you by the sleeve. It wears an orange vest with a name tag. Frank Hollis. Your boss.",
    "shot": "checkout_grab"
   },
   {

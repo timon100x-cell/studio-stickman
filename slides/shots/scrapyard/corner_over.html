@@ -11,7 +11,7 @@ const DETAIL = [
 ];
 motionShot({ cam: { z0: 1.04, z1: 1.09, F: [960, 640], P: [20, 0] }, layers: [
   { name: 'bg', depth: 0.3, draw: () => officeYardBg() },
-  { name: 'office', depth: 0.5, draw() { officeFront(780, 900, 0.75, { armour: 1 }); } },
+  { name: 'office', depth: 0.5, draw() { officeFront(780, 900, 0.75, { armour: 1, ladderUp: 1 }); } },
   { name: 'six', depth: 0.6, live: t => {
       infected(220, 652 - 160, 0.5, { ...INF[0], pose: 'climb' }); infected(380, 652 - 160, 0.5, { ...INF[1], pose: 'crouch' });
       for (let i = 0; i < 2; i++) { const u = Math.min(1, t / 3 + i * 0.2); infected(300 + 420 * u + i * 80, 760 + i * 60, 0.75, { ...INF[i + 2], pose: stepPose(t, 4, 'run', 'lunge', i) }); }
