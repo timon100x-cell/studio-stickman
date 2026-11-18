@@ -1458,8 +1458,8 @@
     {
      "text": "Roof gutter\ncatches the rain",
      "at": [
-      548,
-      42
+      300,
+      52
      ],
      "box": [
       700,
@@ -1470,8 +1470,8 @@
     {
      "text": "[Sand] stops the grit",
      "at": [
-      590,
-      262
+      490,
+      230
      ],
      "box": [
       760,
@@ -1482,8 +1482,8 @@
     {
      "text": "[Charcoal] takes out\ntaste and smell",
      "at": [
-      590,
-      345
+      490,
+      265
      ],
      "box": [
       760,
@@ -1494,24 +1494,24 @@
     {
      "text": "[1000 L] tank",
      "at": [
-      600,
-      520
+      530,
+      500
      ],
      "box": [
-      400,
-      440
+      760,
+      450
      ],
-     "side": "r"
+     "side": "l"
     },
     {
      "text": "Clean water\nat the tap",
      "at": [
-      738,
-      622
+      697,
+      600
      ],
      "box": [
-      880,
-      600
+      800,
+      580
      ],
      "side": "l"
     }
@@ -1610,62 +1610,62 @@
     {
      "text": "Steel plate over\nevery window",
      "at": [
-      430,
-      262
+      270,
+      380
      ],
      "box": [
       40,
-      190
+      660
      ],
      "side": "l"
     },
     {
      "text": "Slot to look out",
      "at": [
-      583,
-      302
+      487,
+      406
      ],
      "box": [
-      300,
-      660
+      420,
+      665
      ],
      "side": "l"
     },
     {
      "text": "Barred steel door",
      "at": [
-      760,
-      320
+      730,
+      450
      ],
      "box": [
       1240,
-      130
+      150
      ],
      "side": "r"
     },
     {
      "text": "Ladder + roof hatch:\nthe way out",
      "at": [
-      658,
-      160
+      86,
+      300
      ],
      "box": [
-      1000,
-      40
+      40,
+      170
      ],
-     "side": "r"
+     "side": "l"
     },
     {
      "text": "[1 m] spiked plate wall",
      "at": [
       1000,
-      470
+      540
      ],
      "box": [
-      880,
-      660
+      1240,
+      665
      ],
-     "side": "l"
+     "side": "r"
     }
    ]
   }
@@ -1889,20 +1889,44 @@
     {
      "text": "Bulldozer-blade plough\nthrows them aside",
      "at": [
-      170,
-      520
+      1050,
+      480
      ],
      "box": [
-      40,
-      655
+      1240,
+      665
      ],
-     "side": "l"
+     "side": "r"
     },
     {
      "text": "Slatted plates: gaps\ntoo small for a hand",
      "at": [
-      560,
-      232
+      690,
+      312
+     ],
+     "box": [
+      1240,
+      200
+     ],
+     "side": "r"
+    },
+    {
+     "text": "Roof lamps",
+     "at": [
+      565,
+      182
+     ],
+     "box": [
+      760,
+      90
+     ],
+     "side": "l"
+    },
+    {
+     "text": "Spare tyres",
+     "at": [
+      300,
+      300
      ],
      "box": [
       40,
@@ -1911,38 +1935,14 @@
      "side": "l"
     },
     {
-     "text": "Roof lamps",
-     "at": [
-      650,
-      100
-     ],
-     "box": [
-      760,
-      30
-     ],
-     "side": "l"
-    },
-    {
-     "text": "Spare tyres",
-     "at": [
-      1050,
-      125
-     ],
-     "box": [
-      1240,
-      30
-     ],
-     "side": "r"
-    },
-    {
      "text": "Off-road tyres",
      "at": [
-      540,
-      540
+      258,
+      565
      ],
      "box": [
-      700,
-      670
+      40,
+      665
      ],
      "side": "l"
     }
@@ -2273,8 +2273,8 @@
     {
      "text": "[Rebar] spike board:\nthey step on it, they stop",
      "at": [
-      230,
-      330
+      200,
+      400
      ],
      "box": [
       40,
@@ -2285,20 +2285,20 @@
     {
      "text": "False metal floor\nover a pit",
      "at": [
-      650,
-      370
+      720,
+      440
      ],
      "box": [
-      520,
-      170
+      560,
+      250
      ],
      "side": "l"
     },
     {
      "text": "Trip wire",
      "at": [
-      930,
-      470
+      870,
+      466
      ],
      "box": [
       760,
@@ -2309,12 +2309,12 @@
     {
      "text": "Car alarm calls them\nwhere you want them",
      "at": [
-      1140,
-      370
+      1013,
+      430
      ],
      "box": [
       1240,
-      580
+      250
      ],
      "side": "r"
     }
@@ -2381,36 +2381,36 @@
     {
      "text": "Walls [two cars] high",
      "at": [
-      300,
-      330
+      200,
+      470
      ],
      "box": [
       40,
-      500
+      200
      ],
      "side": "l"
     },
     {
      "text": "Car alarm pulls\nthem inside",
      "at": [
-      630,
-      255
+      640,
+      545
      ],
      "box": [
-      1240,
-      60
+      540,
+      680
      ],
-     "side": "r"
+     "side": "l"
     },
     {
      "text": "The crane drops\na car on top",
      "at": [
-      470,
-      300
+      640,
+      330
      ],
      "box": [
       1240,
-      560
+      150
      ],
      "side": "r"
     }
