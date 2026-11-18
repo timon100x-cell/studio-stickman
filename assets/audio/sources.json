@@ -168,6 +168,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/351/351.wav"
  },
+ "sfx/crickets": {
+  "file": "crickets.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1789,
+  "title": "Summer night crickets loop",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1789/1789.wav"
+ },
  "sfx/door_close": {
   "file": "door_close.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -240,6 +248,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/2594/2594.wav"
  },
+ "sfx/gate_latch": {
+  "file": "gate_latch.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1924,
+  "title": "Gate latch click",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1924/1924.wav"
+ },
  "sfx/glass_hammer": {
   "file": "glass_hammer.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -255,6 +271,14 @@
   "title": "Sweeping glass debris",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/172/172.wav"
+ },
+ "sfx/handle_click": {
+  "file": "handle_click.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2858,
+  "title": "Gear metallic lock sound",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2858/2858.wav"
  },
  "sfx/heartbeat": {
   "file": "heartbeat.wav",
@@ -400,6 +424,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1152/1152.wav"
  },
+ "sfx/phone_ring_old": {
+  "file": "phone_ring_old.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1357,
+  "title": "Old telephone ring",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1357/1357.wav"
+ },
  "sfx/power_down": {
   "file": "power_down.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -512,6 +544,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1639/1639.wav"
  },
+ "sfx/steam": {
+  "file": "steam.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 1458,
+  "title": "Steam swoosh",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/1458/1458.wav"
+ },
  "sfx/tension_riser": {
   "file": "tension_riser.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -560,6 +600,14 @@
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/3126/3126.wav"
  },
+ "sfx/wind": {
+  "file": "wind.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 2658,
+  "title": "Wind blowing ambience",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/2658/2658.wav"
+ },
  "sfx/winter_wind_loop": {
   "file": "winter_wind_loop.wav",
   "licence": "Mixkit Free License (https://mixkit.co/license/)",
@@ -567,6 +615,14 @@
   "title": "Winter wind loop",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1175/1175.wav"
+ },
+ "sfx/wood_creak": {
+  "file": "wood_creak.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 337,
+  "title": "Wooden floorboard creak",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/337/337.wav"
  },
  "sfx/zombie_breath": {
   "file": "zombie_breath.wav",
@@ -583,5 +639,13 @@
   "title": "Zombie monster growl",
   "type": "sfx",
   "url": "https://assets.mixkit.co/active_storage/sfx/1973/1973.wav"
+ },
+ "sfx/zombie_grunt": {
+  "file": "zombie_grunt.wav",
+  "licence": "Mixkit Free License (https://mixkit.co/license/)",
+  "mixkit_id": 297,
+  "title": "Angry zombie grunting",
+  "type": "sfx",
+  "url": "https://assets.mixkit.co/active_storage/sfx/297/297.wav"
  }
 }
